@@ -624,9 +624,9 @@ h2.sec-title > .anchor-link { left:auto; right:-1.6em; top:0.2em; }
 .endorse-senate { height:136px; aspect-ratio:1 / 1;
   -webkit-mask:url("endorsements/mask/ny-state-senate.png") center / contain no-repeat;
   mask:url("endorsements/mask/ny-state-senate.png") center / contain no-repeat; }
-/* City Youth Network: a full-colour illustrated badge that a one-colour mask
-   would flatten into a blob, so it is shown as-is, clipped to its circle. */
-.endorse-photo { display:block; height:150px; width:auto; aspect-ratio:1 / 1; border-radius:50%; }
+.endorse-cyn { height:150px; aspect-ratio:1 / 1;
+  -webkit-mask:url("endorsements/mask/city-youth-network.png") center / contain no-repeat;
+  mask:url("endorsements/mask/city-youth-network.png") center / contain no-repeat; }
 .endorse-body { display:flex; flex-direction:column; flex:1; }
 .endorse-kicker { margin:0; font-family:'DM Mono',ui-monospace,Menlo,monospace; font-weight:500; font-size:12px; letter-spacing:0.12em;
   text-transform:uppercase; color:var(--brand); }
@@ -640,7 +640,7 @@ h2.sec-title > .anchor-link { left:auto; right:-1.6em; top:0.2em; }
   .endorse-logo { height:150px; padding:24px; }
   .endorse-camba { height:100px; }
   .endorse-wapo, .endorse-onelove, .endorse-senate { height:100px; }
-  .endorse-photo { height:110px; }
+  .endorse-cyn { height:110px; }
 }
 
 /* "Built by students from": full school names, so long ones wrap onto two
