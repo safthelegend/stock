@@ -586,9 +586,9 @@
       const addBtn = el("button", { type: "button", className: "p-link p-add" }, icon("plus"), "Add another food");
       function addRow(it) {
         const name = el("input", { type: "text", maxLength: 80, value: (it && it.name) || "", placeholder: "e.g. milk cartons" });
-        const qty = el("input", { type: "text", maxLength: 40, value: (it && it.qty) || "", placeholder: "e.g. 24" });
+        const qty = el("input", { type: "text", maxLength: 40, value: (it && it.qty) || "", placeholder: "e.g. 24 (optional)" });
         name.setAttribute("aria-label", "Food");
-        qty.setAttribute("aria-label", "Amount");
+        qty.setAttribute("aria-label", "Amount (optional)");
         const rm = el("button", { type: "button", className: "p-rm", title: "Remove this food" }, icon("x"));
         rm.setAttribute("aria-label", "Remove this food");
         const row = el("div", { className: "p-item" }, name, qty, rm);
@@ -628,9 +628,9 @@
           el("div", { className: "p-grid p-grid-date" }, el("label", {}, cap("Delivery date"), date)),
           el("div", { className: "route" }, field("Picked up from", from), field("Delivered to", to)),
           el("label", { className: "p-full" }, cap("Members who helped with this delivery"), crew)),
-        sec(3, "What was in the box", "List each food and how much. Then weigh the whole box.",
+        sec(3, "What was in the box", "List each food in the box, then weigh the whole box. Counting how many of each is optional.",
           el("fieldset", { className: "p-fieldset" }, el("legend", {}, "Foods"),
-            el("div", { className: "p-item-head", ariaHidden: "true" }, el("span", {}, "Food"), el("span", {}, "Amount")),
+            el("div", { className: "p-item-head", ariaHidden: "true" }, el("span", {}, "Food"), el("span", {}, "Amount", el("span", { className: "p-opt" }, " optional"))),
             itemsList, addBtn),
           el("div", { className: "p-grid" },
             el("label", {}, cap("Total weight (lbs)"), weight)),
