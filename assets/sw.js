@@ -19,7 +19,7 @@
    ============================================================================ */
 "use strict";
 
-var CACHE_VERSION = "v52";
+var CACHE_VERSION = "v53";
 var CACHE = "stb-" + CACHE_VERSION;
 
 /* Precached on install. Relative to the worker's scope, so this keeps working
@@ -36,7 +36,7 @@ var PRECACHE = [
   "roles.html",
   "404.html",
   "assets/site.css?v=27",
-  "assets/design.css?v=40",
+  "assets/design.css?v=42",
   "assets/site.js?v=43",
   "assets/map.js?v=19",
   "assets/mainpage.css?v=5",

@@ -146,6 +146,14 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   .trend-range { margin:6px 0 0; font-size:13px; color:var(--text-secondary); }
   .trend-chart { position:relative; height:260px; margin:4px -6px 0; }
   .trend-chart svg { display:block; width:100%; height:100%; overflow:visible; }
+  /* Which stretch of time the chart shows, and what was added in it. */
+  .trend-ctl { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin:18px 0 6px; }
+  .trend-ranges { display:flex; flex-wrap:wrap; gap:8px; }
+  .trend-ranges .chip { padding:6px 12px; font-size:12.5px; }
+  .trend-span { margin:0; font-size:13px; color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+  .trend-span b { color:var(--brand); font-weight:700; }
+  .trend-chart svg.tr-in { animation:trIn 280ms ease; }
+  @keyframes trIn { from { opacity:0; } }
   .trend-legend { display:flex; flex-wrap:wrap; gap:6px 18px; margin:10px 0 0; font-size:12.5px; color:var(--text-secondary); }
   .trend-legend span { display:inline-flex; align-items:center; gap:7px; }
   .trend-legend i { display:inline-block; width:18px; height:0; border-top:3px solid var(--brand); border-radius:2px; }
@@ -199,6 +207,9 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     .trend { padding:18px 14px 14px; }
     .trend-goal { text-align:left; }
     .trend-chart { height:210px; }
+    .trend-ctl { margin-top:14px; }
+    .trend-ranges { gap:6px; }
+    .trend-ranges .chip { padding:6px 10px; font-size:12px; }
   }
 
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
@@ -280,6 +291,10 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <p class="trend-range" id="trendRange"></p>
       </div>
     </div>
+    <div class="trend-ctl">
+      <div class="trend-ranges" id="trendRanges" role="group" aria-label="Chart range"></div>
+      <p class="trend-span" id="trendSpan"></p>
+    </div>
     <div class="trend-chart" id="trendChart" role="img"></div>
     <div class="trend-legend" aria-hidden="true">
       <span><i class="lg-so-far"></i>So far</span>
@@ -360,7 +375,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     b.setAttribute("aria-pressed", String(f.key === filter));
     b.addEventListener("click", function () {
       filter = f.key;
-      $$(".chip").forEach(function (c, i) { c.setAttribute("aria-pressed", String(FILTERS[i].key === filter)); });
+      Array.prototype.forEach.call(chipsHost.children, function (c, i) { c.setAttribute("aria-pressed", String(FILTERS[i].key === filter)); });
       render();
     });
     chipsHost.appendChild(b);
@@ -404,13 +419,50 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
      milestone, with a soft band for how much sooner or later it could land
      (30% faster or slower). Redrawn whenever the log changes. The first time
      it scrolls into view it draws itself in: the line, then the projection,
-     then the milestone. */
+     then the milestone. Buttons above it pick how far back it shows. */
   var trend = (function () {
-    var section = $("#trend"), host = $("#trendChart");
+    var section = $("#trend"), host = $("#trendChart"), rangeHost = $("#trendRanges");
     var NS = "http://www.w3.org/2000/svg", DAY = 864e5;
-    var MILESTONES = [50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000];
-    var data = null, key = "", played = false, visible = false, lastGoal = null;
+    var data = null, rows = null, key = "", played = false, visible = false, lastGoal = null;
     var setTotal = counter($("#trendTotal"));
+
+    /* The next milestone is the next round number we haven't reached:
+       50, 100, 250 and 500 lbs at first, then every 1,000 lbs. */
+    var STEPS = [50, 100, 250, 500], EVERY = 1000;
+    function nextGoal(total) {
+      return STEPS.filter(function (g) { return g > total; })[0] || (Math.floor(total / EVERY) + 1) * EVERY;
+    }
+    function lastPassed(total) {
+      return total >= EVERY ? Math.floor(total / EVERY) * EVERY : STEPS.filter(function (g) { return g <= total; }).pop() || null;
+    }
+
+    /* How far back the chart goes, in calendar days counting today (0 is
+       all time). The choice is remembered on this device. */
+    var RANGES = [{ days: 7, label: "7 days" }, { days: 28, label: "28 days" }, { days: 90, label: "90 days" }, { days: 0, label: "All time" }];
+    var span = 0;
+    try {
+      var saved = Number(localStorage.getItem("stb-trend-range"));
+      if (RANGES.some(function (r) { return r.days === saved; })) span = saved;
+    } catch (e) {}
+    RANGES.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = r.label;
+      b.setAttribute("aria-pressed", String(r.days === span));
+      b.addEventListener("click", function () {
+        if (r.days === span) return;
+        span = r.days;
+        try { localStorage.setItem("stb-trend-range", String(span)); } catch (e) {}
+        Array.prototype.forEach.call(rangeHost.children, function (c, i) { c.setAttribute("aria-pressed", String(RANGES[i].days === span)); });
+        if (!rows) return;
+        data = model(rows, span);
+        header(data);
+        played = true;
+        draw(false);
+        var s = host.querySelector("svg");
+        if (s) s.classList.add("tr-in");
+      });
+      rangeHost.appendChild(b);
+    });
 
     function dayNum(iso) { var p = iso.split("-").map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / DAY); }
     function todayNum() { var d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); }
@@ -424,25 +476,34 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
        days off take no room and the line doesn't sit flat across them. Slot
        0 is the start, at zero. Each point keeps its real date for labels.
        The projection works in the same slots, then turns them back into
-       dates by counting school days (Monday to Friday). */
-    function model(rows) {
+       dates by counting school days (Monday to Friday).
+       With a range picked, slot 0 is where the running total stood when the
+       range began, and only the delivery days inside it get slots. The pace,
+       milestone and dates always come from the whole log. */
+    function model(list, span) {
       var byDay = {};
-      rows.forEach(function (r) {
+      list.forEach(function (r) {
         if (r.status !== "accepted") return;
         var d = dayNum(r.date);
         byDay[d] = (byDay[d] || 0) + r.weightLbs;
       });
       var days = Object.keys(byDay).map(Number).sort(function (a, b) { return a - b; });
       if (!days.length) return null;
-      var pts = [{ d: 0, v: 0 }], sum = 0;
-      days.forEach(function (day, k) { sum += byDay[day]; pts.push({ d: k + 1, date: day, v: Math.round(sum * 10) / 10, real: true }); });
-      var n = days.length, total = pts[n].v, last = days[n - 1];
+      var cum = [], sum = 0;
+      days.forEach(function (day) { sum += byDay[day]; cum.push(Math.round(sum * 10) / 10); });
+      var n = days.length, total = cum[n - 1], last = days[n - 1];
+
+      var from = span ? todayNum() - span + 1 : -Infinity, first = 0;
+      while (first < n && days[first] < from) first++;
+      var start = first ? cum[first - 1] : 0, shownN = n - first;
+      var pts = [{ d: 0, v: start }];
+      for (var i = first; i < n; i++) pts.push({ d: i - first + 1, date: days[i], v: cum[i], real: true });
 
       // Pace: average pounds per delivery day, over the last ten of them.
       var recent = days.slice(-10);
       var rate = recent.reduce(function (t, day) { return t + byDay[day]; }, 0) / recent.length;
       // The goal is always the next milestone we haven't reached, however close.
-      var goal = MILESTONES.filter(function (g) { return g > total; })[0] || Math.ceil(total * 1.5);
+      var goal = nextGoal(total);
       // Delivery days still needed, rounded up: "likely around" errs late.
       var need = function (r) { return r > 0 ? Math.ceil((goal - total) / r) : null; };
 
@@ -459,9 +520,9 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         return day;
       };
       var nk = need(rate), soonK = need(rate * 1.3), lateK = need(rate * 0.7);
-      return { pts: pts, total: total, now: n, rate: rate, goal: goal, recent: recent.length,
-        eta: nk === null ? null : n + nk, etaDate: dateAfter(nk), soonDate: dateAfter(soonK), lateDate: dateAfter(lateK),
-        lastDate: last, firstDate: days[0] };
+      return { pts: pts, total: total, start: start, span: span, now: shownN, rate: rate, goal: goal, recent: recent.length,
+        eta: nk === null ? null : shownN + nk, etaDate: dateAfter(nk), soonDate: dateAfter(soonK), lateDate: dateAfter(lateK),
+        lastDate: last, firstDate: shownN ? days[first] : null, since: days[0] };
     }
 
     // A smooth curve through the points that never overshoots them (the
@@ -498,21 +559,22 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     function draw(animate) {
       var m = data;
       host.replaceChildren();
-      if (!m) { host.appendChild(Object.assign(document.createElement("p"), { className: "trend-empty", textContent: "The chart starts with the first verified delivery." })); return; }
+      var empty = !m ? "The chart starts with the first verified delivery." : !m.now ? "No verified deliveries in the last " + m.span + " days." : "";
+      if (empty) { host.appendChild(Object.assign(document.createElement("p"), { className: "trend-empty", textContent: empty })); section.classList.add("is-drawn"); return; }
       var W = host.clientWidth, H = host.clientHeight;
       if (W < 120 || !H) return;            // too narrow to draw (e.g. mid-resize)
       var padL = 8, padR = 8, padT = 28, padB = 28;
-      var x0 = 0;
+      var x0 = 0, y0 = m.start;             // a range starts from where the total stood then
       var end = m.eta !== null ? Math.max(m.eta, m.now + 1) : m.now + 3;
       // The projection gets at most three times the room the history has,
       // so what has actually happened stays readable.
       var room = m.now + Math.max(3, 3 * m.now);
       var clipped = end > room;
       if (clipped) end = room;
-      var x1 = end + (end - x0) * 0.05, yMax = m.goal * 1.12;
+      var x1 = end + (end - x0) * 0.05, yMax = m.goal + (m.goal - y0) * 0.12;
       var X = function (d) { return padL + (d - x0) / (x1 - x0) * (W - padL - padR); };
-      var Y = function (v) { return padT + (1 - v / yMax) * (H - padT - padB); };
-      var base = Y(0), nx = X(m.now), ny = Y(m.total), gy = Y(m.goal);
+      var Y = function (v) { return padT + (1 - (v - y0) / (yMax - y0)) * (H - padT - padB); };
+      var base = Y(y0), nx = X(m.now), ny = Y(m.total), gy = Y(m.goal);
       var id = "tr" + Math.random().toString(36).slice(2, 7);
 
       var svg = node("svg", { viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" });
@@ -529,7 +591,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       defs.append(grad, clipA, clipP);
       svg.appendChild(defs);
 
-      svg.appendChild(node("line", { class: "tr-grid", x1: padL, x2: W - padR, y1: Y(m.goal / 2), y2: Y(m.goal / 2) }));
+      svg.appendChild(node("line", { class: "tr-grid", x1: padL, x2: W - padR, y1: Y((y0 + m.goal) / 2), y2: Y((y0 + m.goal) / 2) }));
       svg.appendChild(node("line", { class: "tr-base", x1: padL, x2: W - padR, y1: base, y2: base }));
 
       var goalG = node("g", { class: "tr-fade" });
@@ -566,9 +628,9 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
          The first time the chart plays, crossing it is a little moment:
          the check pops, a "reached" tag shows, the goal line flashes, then
          it glides up to the next milestone. */
-      var passed = MILESTONES.filter(function (g) { return g <= m.total; }).pop() || null;
+      var passed = lastPassed(m.total);
       var hitX = null, hitY = null, hitG = null, badge = null;
-      if (passed) {
+      if (passed && y0 < passed) {          // only when the crossing is in view
         for (var k = 1; k < m.pts.length; k++) {
           if (m.pts[k].v >= passed) {
             var pa = m.pts[k - 1], pb = m.pts[k], f = (passed - pa.v) / ((pb.v - pa.v) || 1);
@@ -617,6 +679,8 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       label(nx, fmtDay(m.lastDate));
       if (m.eta !== null && !clipped) label(X(m.eta), fmtDay(m.etaDate, otherYear(m.etaDate)), "eta");
       if (m.now > 1) label(X(1), fmtDay(m.firstDate));
+      // A range doesn't start from zero, so say where its floor is.
+      if (y0 > 0) labels.appendChild(node("text", { class: "tr-label", x: W - padR, y: base - 8, "text-anchor": "end" }, fmtLbs(y0) + " lbs"));
       svg.appendChild(labels);
 
       // Hover: the running total on any delivery day.
@@ -642,11 +706,13 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       svg.addEventListener("pointerleave", function () { hover.style.display = "none"; tipEl.classList.remove("is-on"); });
 
       host.append(svg, tipEl);
-      host.setAttribute("aria-label", "Chart: " + fmtLbs(m.total) + " pounds of food waste eliminated so far" +
+      host.setAttribute("aria-label", "Chart" + (m.span ? " of the last " + m.span + " days, " + fmtLbs(m.total - m.start) + " pounds added" : "") +
+        ": " + fmtLbs(m.total) + " pounds of food waste eliminated so far" +
         (m.eta !== null ? ". At our current pace we would reach " + fmtLbs(m.goal) + " pounds around " + fmtDay(m.etaDate, true) + "." : "."));
 
       var shown = [goalG, labels, nowG].concat(etaG ? [etaG] : [], hitG ? [hitG] : []);
       if (!animate || reduced) {
+        header(m);                       // in case an intro was cut short mid-moment
         shown.forEach(function (g) { g.classList.add("is-on"); });
         if (badge) badge.remove();
         section.classList.add("is-drawn");
@@ -677,6 +743,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       }
       var t0 = performance.now();
       requestAnimationFrame(function tick(now) {
+        if (!svg.isConnected) return;    // redrawn mid-intro (a range was picked)
         var e = Math.max(0, now - t0);   // the first frame's clock can read just before t0
         var w;
         if (!celebrate) w = lineEnd * ease(Math.min(e / A1, 1));
@@ -709,7 +776,19 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       });
     }
 
+    // Beside the range buttons: how much the picked range added.
+    function spanLine(m) {
+      var el = $("#trendSpan");
+      if (!m) { el.textContent = ""; return; }
+      if (!m.span) { el.textContent = "Since " + fmtDay(m.since, true); return; }
+      if (!m.now) { el.textContent = "Nothing new in the last " + m.span + " days"; return; }
+      var b = document.createElement("b");
+      b.textContent = "+" + fmtLbs(m.total - m.start) + " lbs";
+      el.replaceChildren(b, " in the last " + m.span + " days");
+    }
+
     function header(m) {
+      spanLine(m);
       setTotal(m ? m.total : 0);
       if (!m) { $("#trendPace").textContent = ""; $("#trendGoal").textContent = "First delivery"; $("#trendEta").textContent = ""; $("#trendRange").textContent = ""; return; }
       $("#trendPace").textContent = m.rate > 0
@@ -722,9 +801,10 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       $("#trendRange").textContent = m.eta !== null ? "Somewhere between " + fmtDay(m.soonDate, yr(m.soonDate)) + " and " + fmtDay(m.lateDate, yr(m.lateDate)) + " at this pace, counting school days" : "";
     }
 
-    function update(rows) {
-      var m = model(rows || []);
-      var k = m ? [m.total, m.pts.length, m.etaDate, todayNum()].join("|") : "none";
+    function update(list) {
+      rows = list || [];
+      var m = model(rows, span);
+      var k = m ? [m.total, m.pts.length, m.etaDate, todayNum(), span].join("|") : "none";
       if (k === key) return;
       key = k;
       var prevGoal = data ? data.goal : null;
