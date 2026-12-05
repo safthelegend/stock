@@ -1,0 +1,43 @@
+# Count the Box: exports the public delivery photos so the counting model can
+# be trained and checked on real hauls. The site's Firestore data is public
+# (see firestore.rules), so this needs no secrets.
+#
+# Output goes to the count-the-box-data branch as a single commit that is
+# replaced on every run, so photo history never piles up in the repo.
+# GitHub Pages serves main only, so nothing here changes stocktheblock.com.
+name: Count the Box
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [count-the-box]
+    paths: ["countthebox/**", ".github/workflows/count-the-box.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Export public photos and log
+        run: python countthebox/export_photos.py "$RUNNER_TEMP/export"
+
+      - name: Replace the count-the-box-data branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/export"
+          git init -q -b count-the-box-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Count the Box photo export $(date -u +%F)"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" count-the-box-data
