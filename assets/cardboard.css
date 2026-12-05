@@ -79,11 +79,11 @@
 /* the small box (STB.boxFace): avatars, bullets, the rider. Drawn from the
    same outline, strokes thickened so it reads at 20px */
 .bx-mini { display:block; width:100%; height:auto; overflow:visible; }
-.bxm-body { fill:var(--bx-tint, var(--cb-front)); stroke:var(--cb-ink); stroke-width:22; stroke-linejoin:round; }
-.bxm-lid { fill:var(--bx-tint, var(--cb-top)); stroke:var(--cb-ink); stroke-width:22; stroke-linejoin:round; }
-.bxm-lid-shade { fill:#3A2416; fill-opacity:0.1; stroke:none; }
-.bxm-eyes path { fill:none; stroke:var(--cb-ink); stroke-width:30; stroke-linecap:round; stroke-linejoin:round; }
-.bxm-smile { fill:none; stroke:var(--cb-orange); stroke-width:30; stroke-linecap:round; }
+.bxm-body { fill:var(--bx-tint, var(--cb-front)); stroke:var(--cb-ink); stroke-width:15; stroke-linejoin:round; }
+.bxm-lid { fill:var(--bx-tint, var(--cb-top)); stroke:var(--cb-ink); stroke-width:15; stroke-linejoin:round; }
+.bxm-lid-shade { fill:#3A2416; fill-opacity:0.14; stroke:none; }
+.bxm-eyes path { fill:none; stroke:var(--cb-ink); stroke-width:32; stroke-linecap:round; stroke-linejoin:round; }
+.bxm-smile { fill:none; stroke:var(--cb-orange); stroke-width:32; stroke-linecap:round; }
 
 /* =============================== the cover ================================
    A full-bleed band in the page's own colour, the box doing that page's job,
@@ -93,6 +93,12 @@ body[data-cover="green"] {
   --cover-bg:#2E5A22; --cover-ink:#F4F7EC; --cover-soft:#D3E2C2; --cover-line:rgba(244,247,236,0.55);
   --cover-chip-bg:#1F3F16; --cover-chip-ink:#D9EBC8; --cover-btn-bg:#EAF2DE; --cover-btn-ink:#1E3815;
   --cover-track:#1C3814; --bx-ground:rgba(10,24,6,0.38);
+}
+/* Team: cardboard cream, with dark-brown ink */
+body[data-cover="cream"] {
+  --cover-bg:#FAEED6; --cover-ink:#3A2416; --cover-soft:#6B4A2E; --cover-line:rgba(58,36,22,0.45);
+  --cover-chip-bg:#3A2416; --cover-chip-ink:#F7E9C6; --cover-btn-bg:#3A2416; --cover-btn-ink:#FFF6E6;
+  --cover-track:#E5CFA6; --bx-ground:rgba(58,36,22,0.3);
 }
 .cover { position:relative; z-index:3; isolation:isolate; background:var(--cover-bg); color:var(--cover-ink);
   padding:120px 0 92px; }

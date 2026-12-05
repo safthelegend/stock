@@ -25,10 +25,6 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=28">
 <style>
-  /* The page opens like the home page's sections: a centred green title. */
-  .team-page { padding:120px 0 40px; }
-  .team-page .sec-head { margin-bottom:48px; }
-  .team-hint { margin:14px auto 0; font-size:13.5px; color:var(--text-secondary); }
 
   /* Six groups, each a grid of cards. */
   .crew-title { display:flex; align-items:baseline; justify-content:center; gap:10px; margin:0 0 24px; text-align:center;
@@ -36,58 +32,64 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     font-size:clamp(24px,2.6vw,30px); letter-spacing:-0.03em; color:var(--text); }
   .crew-count { font-family:'DM Mono',ui-monospace,Menlo,monospace; font-weight:500; font-size:13px; letter-spacing:0.04em;
     color:var(--brand); border:1.5px solid var(--brand-line-mid); border-radius:999px; padding:2px 9px; }
-  /* Three to a row (the executive board makes a neat 3 by 3), two on a
-     tablet, one on a phone; a short last row sits in the middle. */
-  .crew-grid { list-style:none; margin:0 auto; padding:0; max-width:1040px; display:flex; flex-wrap:wrap; justify-content:center; gap:16px; }
-  .crew-grid > li { flex:0 1 calc((100% - 32px) / 3); display:flex; }
-  @media (max-width:900px) { .crew-grid > li { flex-basis:calc((100% - 16px) / 2); } }
+  /* Four to a row, three on a tablet, one on a phone; a short last row sits
+     in the middle. */
+  .crew-grid { list-style:none; margin:0 auto; padding:0; max-width:1040px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .crew-grid > li { flex:0 1 calc((100% - 36px) / 4); display:flex; }
+  @media (max-width:900px) { .crew-grid > li { flex-basis:calc((100% - 24px) / 3); } }
 
-  /* One person. Name and role always show; underneath, their school, which
-     gives way to a one-line description of the role on hover (mouse) or tap
-     (phone). The space for it is reserved, so nothing moves. */
+  /* One person: a small card with their box avatar (tinted by school), name,
+     role and school. What the role does opens in a label under the card on
+     hover (mouse) or tap (phone), over whatever is below, so nothing moves.
+     A card can carry one optional line of its own (data-line on the button);
+     with nothing to say it shows nothing. */
   .person { all:unset; box-sizing:border-box; position:relative; display:flex; flex-direction:column; width:100%; height:100%;
-    padding:22px 22px 20px; border-radius:12px; cursor:pointer; background:var(--surface); border:1px solid var(--brand-line);
-    border-top:3px solid var(--brand); transition:transform 220ms cubic-bezier(0.22,1,0.36,1), box-shadow 220ms ease, border-color 220ms ease; }
+    padding:13px 13px 12px; border-radius:12px; cursor:pointer; background:var(--surface); border:1px solid var(--brand-line);
+    transition:transform 220ms cubic-bezier(0.22,1,0.36,1), box-shadow 220ms ease, border-color 220ms ease; }
   .person:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
-  .p-name { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:19px;
-    line-height:1.3; letter-spacing:-0.01em; color:var(--text); }
-  .p-role { margin-top:6px; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700;
-    font-size:13px; line-height:1.35; color:var(--brand); }
-  .p-foot { position:relative; display:block; flex:1 0 auto; margin-top:14px; min-height:4.5em; font-size:14px; line-height:1.45; }
-  .p-school, .p-more { position:absolute; left:0; right:0; transition:opacity 220ms ease, transform 260ms cubic-bezier(0.22,1,0.36,1); }
-  .p-school { bottom:0; right:26px; font-size:13.5px; color:var(--text-secondary); }   /* clear of the + */
-  .p-more { right:22px; }
-  .p-more { top:0; color:var(--text); opacity:0; transform:translateY(6px); }
-  /* The school stamp: the same one-colour logos as the "Built by students
-     from" strip, all in brand green. A school with no
-     logo yet gets its initials in a dashed ring instead. It sits beside the
-     name and role, centred on them. The + that shows there's more sits
-     bottom-right. */
-  .p-head { display:flex; align-items:center; gap:14px; }
+  .p-head { display:flex; align-items:center; gap:11px; }
+  .p-ava { flex:none; width:42px; }
   .p-id { flex:1; min-width:0; display:flex; flex-direction:column; }
-  .p-stamp { flex:none; width:46px; height:46px;
+  .p-name { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:16px;
+    line-height:1.25; letter-spacing:-0.01em; color:var(--text); }
+  .p-role { margin-top:3px; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700;
+    font-size:12.5px; line-height:1.3; color:var(--brand); }
+  .p-line { margin-top:4px; font-size:13px; line-height:1.35; color:var(--text); }
+  .p-foot { display:block; flex:1 0 auto; margin-top:10px; padding:8px 22px 0 0; border-top:1.5px dashed var(--brand-line-mid); }
+  .p-school { display:block; font-family:'DM Mono',ui-monospace,Menlo,monospace; font-weight:500; font-size:11px; line-height:1.4;
+    letter-spacing:0.05em; text-transform:uppercase; color:var(--text-secondary); }
+  /* the role, on a shipping label hung under the card */
+  .p-more { position:absolute; left:-1px; right:-1px; top:calc(100% + 8px); z-index:2; padding:10px 13px 12px; border-radius:8px;
+    background:var(--cb-paper, #FFFDF7); color:#211A12; border:2px solid var(--cb-ink, #3A2416); box-shadow:0 18px 30px -18px rgba(0,0,0,0.65);
+    font-size:13.5px; line-height:1.45; opacity:0; visibility:hidden; transform:translateY(-4px);
+    transition:opacity 180ms ease, transform 220ms cubic-bezier(0.22,1,0.36,1), visibility 0s linear 220ms; }
+  .p-more::before { content:"What they do"; display:block; margin:0 0 6px; padding-bottom:6px; border-bottom:1.5px dashed rgba(42,32,23,0.45);
+    font-family:'DM Mono',ui-monospace,Menlo,monospace; font-weight:500; font-size:10px; line-height:1; letter-spacing:0.14em;
+    text-transform:uppercase; color:#6B5843; }
+  /* The school stamp: the same one-colour logos as the "Built by students
+     from" strip, all in brand green. A school with no logo yet gets its
+     initials in a dashed ring instead. */
+  .p-stamp { flex:none; align-self:flex-start; width:30px; height:30px;
     background:var(--brand); -webkit-mask:var(--logo) center / contain no-repeat; mask:var(--logo) center / contain no-repeat;
     transition:transform 260ms cubic-bezier(0.22,1,0.36,1); }
-  .p-stamp.is-wide { width:68px; height:34px; }
+  .p-stamp.is-wide { width:44px; height:22px; }
   .p-stamp.is-initials { -webkit-mask:none; mask:none; background:none; display:grid; place-items:center; box-sizing:border-box;
-    border:2px dashed var(--brand); border-radius:50%; color:var(--brand); font-family:'DM Mono',ui-monospace,Menlo,monospace;
-    font-weight:500; font-size:13px; letter-spacing:0.04em; }
-  .p-plus { position:absolute; bottom:18px; right:18px; width:16px; height:16px; }
-  .p-plus::before, .p-plus::after { content:""; position:absolute; left:50%; top:50%; width:12px; height:2px; margin:-1px 0 0 -6px;
+    border:1.5px dashed var(--brand); border-radius:50%; color:var(--brand); font-family:'DM Mono',ui-monospace,Menlo,monospace;
+    font-weight:500; font-size:10.5px; letter-spacing:0.02em; }
+  .p-plus { position:absolute; bottom:12px; right:12px; width:14px; height:14px; }
+  .p-plus::before, .p-plus::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:2px; margin:-1px 0 0 -5.5px;
     border-radius:1px; background:var(--brand); transition:transform 220ms ease, opacity 220ms ease; }
   .p-plus::after { transform:rotate(90deg); }
-  .person.is-open .p-school { opacity:0; transform:translateY(6px); }
-  .person.is-open .p-more { opacity:1; transform:none; }
+  .person.is-open { z-index:6; border-color:var(--brand-line-mid); box-shadow:0 18px 36px -24px var(--paper-shadow); }
+  .person.is-open .p-more { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
   .person.is-open .p-plus::after { transform:rotate(0deg); opacity:0; }
-  .person.is-open { border-color:var(--brand-line-mid); box-shadow:0 18px 36px -24px var(--paper-shadow); }
-  .person.is-open .p-stamp { transform:scale(1.06); }
   @media (hover:hover) {
-    .person:hover .p-stamp { transform:scale(1.06); }
-    .person:hover { transform:translateY(-3px); border-color:var(--brand-line-mid); box-shadow:0 18px 36px -24px var(--paper-shadow); }
-    .person:hover .p-school { opacity:0; transform:translateY(6px); }
-    .person:hover .p-more { opacity:1; transform:none; }
+    .person:hover { z-index:6; transform:translateY(-3px); border-color:var(--brand-line-mid); box-shadow:0 18px 36px -24px var(--paper-shadow); }
+    .person:hover .p-more { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
     .person:hover .p-plus::after { transform:rotate(0deg); opacity:0; }
+    .person:hover .p-ava .bx-mini { animation:avaHop 520ms cubic-bezier(0.3,1.4,0.5,1); }
   }
+  @keyframes avaHop { 0%, 100% { transform:none; } 40% { transform:translateY(-5px) rotate(-4deg); } }
 
   /* Six tiers, each on its own soft panel, told apart without reading the
      headings. The tints alternate warm and green; the executive board keeps
@@ -108,114 +110,121 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   .crew-ops:not(.crew-vol), .crew-mentor { --tier-bg:color-mix(in srgb, var(--tint) 70%, var(--surface)); }
 
   /* Each tier's heading sits top left, with a line on what the tier does. */
-  .crew-head { position:relative; margin:0 0 24px; padding-right:calc(var(--mw) + 20px); }
+  .crew-head { position:relative; margin:0 0 22px; padding-right:calc(var(--mw) * 0.8); }
   .crew-head .crew-title { justify-content:flex-start; text-align:left; margin:0; }
+  .crew-count:empty { display:none; }
   .crew-sub { margin:8px 0 0; max-width:52ch; font-size:15.5px; line-height:1.5; color:var(--text-secondary); text-wrap:pretty; }
   .crew-exec .crew-title { font-size:clamp(28px,3.2vw,36px); color:var(--brand); }
   .crew-exec .crew-count { background:var(--brand); color:var(--on-brand); border-color:var(--brand); }
-  .crew-exec .person { border-top:4px solid var(--accent); padding:24px 24px 22px; box-shadow:0 14px 34px -26px var(--paper-shadow); }
-  .crew-exec .p-name { font-size:21px; }
-  .crew-exec .p-stamp { width:54px; height:54px; }
-  .crew-exec .p-stamp.is-wide { width:78px; height:39px; }
-
+  .crew-exec .person { border-top:3px solid var(--accent); }
   .crew-ops .crew-title { font-size:clamp(21px,2.3vw,25px); }
-  .crew-ops .crew-grid { max-width:1100px; gap:12px; }
-  .crew-ops .crew-grid > li { flex-basis:calc((100% - 36px) / 4); }
-  .crew-ops .person { border-top:1px solid var(--brand-line); padding:18px 18px 16px; }
-  .crew-ops .p-name { font-size:17px; }
-  .crew-ops .p-role { font-size:12.5px; }
-  .crew-ops .p-foot { font-size:13.5px; min-height:5.8em; }
-  .crew-ops .p-stamp { width:38px; height:38px; }
-  .crew-ops .p-stamp.is-wide { width:56px; height:28px; }
-  .crew-ops .p-plus { bottom:16px; right:16px; }
-  @media (max-width:900px) { .crew-ops .crew-grid > li { flex-basis:calc((100% - 12px) / 2); } }
 
-  /* The founder: one centred card, a step up from the executive board's. */
-  .crew-founder .crew-grid { max-width:460px; }
+  /* The founder: one centred card, a step up. */
+  .crew-founder .crew-grid { max-width:400px; }
   .crew-founder .crew-grid > li { flex-basis:100%; }
-  .crew-founder .person { border-top:5px solid var(--accent); padding:30px 30px 26px; box-shadow:0 14px 34px -26px var(--paper-shadow); }
-  .crew-founder .p-name { font-size:25px; }
-  .crew-founder .p-role { font-size:14.5px; }
-  .crew-founder .p-foot { font-size:15px; min-height:5.2em; }
-  .crew-founder .p-stamp { width:64px; height:64px; }
-  .crew-founder .p-stamp.is-wide { width:92px; height:46px; }
-  .crew-founder .p-plus { bottom:22px; right:22px; }
+  .crew-founder .person { border-top:4px solid var(--accent); padding:18px 18px 16px; }
+  .crew-founder .p-name { font-size:21px; }
+  .crew-founder .p-role { font-size:13.5px; }
+  .crew-founder .p-ava { width:54px; }
+  .crew-founder .p-stamp { width:40px; height:40px; }
+  .crew-founder .p-stamp.is-wide { width:60px; height:30px; }
 
-  /* Representatives' descriptions run longer, so their cards reserve more room. */
-  .crew-rep .p-foot { min-height:12.6em; }
-  .crew-rep li:nth-child(4) .p-foot { min-height:16em; }
-  .crew-ops:not(.crew-vol) .p-foot { min-height:7.7em; }
-
-  /* Tier mascots. Each is the traced Stock the Block mascot with one
-     accessory; the face is the same on all six. It stands at the top right
-     of its tier, tilted, poking up over the panel's edge, with its bottom
-     tucked behind the cards: z-index -1 inside the tier's own stacking
-     context puts it above the panel and below every card and heading. The
-     heading keeps clear of it (padding-right on .crew-head). Decorative only. */
-  .crew { --mw:210px; }
-  .tier-mascot { position:absolute; z-index:-1; right:-6px; bottom:calc(-24px - var(--tuck)); width:var(--mw); height:auto;
-    pointer-events:none; overflow:visible; transform:rotate(10deg); transform-origin:50% 60%; }
-  .tier-mascot[data-tier="founder"] { --tuck:30px; }
-  .tier-mascot[data-tier="exec"]    { --tuck:6px; }
-  .tier-mascot[data-tier="rep"]     { --tuck:8px; }
-  .tier-mascot[data-tier="ops"]     { --tuck:30px; }
-  .tier-mascot[data-tier="vol"]     { --tuck:10px; }
-  .tier-mascot[data-tier="mentor"]  { --tuck:30px; }
-  .crew-founder { --mw:170px; }
+  /* Tier mascots: the cardboard box (assets/box.js) wearing the same
+     accessory as on the cover's plank. It stands at the top right of its
+     tier, tilted, poking up over the panel's edge, its bottom tucked behind
+     the cards: z-index -1 inside the tier's own stacking context puts it
+     above the panel and below every card and heading. Decorative only. */
+  .crew { --mw:220px; }
+  .tier-mascot { position:absolute; z-index:-1; right:-14px; bottom:-44px; width:var(--mw); pointer-events:none;
+    transform:rotate(8deg); transform-origin:50% 80%; }
+  .crew-founder { --mw:180px; }
   /* When a tier scrolls into view its mascot rises up from behind the cards
      (only with JavaScript on and motion allowed; see the script below). */
-  .js-peek .tier-mascot { opacity:0; transform:translateY(36px) rotate(4deg);
+  .js-peek .tier-mascot { opacity:0; transform:translateY(36px) rotate(3deg);
     transition:transform 750ms cubic-bezier(0.22,1,0.36,1), opacity 350ms ease; }
-  .js-peek .crew.is-in .tier-mascot { opacity:1; transform:rotate(10deg); }
+  .js-peek .crew.is-in .tier-mascot { opacity:1; transform:rotate(8deg); }
 
-  /* The page header: who's on the team, and a jump link to each tier. */
-  .team-sum { margin:18px auto 0; font-family:'DM Mono',ui-monospace,Menlo,monospace; font-weight:500; font-size:12.5px;
-    letter-spacing:0.12em; text-transform:uppercase; color:var(--brand); }
-  .tier-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:22px auto 0; max-width:720px; }
-  .tier-nav a { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:13.5px;
-    color:var(--brand); text-decoration:none; padding:7px 14px; border-radius:999px; border:1.5px solid var(--brand-line-mid);
-    background:var(--surface); transition:background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
-  .tier-nav a:hover { background:var(--brand); border-color:var(--brand); color:var(--on-brand); }
-  .tier-nav a:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
-  .team-page .sec-head { margin-bottom:112px; }
+  /* ---- the cover: the six crews' boxes on a plank, each one a link to its
+     crew, its count on a strip of masking tape. Every number is counted from
+     the cards below (the script after them). ---- */
+  .team-cover { text-align:center; padding-bottom:58px; }
+  .team-cover .cover-title > .t-row { white-space:normal; }
+  .team-cover .cover-title > .t-row > span { display:inline-block; white-space:nowrap; }
+  .team-cover .t-accent { color:var(--cb-ml); }
+  .team-cover .cover-line { margin-inline:auto; }
+  .shelf { max-width:1120px; margin:34px auto 0; }
+  .shelf ul { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); column-gap:18px; margin:0; padding:0 22px; list-style:none; }
+  /* the plank runs on under the gaps between boxes */
+  .shelf li + li .crew-pick::before { left:-18px; }
+  .crew-pick { position:relative; display:block; container-type:inline-size; padding-bottom:62px; color:var(--cb-ink); text-decoration:none; border-radius:14px; }
+  .crew-pick:focus-visible { outline:3px solid var(--cb-ink); outline-offset:4px; }
+  /* The drawing has room around the box for hats and the flag, so it spills
+     past its column; its bottom margin lands the box's floor on the plank. */
+  .pick-box { display:block; width:118%; margin:-12% -9% -10.1%; }
+  .pick-box .bx { animation:pickDrop 760ms cubic-bezier(0.3,1.25,0.5,1) both; animation-delay:calc(140ms + var(--i, 0) * 90ms); }
+  @keyframes pickDrop { 0% { transform:translateY(-42%); opacity:0; } 30% { opacity:1; } 100% { transform:none; } }
+  .crew-pick:hover .bx-body, .crew-pick:focus-visible .bx-body { animation:bxHop 640ms cubic-bezier(0.3,1.4,0.5,1); }
+  /* the plank, one segment under each box, joined end to end */
+  .crew-pick::before { content:""; position:absolute; z-index:-1; left:0; right:0; top:calc(97.9cqw - 7px); height:26px;
+    background:linear-gradient(180deg, #DDAE72 0 8px, #3A2416 8px 10px, #BD854C 10px 100%); border-block:3px solid #3A2416;
+    box-shadow:0 10px 0 0 rgba(58,36,22,0.12); }
+  .shelf li:first-child .crew-pick::before { left:-22px; border-left:3px solid #3A2416; border-radius:7px 0 0 7px; }
+  .shelf li:last-child .crew-pick::before { right:-22px; border-right:3px solid #3A2416; border-radius:0 7px 7px 0; }
+  /* masking tape, torn at both ends */
+  .tape { position:absolute; left:50%; top:calc(97.9cqw + 6px); display:inline-flex; flex-wrap:wrap; align-items:baseline; justify-content:center;
+    gap:2px 7px; width:max-content; max-width:96%; padding:6px 11px 7px; box-sizing:border-box; background:#F6E7B9; color:#3A2416;
+    font-family:var(--cb-mono); font-weight:500; font-size:10.5px; line-height:1.2; letter-spacing:0.07em; text-transform:uppercase;
+    transform:translateX(-50%) rotate(var(--tilt, -2.5deg)); box-shadow:0 4px 8px -4px rgba(58,36,22,0.5);
+    transition:transform 220ms cubic-bezier(0.22,1,0.36,1);
+    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
+  .shelf li:nth-child(even) .tape { --tilt:2deg; }
+  .tape-n { font-family:var(--cb-display); font-weight:800; font-size:15px; letter-spacing:-0.02em; white-space:nowrap; }
+  .crew-pick:hover .tape, .crew-pick:focus-visible .tape { transform:translateX(-50%) translateY(-3px) rotate(0deg); }
+  .team-page { padding:150px 0 40px; }
+  .team-hint { margin:0 auto 150px; text-align:center; font-size:13.5px; color:var(--text-secondary); }
+  @media (max-width:640px) {
+    .shelf ul { grid-template-columns:repeat(3, minmax(0,1fr)); row-gap:10px; padding:0 8px; }
+    .shelf ul { column-gap:12px; }
+    .shelf li .crew-pick::before, .shelf li + li .crew-pick::before { left:-12px; right:0; border-left:0; border-right:0; border-radius:0; }
+    .shelf li:nth-child(3n+1) .crew-pick::before { left:-8px; border-left:3px solid #3A2416; border-radius:7px 0 0 7px; }
+    .shelf li:nth-child(3n) .crew-pick::before { right:-8px; border-right:3px solid #3A2416; border-radius:0 7px 7px 0; }
+    .crew-pick { padding-bottom:70px; }
+    .tape { flex-direction:column; align-items:center; font-size:8.5px; letter-spacing:0.03em; padding:5px 8px 6px; max-width:108%; gap:2px; }
+    .tape-n { font-size:13px; }
+    .crew-pick::before { box-shadow:none; }
+    .team-cover { padding-bottom:64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pick-box .bx { animation:none; } }
 
-  @media (max-width:999px) { .crew { --mw:160px; } .crew-founder { --mw:140px; } }
+  @media (max-width:999px) { .crew { --mw:170px; } .crew-founder { --mw:150px; } }
   .team-emblems { padding:24px 0 72px; }
   @media (max-width:640px) {
-    .crew { padding:22px 14px 24px; border-radius:18px; --mw:96px; }
+    .crew { padding:22px 14px 24px; border-radius:18px; --mw:124px; }
     .tier-anchor { top:-112px; }
-    .crew-founder { --mw:96px; }
+    .crew-founder { --mw:124px; }
     .crew + .crew { margin-top:88px; }
-    .team-page .sec-head { margin-bottom:96px; }
+    .team-page { padding-top:110px; }
+    .team-hint { margin-bottom:100px; }
     /* On a phone the mascot sits just above the heading, over the panel's
        top edge, so the heading keeps the full width. */
     .crew-head { padding-right:0; }
-    .tier-mascot { bottom:auto; top:calc(-12px - var(--mw) * var(--ar)); right:-8px; }
-    .tier-mascot[data-tier="founder"] { --ar:0.982; }
-    .tier-mascot[data-tier="exec"]    { --ar:0.813; }
-    .tier-mascot[data-tier="rep"]     { --ar:0.983; }
-    .tier-mascot[data-tier="ops"]     { --ar:0.961; }
-    .tier-mascot[data-tier="vol"]     { --ar:0.957; }
-    .tier-mascot[data-tier="mentor"]  { --ar:0.929; }
+    .tier-mascot { bottom:auto; top:calc(-0.86 * var(--mw)); right:-6px; }
     .crew-sub { font-size:14.5px; }
-    .crew-ops .crew-grid > li { flex-basis:100%; }
-    .crew-ops .p-foot { min-height:3.2em; }
-    .crew-rep .p-foot { min-height:12em; }
-    .crew-rep li:nth-child(4) .p-foot { min-height:14em; }
-    .crew-ops:not(.crew-vol) .p-foot { min-height:5em; }
-    .crew-founder .p-foot { min-height:4.6em; }
-    .team-page { padding:88px 0 24px; }
-    .crew-grid { gap:12px; }
+    .crew-grid { gap:10px; }
     .crew-grid > li { flex-basis:100%; }
-    .person { padding:18px 18px 16px; }
-    .p-foot { min-height:3.2em; }
   }
   @media (max-width:360px) { .crew-exec .crew-title { font-size:24px; } }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 <link rel="stylesheet" href="assets/design.css?v=44">
+<link rel="stylesheet" href="assets/cardboard.css?v=10">
 </head>
-<body>
+<body class="has-cover" data-cover="cream">
 <a class="skip-link" href="#top">Skip to content</a>
 
 <nav class="bar" id="nav">
@@ -245,27 +254,32 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <p id="themeStatus" class="vh" role="status" aria-live="polite"></p>
 
 <main>
-<section id="top" class="team-page" aria-labelledby="teamHd">
+<header id="top" class="cover team-cover" aria-labelledby="teamHd">
   <div class="wrap">
-    <header class="sec-head">
-      <h1 class="sec-title" id="teamHd">Our Team</h1>
-      <p class="sec-lede">Built by students, for the public.</p>
-      <p class="team-sum" data-team-sum hidden></p>
-      <nav class="tier-nav" aria-label="Jump to a team">
-        <a href="#founder">Founder</a>
-        <a href="#executive-board">Executive Board</a>
-        <a href="#representatives">Representatives</a>
-        <a href="#site-operators">Site Operators</a>
-        <a href="#volunteers">Volunteers</a>
-        <a href="#mentors">Mentors</a>
-      </nav>
-      <p class="team-hint">Hover over anyone, or tap them on a phone, to see what they do.</p>
-    </header>
+    <p class="cover-kicker"><i aria-hidden="true"></i>Our team</p>
+    <h1 class="cover-title" id="teamHd"><span class="t-row"><span data-hd="people">Our students.</span> <span data-hd="schools">Their schools.</span></span> <span class="t-row t-accent">One box.</span></h1>
+    <p class="cover-line">Built by students, for the public.</p>
+    <nav class="shelf" aria-label="Jump to a crew">
+      <ul>
+        <li style="--i:0"><a class="crew-pick" href="#founder" data-crew-link="founder"><span class="pick-box" data-box data-acc="tophat"></span><span class="tape"><span class="tape-name">Founder</span><b class="tape-n" data-crew-n="founder"></b></span></a></li>
+        <li style="--i:1"><a class="crew-pick" href="#executive-board" data-crew-link="exec"><span class="pick-box" data-box data-acc="bowtie"></span><span class="tape"><span class="tape-name">Executive Board</span><b class="tape-n" data-crew-n="exec"></b></span></a></li>
+        <li style="--i:2"><a class="crew-pick" href="#representatives" data-crew-link="rep"><span class="pick-box" data-box data-acc="flag" data-flag="#E8871E"></span><span class="tape"><span class="tape-name">Representatives</span><b class="tape-n" data-crew-n="rep"></b></span></a></li>
+        <li style="--i:3"><a class="crew-pick" href="#site-operators" data-crew-link="ops"><span class="pick-box" data-box data-acc="hardhat"></span><span class="tape"><span class="tape-name">Site Operators</span><b class="tape-n" data-crew-n="ops"></b></span></a></li>
+        <li style="--i:4"><a class="crew-pick" href="#volunteers" data-crew-link="vol"><span class="pick-box" data-box data-acc="beanie"></span><span class="tape"><span class="tape-name">Volunteers</span><b class="tape-n" data-crew-n="vol"></b></span></a></li>
+        <li style="--i:5"><a class="crew-pick" href="#mentors" data-crew-link="mentor"><span class="pick-box" data-box data-acc="glasses"></span><span class="tape"><span class="tape-name">Mentors</span><b class="tape-n" data-crew-n="mentor"></b></span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-    <section class="crew crew-founder" aria-labelledby="founderHd" data-no-anchor>
+<section id="crews" class="team-page" aria-label="The team, crew by crew">
+  <div class="wrap">
+    <p class="team-hint">Hover over anyone, or tap them on a phone, to see what they do.</p>
+
+    <section class="crew crew-founder" data-crew="founder" aria-labelledby="founderHd" data-no-anchor>
       <span class="tier-anchor" id="founder"></span>
       <div class="crew-head">
-        <svg class="tier-mascot" data-tier="founder" viewBox="100 -30 940 923" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="150.5" y="226" width="779" height="627" rx="54" fill="#ECF3E1" stroke="#3B592A" stroke-width="41"/><path d="M150.5 431.5 H929.5" stroke="#3B592A" stroke-width="40"/><path d="M301 636 L375.5 562 L450 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M630 636 L704.5 562 L779 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M421 702 Q539.5 785 658 702" fill="none" stroke="#DB8D3C" stroke-width="32" stroke-linecap="round"/><rect x="380" y="-6" width="320" height="200" rx="24" fill="#3B592A" stroke="#3B592A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M392 146 H688" fill="none" stroke="#DB8D3C" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 198 H780" fill="none" stroke="#3B592A" stroke-width="41" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tier-mascot" data-tier="founder" data-box data-acc="tophat" aria-hidden="true"></span>
         <h2 class="crew-title" id="founderHd">Founder</h2>
       </div>
       <ul class="crew-grid">
@@ -277,11 +291,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       </ul>
     </section>
 
-    <section class="crew crew-exec" aria-labelledby="execHd" data-no-anchor>
+    <section class="crew crew-exec" data-crew="exec" aria-labelledby="execHd" data-no-anchor>
       <span class="tier-anchor" id="executive-board"></span>
       <div class="crew-head">
-        <svg class="tier-mascot" data-tier="exec" viewBox="100 186 940 764" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="150.5" y="226" width="779" height="627" rx="54" fill="#ECF3E1" stroke="#3B592A" stroke-width="41"/><path d="M150.5 431.5 H929.5" stroke="#3B592A" stroke-width="40"/><path d="M301 636 L375.5 562 L450 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M630 636 L704.5 562 L779 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M421 702 Q539.5 785 658 702" fill="none" stroke="#DB8D3C" stroke-width="32" stroke-linecap="round"/><path d="M762 746 L780 680 L812 718 L842 670 L866 746 Z" fill="#DB8D3C" stroke="#3B592A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M754 746 V808 Q754 824 770 824 H858 Q874 824 874 808 V746" fill="#ECF3E1" stroke="#3B592A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M740 746 H888" fill="none" stroke="#3B592A" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 873 L420 813 V933 Z" fill="#DB8D3C" stroke="#3B592A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 873 L660 813 V933 Z" fill="#DB8D3C" stroke="#3B592A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><rect x="504" y="837" width="72" height="72" rx="20" fill="#DB8D3C" stroke="#3B592A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 class="crew-title" id="execHd">Executive Board <span class="crew-count">8</span></h2>
+        <span class="tier-mascot" data-tier="exec" data-box data-acc="bowtie" aria-hidden="true"></span>
+        <h2 class="crew-title" id="execHd">Executive Board <span class="crew-count"></span></h2>
       </div>
       <ul class="crew-grid">
         <li><button type="button" class="person" aria-expanded="false" aria-describedby="role2">
@@ -327,11 +341,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       </ul>
     </section>
 
-    <section class="crew crew-rep" aria-labelledby="repsHd" data-no-anchor>
+    <section class="crew crew-rep" data-crew="rep" aria-labelledby="repsHd" data-no-anchor>
       <span class="tier-anchor" id="representatives"></span>
       <div class="crew-head">
-        <svg class="tier-mascot" data-tier="rep" viewBox="100 186 940 924" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="150.5" y="226" width="779" height="627" rx="54" fill="#ECF3E1" stroke="#3B592A" stroke-width="41"/><path d="M150.5 431.5 H929.5" stroke="#3B592A" stroke-width="40"/><path d="M301 636 L375.5 562 L450 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M630 636 L704.5 562 L779 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M421 702 Q539.5 785 658 702" fill="none" stroke="#DB8D3C" stroke-width="32" stroke-linecap="round"/><path d="M330 206 C160 400 160 700 500 962" fill="none" stroke="#DB8D3C" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="M749 206 C919 400 919 700 579 962" fill="none" stroke="#DB8D3C" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect x="455" y="958" width="170" height="134" rx="22" fill="#ECF3E1" stroke="#3B592A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M455 1004 H625" fill="none" stroke="#3B592A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="502" cy="1046" r="14" fill="#3B592A" stroke="#3B592A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M536 1036 H592 M536 1062 H576" fill="none" stroke="#3B592A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 class="crew-title" id="repsHd">Representatives <span class="crew-count">8</span></h2>
+        <span class="tier-mascot" data-tier="rep" data-box data-acc="flag" data-flag="#E8871E" aria-hidden="true"></span>
+        <h2 class="crew-title" id="repsHd">Representatives <span class="crew-count"></span></h2>
         <p class="crew-sub">Lead Stock the Block at their own schools.</p>
       </div>
       <ul class="crew-grid">
@@ -378,11 +392,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       </ul>
     </section>
 
-    <section class="crew crew-ops" aria-labelledby="opsHd" data-no-anchor>
+    <section class="crew crew-ops" data-crew="ops" aria-labelledby="opsHd" data-no-anchor>
       <span class="tier-anchor" id="site-operators"></span>
       <div class="crew-head">
-        <svg class="tier-mascot" data-tier="ops" viewBox="100 -10 940 903" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="150.5" y="226" width="779" height="627" rx="54" fill="#ECF3E1" stroke="#3B592A" stroke-width="41"/><path d="M150.5 431.5 H929.5" stroke="#3B592A" stroke-width="40"/><path d="M301 636 L375.5 562 L450 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M630 636 L704.5 562 L779 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M421 702 Q539.5 785 658 702" fill="none" stroke="#DB8D3C" stroke-width="32" stroke-linecap="round"/><path d="M250 200 C250 60 380 20 540 20 C700 20 830 60 830 200 Z" fill="#DB8D3C" stroke="#3B592A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 20 V196" fill="none" stroke="#3B592A" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 204 H890" fill="none" stroke="#3B592A" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 class="crew-title" id="opsHd">Site Operators <span class="crew-count">6</span></h2>
+        <span class="tier-mascot" data-tier="ops" data-box data-acc="hardhat" aria-hidden="true"></span>
+        <h2 class="crew-title" id="opsHd">Site Operators <span class="crew-count"></span></h2>
       </div>
       <ul class="crew-grid">
         <li><button type="button" class="person" aria-expanded="false" aria-describedby="role18">
@@ -418,11 +432,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       </ul>
     </section>
 
-    <section class="crew crew-ops crew-vol" aria-labelledby="volHd" data-no-anchor>
+    <section class="crew crew-ops crew-vol" data-crew="vol" aria-labelledby="volHd" data-no-anchor>
       <span class="tier-anchor" id="volunteers"></span>
       <div class="crew-head">
-        <svg class="tier-mascot" data-tier="vol" viewBox="100 10 940 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M320 186 L150 140 L144 190 Z" fill="#3B592A" stroke="#3B592A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><rect x="150.5" y="226" width="779" height="627" rx="54" fill="#ECF3E1" stroke="#3B592A" stroke-width="41"/><path d="M150.5 431.5 H929.5" stroke="#3B592A" stroke-width="40"/><path d="M301 636 L375.5 562 L450 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M630 636 L704.5 562 L779 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M421 702 Q539.5 785 658 702" fill="none" stroke="#DB8D3C" stroke-width="32" stroke-linecap="round"/><path d="M300 206 C300 80 400 50 540 50 C680 50 780 80 780 206 Z" fill="#3B592A" stroke="#3B592A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 50 C495 100 495 160 505 206 M540 50 C585 100 585 160 575 206" fill="none" stroke="#ECF3E1" stroke-width="14" stroke-linecap="round"/><circle cx="540" cy="46" r="20" fill="#DB8D3C" stroke="#3B592A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M920 900 C820 830 850 760 920 800 C990 760 1020 830 920 900 Z" fill="#DB8D3C" stroke="#3B592A" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 class="crew-title" id="volHd">Volunteers <span class="crew-count">17</span></h2>
+        <span class="tier-mascot" data-tier="vol" data-box data-acc="beanie" aria-hidden="true"></span>
+        <h2 class="crew-title" id="volHd">Volunteers <span class="crew-count"></span></h2>
       </div>
       <ul class="crew-grid">
         <li><button type="button" class="person" aria-expanded="false" aria-describedby="role19">
@@ -513,11 +527,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       </ul>
     </section>
 
-    <section class="crew crew-mentor" aria-labelledby="mentorsHd" data-no-anchor>
+    <section class="crew crew-mentor" data-crew="mentor" aria-labelledby="mentorsHd" data-no-anchor>
       <span class="tier-anchor" id="mentors"></span>
       <div class="crew-head">
-        <svg class="tier-mascot" data-tier="mentor" viewBox="100 20 940 873" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="150.5" y="226" width="779" height="627" rx="54" fill="#ECF3E1" stroke="#3B592A" stroke-width="41"/><path d="M150.5 431.5 H929.5" stroke="#3B592A" stroke-width="40"/><path d="M301 636 L375.5 562 L450 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M630 636 L704.5 562 L779 636" fill="none" stroke="#3B592A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M421 702 Q539.5 785 658 702" fill="none" stroke="#DB8D3C" stroke-width="32" stroke-linecap="round"/><path d="M540 40 L900 160 L540 280 L180 160 Z" fill="#3B592A" stroke="#3B592A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 160 L820 168 V330" fill="none" stroke="#DB8D3C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M820 330 V420" fill="none" stroke="#DB8D3C" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><circle cx="540" cy="160" r="22" fill="#DB8D3C" stroke="#DB8D3C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 class="crew-title" id="mentorsHd">Mentors <span class="crew-count">2</span></h2>
+        <span class="tier-mascot" data-tier="mentor" data-box data-acc="glasses" aria-hidden="true"></span>
+        <h2 class="crew-title" id="mentorsHd">Mentors <span class="crew-count"></span></h2>
       </div>
       <ul class="crew-grid">
         <li><button type="button" class="person" aria-expanded="false" aria-describedby="role20">
@@ -534,6 +548,25 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     </section>
   </div>
 </section>
+<script>
+/* The headline and every count on this page are counted from the cards
+   above, so none can go stale: people, schools, and each crew. */
+(function () {
+  var cards = document.querySelectorAll(".crew .person"), schools = {};
+  Array.prototype.forEach.call(cards, function (c) { schools[c.querySelector(".p-school").textContent.trim()] = 1; });
+  var n = cards.length, k = Object.keys(schools).length;
+  var hp = document.querySelector('[data-hd="people"]'), hs = document.querySelector('[data-hd="schools"]');
+  if (n && hp) hp.textContent = n + (n === 1 ? " student." : " students.");
+  if (k && hs) hs.textContent = k + (k === 1 ? " school." : " schools.");
+  Array.prototype.forEach.call(document.querySelectorAll(".crew[data-crew]"), function (sec) {
+    var key = sec.getAttribute("data-crew"), c = sec.querySelectorAll(".person").length;
+    var badge = sec.querySelector(".crew-count"); if (badge) badge.textContent = c;
+    var tape = document.querySelector('[data-crew-n="' + key + '"]'); if (tape) tape.textContent = c;
+    var link = document.querySelector('[data-crew-link="' + key + '"]');
+    if (link) link.setAttribute("aria-label", link.querySelector(".tape-name").textContent + ": " + c + (c === 1 ? " person" : " people"));
+  });
+})();
+</script>
 
 <section id="schools" class="emblems team-emblems" aria-labelledby="schoolsHd">
   <div class="wrap">
@@ -544,6 +577,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </main>
 
 <footer class="site-foot">
+  <span class="foot-peek" data-box aria-hidden="true"></span>
   <div class="wrap">
     <div class="foot-main">
       <a class="foot-brand" href="index.html">
@@ -572,6 +606,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </footer>
 
 <script src="assets/site.js?v=43"></script>
+<script src="assets/box.js?v=2"></script>
 <script>
 (function () {
   "use strict";
@@ -605,16 +640,28 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     card.querySelector(".p-head").appendChild(stamp);
   });
 
-  /* The header line ("35 people · 9 schools"), counted from the cards so it
-     never goes stale. */
-  var sum = $("[data-team-sum]");
-  if (sum) {
-    var people = $$(".person"), schools = {};
-    people.forEach(function (card) { schools[card.querySelector(".p-school").textContent.trim()] = 1; });
-    var n = Object.keys(schools).length;
-    sum.textContent = people.length + " people · " + n + (n === 1 ? " school" : " schools");
-    sum.hidden = false;
-  }
+  /* Each card gets a small box avatar, tinted for its school: one tint per
+     school, in the order the schools first appear on the page. And, only if
+     the card has one, its optional line (data-line on the button). */
+  var TINTS = ["#EED7B2", "#F2C9A6", "#D9E7C5", "#F3D7D0", "#D5E2EE", "#E6DAF0", "#F5E3A8", "#CFE7E1", "#EBD3E3"];
+  var tintOf = {}, nTint = 0;
+  $$(".person").forEach(function (card) {
+    var school = card.querySelector(".p-school").textContent.trim();
+    if (!tintOf[school]) tintOf[school] = TINTS[nTint++ % TINTS.length];
+    var ava = document.createElement("span");
+    ava.className = "p-ava";
+    ava.setAttribute("aria-hidden", "true");
+    ava.innerHTML = STB.boxFace ? STB.boxFace({ tint: tintOf[school] }) : "";
+    var head = card.querySelector(".p-head");
+    head.insertBefore(ava, head.firstChild);
+    var note = (card.getAttribute("data-line") || "").trim();
+    if (note) {
+      var ln = document.createElement("span");
+      ln.className = "p-line";
+      ln.textContent = note;
+      card.querySelector(".p-id").appendChild(ln);
+    }
+  });
 
   /* Each tier's mascot rises up from behind its cards the first time the
      tier scrolls into view. Without JavaScript, or with reduced motion, the
@@ -631,35 +678,24 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     $$(".crew").forEach(function (t) { peek.observe(t); });
   }
 
-  /* Each card reserves exactly the room its own description needs, so the
-     text never spills out of the card and nothing moves when it appears.
-     (The min-heights in the CSS are the fallback without JavaScript.)
-     Re-measured when the width changes and once the fonts have loaded. */
-  function fitCards() {
-    $$(".person").forEach(function (card) {
-      var foot = card.querySelector(".p-foot");
-      foot.style.minHeight = "";
-      var need = Math.max(card.querySelector(".p-more").offsetHeight, card.querySelector(".p-school").offsetHeight);
-      foot.style.minHeight = Math.ceil(need) + "px";
+  /* Tap (or click, or Enter) a card to show what the role does; tap again,
+     tap another card, or press Escape to hide it. On a computer, hovering
+     shows it too (CSS). */
+  function closeCards(except) {
+    $$(".person.is-open").forEach(function (c) {
+      if (c === except) return;
+      c.classList.remove("is-open");
+      c.setAttribute("aria-expanded", "false");
     });
   }
-  var fitQueued = false, lastW = innerWidth;
-  addEventListener("resize", function () {
-    if (innerWidth === lastW || fitQueued) return;
-    lastW = innerWidth; fitQueued = true;
-    requestAnimationFrame(function () { fitQueued = false; fitCards(); });
-  });
-  fitCards();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCards);
-
-  /* Tap (or click, or Enter) a card to show what the role does; tap again
-     to hide it. On a computer, hovering shows it too (CSS). */
   $$(".person").forEach(function (card) {
     card.addEventListener("click", function () {
+      closeCards(card);
       var open = card.classList.toggle("is-open");
       card.setAttribute("aria-expanded", String(open));
     });
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCards(null); });
 
   var FX = STB.initReveals();
   var shot = FX.shot;
