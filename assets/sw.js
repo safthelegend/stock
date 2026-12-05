@@ -19,7 +19,7 @@
    ============================================================================ */
 "use strict";
 
-var CACHE_VERSION = "v53";
+var CACHE_VERSION = "v54";
 var CACHE = "stb-" + CACHE_VERSION;
 
 /* Precached on install. Relative to the worker's scope, so this keeps working
@@ -29,6 +29,7 @@ var PRECACHE = [
   "index.html",
   "getting-started.html",
   "tracking.html",
+  "machine-learning.html",
   "log.html",
   "privacy.html",
   "why.html",

@@ -161,6 +161,12 @@ nav.bar .links a.cta { color:var(--brand); font-weight:600;
   nav.bar a.brand, nav.bar .links a { white-space:nowrap; }
   #themeToggle .theme-name { display:none; }
 }
+/* Just above that, with Machine Learning in the row, the links fit on one
+   line only once the gaps tighten a little, so they never wrap mid-label. */
+@media (min-width:881px) and (max-width:980px) {
+  nav.bar .links { gap:8px; font-size:13px; }
+  nav.bar a.brand, nav.bar .links a { white-space:nowrap; }
+}
 .eyebrow { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:14px; letter-spacing:0; color:var(--text-secondary); margin:0 0 12px; }
 h1, h2 { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; letter-spacing:-0.035em; line-height:1.12; }
 h2.hd { font-size:clamp(30px,4.1vw,39px); color:var(--brand); margin:0; }
