@@ -111,10 +111,10 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <section id="sequence" class="wrap" style="padding-top:88px; padding-bottom:64px;">
   <p class="eyebrow" data-reveal>The sequence</p>
   <h2 class="hd" data-mask style="margin-bottom:16px; max-width:640px;">
-    <span class="mask-l"><span data-line>Six things, roughly</span></span>
+    <span class="mask-l"><span data-line>Five things, roughly</span></span>
     <span class="mask-l"><span data-line>in this order.</span></span>
   </h2>
-  <p class="body-p" style="margin:0 0 40px;">The health code memo and the partner agreement gate everything after them. Do those two first; the rest can move in parallel.</p>
+  <p class="body-p" style="margin:0 0 40px;">The partner agreement gates everything after it. Do that first; the rest can move in parallel.</p>
   <div id="steps" style="border-top:1px solid var(--line);"></div>
 </section>
 
@@ -164,90 +164,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <section id="documents" style="background:var(--tint); border-top:1px solid var(--brand-line-soft);">
   <div class="wrap" style="padding-top:88px; padding-bottom:88px;">
     <p class="eyebrow" data-reveal>Source documents</p>
-    <h2 class="hd" data-mask style="margin-bottom:24px; max-width:640px;">
+    <h2 class="hd" data-mask style="margin-bottom:32px; max-width:640px;">
       <span class="mask-l"><span data-line>Everything we use</span></span>
       <span class="mask-l"><span data-line>is yours to copy.</span></span>
     </h2>
-    <p class="body-p" style="margin:0 0 32px; max-width:62ch;">Read the health code memo, then the box spec. Those two decide whether your building can run this; the rest follows from them.</p>
     <div class="cards-grid docs-grid">
-      <div class="card" id="doc-health" style="grid-column:1 / -1; background:var(--tint); border-color:var(--brand-line-mid);">
-        <p class="kicker" data-icon="shield-check" style="font-size:14px;">Health code memo: start here</p>
-        <p class="body" style="font-size:19px;">What a school may release, and the records it must keep to release it.</p>
-        <p class="meta">Food service directors and school administrators.</p>
-        <button type="button" class="doc-toggle" aria-expanded="false">Read the memo <span class="doc-caret" aria-hidden="true">+</span></button>
-        <div class="doc-panel"><div class="doc-inner">
-          <pre class="doc-text mono" id="docHealth">STOCK THE BLOCK: HEALTH CODE MEMO (TEMPLATE)
-For food service directors and school administrators
-
-WHAT THIS COVERS
-This memo explains why unopened, sealed share-table surplus is generally
-lower-risk to release than prepared or served food, and what record a
-school should keep before releasing it. It is a starting template, not
-legal advice. Read the bracketed sections and fill them in with your
-own health department's guidance before relying on it.
-
-WHAT COUNTS AS TCS FOOD
-Time/Temperature Control for Safety (TCS) food is food that can support
-rapid bacterial growth if it sits at an unsafe temperature: milk and
-dairy, cut produce, anything that needs refrigeration. Most share-table
-surplus (sealed milk cartons, prepackaged snacks, whole fruit) is
-lower-risk than prepared or served food because it was never opened,
-plated, or handled after packaging. That does not mean it is exempt
-from time/temperature rules. It means the risk profile is different
-from a steam-table item that sat out during lunch service.
-
-WHY A TEMPERATURE RECORD IS WHAT LETS YOU RELEASE IT
-A school cannot show a box of surplus was safe by asserting it. It has
-to show it. A written record of the load's temperature from pack-out to
-hand-off is the artifact a health department or a skeptical parent can
-actually check. No record, no defensible release.
-
-PLANNED, NOT YET IN PLACE: the intended fallback for a run that goes out
-without a logger unit is a documented model of that route's typical
-time-and-temperature profile, built from previous logged runs on the
-same route. No such model exists yet, and it cannot exist until a route
-has accumulated logged runs to build it from. Until then, treat a run
-without a logger unit as having no temperature record at all, and do not
-release against a model that has not been built and validated with your
-health department.
-
-[Insert your local health department's specific guidance on TCS food
-donation and record-keeping. Verify it with your health department
-before relying on this memo. Requirements vary by jurisdiction.]
-
-LIABILITY: THE BILL EMERSON GOOD SAMARITAN FOOD DONATION ACT
-The federal Bill Emerson Good Samaritan Food Donation Act protects
-schools and other good-faith donors from civil and criminal liability
-if a food item donated in good faith later causes harm, except in cases
-of gross negligence or intentional misconduct. It does not replace
-local health code compliance; a school still has to follow its state
-and local food safety rules. What the Emerson Act does is remove the
-liability fear that keeps some schools from donating at all, once
-they're already following the rules above.
-
-BEFORE YOU RELEASE A BOX
-  1. Confirm every item is sealed and unopened: nothing served, nothing
-     plated, nothing that touched an open steam table.
-  2. Confirm the box has a temperature record covering pack-out to
-     hand-off, from a logger unit. (The route-model fallback described
-     above is planned and not yet available. Until it is built, a run
-     without a logger unit has no temperature record.)
-  3. Confirm the record is attached to a box ID that appears on the
-     delivery manifest.
-  4. Keep the record after the delivery. It's what you'd show if
-     anyone ever asked what happened to the surplus.
-
-[Insert your school's contact for questions about this memo]
-[Insert local health department name and contact]
-
-This is a template. Read it, adapt it, verify it with your own health
-department. Do not treat it as a substitute for their guidance.</pre>
-          <div class="doc-actions">
-            <a class="doc-download" data-download-from="docHealth" data-filename="stock-the-block-health-code-memo.txt" href="#">Download memo</a>
-            <button type="button" class="doc-copy" data-copy-target="docHealth">Copy to clipboard</button>
-          </div>
-        </div></div>
-      </div>
       <div class="card" id="doc-build">
         <p class="kicker" data-icon="ruler">Box spec and firmware</p>
         <p class="body">Cut sheet, materials list and fold order for one insulated box, plus the logger sketch overview, probe calibration and wiring for the unit under "the instruments."</p>
@@ -276,8 +197,7 @@ Effective date: [Insert start date]
 WHAT IS BEING DONATED
 Sealed, unopened surplus food from the school's cafeteria share table
 only. Nothing served, nothing plated, nothing opened. Every box carries
-a temperature record covering pack-out to hand-off (see the accompanying
-health code memo).
+a temperature record covering pack-out to hand-off.
 
 PICKUP / DELIVERY CADENCE
 Cadence is negotiated per-partner and is not fixed by this template. A
@@ -582,11 +502,10 @@ that wasn't actually clean.</pre>
 
   var STEPS = [
     { num: "01", title: "Confirm your building has a share table", body: "Sealed items only, nothing served or opened: the same standard as every other Stock the Block box.", detail: "Walk your share table at the end of a lunch period and see what's left: unopened milk, sealed snack packs, whole fruit nobody picked up. If nothing lands there in usable form, there is nothing yet to build a route around.", icon: "package" },
-    { num: "02", title: "Read the health code memo", body: "Understand what your school can legally release, and the records it has to keep to release it, before you plan anything else.", detail: "The memo, the first of the source documents below, is written for food service directors and administrators. It decides whether your building can run this at all; everything else follows from it.", icon: "file-text" },
-    { num: "03", title: "Find a receiving partner", body: "A food pantry or food bank in your borough, within walking distance, willing to sign a one-page agreement before the first run.", detail: "Same-afternoon delivery only works on foot, inside one borough, so look for a pantry a student team can walk to and still make their bus. There is no cross-borough transport. The agreement is one page, signed once, before the first box leaves.", icon: "handshake" },
-    { num: "04", title: "Get a temperature logger", body: "Most schools won't build this themselves. The intent is that they coordinate with a shared fleet and an existing route.", detail: "<span class=\"unverified\">The fleet is designed around roughly three shared logger units rotating across routes, not one per box, with runs that go out without a unit checked against a thermal model built from logged runs on that route.</span> <span class=\"unverified\">That model does not exist yet; there are no logged runs to build it from.</span> If you are joining an existing route, ask about borrowing fleet time before building your own.", icon: "cpu" },
-    { num: "05", title: "Recruit a small student team", body: "Two or three students who can commit to walking the route on a fixed day, every time it's scheduled.", detail: "Routes are walked in pairs and take under thirty minutes. The team needs to be reliable, not large. One missed pickup teaches a partner site not to count on you.", icon: "users" },
-    { num: "06", title: "Start logging on Track the Box", body: "Every delivery posts in real time: date, origin, destination, pounds. That log is what makes the rest of this checkable.", detail: "Entries post within minutes of drop-off and are never edited; corrections append as new lines. There is no separate reporting step: logging the delivery is the delivery. <span class=\"unverified\">Track the Box, the public log, is planned and not yet published.</span>", icon: "clipboard-check" }
+    { num: "02", title: "Find a receiving partner", body: "A food pantry or food bank in your borough, within walking distance, willing to sign a one-page agreement before the first run.", detail: "Same-afternoon delivery only works on foot, inside one borough, so look for a pantry a student team can walk to and still make their bus. There is no cross-borough transport. The agreement is one page, signed once, before the first box leaves.", icon: "handshake" },
+    { num: "03", title: "Get a temperature logger", body: "Most schools won't build this themselves. The intent is that they coordinate with a shared fleet and an existing route.", detail: "<span class=\"unverified\">The fleet is designed around roughly three shared logger units rotating across routes, not one per box, with runs that go out without a unit checked against a thermal model built from logged runs on that route.</span> <span class=\"unverified\">That model does not exist yet; there are no logged runs to build it from.</span> If you are joining an existing route, ask about borrowing fleet time before building your own.", icon: "cpu" },
+    { num: "04", title: "Recruit a small student team", body: "Two or three students who can commit to walking the route on a fixed day, every time it's scheduled.", detail: "Routes are walked in pairs and take under thirty minutes. The team needs to be reliable, not large. One missed pickup teaches a partner site not to count on you.", icon: "users" },
+    { num: "05", title: "Start logging on Track the Box", body: "Every delivery posts in real time: date, origin, destination, pounds. That log is what makes the rest of this checkable.", detail: "Entries post within minutes of drop-off and are never edited; corrections append as new lines. There is no separate reporting step: logging the delivery is the delivery. <span class=\"unverified\">Track the Box, the public log, is planned and not yet published.</span>", icon: "clipboard-check" }
   ];
   /* ---------- icon set (shared — assets/site.js) ---------- */
   var iconSVG = STB.iconSVG;
@@ -778,7 +697,7 @@ that wasn't actually clean.</pre>
     { kind: "section", label: "Food safety: the ice pack", href: "index.html#sensors", keywords: "temperature cold chain ice pack logger" },
     { kind: "section", label: "Our why: the SNAP map", href: "index.html#network", keywords: "map snap need boroughs districts why" },
     { kind: "page", label: "Work with us", href: "work-with-us.html", keywords: "contact signup form join volunteer school food bank fridge" },
-    { kind: "section", label: "The sequence: six things in order", href: "#sequence", keywords: "steps order checklist" },
+    { kind: "section", label: "The sequence: five things in order", href: "#sequence", keywords: "steps order checklist" },
     { kind: "section", label: "Pickup cadence", href: "#cadence", keywords: "weekly daily schedule frequency" },
     { kind: "section", label: "What you'll need", href: "#needs", keywords: "people route partner logger agreement" },
     { kind: "section", label: "Source documents", href: "#documents", keywords: "templates documents copy download" },
@@ -786,7 +705,6 @@ that wasn't actually clean.</pre>
     { kind: "section", label: "School sites", href: "#sites", keywords: "schools delivering partner in talks planned" },
     { kind: "section", label: "Build and run it", href: "#replicate", keywords: "box kit flat" },
     { kind: "section", label: "Open tech spec", href: "#tech-spec", keywords: "hardware logger diagram build esp32" },
-    { kind: "template", label: "Health code memo", href: "#doc-health", keywords: "food safety release records" },
     { kind: "template", label: "Box spec and firmware", href: "#doc-build", keywords: "insulated box cut sheet materials logger firmware" },
     { kind: "template", label: "Partner agreement", href: "#doc-agreement" },
     { kind: "template", label: "Intake workflow", href: "#doc-intake", keywords: "pantry receive confirm manifest" },
