@@ -25,21 +25,24 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=28">
 <style>
-  /* The page opens like the home page's sections and the team page: a
-     centred green title with the orange rule under it. */
-  .log-head { padding-top:120px; }
-  .log-head .sec-head { margin-bottom:48px; }
-  @media (max-width:640px) { .log-head { padding-top:88px; } .log-head .sec-head { margin-bottom:32px; } }
-  .log-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:0 0 32px; }
-  .log-stat { background:var(--surface); border:1px solid var(--brand-line); border-radius:12px; padding:18px 20px; }
-  .log-stat .n { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800; font-size:clamp(26px,3.4vw,36px); letter-spacing:-0.03em; color:var(--brand); margin:0; font-variant-numeric:tabular-nums; }
-  .log-stat .l { font-size:14px; color:var(--text-secondary); margin:4px 0 0; }
-  @media (max-width:640px) { .log-stats { grid-template-columns:minmax(0,1fr); gap:10px; } .log-stat { padding:14px 16px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; } .log-stat .n { font-size:24px; order:2; } .log-stat .l { margin:0; } }
+  /* The page opens with its green cover (assets/cardboard.css); the log
+     itself sits underneath, on the theme's own ground. */
+  #log { padding-top:72px; padding-bottom:96px; max-width:980px; scroll-margin-top:56px; }
+  @media (max-width:640px) { #log { padding-top:52px; } }
   .chip { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600; font-size:13px; padding:8px 14px; border-radius:999px; cursor:pointer; border:1px solid var(--brand-line-mid); color:var(--brand); background:var(--surface); transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease; }
   .chip[aria-pressed="true"] { background:var(--brand); color:var(--on-brand); border-color:var(--brand); }
   .manifest { margin-top:20px; background:var(--surface); border:1px solid var(--brand-line); border-radius:12px; overflow:hidden; }
   .mhead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; border-bottom:1px solid var(--brand-line); font-size:14px; color:var(--text-secondary); }
-  .mhead .mlabel { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:15px; color:var(--text); }
+  .mhead { font-family:'DM Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; }
+  .mhead .mlabel { margin:0; font:inherit; font-weight:500; letter-spacing:0.12em; color:var(--text); }
+  /* each day in the log is bulleted with the box's face */
+  .day-date { display:flex; align-items:center; gap:12px; }
+  .day-date::before { content:""; flex:none; width:22px; height:22px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='5' width='42' height='40' rx='7' fill='%23EED7B2' stroke='%233A2416' stroke-width='3.6'/%3E%3Cpath d='M3 16H45' stroke='%233A2416' stroke-width='3.2'/%3E%3Cpath d='M10.5 30L15.5 24.5L20.5 30M27.5 30L32.5 24.5L37.5 30' fill='none' stroke='%233A2416' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 35.5Q24 39.5 29 35.5' fill='none' stroke='%23E8871E' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .day.is-open > .day-head .day-date::before { animation:dayHop 520ms cubic-bezier(0.3,1.5,0.5,1); }
+  @keyframes dayHop { 40% { transform:translateY(-4px) rotate(-6deg); } }
+  /* photo captions, like the label on a box: the date and the weight */
+  .dv-cap { margin:2px 0 0; font-family:'DM Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-secondary); }
   .mhead .left, .mhead .right { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
   /* --- the log, one day at a time -----------------------------------------
      Each day is a dropdown: the date, and how many deliveries and pounds.
@@ -214,9 +217,10 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
-<link rel="stylesheet" href="assets/design.css?v=43">
+<link rel="stylesheet" href="assets/design.css?v=44">
+<link rel="stylesheet" href="assets/cardboard.css?v=8">
 </head>
-<body>
+<body class="has-cover" data-cover="green">
 <a class="skip-link" href="#top">Skip to content</a>
 
 <nav class="bar" id="nav">
@@ -246,28 +250,61 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <p id="themeStatus" class="vh" role="status" aria-live="polite"></p>
 
 <main>
-<header id="top" class="wrap log-head">
-  <div class="sec-head">
-    <h1 class="sec-title">Delivery Log</h1>
-    <p class="sec-lede">We value transparency. Every delivery done by every school is tracked and verified with its date, weight, and status.</p>
+<!-- The cover. The figures, the milestone and the label on the box are all
+     filled in from the same public log the rest of the page reads (the
+     script below); nothing in them is typed in by hand. -->
+<header id="top" class="cover" aria-labelledby="coverHd">
+  <div class="wrap cover-grid">
+    <div class="cover-copy">
+      <p class="cover-kicker" id="liveKicker"><i aria-hidden="true"></i><span id="liveText">Delivery log</span></p>
+      <h1 class="cover-title" id="coverHd"><span>Every box,</span> <span>on the record.</span></h1>
+      <p class="cover-line">Every delivery from every school is weighed, checked by an admin and posted here with its date, weight and status. Nothing gets counted until it’s verified.</p>
+      <ul class="stubs" aria-live="polite">
+        <li class="stub"><p class="stub-n"><span id="statLbs">–</span><small>lbs</small></p><p class="stub-l">food waste eliminated</p></li>
+        <li class="stub"><p class="stub-n" id="statCount">–</p><p class="stub-l">verified deliveries</p></li>
+        <li class="stub"><p class="stub-n" id="statPending">–</p><p class="stub-l">awaiting review</p></li>
+      </ul>
+      <div class="mile" id="mile" hidden>
+        <p class="mile-head" id="mileLbl"><span>Next milestone · <b id="mileGoal"></b></span><span id="milePct"></span></p>
+        <div class="mile-track" id="mileTrack" role="progressbar" aria-labelledby="mileLbl" aria-valuemin="0">
+          <div class="mile-fill"></div>
+          <span class="mile-rider" data-box data-face-only></span>
+        </div>
+      </div>
+      <div class="cover-actions">
+        <a class="cover-btn" href="#log">See every delivery <span aria-hidden="true">↓</span></a>
+        <a class="cover-btn ghost" href="tracking.html">How we track a box</a>
+      </div>
+    </div>
+    <div class="cover-art">
+      <div id="heroBox" data-box data-box-class="bx-main" data-label="The Stock the Block mascot: a smiling cardboard box with the latest delivery's shipping label on it"></div>
+      <p class="temp-pill" id="tempPill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9 3.5 12 6l3-2.5M9 20.5l3-2.5 3 2.5"/></svg><span id="tempText">Keep cold ≤41°F</span></p>
+      <section class="ship" id="ship" aria-label="Latest verified delivery" data-state="loading">
+        <p class="ship-hd"><span>Stock the Block</span><span>Latest</span></p>
+        <dl>
+          <dt>From</dt><dd id="shipFrom">Loading…</dd>
+          <dt>To</dt><dd id="shipTo">Loading…</dd>
+        </dl>
+        <div class="ship-row">
+          <dl><dt>Wt</dt><dd id="shipWt">–</dd></dl>
+          <dl><dt>Date</dt><dd id="shipDate">–</dd></dl>
+        </div>
+        <svg class="ship-code" id="shipCode" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <span class="stamp-verified" id="shipStamp" hidden>Verified</span>
+      </section>
+    </div>
   </div>
 </header>
 
-<section class="wrap" style="padding-bottom:96px;">
-  <div class="log-stats" aria-live="polite">
-    <div class="log-stat"><p class="n" id="statCount">–</p><p class="l">deliveries verified</p></div>
-    <div class="log-stat"><p class="n" id="statLbs">–</p><p class="l">of food waste eliminated</p></div>
-    <div class="log-stat"><p class="n" id="statPending">–</p><p class="l">awaiting review</p></div>
-  </div>
-
+<section id="log" class="wrap" aria-label="Delivery log">
   <div id="chips" style="display:flex; flex-wrap:wrap; gap:10px;" role="group" aria-label="Filter deliveries by status"></div>
   <div class="manifest" id="manifest">
     <div class="mhead">
-      <span class="mlabel" id="filterLabel">Verified deliveries</span>
+      <h2 class="mlabel" id="filterLabel">Verified deliveries</h2>
       <span id="shownTotal" style="font-variant-numeric:tabular-nums;"></span>
     </div>
     <div id="mempty" class="empty-state">
-      <div class="mascot-slot" data-state="empty"></div>
+      <div data-box style="width:96px;"></div>
       <p style="font-weight:500; font-size:14px; color:var(--text);" id="emptyMsg">Loading the log…</p>
       <p style="font-size:12px; color:var(--text-secondary); max-width:44ch;" id="emptySub"></p>
     </div>
@@ -299,8 +336,8 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     <div class="trend-chart" id="trendChart" role="img"></div>
     <div class="trend-legend" aria-hidden="true">
       <span><i class="lg-so-far"></i>So far</span>
-      <span><i class="lg-proj"></i>Projected</span>
-      <span><i class="lg-band"></i>Likely range</span>
+      <span class="pace-only"><i class="lg-proj"></i>Projected</span>
+      <span class="pace-only"><i class="lg-band"></i>Likely range</span>
       <span><i class="lg-goal"></i>Milestone</span>
     </div>
   </section>
@@ -308,6 +345,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </main>
 
 <footer class="site-foot">
+  <span class="foot-peek" data-box aria-hidden="true"></span>
   <div class="wrap">
     <div class="foot-main">
       <a class="foot-brand" href="index.html">
@@ -337,6 +375,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 
 <script type="module" src="assets/firebase-init.js?v=3"></script>
 <script src="assets/site.js?v=43"></script>
+<script src="assets/box.js?v=2"></script>
 <script src="assets/tempchart.js?v=3"></script>
 <script>
 (function () {
@@ -395,7 +434,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
      Like the home page: from zero the first time the log loads, then from
      wherever they are when the log changes. */
   var reduced = STB.reduced;
-  function counter(el, unit) {
+  function counter(el, unit, onDone) {
     var shown = 0, goal = null, raf = 0;
     function fmt(v, dp) { return v.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp }) + (unit || ""); }
     return function (v) {
@@ -403,17 +442,38 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       var from = goal === null ? 0 : shown, dp = v % 1 ? 1 : 0;
       goal = v;
       if (raf) cancelAnimationFrame(raf);
-      if (reduced) { shown = v; el.textContent = fmt(v, dp); return; }
+      if (reduced) { shown = v; el.textContent = fmt(v, dp); if (onDone) onDone(); return; }
       var t0 = performance.now();
       raf = requestAnimationFrame(function tick(now) {
         var p = Math.min((now - t0) / 1500, 1);
         shown = from + (v - from) * (1 - Math.pow(1 - p, 3));
         el.textContent = fmt(p < 1 ? shown : v, dp);
         raf = p < 1 ? requestAnimationFrame(tick) : 0;
+        if (p >= 1 && onDone) onDone();
       });
     };
   }
-  var setCount = counter($("#statCount")), setLbs = counter($("#statLbs"), " lbs"), setPending = counter($("#statPending"));
+  /* ---------- milestones ----------
+     One list, in pounds. "Next milestone" is always the first one above the
+     current total, never one already passed. Past the end of the list it
+     carries on in the same steps: 25,000, 50,000, 100,000, 250,000... */
+  var MILESTONES = [50, 100, 250, 500, 1000, 2500, 5000, 10000];
+  function milestone(i) {
+    if (i < MILESTONES.length) return MILESTONES[i];
+    var k = i - MILESTONES.length;
+    return 10000 * [2.5, 5, 10][k % 3] * Math.pow(10, Math.floor(k / 3));
+  }
+  function nextGoal(total) { for (var i = 0; ; i++) if (milestone(i) > total) return milestone(i); }
+  function lastPassed(total) { var p = null; for (var i = 0; milestone(i) <= total; i++) p = milestone(i); return p; }
+
+  /* Our pace (pounds per delivery day), the projection drawn from it and the
+     dates it predicts are hidden for now; the page shows the deliveries and
+     the total instead. Set this to true to bring all of them back. */
+  var SHOW_PACE = false;
+
+  var setCount = counter($("#statCount")),
+    setLbs = counter($("#statLbs"), "", function () { STB.boxBurst && STB.boxBurst($("#heroBox")); }),
+    setPending = counter($("#statPending"));
 
   /* ---------- progress chart ----------
      The running total of pounds from verified deliveries, drawn as one
@@ -427,16 +487,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     var NS = "http://www.w3.org/2000/svg", DAY = 864e5;
     var data = null, rows = null, key = "", played = false, visible = false, lastGoal = null;
     var setTotal = counter($("#trendTotal"));
-
-    /* The next milestone is the next round number we haven't reached:
-       50, 100, 250 and 500 lbs at first, then every 1,000 lbs. */
-    var STEPS = [50, 100, 250, 500], EVERY = 1000;
-    function nextGoal(total) {
-      return STEPS.filter(function (g) { return g > total; })[0] || (Math.floor(total / EVERY) + 1) * EVERY;
-    }
-    function lastPassed(total) {
-      return total >= EVERY ? Math.floor(total / EVERY) * EVERY : STEPS.filter(function (g) { return g <= total; }).pop() || null;
-    }
+    if (!SHOW_PACE) $$(".trend-legend .pace-only").forEach(function (el) { el.remove(); });
 
     /* How far back the chart goes, in calendar days counting today (0 is
        all time). The choice is remembered on this device. */
@@ -483,9 +534,10 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
        range began, and only the delivery days inside it get slots. The pace,
        milestone and dates always come from the whole log. */
     function model(list, span) {
-      var byDay = {};
+      var byDay = {}, count = 0;
       list.forEach(function (r) {
         if (r.status !== "accepted") return;
+        count++;
         var d = dayNum(r.date);
         byDay[d] = (byDay[d] || 0) + r.weightLbs;
       });
@@ -522,7 +574,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         return day;
       };
       var nk = need(rate), soonK = need(rate * 1.3), lateK = need(rate * 0.7);
-      return { pts: pts, total: total, start: start, span: span, now: shownN, rate: rate, goal: goal, recent: recent.length,
+      return { pts: pts, count: count, total: total, start: start, span: span, now: shownN, rate: rate, goal: goal, recent: recent.length,
         eta: nk === null ? null : shownN + nk, etaDate: dateAfter(nk), soonDate: dateAfter(soonK), lateDate: dateAfter(lateK),
         lastDate: last, firstDate: shownN ? days[first] : null, since: days[0] };
     }
@@ -567,7 +619,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       if (W < 120 || !H) return;            // too narrow to draw (e.g. mid-resize)
       var padL = 8, padR = 8, padT = 28, padB = 28;
       var x0 = 0, y0 = m.start;             // a range starts from where the total stood then
-      var end = m.eta !== null ? Math.max(m.eta, m.now + 1) : m.now + 3;
+      var end = !SHOW_PACE ? m.now + Math.max(0.5, m.now * 0.04) : m.eta !== null ? Math.max(m.eta, m.now + 1) : m.now + 3;
       // The projection gets at most three times the room the history has,
       // so what has actually happened stays readable.
       var room = m.now + Math.max(3, 3 * m.now);
@@ -603,7 +655,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 
       // Projection: the likely range, then our pace, from the latest delivery on.
       var proj = node("g", { "clip-path": "url(#" + id + "p)" });
-      if (m.rate > 0) {
+      if (SHOW_PACE && m.rate > 0) {
         var vAt = function (r, d) { return Math.min(m.goal, m.total + r * (d - m.now)); };
         var hi = [], lo = [];
         for (var i = 0; i <= 32; i++) {
@@ -661,7 +713,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       svg.appendChild(nowG);
 
       var etaG = null;
-      if (m.eta !== null && !clipped) {
+      if (SHOW_PACE && m.eta !== null && !clipped) {
         etaG = node("g", { class: "tr-pop" });
         etaG.appendChild(node("circle", { class: "tr-eta-dot", cx: X(m.eta), cy: gy, r: 6 }));
         svg.appendChild(etaG);
@@ -679,7 +731,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       }
       var otherYear = function (day) { return new Date(day * DAY).getUTCFullYear() !== new Date().getFullYear(); };
       label(nx, fmtDay(m.lastDate));
-      if (m.eta !== null && !clipped) label(X(m.eta), fmtDay(m.etaDate, otherYear(m.etaDate)), "eta");
+      if (SHOW_PACE && m.eta !== null && !clipped) label(X(m.eta), fmtDay(m.etaDate, otherYear(m.etaDate)), "eta");
       if (m.now > 1) label(X(1), fmtDay(m.firstDate));
       // A range doesn't start from zero, so say where its floor is.
       if (y0 > 0) labels.appendChild(node("text", { class: "tr-label", x: W - padR, y: base - 8, "text-anchor": "end" }, fmtLbs(y0) + " lbs"));
@@ -710,7 +762,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       host.append(svg, tipEl);
       host.setAttribute("aria-label", "Chart" + (m.span ? " of the last " + m.span + " days, " + fmtLbs(m.total - m.start) + " pounds added" : "") +
         ": " + fmtLbs(m.total) + " pounds of food waste eliminated so far" +
-        (m.eta !== null ? ". At our current pace we would reach " + fmtLbs(m.goal) + " pounds around " + fmtDay(m.etaDate, true) + "." : "."));
+        (SHOW_PACE && m.eta !== null ? ". At our current pace we would reach " + fmtLbs(m.goal) + " pounds around " + fmtDay(m.etaDate, true) + "." : "."));
 
       var shown = [goalG, labels, nowG].concat(etaG ? [etaG] : [], hitG ? [hitG] : []);
       if (!animate || reduced) {
@@ -739,9 +791,6 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       if (celebrate) {
         goalG.style.transform = "translateY(" + (hitY - gy).toFixed(1) + "px)";
         goalText.textContent = fmtLbs(passed) + " lbs milestone";
-        $("#trendGoal").textContent = fmtLbs(passed) + " lbs";
-        $("#trendEta").textContent = "";
-        $("#trendRange").textContent = "";
       }
       var t0 = performance.now();
       requestAnimationFrame(function tick(now) {
@@ -760,7 +809,6 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
           hitG.classList.add("is-on", "is-burst");
           badge.classList.add("is-on");
           goalG.classList.add("is-hit");
-          $("#trendEta").textContent = "· reached!";
         }
         if (celebrate && !glided && e >= A1 + HOLD * 0.55) {
           glided = true;
@@ -793,14 +841,16 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       spanLine(m);
       setTotal(m ? m.total : 0);
       if (!m) { $("#trendPace").textContent = ""; $("#trendGoal").textContent = "First delivery"; $("#trendEta").textContent = ""; $("#trendRange").textContent = ""; return; }
-      $("#trendPace").textContent = m.rate > 0
+      $("#trendPace").textContent = !SHOW_PACE
+        ? m.count + (m.count === 1 ? " verified delivery · " : " verified deliveries · ") + fmtLbs(m.total) + " lbs"
+        : m.rate > 0
         ? "Our pace: about " + fmtLbs(m.rate >= 10 ? Math.round(m.rate) : m.rate) + " lbs per delivery day" +
           (m.recent > 1 ? ", over the last " + m.recent + " delivery days" : "")
         : "No new deliveries lately";
       $("#trendGoal").textContent = fmtLbs(m.goal) + " lbs";
       var yr = function (n) { return new Date(n * DAY).getUTCFullYear() !== new Date().getFullYear(); };
-      $("#trendEta").textContent = m.eta !== null ? "· likely around " + fmtDay(m.etaDate, yr(m.etaDate)) : "";
-      $("#trendRange").textContent = m.eta !== null ? "Somewhere between " + fmtDay(m.soonDate, yr(m.soonDate)) + " and " + fmtDay(m.lateDate, yr(m.lateDate)) + " at this pace, counting school days" : "";
+      $("#trendEta").textContent = SHOW_PACE && m.eta !== null ? "· likely around " + fmtDay(m.etaDate, yr(m.etaDate)) : "";
+      $("#trendRange").textContent = SHOW_PACE && m.eta !== null ? "Somewhere between " + fmtDay(m.soonDate, yr(m.soonDate)) + " and " + fmtDay(m.lateDate, yr(m.lateDate)) + " at this pace, counting school days" : "";
     }
 
     function update(list) {
@@ -834,6 +884,71 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     }
     return { update: update };
   })();
+
+  /* ---------- the cover ----------
+     The milestone bar (the total against the next milestone, with a little
+     box riding the end of the fill) and the shipping label on the big box,
+     which shows the latest verified delivery: where it came from, where it
+     went, its weight and date. The temperature tag shows a real reading only
+     when that delivery has a published temperature log that stayed cold;
+     otherwise it is the handling mark every box carries. */
+  var cover = (function () {
+    var mile = $("#mile"), track = $("#mileTrack"), ship = $("#ship"), shown = false;
+    function shortDay(iso) {
+      var p = iso.split("-").map(Number);
+      return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+    /* Bars for the label, drawn from the delivery's id so each one is its own. */
+    function barcode(seed) {
+      var h = 0, x = 0, out = "";
+      for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+      while (x < 196) {
+        h = (h * 1103515245 + 12345) >>> 0;
+        var w = 1 + (h >>> 16) % 4, gap = 1 + (h >>> 8) % 3;
+        out += '<rect x="' + x + '" y="0" width="' + w + '" height="24"/>';
+        x += w + gap;
+      }
+      return out;
+    }
+    function update(rows) {
+      var ok = rows.filter(function (r) { return r.status === "accepted"; });
+      var total = Math.round(ok.reduce(function (t, r) { return t + r.weightLbs; }, 0) * 10) / 10;
+      var goal = nextGoal(total), p = Math.min(1, total / goal);
+      $("#mileGoal").textContent = goal.toLocaleString("en-US") + " lbs";
+      $("#milePct").textContent = Math.min(99, Math.round(p * 100)) + "%";
+      track.setAttribute("aria-valuemax", String(goal));
+      track.setAttribute("aria-valuenow", String(total));
+      track.setAttribute("aria-valuetext", lbs(total) + " of " + goal.toLocaleString("en-US") + " lbs");
+      mile.hidden = false;
+      // From empty, on the next frame, so the fill and its rider slide in.
+      requestAnimationFrame(function () { requestAnimationFrame(function () { mile.style.setProperty("--p", p.toFixed(4)); }); });
+
+      var latest = ok.slice().sort(function (a, b) {
+        return String(b.date).localeCompare(String(a.date)) || String(a.school || "~").localeCompare(String(b.school || "~"));
+      })[0];
+      if (!latest) { ship.hidden = true; return; }
+      ship.hidden = false;
+      ship.removeAttribute("data-state");
+      $("#shipFrom").textContent = latest.school || "Not recorded";
+      $("#shipTo").textContent = latest.site || "Not recorded";
+      $("#shipWt").textContent = lbs(latest.weightLbs);
+      $("#shipDate").textContent = shortDay(latest.date);
+      $("#shipStamp").hidden = false;
+      if (!shown || $("#shipCode").dataset.id !== latest.id) {
+        $("#shipCode").innerHTML = barcode(String(latest.id));
+        $("#shipCode").dataset.id = latest.id;
+      }
+      shown = true;
+      var t = window.STBTemp && STBTemp.summary(latest.temps);
+      $("#tempText").textContent = t && !t.over ? "Stayed ≤" + Math.ceil(t.maxF) + "°F · packed cold" : "Keep cold ≤" + (window.STBTemp ? STBTemp.SAFE_MAX_F : 41) + "°F";
+    }
+    return { update: update };
+  })();
+  function liveState(on) {
+    var k = $("#liveKicker");
+    k.setAttribute("data-live", on ? "on" : "off");
+    $("#liveText").textContent = on ? "Delivery log · updating live" : "Delivery log";
+  }
 
   /* ---------- the log, one day at a time ----------
      Days are dropdowns, newest first, and the newest starts open. Each
@@ -938,6 +1053,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
           thumbs.appendChild(btn);
         }
       }
+      var cap = mk("p", "dv-cap", (function (iso) {
+        var p = iso.split("-").map(Number);
+        return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      })(r.date) + " · " + lbs(r.weightLbs));
+      photoWrap.appendChild(cap);
       detail.appendChild(photoWrap);
     }
     var dl = mk("dl", "dv-facts");
@@ -1028,6 +1148,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       setLbs(Math.round(ok.reduce(function (t, r) { return t + r.weightLbs; }, 0) * 10) / 10);
       setPending(ROWS.length - ok.length);
       trend.update(ROWS);
+      cover.update(ROWS);
     }
   }
 
@@ -1057,9 +1178,10 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   function start(fb) {
     fb.onSnapshot(fb.collection(fb.db, "publicLog"), function (snap) {
       live = true;
+      liveState(true);
       ROWS = wellFormed(snap.docs.map(function (d) { var r = d.data(); r.id = d.id; return r; }));
       render();
-    }, function (err) { console.error(err); fail(); });
+    }, function (err) { console.error(err); liveState(false); fail(); });
   }
   if (window.STB_FIREBASE) start(window.STB_FIREBASE);
   else {

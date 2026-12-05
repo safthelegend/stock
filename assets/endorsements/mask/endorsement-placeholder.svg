@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- [TODO] Neutral placeholder for the Larry He endorsement card. It
+       replaced the official NY State Senate seal, which a campaign
+       shouldn't be shown with. Swap in a logo the campaign has approved. -->
+  <path d="M40 78 L28 114 L44 106 L52 118 L60 86 Z"/>
+  <path d="M80 78 L92 114 L76 106 L68 118 L60 86 Z"/>
+  <circle cx="60" cy="50" r="38" fill="none" stroke="#000" stroke-width="9"/>
+  <path d="M42 51 L55 64 L79 38" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

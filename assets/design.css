@@ -624,9 +624,12 @@ h2.sec-title > .anchor-link { left:auto; right:-1.6em; top:0.2em; }
 .endorse-news12 { height:128px; aspect-ratio:112 / 120;
   -webkit-mask:url("endorsements/mask/news-12.png") center / contain no-repeat;
   mask:url("endorsements/mask/news-12.png") center / contain no-repeat; }
+/* [TODO] A neutral placeholder rosette, not the NY State Senate seal: a
+   campaign endorsement shouldn't carry the official seal. Replace with a
+   logo the Larry He campaign has approved. */
 .endorse-senate { height:136px; aspect-ratio:1 / 1;
-  -webkit-mask:url("endorsements/mask/ny-state-senate.png") center / contain no-repeat;
-  mask:url("endorsements/mask/ny-state-senate.png") center / contain no-repeat; }
+  -webkit-mask:url("endorsements/mask/endorsement-placeholder.svg") center / contain no-repeat;
+  mask:url("endorsements/mask/endorsement-placeholder.svg") center / contain no-repeat; }
 .endorse-cyn { height:150px; aspect-ratio:1 / 1;
   -webkit-mask:url("endorsements/mask/city-youth-network.png") center / contain no-repeat;
   mask:url("endorsements/mask/city-youth-network.png") center / contain no-repeat; }

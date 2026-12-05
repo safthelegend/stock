@@ -1,0 +1,242 @@
+/* ============================================================================
+   Cardboard — the cover heroes and the filled box mascot
+   ----------------------------------------------------------------------------
+   Load after assets/design.css, on every page that uses a cover or the box
+   (assets/box.js draws the box). Each page's cover wears one colour from the
+   palette below, whatever the theme; the content under it keeps following
+   light / dark / stock as before.
+   ========================================================================= */
+
+/* --- tokens: the cardboard and its ink. Theme-independent on purpose: the
+       box is the same kraft box on every page and in every mode. ---------- */
+:root {
+  --cb-front:#EED7B2; --cb-side:#CFA06B; --cb-top:#E2C08E; --cb-ink:#3A2416;
+  --cb-tape:#F7E9C6; --cb-hole:#4A2C16; --cb-flap-l:#DDB884; --cb-paper:#FFFDF7;
+  --cb-mint:#EAF2DE; --cb-green:#2E5A22; --cb-orange:#E8871E; --cb-ml:#A0501A;
+  --cb-mono:'DM Mono',ui-monospace,Menlo,monospace;
+  --cb-display:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+
+/* ============================ the box (box.js) ============================
+   The front page's mascot, head-on, in kraft. Line weights follow its 3D
+   renderer: the outline is 0.6% of the 600px drawing (--bx-ow, which a tiny
+   box can thicken) and the face is 26/512 of the front panel. */
+.bx { --bx-ow:3.6; display:block; width:100%; height:auto; overflow:visible; }
+.bx path, .bx ellipse, .bx rect, .bx circle { stroke-linecap:round; stroke-linejoin:round; }
+.bx-g0 { stop-color:var(--bx-ground, rgba(0,0,0,0.22)); }
+.bx-g1 { stop-color:var(--bx-ground, rgba(0,0,0,0.22)); stop-opacity:0; }
+.bx-ground { opacity:0.9; }
+.bx-front, .bx-lid-edge { fill:var(--cb-front); stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-top { fill:var(--cb-top); stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-under { fill:var(--cb-side); stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-hole { fill:var(--cb-hole); stroke:var(--cb-ink); stroke-width:calc(var(--bx-ow) * 1.5); }
+.bx-shade { stroke:none; pointer-events:none; }
+.bx-shade-0 { stop-color:#9C6A36; stop-opacity:0; }
+.bx-shade-1 { stop-color:#9C6A36; stop-opacity:0.16; }
+.bx-tape { fill:var(--cb-tape); stroke:var(--cb-ink); stroke-width:calc(var(--bx-ow) * 0.6); stroke-opacity:0.4; }
+.bx-tape[d=""], .bx-top[d=""], .bx-under[d=""] { display:none; }
+.bx-eyes path { fill:none; stroke:var(--cb-ink); stroke-width:17; }
+.bx-smile { fill:none; stroke:var(--cb-orange); stroke-width:17; }
+.bx-o { fill:var(--cb-orange); stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+
+/* the open box: food rises out of the opening; shut, it sits lower, behind
+   the front panel */
+.bx-item { transform:translateY(170px); transition:transform 620ms cubic-bezier(0.34,1.56,0.64,1) var(--d, 0ms); }
+.bx[data-open="true"] .bx-item { transform:none; }
+.bx-pops path { fill:none; stroke:var(--bx-pop, var(--cb-ink)); stroke-width:8; }
+.bx-pops { opacity:0; transition:opacity 240ms ease; }
+.bx[data-open="true"] .bx-pops { opacity:1; transition-delay:520ms; }
+.bx-apple { fill:#D9534F; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-leaf { fill:#4E8A35; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-stem { fill:none; stroke:var(--cb-ink); stroke-width:6; }
+.bx-milk { fill:#FBF8F1; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-milk-band { fill:#2F6FA8; }
+.bx-banana { fill:#F2C14E; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+
+/* accessories */
+.bx-ink-fill { fill:#2B1A0E; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-band { fill:var(--cb-orange); stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-band-2 { fill:#C96F12; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-shine { fill:none; stroke:#FFFFFF; stroke-opacity:0.35; stroke-width:7; }
+.bx-hat-y { fill:#F4B63F; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-line { fill:none; stroke:var(--cb-ink); stroke-width:calc(var(--bx-ow) * 1.4); }
+.bx-green { fill:#2E5A22; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-green-2 { fill:#3F7A2F; stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+.bx-rib { fill:none; stroke:#2E5A22; stroke-width:4; opacity:0.85; }
+.bx-lens { fill:rgba(255,255,255,0.28); stroke:var(--cb-ink); stroke-width:calc(var(--bx-ow) * 1.6); }
+.bx-arm { fill:none; stroke:var(--cb-ink); stroke-width:12; }
+.bx-pole { fill:none; stroke:var(--cb-ink); stroke-width:7; }
+.bx-pennant { stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
+
+/* the box reacts: it blinks every few seconds, hops (STB.boxHop, or a hover
+   on the cover's buttons), and opens its lid (STB.boxBurst) */
+.bx-eyes { transform-box:fill-box; transform-origin:50% 60%; animation:bxBlink 5.6s ease-in-out infinite; }
+@keyframes bxBlink { 0%, 92.5%, 100% { transform:none; } 95% { transform:scaleY(0.12); } }
+.bx-body { transform-box:view-box; transform-origin:var(--bx-foot, 300px 527px); }
+.bx.is-hop .bx-body { animation:bxHop 640ms cubic-bezier(0.3,1.4,0.5,1); }
+@keyframes bxHop { 0%, 100% { transform:none; } 35% { transform:translateY(-34px) rotate(-2.5deg); } 70% { transform:translateY(-5px) rotate(0.5deg); } }
+
+/* the small box (STB.boxFace): avatars, bullets, the rider. Drawn from the
+   same outline, strokes thickened so it reads at 20px */
+.bx-mini { display:block; width:100%; height:auto; overflow:visible; }
+.bxm-body { fill:var(--bx-tint, var(--cb-front)); stroke:var(--cb-ink); stroke-width:22; stroke-linejoin:round; }
+.bxm-lid { fill:var(--bx-tint, var(--cb-top)); stroke:var(--cb-ink); stroke-width:22; stroke-linejoin:round; }
+.bxm-lid-shade { fill:#3A2416; fill-opacity:0.1; stroke:none; }
+.bxm-eyes path { fill:none; stroke:var(--cb-ink); stroke-width:30; stroke-linecap:round; stroke-linejoin:round; }
+.bxm-smile { fill:none; stroke:var(--cb-orange); stroke-width:30; stroke-linecap:round; }
+
+/* =============================== the cover ================================
+   A full-bleed band in the page's own colour, the box doing that page's job,
+   and a zigzag torn edge into the content below. Each page sets its palette
+   on <body class="has-cover" data-cover="...">, so the nav can read it too. */
+body[data-cover="green"] {
+  --cover-bg:#2E5A22; --cover-ink:#F4F7EC; --cover-soft:#D3E2C2; --cover-line:rgba(244,247,236,0.55);
+  --cover-chip-bg:#1F3F16; --cover-chip-ink:#D9EBC8; --cover-btn-bg:#EAF2DE; --cover-btn-ink:#1E3815;
+  --cover-track:#1C3814; --bx-ground:rgba(10,24,6,0.38);
+}
+.cover { position:relative; z-index:3; isolation:isolate; background:var(--cover-bg); color:var(--cover-ink);
+  padding:120px 0 92px; }
+.cover-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:32px; align-items:center; }
+.cover-kicker { display:inline-flex; align-items:center; gap:9px; margin:0 0 26px; padding:7px 13px 7px 11px; border-radius:999px;
+  background:var(--cover-chip-bg); color:var(--cover-chip-ink); font:500 11.5px/1 var(--cb-mono); letter-spacing:0.13em; text-transform:uppercase; }
+.cover-kicker i { width:7px; height:7px; border-radius:50%; background:currentColor; flex:none; }
+.cover-kicker[data-live="on"] i { animation:coverPing 2s ease-out infinite; }
+@keyframes coverPing { 0% { box-shadow:0 0 0 0 currentColor; } 70%, 100% { box-shadow:0 0 0 6px transparent; } }
+.cover-title { margin:0; font-family:var(--cb-display); font-weight:800; font-size:clamp(46px,5.5vw,82px); line-height:0.95;
+  letter-spacing:-0.05em; color:var(--cover-ink); text-wrap:balance; }
+.cover-title > span { display:block; white-space:nowrap; }
+.cover-line { margin:24px 0 0; max-width:46ch; font-size:17.5px; line-height:1.55; color:var(--cover-soft); text-wrap:pretty; }
+.cover-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+.cover-btn { display:inline-flex; align-items:center; gap:8px; min-height:50px; padding:0 20px; border-radius:10px;
+  font-family:var(--cb-display); font-weight:700; font-size:16px; text-decoration:none;
+  background:var(--cover-btn-bg); color:var(--cover-btn-ink); border:2px solid var(--cover-btn-bg);
+  transition:transform 180ms cubic-bezier(0.22,1,0.36,1), background-color 160ms ease; }
+.cover-btn:hover { color:var(--cover-btn-ink); transform:translateY(-2px); }
+.cover-btn.ghost { background:transparent; color:var(--cover-ink); border-color:var(--cover-line); }
+.cover-btn.ghost:hover { color:var(--cover-ink); border-color:var(--cover-ink); }
+.cover-btn:focus-visible { outline:3px solid var(--cover-ink); outline-offset:3px; }
+/* the box hops when a cover button is hovered or focused */
+.cover:has(.cover-btn:hover, .cover-btn:focus-visible) .bx-main .bx-body { animation:bxHop 640ms cubic-bezier(0.3,1.4,0.5,1); }
+
+/* torn edge: a row of teeth hanging off the cover, with a dashed cut line */
+.cover::after { content:""; position:absolute; left:0; right:0; top:calc(100% - 1px); height:10px; background:var(--cover-bg); pointer-events:none;
+  -webkit-mask:conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x;
+  mask:conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x; }
+.cover::before { content:""; position:absolute; left:0; right:0; bottom:14px; height:2px; pointer-events:none;
+  background:repeating-linear-gradient(90deg, rgba(0,0,0,0.2) 0 7px, transparent 7px 14px); }
+
+/* the nav reads as part of the cover until the page scrolls */
+body.has-cover nav.bar:not(.on):not(.menu-open) {
+  --text:var(--cover-ink); --brand:var(--cover-ink); --accent:var(--cover-ink); --accent-text:var(--cover-ink);
+  --brand-line-mid:var(--cover-line); --surface:transparent; }
+body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta { font-weight:700; }
+
+/* --- ticket stubs: the cover's figures ----------------------------------- */
+.stubs { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin:30px 0 0; padding:0; max-width:580px; list-style:none; }
+.stub { position:relative; padding:13px 30px 12px 15px; background:var(--cb-mint); color:#1E3815; border-radius:8px 3px 3px 8px;
+  -webkit-mask:radial-gradient(circle at 100% 50%, #0000 4.5px, #000 5px) 100% 0 / 9px 13px repeat-y, linear-gradient(#000 0 0) 0 0 / calc(100% - 9px) 100% no-repeat;
+  mask:radial-gradient(circle at 100% 50%, #0000 4.5px, #000 5px) 100% 0 / 9px 13px repeat-y, linear-gradient(#000 0 0) 0 0 / calc(100% - 9px) 100% no-repeat; }
+.stub::after { content:""; position:absolute; top:9px; bottom:9px; right:19px; border-left:2px dashed rgba(30,56,21,0.32); }
+.stub-n { margin:0; font-family:var(--cb-display); font-weight:800; font-size:clamp(25px,2.4vw,32px); line-height:1; letter-spacing:-0.035em;
+  font-variant-numeric:tabular-nums; white-space:nowrap; }
+.stub-n small { margin-left:3px; font-size:0.5em; font-weight:700; letter-spacing:-0.01em; }
+.stub-l { margin:6px 0 0; font-size:12.5px; line-height:1.3; color:#3A5A2C; }
+
+/* --- next milestone, with a little box riding the end of the fill -------- */
+.mile { margin:24px 0 0; max-width:580px; }
+.mile-head { display:flex; justify-content:space-between; gap:12px; margin:0; font:500 11.5px/1 var(--cb-mono); letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--cover-soft); }
+.mile-head b { font-weight:500; color:var(--cover-ink); }
+.mile-track { position:relative; margin-top:26px; height:10px; border-radius:999px; background:var(--cover-track); }
+.mile-fill { position:absolute; left:0; top:0; bottom:0; width:calc(var(--p, 0) * 100%); border-radius:inherit; background:var(--cb-orange);
+  transition:width 1500ms cubic-bezier(0.22,1,0.36,1); }
+.mile-rider { position:absolute; bottom:5px; left:calc(var(--p, 0) * 100%); width:26px; margin-left:-13px;
+  transition:left 1500ms cubic-bezier(0.22,1,0.36,1); }
+.mile-rider .bx-mini { animation:riderBob 900ms ease-in-out infinite alternate; transform-origin:50% 100%; }
+@keyframes riderBob { from { transform:translateY(0) rotate(-3deg); } to { transform:translateY(-3px) rotate(3deg); } }
+
+/* --- the cover's art: the big box, and what's stuck to it ---------------- */
+.cover-art { position:relative; width:min(100%, 500px); justify-self:center; container-type:inline-size; }
+/* The box's drawing leaves room around it for flaps, hats and the flag, so
+   the hero box spills past its column to read at full size. */
+/* The label and the tag are placed in cqw, the art's own width, so they keep
+   to the box's corner and clear of its face at every size. */
+.cover-art .bx-main { width:100%; margin:-20% 0 10% 0; }
+
+/* shipping label: mono, dashed rules, a barcode, and a stamp */
+.ship { position:absolute; left:58cqw; top:62cqw; width:min(232px, 48cqw); margin:0; padding:10px 12px 9px; border-radius:6px;
+  background:var(--cb-paper); color:#211A12; border:2px solid #2A2017; transform:rotate(-6deg); transform-origin:60% 50%;
+  font:500 10.5px/1.45 var(--cb-mono); box-shadow:0 14px 26px -12px rgba(0,0,0,0.55); }
+.ship-hd { display:flex; justify-content:space-between; gap:8px; margin:0 0 7px; padding-bottom:7px; border-bottom:1.5px dashed rgba(42,32,23,0.5);
+  padding-right:28px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap; }
+.ship dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:1px 9px; margin:0; }
+.ship dt { color:#6B5843; text-transform:uppercase; letter-spacing:0.06em; }
+.ship dd { margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.ship-row { display:flex; gap:14px; }
+.ship-code { display:block; width:100%; height:22px; margin-top:8px; padding-top:7px; border-top:1.5px dashed rgba(42,32,23,0.5); box-sizing:content-box; }
+.ship-code rect { fill:#211A12; }
+.stamp-verified { position:absolute; right:-24px; top:-30px; width:62px; height:62px; border-radius:50%; display:grid; place-items:center;
+  background:#3D7A2C; color:#F4F7EC; border:3px solid #EAF2DE; box-shadow:0 0 0 2px #1F3F16, 0 8px 16px -8px rgba(0,0,0,0.5);
+  font:500 9px/1 var(--cb-mono); letter-spacing:0.12em; text-transform:uppercase; transform:rotate(14deg); }
+.ship[data-state="loading"] dd { color:#6B5843; }
+
+/* the temperature tag: a real reading when the delivery has one, otherwise
+   the handling mark every box carries */
+.temp-pill { position:absolute; left:0; top:4cqw; display:inline-flex; align-items:center; gap:7px; margin:0; padding:7px 12px 7px 10px;
+  border-radius:999px; background:var(--cb-paper); color:#211A12; font:500 11px/1 var(--cb-mono); letter-spacing:0.1em; text-transform:uppercase;
+  transform:rotate(-8deg); box-shadow:0 8px 16px -8px rgba(0,0,0,0.5); white-space:nowrap; }
+.temp-pill svg { flex:none; color:#2F6FA8; }
+
+/* generic rubber stamp, for labels and records */
+.stamp { display:inline-block; padding:4px 9px 3px; border:2.5px double currentColor; border-radius:4px; font:500 11px/1.2 var(--cb-mono);
+  letter-spacing:0.14em; text-transform:uppercase; transform:rotate(-4deg); }
+
+/* ========================= sitewide small things ========================== */
+/* the heading underline is a small smile now */
+.sec-title::after { width:48px; height:15px; border-radius:0; background:var(--accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 15'%3E%3Cpath d='M4 4 Q24 21 44 4' fill='none' stroke='%23000' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 15'%3E%3Cpath d='M4 4 Q24 21 44 4' fill='none' stroke='%23000' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* shipping-label metadata: mono caps */
+.label-mono { font:500 11.5px/1.4 var(--cb-mono); letter-spacing:0.12em; text-transform:uppercase; }
+
+/* the box peeking over the footer's top edge */
+.site-foot { position:relative; margin-top:72px; border-top:2px dashed var(--line); }
+.foot-peek { position:absolute; right:7%; bottom:100%; width:124px; height:52px; overflow:hidden; display:block; }
+/* just the lid and the eyes, over the footer's edge */
+.foot-peek .bx { --bx-ow:9; position:absolute; left:0; top:-42px; width:124px; }
+.foot-peek .bx-ground { display:none; }
+.site-foot:has(.foot-brand:hover) .foot-peek .bx-body { animation:bxHop 640ms cubic-bezier(0.3,1.4,0.5,1); }
+
+/* --- reduced motion: everything lands on its finished frame -------------- */
+@media (prefers-reduced-motion: reduce) {
+  .bx-eyes, .bx.is-hop .bx-body, .cover:has(.cover-btn:hover, .cover-btn:focus-visible) .bx-main .bx-body,
+  .site-foot:has(.foot-brand:hover) .foot-peek .bx-body, .mile-rider .bx-mini, .cover-kicker[data-live="on"] i { animation:none !important; }
+  .bx-item, .bx-pops, .mile-fill, .mile-rider, .cover-btn { transition:none !important; }
+}
+
+/* --- phones ---------------------------------------------------------------- */
+@media (max-width:860px) {
+  .cover { padding:92px 0 64px; }
+  .cover-grid { grid-template-columns:minmax(0,1fr); gap:20px; }
+  .cover-art { order:-1; width:min(100%, 400px); }
+}
+@media (max-width:560px) {
+  .cover-title { font-size:clamp(36px,11.4vw,58px); }
+  .cover-line { font-size:16px; }
+  .stubs { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .stub { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:12px 30px 11px 14px; }
+  .stub-n { order:2; font-size:26px; }
+  .stub-l { margin:0; }
+  .cover-actions .cover-btn { flex:1 1 auto; justify-content:center; }
+  /* The box moves left so the label lands on its corner, clear of the face. */
+  .cover-art .bx-main { width:92%; margin:-18% 0 22% -10%; }
+  .ship { left:44cqw; top:59cqw; width:58cqw; font-size:9.5px; }
+  .ship-hd { font-size:9px; padding-right:40px; }
+  .stamp-verified { width:56px; height:56px; right:-12px; top:-26px; font-size:8px; }
+  .foot-peek { right:20px; }
+}
+@media print {
+  .cover { background:none !important; color:#000 !important; padding:24px 0 !important; }
+  .cover::after, .cover::before, .cover-art, .mile-rider, .foot-peek { display:none !important; }
+}
