@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Machine Learning (preview): Stock the Block</title>
+<meta name="description" content="Count the Box: the computer vision model Stock the Block is training to count the food in every delivery photo. A preview while it trains.">
+<meta property="og:image" content="https://stocktheblock.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stock The Block: reducing in-school food waste, one meal at a time. Built by students, for the people.">
+<meta name="twitter:image" content="https://stocktheblock.com/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
+<script>
+/* Applies the saved theme before first paint, so switching modes never flashes
+   the default palette. Kept inline and tiny on purpose — an external file would
+   be a second round trip and the flash would be back. */
+try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dark" || t === "stock") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=28">
+<link rel="stylesheet" href="assets/scenes.css?v=1">
+<link rel="stylesheet" href="assets/design.css?v=43">
+<style>
+  /* ---------- Count the Box palette ----------
+     This page wears the Count the Box colors (the burnt orange, kraft and
+     dark-brown box of its logo) in every theme, so the selectors below are
+     written to outrank the theme rules in site.css. The theme switch still
+     works on every other page. */
+  :root[data-page="ml"], :root[data-page="ml"][data-theme] {
+    --ml-ground:#A0501A; --ml-kraft:#B18053; --ml-box:#EDD5B3; --ml-ink:#4A2C16; --ml-cream:#FBF4EA; --ml-orange:#E08A2E;
+    --bg:#A0501A; --surface:#B05E22; --tint:#B05E22; --text:#FBF4EA; --text-secondary:#F3DCC0;
+    --rule:rgba(251,244,234,0.28); --brand:#FBF4EA; --brand-press:#FFFFFF; --on-brand:#4A2C16;
+    --accent:#FFE8CC; --accent-text:#FFE8CC;
+    --line:rgba(251,244,234,0.22); --line-soft:rgba(251,244,234,0.12);
+    --brand-line:rgba(251,244,234,0.35); --brand-line-soft:rgba(251,244,234,0.18); --brand-line-mid:rgba(251,244,234,0.5);
+    --nav-bg:rgba(160,80,26,0.8); --mascot-fill:#EDD5B3; --mascot-stroke:#4A2C16;
+    color-scheme:dark;
+  }
+  :root[data-page="ml"] body { background:var(--ml-ground); color:var(--ml-cream); }
+  :root[data-page="ml"] #themeToggle { display:none; }
+
+  .ml-page { padding:104px 0 40px; }
+  .ml-hero-in { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr); gap:48px; align-items:center; }
+  .ml-kicker { display:flex; align-items:center; gap:10px; margin:0 0 18px; font-family:'DM Mono',ui-monospace,Menlo,monospace;
+    font-weight:500; font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text); }
+  .ml-pill { padding:4px 10px 3px; border-radius:999px; background:var(--ml-box); color:var(--ml-ink); font-size:11px; letter-spacing:0.12em; }
+  .ml-title { margin:0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800;
+    font-size:clamp(44px,7vw,76px); line-height:1.02; letter-spacing:-0.02em; color:var(--ml-cream); }
+  .ml-lede { margin:22px 0 0; max-width:34ch; font-size:20px; line-height:1.5; color:var(--ml-cream); }
+  .ml-note { margin:14px 0 0; font-size:16px; color:var(--text-secondary); }
+
+  /* ---------- the loader: the logo tile, a scan line, a bar, a status ---------- */
+  .ml-loader { justify-self:center; width:min(380px,100%); }
+  .ml-tile { position:relative; overflow:hidden; border-radius:10px; box-shadow:0 18px 40px rgba(60,25,5,0.35); }
+  .ml-tile img { display:block; width:100%; height:auto; }
+  .ml-scan { position:absolute; left:15%; right:15%; top:20%; height:3px; border-radius:2px; background:var(--ml-cream);
+    box-shadow:0 0 14px 4px rgba(251,244,234,0.55); animation:mlScan 2.6s ease-in-out infinite alternate; }
+  @keyframes mlScan { from { top:16%; } to { top:66%; } }
+  .ml-bar { position:relative; height:6px; margin-top:22px; border-radius:3px; overflow:hidden; background:rgba(251,244,234,0.22); }
+  .ml-bar span { position:absolute; top:0; bottom:0; width:38%; border-radius:3px; background:var(--ml-cream); animation:mlBar 1.7s ease-in-out infinite; }
+  @keyframes mlBar { from { left:-38%; } to { left:100%; } }
+  .ml-status { display:flex; align-items:center; gap:10px; margin:14px 0 0; min-height:22px; font-family:'DM Mono',ui-monospace,Menlo,monospace; font-size:14px; color:var(--ml-cream); }
+  .ml-dot { width:9px; height:9px; flex:none; border-radius:50%; background:var(--ml-box); animation:mlBlink 1.1s ease-in-out infinite; }
+  @keyframes mlBlink { 50% { opacity:0.25; } }
+  #mlStatus { transition:opacity 220ms ease; }
+  #mlStatus.is-out { opacity:0; }
+
+  /* ---------- sections ---------- */
+  .ml-sec { padding:72px 0 8px; }
+  .ml-h2 { margin:0 0 24px; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800; font-size:32px; letter-spacing:-0.01em; color:var(--ml-cream); }
+  /* Cards are drawn like the box itself: pale kraft, thick dark-brown outline. */
+  .ml-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+  .ml-card { padding:24px 24px 26px; border-radius:18px; background:var(--ml-box); border:3px solid var(--ml-ink); color:var(--ml-ink); }
+  .ml-card h3 { margin:6px 0 8px; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800; font-size:22px; }
+  .ml-card p { margin:0; font-size:16px; line-height:1.5; }
+  .ml-card .ml-num { font-family:'DM Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.12em; color:#8A4512; }
+
+  .ml-steps { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .ml-steps li { display:grid; grid-template-columns:96px minmax(0,1fr); gap:18px; align-items:start; padding:18px 20px; border-radius:14px; border:1.5px solid var(--line); }
+  .ml-steps li.is-now { border-color:var(--ml-cream); background:rgba(251,244,234,0.07); }
+  .ml-steps h3 { margin:0 0 4px; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:19px; color:var(--ml-cream); }
+  .ml-steps p { margin:0; font-size:16px; line-height:1.5; color:var(--text-secondary); }
+  .ml-steps a { color:var(--ml-cream); }
+  .ml-tag { justify-self:start; margin-top:2px; padding:4px 10px 3px; border-radius:999px; border:1.5px solid var(--brand-line-mid);
+    font-family:'DM Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ml-cream); }
+  .ml-steps li.is-now .ml-tag { background:var(--ml-box); border-color:var(--ml-box); color:var(--ml-ink); }
+
+  @media (max-width:860px) {
+    .ml-hero-in { grid-template-columns:minmax(0,1fr); gap:36px; }
+    .ml-loader { width:min(320px,100%); }
+    .ml-cards { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:480px) {
+    .ml-steps li { grid-template-columns:minmax(0,1fr); gap:8px; }
+    .ml-lede { font-size:18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ml-scan, .ml-bar span, .ml-dot { animation:none; }
+    .ml-bar span { left:0; width:38%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+
+<nav class="bar" id="nav">
+  <div class="wrap">
+    <a href="index.html#top" class="brand">
+      <img src="assets/stocky-mark.svg?v=1" width="828" height="675" alt="" style="display:block;flex:none;width:32px;height:auto;">
+      Stock The Block
+    </a>
+    <div class="links">
+      <a href="index.html#how">Our Process</a>
+      <a href="index.html#network">Our Why</a>
+      <a href="log.html">Deliveries</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a href="machine-learning.html" aria-current="page">Machine Learning</a>
+      <a href="index.html#join" class="cta">Work With Us</a>
+      <a href="members.html" class="login">Sign in</a>
+      <button id="themeToggle" type="button" aria-label="Colour theme">
+        <svg data-theme-icon="light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg data-theme-icon="dark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg data-theme-icon="stock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18"/><path d="M8 16l2-2 2 2"/><path d="M14 16l2-2 2 2"/></svg>
+        <span class="theme-name">Light</span>
+      </button>
+    </div>
+  </div>
+</nav>
+<p id="themeStatus" class="vh" role="status" aria-live="polite"></p>
+
+<main id="top" class="ml-page">
+  <section class="ml-hero">
+    <div class="wrap ml-hero-in">
+      <div class="ml-copy">
+        <p class="ml-kicker">Count the Box <span class="ml-pill">Preview</span></p>
+        <h1 class="ml-title">Machine Learning</h1>
+        <p class="ml-lede">We’re teaching a computer vision model to count what’s in every delivery from its photo, so every pound we log can be checked against what’s actually in the box.</p>
+        <p class="ml-note">It isn’t live yet. This page fills in as the model trains.</p>
+      </div>
+
+      <div class="ml-loader">
+        <div class="ml-tile">
+          <img src="assets/countthebox/ctb-logo.webp?v=1" width="487" height="561" alt="Count the Box logo: the Stocky box inside camera corner brackets, with a tally-mark badge">
+          <span class="ml-scan" aria-hidden="true"></span>
+        </div>
+        <div class="ml-bar" aria-hidden="true"><span></span></div>
+        <p class="ml-status" role="status" aria-live="polite"><span class="ml-dot" aria-hidden="true"></span><span id="mlStatus">Loading delivery photos…</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec">
+    <div class="wrap">
+      <h2 class="ml-h2">What it’ll do</h2>
+      <div class="ml-cards">
+        <article class="ml-card">
+          <p class="ml-num">01</p>
+          <h3>Spot</h3>
+          <p>Finds each apple, orange, pear and milk carton in a delivery photo.</p>
+        </article>
+        <article class="ml-card">
+          <p class="ml-num">02</p>
+          <h3>Count</h3>
+          <p>Tallies every kind of food per delivery, so volunteers don’t have to count by hand.</p>
+        </article>
+        <article class="ml-card">
+          <p class="ml-num">03</p>
+          <h3>Check</h3>
+          <p>Turns the counts into an estimated weight and flags any delivery where it doesn’t match the scale.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec">
+    <div class="wrap">
+      <h2 class="ml-h2">Where it’s at</h2>
+      <ol class="ml-steps">
+        <li class="is-now">
+          <span class="ml-tag">Ongoing</span>
+          <div><h3>Collect photos</h3>
+            <p>Volunteers photograph deliveries when they log them in our portal. <span id="mlPhotos">Counting the public ones…</span></p></div>
+        </li>
+        <li>
+          <span class="ml-tag">Next</span>
+          <div><h3>Label</h3>
+            <p>Volunteers draw a box around every item in the photos. That’s what the model learns from.</p></div>
+        </li>
+        <li>
+          <span class="ml-tag">Later</span>
+          <div><h3>Train</h3>
+            <p>We fine-tune an object detection model on our own photos, lighting and fridges.</p></div>
+        </li>
+        <li>
+          <span class="ml-tag">Later</span>
+          <div><h3>Test</h3>
+            <p>We measure it on photos it has never seen, and only publish an accuracy number we’ve checked.</p></div>
+        </li>
+        <li>
+          <span class="ml-tag">Later</span>
+          <div><h3>Go live</h3>
+            <p>Each new delivery gets its count and weight check, shown right on the <a href="log.html">delivery log</a>.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-main">
+      <a class="foot-brand" href="index.html">
+        <img src="assets/stocky-mark.svg?v=1" width="828" height="675" alt="">
+        <span><span class="foot-name">Stock The Block</span>
+          <span class="foot-tag">Student-run food recovery across NYC &amp; Long Island.</span></span>
+      </a>
+      <nav class="foot-links" aria-label="More pages">
+        <a href="tracking.html">Tracking</a>
+        <a href="log.html">Deliveries</a>
+        <a href="why.html">Our Why?</a>
+        <a href="team.html">Team</a>
+        <a href="partners.html">Partners &amp; Press</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="machine-learning.html" aria-current="page">Machine Learning</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p>© 2026 Stock The Block. No analytics, ads or tracking cookies.</p>
+      <nav class="foot-legal" aria-label="Sources and privacy">
+        <a href="why.html#sources">Sources</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<script src="assets/site.js?v=43"></script>
+<script>
+(function () {
+  "use strict";
+  STB.initTheme();
+  STB.initNav();
+
+  /* ---------- the loading line ----------
+     Count the Box isn't trained yet, so the loader never finishes: it cycles
+     through what the model will be doing. With reduced motion it holds still
+     on one honest line. */
+  var status = document.getElementById("mlStatus");
+  var lines = [
+    "Loading delivery photos\u2026",
+    "Spotting apples\u2026",
+    "Telling oranges from mandarins\u2026",
+    "Counting milk cartons\u2026",
+    "Double-checking the pears\u2026",
+    "Still training. Check back soon."
+  ];
+  if (STB.reduced) {
+    status.textContent = "Still training. Check back soon.";
+  } else {
+    var i = 0;
+    setInterval(function () {
+      status.classList.add("is-out");
+      setTimeout(function () {
+        i = (i + 1) % lines.length;
+        status.textContent = lines[i];
+        status.classList.remove("is-out");
+      }, 220);
+    }, 2400);
+  }
+
+  /* ---------- how many photos it has to learn from ----------
+     Read live from the public delivery log, the same way admin.js counts a
+     log entry's public photos: none unless photo is true, then photos or 1. */
+  var out = document.getElementById("mlPhotos");
+  STB.fetchPublicLog().then(function (rows) {
+    var photos = 0, deliveries = 0;
+    rows.forEach(function (r) {
+      if (!r.photo) return;
+      deliveries++;
+      photos += r.photos || 1;
+    });
+    out.textContent = photos
+      ? "So far, " + photos.toLocaleString() + " photos from " + deliveries.toLocaleString() + " deliveries are public on our log."
+      : "";
+  }).catch(function () { out.textContent = ""; });
+})();
+</script>
+</body>
+</html>
