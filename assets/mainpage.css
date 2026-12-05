@@ -1051,3 +1051,27 @@ canvas:focus-visible {
 }
 /* Honeypot: moves the spam-trap field off-screen so people never see it. */
 .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+/* --- Work With Us band ----------------------------------------------------
+   The form moved to work-with-us.html. What's left here is three rows, one
+   per kind of visitor, each opening the form with that role picked. Same
+   dashed cut lines as the rows on that page. */
+.join-band .jb-ways { list-style:none; margin:8px 0 0; padding:0; border-top:2px dashed var(--brand-line-mid); }
+.join-band .jb-ways li { border-bottom:2px dashed var(--brand-line-mid); }
+.join-band .jb-ways a { display:grid; grid-template-columns:200px minmax(0,1fr) auto; align-items:baseline; gap:6px 32px;
+  padding:22px 8px; color:var(--text); text-decoration:none; border-radius:8px; transition:background-color 180ms ease; }
+.jb-for { font-size:15px; font-weight:600; color:var(--text-secondary); }
+.jb-what { font-weight:800; font-size:clamp(24px,2.6vw,34px); line-height:1.05; letter-spacing:-0.04em; }
+.jb-go { font-size:24px; line-height:1; color:var(--brand); transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
+.join-band .jb-ways a:hover, .join-band .jb-ways a:focus-visible { background:var(--tint); }
+.join-band .jb-ways a:hover .jb-what, .join-band .jb-ways a:focus-visible .jb-what { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+.join-band .jb-ways a:hover .jb-go, .join-band .jb-ways a:focus-visible .jb-go { transform:translateX(6px); }
+.jb-foot { margin:24px 0 0; font-size:15px; line-height:1.5; color:var(--text-secondary); }
+.jb-foot a { color:var(--brand); font-weight:600; }
+@media (max-width:640px) {
+  .join-band .jb-ways a { grid-template-columns:minmax(0,1fr) auto; padding:18px 4px; }
+  .jb-for { grid-column:1 / -1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .join-band .jb-ways a, .jb-go { transition:none; }
+  .join-band .jb-ways a:hover .jb-go, .join-band .jb-ways a:focus-visible .jb-go { transform:none; }
+}

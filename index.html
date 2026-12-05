@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=13">
   <link rel="stylesheet" href="assets/vendor/leaflet/MarkerCluster.css?v=13">
   <link rel="stylesheet" href="assets/site.css?v=28">
-  <link rel="stylesheet" href="assets/mainpage.css?v=5">
+  <link rel="stylesheet" href="assets/mainpage.css?v=6">
   <link rel="stylesheet" href="assets/scenes.css?v=1">
   <link rel="stylesheet" href="assets/design.css?v=44">
 </head>
@@ -57,7 +57,7 @@
         <a href="team.html">Team</a>
         <a href="partners.html">Partners</a>
         <a href="machine-learning.html">Machine Learning</a>
-        <a href="index.html#join" class="cta">Work With Us</a>
+        <a href="work-with-us.html" class="cta">Work With Us</a>
         <a href="members.html" class="login">Sign in</a>
         <button id="themeToggle" type="button" aria-label="Colour theme">
           <svg data-theme-icon="light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -98,7 +98,7 @@
             <p class="prelaunch-tag">Now delivering with 10 partner schools across NYC &amp; Long Island.</p>
           </div>
           <div style="margin-top:28px; display:flex; flex-wrap:wrap; gap:12px;">
-            <a href="#join" class="btn solid">Work with us</a>
+            <a href="work-with-us.html" class="btn solid">Work with us</a>
             <a href="#how" class="btn line">How it works</a>
           </div>
         </div>
@@ -479,46 +479,22 @@
     <div class="emblem-track" data-emblems></div>
   </section>
 
-  <section id="join" class="sec" aria-labelledby="joinHd">
+  <!-- The form itself lives on work-with-us.html now. This band keeps the
+       #join anchor working for old links and sends each kind of visitor
+       straight to the form with their role already picked. -->
+  <section id="join" class="sec join-band" aria-labelledby="joinHd">
     <div class="wrap">
       <header class="sec-head">
         <h2 class="sec-title" id="joinHd">Work With Us</h2>
         <p class="sec-lede">Whether you’re a student who wants to join, a school, or a food bank/community fridge, tell
           us who you are and we’ll get back to you with next steps.</p>
       </header>
-      <div class="join-wrap">
-        <div id="formWrap">
-          <form class="join" id="joinForm">
-            <input data-ff name="name" required type="text" maxlength="200" placeholder="Name" aria-label="Name">
-            <input data-ff name="email" required type="email" maxlength="320" placeholder="Email" aria-label="Email">
-            <select data-ff name="role" class="span2" aria-label="Your role">
-              <option>School administrator</option>
-              <option>Cafeteria staff</option>
-              <option>Student, I want to join</option>
-              <option>Partner organization / food bank / community fridge</option>
-              <option>Press</option>
-            </select>
-            <input data-ff name="org" class="span2" type="text" maxlength = "200" placeholder="School or organization"
-              aria-label="School or organization">
-            <textarea data-ff name="message" class="span2"  maxlength="5000" placeholder="Anything we should know?" aria-label="Message"
-              rows="3"></textarea>
-            <div class="hp" aria-hidden="true">
-              <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-            </div>
-            <button data-ff data-ffb type="submit">Get in touch</button>
-            <p class="join-notice" style="grid-column:1 / -1; font-size:13px; line-height:1.55; color:var(--text-secondary); margin:2px 0 0;">
-              We use what you send only to reply to you. See our <a href="privacy.html#collect-contact">Privacy Policy</a>. Under 13? Please ask a parent, guardian or teacher to contact us for you.</p>
-            <p id="joinFormError" hidden role="alert"
-              style="grid-column:span 2; color:var(--accent-text); font-size:14px; margin:4px 0 0; line-height:1.5;">
-              Something went wrong sending this. Try again in a moment, or email <a href="mailto:contact@stocktheblock.com">contact@stocktheblock.com</a>.</p>
-          </form>
-        </div>
-        <div class="join-foot mascot-hover">
-          <span id="mascotJoin" class="mascot-slot" style="width:36px; flex:none; display:block;"
-            data-state="idle"></span>
-          <p>Rather email? <a href="mailto:contact@stocktheblock.com">contact@stocktheblock.com</a></p>
-        </div>
-      </div>
+      <ul class="jb-ways">
+        <li><a href="work-with-us.html?as=student#join"><span class="jb-for">For students</span><span class="jb-what">Join a crew.</span><span class="jb-go" aria-hidden="true">→</span></a></li>
+        <li><a href="work-with-us.html?as=school#join"><span class="jb-for">For schools</span><span class="jb-what">Start it at your school.</span><span class="jb-go" aria-hidden="true">→</span></a></li>
+        <li><a href="work-with-us.html?as=dropoff#join"><span class="jb-for">For food banks &amp; fridges</span><span class="jb-what">Become a drop-off.</span><span class="jb-go" aria-hidden="true">→</span></a></li>
+      </ul>
+      <p class="jb-foot">Rather email? <a href="mailto:contact@stocktheblock.com">contact@stocktheblock.com</a></p>
     </div>
   </section>
 
@@ -586,7 +562,7 @@
   <script type="module" src="assets/firebase-init.js?v=3"></script>
   <script src="assets/site.js?v=43"></script>
   <script src="assets/map.js?v=19"></script>
-  <script src="assets/mainpage.js?v=27"></script>
+  <script src="assets/mainpage.js?v=28"></script>
   
 </body>
 </html>

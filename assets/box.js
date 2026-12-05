@@ -191,8 +191,8 @@
         '<path class="bx-stem" d="M400 166 L398 154"/>' +
       '</g>'
   };
-  var POP_LINES = '<g class="bx-pops"><path d="M176 170 Q164 186 168 204"/><path d="M220 126 Q236 116 252 122"/>' +
-    '<path d="M430 160 Q444 176 440 196"/><path d="M380 116 Q364 106 348 110"/></g>';
+  var POP_LINES = '<g class="bx-pops"><path d="M176 172 Q164 188 168 206"/><path d="M188 146 L178 136"/>' +
+    '<path d="M430 162 Q444 178 440 198"/><path d="M414 140 L424 130"/></g>';
 
   function list(v) { return Array.isArray(v) ? v : String(v || "").split(/[\s,]+/).filter(Boolean); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
