@@ -27,6 +27,7 @@
      STB.boxFlaps(svg, open)  opens or shuts the lid
      STB.boxBurst(svg)        opens the lid for a moment, then shuts it
      STB.boxHop(svg)          one small hop
+     STB.boxSetFace(svg, f)   swap the face: happy, wow or lost
 
    Motion (blink, hop, lid, items) stops under prefers-reduced-motion: the
    lid then jumps straight to open or shut. Styles: assets/cardboard.css.
@@ -319,7 +320,22 @@
     s.classList.add("is-hop");
   }
 
+  /* Swap the face on a box that's already drawn (happy, wow or lost). The
+     eyes keep their blink timing. */
+  function boxSetFace(el, name) {
+    var s = svgOf(el), face = FACES[name];
+    if (!s || !face) return;
+    var g = s.querySelector(".bx-face"), eyes = g && g.querySelector(".bx-eyes");
+    if (!g || !eyes) return;
+    eyes.children[0].setAttribute("d", face.eyes[0]);
+    eyes.children[1].setAttribute("d", face.eyes[1]);
+    Array.prototype.slice.call(g.children).forEach(function (n) { if (n !== eyes) g.removeChild(n); });
+    g.insertAdjacentHTML("beforeend", face.mouth);
+    s.setAttribute("data-face", name);
+  }
+
   STB.box = box;
+  STB.boxSetFace = boxSetFace;
   STB.boxFace = boxFace;
   STB.initBoxes = initBoxes;
   STB.boxFlaps = boxFlaps;

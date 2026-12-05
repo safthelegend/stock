@@ -37,23 +37,13 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     .strip-close { margin-top:44px !important; font-size:18px !important; }
   }
   /* ------------------------------------------------------------------
-     Why-now layout: headline and stats own the left column, the dot
-     field owns the right. Every dot is the same 250,000-person unit;
-     the 18 that are cut are the thing to notice, so they carry the
-     weight — solid accent orange at full opacity — while the ~150 that
-     remain sit back as a low-contrast field. That was inverted before
-     (cut units outlined, background units filled); this fixes it.
-     Two <symbol> defs, referenced by <use> for every mark, so the dot
-     path is never duplicated 168 times.
+     Why-now layout: headline on the left, the two stats on the right, then
+     one bar across the whole width (styles further down, "the bar").
      ------------------------------------------------------------------ */
-  .whynow-layout { display:grid; grid-template-columns:minmax(0,0.72fr) minmax(0,1fr); gap:5%; align-items:center; margin-top:8px; margin-bottom:56px; }
+  .whynow-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,0.9fr); gap:6%; align-items:end; margin-top:8px; margin-bottom:0; }
   .whynow-col-left { display:flex; flex-direction:column; min-width:0; }
   .whynow-col-right { display:flex; flex-direction:column; align-items:stretch; min-width:0; }
-  .dotfield-wrap { width:100%; }
-  .dotfield { display:block; width:100%; height:auto; overflow:visible; }
   .whynow-stats { display:flex; flex-direction:column; gap:28px; margin-top:36px; }
-  .whynow-caption { font-size:12px; line-height:1.4; color:var(--text-secondary); margin:2px 0 0; }
-  .whynow-legend { margin-top:14px; }
   /* Footnote weight: smaller and faded relative to the figure/label above
      it, so a source reads as backup material, not a fourth line of body
      copy competing with the stat itself. */
@@ -92,10 +82,144 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   .limits-grid .lbl { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600; font-size:14px; color:var(--text-secondary); margin:0 0 8px; }
   .limits-grid p.body { font-size:17px; line-height:1.65; color:var(--text); margin:0; max-width:46ch; text-wrap:pretty; }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+
+  /* ---- the cover: a tag on the box says what was cut, and as you scroll a
+     pair of scissors comes in and snips it off ---- */
+  .why-cover { padding-bottom:96px; overflow-x:clip; }
+  .why-cover .cover-title { font-size:clamp(38px,4.3vw,64px); }
+  .why-cover .cover-title > span { white-space:normal; }
+  .why-cover .cover-title .hard { color:#F2A04A; }
+  .why-cover .cover-line { max-width:48ch; }
+  .why-art { width:min(112%, 560px); }
+  .why-body { position:relative; display:flow-root; }
+  .why-art .bx-main { width:84%; margin:-16.8% 0 8% 0; }
+  /* the string, from the lid's edge down to the tag's hole */
+  .why-string { position:absolute; left:0; top:0; width:100cqw; height:100cqw; overflow:visible; pointer-events:none; }
+  .why-string line { stroke:#FFF1D9; stroke-width:0.55; stroke-linecap:round; transition:opacity 160ms linear; }
+  .why-art.is-cut .str-low { opacity:0; }
+  /* the tag: a manila tag on a pin at its hole, so it sways, and falls,
+     around the hole */
+  .tag-pin { position:absolute; left:72.4cqw; top:38cqw; width:0; height:0; rotate:9deg; animation:tagSway 3.2s ease-in-out infinite alternate; }
+  .cut-tag { position:absolute; left:-4.6cqw; top:0; width:32cqw; margin:0; padding:2.4cqw 2.6cqw 2.6cqw 7.4cqw; box-sizing:border-box;
+    transform:translateY(-50%); background:#F3DDAE; color:#2B170A;
+    clip-path:polygon(0 50%, 5.5cqw 0, 100% 0, 100% 100%, 5.5cqw 100%);
+    filter:drop-shadow(0 1cqw 0 rgba(0,0,0,0.35)); }
+  .cut-tag::before { content:""; position:absolute; left:3.4cqw; top:50%; width:2.4cqw; height:2.4cqw; margin-top:-1.2cqw; border-radius:50%;
+    background:var(--cover-bg); box-shadow:0 0 0 0.6cqw #D9BC85; }
+  .cut-fig { display:block; font-family:var(--cb-display); font-weight:800; font-size:max(18px, 5cqw); line-height:1; letter-spacing:-0.04em; }
+  .cut-cap { display:block; margin-top:0.8cqw; font-size:max(11px, 2.35cqw); line-height:1.3; font-weight:600; }
+  .cut-tag .src-link { color:#5A3A1E; font-size:max(9px, 1.8cqw); }
+  @keyframes tagSway { from { rotate:6deg; } to { rotate:11deg; } }
+  /* snipped: it drops to the floor in front of the box and lands with a bump */
+  .why-art.is-cut .tag-pin { animation:tagFall 760ms cubic-bezier(0.5,0,0.75,0.3) forwards; }
+  @keyframes tagFall {
+    0% { rotate:9deg; translate:0 0; }
+    70% { rotate:-5deg; translate:1cqw 21cqw; }
+    84% { rotate:-1deg; translate:1cqw 19.4cqw; }
+    100% { rotate:-3deg; translate:1cqw 21cqw; }
+  }
+  /* the scissors: come in from the right as you scroll, then snip */
+  .snips { position:absolute; left:calc(var(--sx, 108) * 1cqw); top:20.2cqw; width:26cqw; pointer-events:none; overflow:visible;
+    transition:opacity 300ms ease; }
+  .snips .bl-a, .snips .bl-b { transform-origin:40px 30px; transition:transform 140ms cubic-bezier(0.3,1.6,0.5,1); }
+  .snips .bl-a { transform:rotate(calc(var(--open, 16) * 1deg)); }
+  .snips .bl-b { transform:rotate(calc(var(--open, 16) * -1deg)); }
+  .why-art.is-cut .snips .bl-a, .why-art.is-cut .snips .bl-b { transform:none; }
+  .why-art.is-gone .snips { opacity:0; }
+  .snips .blade { fill:#E7E1D6; stroke:#120A04; stroke-width:1.6; stroke-linejoin:round; }
+  .snips .ring { fill:none; stroke:#E8871E; stroke-width:6; }
+  .snips .pin { fill:#120A04; }
+  @media (max-width:860px) { .why-art { width:min(104%, 440px); } }
+
+  /* ---- below the cover: the cover's big tight type, tape for the small
+     labels, and the limits as rows split by dashed cut lines ---- */
+  #whynow, #limits { border-top:0 !important; border-bottom:0 !important; }
+  #limits { border-top:2px dashed var(--brand-line-mid) !important; }
+  #whynow .eyebrow, #limits .eyebrow { display:inline-block; width:max-content; margin:0 0 18px; padding:5px 12px 6px; background:#F6E7B9;
+    color:#3A2416; font:700 13.5px/1.15 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-0.005em;
+    text-transform:none; rotate:-2deg;
+    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
+  #whynow .eyebrow::before, #limits .eyebrow::before { display:none; }
+  #whynow .hd, #limits .hd { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800;
+    font-size:clamp(34px,4.2vw,56px); line-height:1.02; letter-spacing:-0.045em; color:var(--text); }
+  .whynow-stats { gap:0; margin-top:0; border-top:2px dashed var(--brand-line-mid); }
+  .whynow-stat { padding:22px 0 20px; border-bottom:2px dashed var(--brand-line-mid); }
+  .strip-term-fig { font-weight:800; font-size:clamp(40px,4.6vw,62px); letter-spacing:-0.045em; line-height:0.95; }
+  .strip-term-cap { font-size:16.5px; color:var(--text); margin-top:10px; }
+  .strip-close { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700;
+    font-size:clamp(22px,2.3vw,28px) !important; line-height:1.35 !important; letter-spacing:-0.02em; max-width:40ch; }
+  /* the limits: a row each, the question in big type on the left */
+  .limits-grid { display:block; max-width:none; border-top:2px dashed var(--brand-line-mid); }
+  .limits-grid > div { display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:10px 56px; align-items:baseline;
+    padding:30px 0; border-bottom:2px dashed var(--brand-line-mid); }
+  .limits-grid .lbl { margin:0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800;
+    font-size:clamp(24px,2.5vw,32px); line-height:1.08; letter-spacing:-0.035em; color:var(--text); }
+  .limits-grid p.body { font-size:17.5px; max-width:58ch; }
+  /* the bar: kraft for everyone, orange for the 4.5 million, a dashed line
+     between; the end share is 18/168 of the length, as in the old chart */
+  .cutbar { --H:clamp(72px, 8vw, 112px); --end:10.714%; position:relative; margin:36px 0 40px; padding-top:76px; }
+  .cutbar-track { position:relative; height:var(--H); }
+  .cb-keep, .cb-end { box-shadow:0 6px 0 rgba(0,0,0,0.22); }
+  #whynow .hd .mask-l { text-wrap:balance; }
+  .cb-keep, .cb-end, .cb-ghost { position:absolute; top:0; bottom:0; box-sizing:border-box; border:3px solid #3A2416; }
+  .cb-keep { left:0; right:var(--end); background:#E2C08E; border-right-width:0; border-radius:18px 0 0 18px; overflow:hidden; }
+  .cb-end { right:0; width:var(--end); background:#E8871E; border-left-width:0; border-radius:0 18px 18px 0; overflow:hidden;
+    transition:transform 420ms cubic-bezier(0.3,1.3,0.5,1); }
+  .cb-ghost { right:0; width:var(--end); border:3px dashed var(--brand-line-mid); border-left:0; border-radius:0 18px 18px 0; opacity:0; transition:opacity 300ms ease 250ms; }
+  /* packing tape along the bar, with the name stamped on it */
+  .cb-tape { position:absolute; left:-3px; right:-3px; top:50%; height:34%; transform:translateY(-50%); background:#F6E7B9;
+    box-shadow:inset 0 2px 0 rgba(58,36,22,0.12), inset 0 -2px 0 rgba(58,36,22,0.12); display:flex; align-items:center; }
+  .cb-end .cb-tape { background:#F6C98E; }
+  .cb-word { padding-left:clamp(14px, 2.4vw, 32px); font:800 calc(var(--H) * 0.22)/1 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    letter-spacing:-0.02em; color:#3A2416; }
+  .cb-line { position:absolute; top:0; bottom:0; left:calc(100% - var(--end)); margin-left:-1.5px; border-left:3px dashed #3A2416; }
+  .cb-slit { position:absolute; top:0; left:calc(100% - var(--end)); width:3px; margin-left:-1.5px; height:calc(var(--cut, 0) * 100%); background:#3A2416; }
+  .bar-snips { position:absolute; --sw:clamp(64px, 7vw, 100px); width:var(--sw); left:calc(100% - var(--end) - var(--sw) * 0.41);
+    top:calc(var(--sy, -56px) - var(--sw) * 0.3); transform-origin:41% 50%; rotate:-90deg; overflow:visible; pointer-events:none; transition:opacity 300ms ease; }
+  .bar-snips .bl-a, .bar-snips .bl-b { transform-origin:40px 30px; }
+  .bar-snips .bl-a { transform:rotate(calc(var(--open, 14) * 1deg)); }
+  .bar-snips .bl-b { transform:rotate(calc(var(--open, 14) * -1deg)); }
+  .bar-snips .blade { fill:#E7E1D6; stroke:#120A04; stroke-width:1.6; stroke-linejoin:round; }
+  .bar-snips .ring { fill:none; stroke:#E8871E; stroke-width:6; }
+  .bar-snips .pin { fill:#120A04; }
+  .cutbar-floor { position:relative; height:calc(var(--H) + 44px); }
+  .cutbar-cap { position:absolute; right:calc(var(--end) + clamp(20px, 3vw, 44px)); top:50%; transform:translateY(-50%); margin:0; text-align:right;
+    font:800 clamp(24px, 3.2vw, 42px)/1.05 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-0.04em; color:var(--text); }
+  /* cut: the orange end drops to the floor and lands crooked, leaving its outline */
+  .cutbar.is-cut .cb-keep { border-right-width:3px; border-radius:18px 4px 4px 18px; }
+  .cutbar.is-cut .cb-end { border-left-width:3px; border-radius:4px 18px 18px 4px; transform:translate(-6%, calc(var(--H) + 26px)) rotate(-7deg);
+    animation:endFall 760ms cubic-bezier(0.5,0,0.75,0.3) both; }
+  @keyframes endFall {
+    0% { transform:translate(0, 0) rotate(0deg); }
+    66% { transform:translate(-4%, calc(var(--H) + 30px)) rotate(-11deg); }
+    82% { transform:translate(-6%, calc(var(--H) + 18px)) rotate(-5deg); }
+    100% { transform:translate(-6%, calc(var(--H) + 26px)) rotate(-7deg); }
+  }
+  .cutbar.is-cut .cb-ghost { opacity:1; }
+  .cutbar.is-cut .cb-line, .cutbar.is-cut .cb-slit { opacity:0; }
+  .cutbar.is-gone .bar-snips { opacity:0; }
+  @media (max-width:860px) {
+    .whynow-layout { align-items:start; }
+    .cutbar { margin-top:8px; }
+  }
+  .sources-trigger { font-weight:700; font-size:16px; color:var(--text); text-decoration-thickness:2px; text-underline-offset:5px; }
+  @media (max-width:760px) {
+    .limits-grid > div { grid-template-columns:minmax(0,1fr); padding:24px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tag-pin { rotate:9deg; }
+    .snips { display:none; }
+  }
 </style>
 <link rel="stylesheet" href="assets/design.css?v=45">
+<link rel="stylesheet" href="assets/cardboard.css?v=14">
 </head>
-<body>
+<body class="has-cover" data-cover="brown">
 <a class="skip-link" href="#top">Skip to content</a>
 
 <nav class="bar" id="nav">
@@ -125,11 +249,31 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <p id="themeStatus" class="vh" role="status" aria-live="polite"></p>
 
 <main>
-<header id="top" class="wrap page-head">
-  <a class="page-back" href="index.html#top">← Back to home</a>
-  <p class="eyebrow">Why this matters now</p>
-  <h1>Food help is being cut. Here’s what we can and can’t do about it.</h1>
-  <p class="body-p">In 2025, Congress cut SNAP, the program many families use to buy groceries. We can’t replace that help. What we can do is get good food that would be thrown out to people who need it.</p>
+<header id="top" class="cover why-cover" aria-labelledby="whyHd" data-no-anchor>
+  <div class="wrap">
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <p class="cover-kicker">Why this matters now</p>
+        <h1 class="cover-title" id="whyHd"><span>Food help is being cut.</span> <span class="hard">Here’s what we can and can’t do about it.</span></h1>
+        <p class="cover-line">In 2025, Congress cut SNAP, the program many families use to buy groceries. We can’t replace that help. What we can do is get good food that would be thrown out to people who need it.</p>
+      </div>
+      <div class="cover-art why-art" id="cutArt">
+        <div class="why-body">
+          <div id="cutBox" data-box data-box-class="bx-main" data-label="The Stock The Block mascot, a cardboard box with a tag hanging off it. As you scroll, scissors snip the tag's string, the tag drops and the box looks worried."></div>
+          <svg class="why-string" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="str-up" x1="69" y1="19.5" x2="70.6" y2="28"/>
+            <line class="str-low" x1="70.6" y1="28" x2="72.4" y2="38"/>
+          </svg>
+          <div class="tag-pin"><p class="cut-tag"><span class="cut-fig">$187 billion</span><span class="cut-cap">cut from SNAP over ten years<sup><a class="src-link" href="#src-1">1</a></sup></span></p></div>
+          <svg class="snips" viewBox="0 0 100 60" aria-hidden="true">
+            <g class="bl-b"><path class="blade" d="M44 30.5 L3 31.5 Q0.5 30.8 3 29.6 L44 27.5 Z"/><path class="ring" d="M44 31 Q60 33 70 44"/><circle class="ring" cx="80" cy="47" r="10"/></g>
+            <g class="bl-a"><path class="blade" d="M44 29.5 L3 28.5 Q0.5 29.2 3 30.4 L44 32.5 Z"/><path class="ring" d="M44 29 Q60 27 70 16"/><circle class="ring" cx="80" cy="13" r="10"/></g>
+            <circle class="pin" cx="41" cy="30" r="2.4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <section id="whynow" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
@@ -151,7 +295,9 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <span class="mask-l"><span data-line>SNAP is being cut.</span></span>
         <span class="mask-l"><span data-line>This is how big the cut is.</span></span>
       </h2>
+    </div>
 
+    <div class="whynow-col-right">
       <div class="whynow-stats" data-reveal>
         <div class="whynow-stat">
           <p class="strip-term-fig">$187 billion</p>
@@ -165,186 +311,25 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="whynow-col-right" data-reveal>
-      <div class="dotfield-wrap">
-        <svg id="dotField" class="dotfield" viewBox="0 0 336 292" preserveAspectRatio="xMidYMid meet" role="img"
-             aria-label="A grid of 168 dots, 14 across and 12 down, grouped into blocks of 25. 150 dots are a low-contrast gray; the other 18 are solid accent orange, marking the share this cut removes from the count.">
-          <defs>
-            <symbol id="dot-present" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="var(--text-secondary)" opacity="0.3"></circle></symbol>
-            <symbol id="dot-removed" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="var(--accent)"></circle></symbol>
-          </defs>
-          <use href="#dot-present" x="6" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="6" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="28" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="50" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="72" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="94" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="128" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="150" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="172" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="194" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="250" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="272" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="294" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="316" y="216" width="14" height="14"></use>
-          <use href="#dot-present" x="6" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="28" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="50" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="72" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="94" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="128" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="150" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="172" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="194" y="250" width="14" height="14"></use>
-          <use href="#dot-present" x="216" y="250" width="14" height="14"></use>
-          <use href="#dot-removed" x="250" y="250" width="14" height="14"></use>
-          <use href="#dot-removed" x="272" y="250" width="14" height="14"></use>
-          <use href="#dot-removed" x="294" y="250" width="14" height="14"></use>
-          <use href="#dot-removed" x="316" y="250" width="14" height="14"></use>
-          <use href="#dot-removed" x="6" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="28" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="50" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="72" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="94" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="128" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="150" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="172" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="194" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="216" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="250" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="272" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="294" y="272" width="14" height="14"></use>
-          <use href="#dot-removed" x="316" y="272" width="14" height="14"></use>
-        </svg>
-        <p class="whynow-caption whynow-legend">18 dots = 4.5 million people<sup><a class="src-link" href="#src-8">8</a></sup></p>
-      </div>
+  <!-- One bar for SNAP. Its orange end is the same share the old 168-dot
+       chart marked (18 of 168), and it gets snipped off as you scroll. -->
+  <div class="cutbar" id="cutBar">
+    <div class="cutbar-track" role="img" aria-label="A long cardboard bar labelled SNAP. The orange stretch at its end, 18 parts in 168, is cut off and drops away. That piece is 4.5 million people.">
+      <div class="cb-keep"><span class="cb-tape"><span class="cb-word">SNAP</span></span></div>
+      <div class="cb-ghost" aria-hidden="true"></div>
+      <div class="cb-end"><span class="cb-tape"></span></div>
+      <i class="cb-line" aria-hidden="true"></i>
+      <i class="cb-slit" aria-hidden="true"></i>
+      <svg class="bar-snips" viewBox="0 0 100 60" aria-hidden="true" focusable="false">
+            <g class="bl-b"><path class="blade" d="M44 30.5 L3 31.5 Q0.5 30.8 3 29.6 L44 27.5 Z"/><path class="ring" d="M44 31 Q60 33 70 44"/><circle class="ring" cx="80" cy="47" r="10"/></g>
+            <g class="bl-a"><path class="blade" d="M44 29.5 L3 28.5 Q0.5 29.2 3 30.4 L44 32.5 Z"/><path class="ring" d="M44 29 Q60 27 70 16"/><circle class="ring" cx="80" cy="13" r="10"/></g>
+            <circle class="pin" cx="41" cy="30" r="2.4"/>
+          </svg>
+    </div>
+    <div class="cutbar-floor">
+      <p class="cutbar-cap">4.5 million people<sup><a class="src-link" href="#src-8">8</a></sup></p>
     </div>
   </div>
 
@@ -417,6 +402,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </main>
 
 <footer class="site-foot">
+  <span class="foot-peek" data-box aria-hidden="true"></span>
   <div class="wrap">
     <div class="foot-main">
       <a class="foot-brand" href="index.html">
@@ -445,6 +431,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </footer>
 
 <script src="assets/site.js?v=44"></script>
+<script src="assets/box.js?v=4"></script>
 <script>
 (function () {
   "use strict";
@@ -454,6 +441,75 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   STB.initMascotSlots();
   STB.initTheme();
   STB.initNav();
+
+  /* ---------- the cover: scissors snip the tag ----------
+     Scrolling the cover's first third brings the scissors in along the
+     string, opening and closing as they go; past halfway they snip. The tag
+     drops to the floor and the box looks worried. Scroll back up and the
+     tag is hung back on and the box cheers up. Reduced motion: the tag just
+     hangs there, no scissors. */
+  (function () {
+    var art = $("#cutArt"), cover = $("#top"), box = $("#cutBox");
+    if (!art || !cover || reduced) return;
+    var cut = false, gone = 0, ticking = false;
+    function set(p) {
+      /* in from x=108 to the string at x=70, the blades working as they come */
+      var x = 108 - 37.9 * Math.min(1, p / 0.5);
+      art.style.setProperty("--sx", x.toFixed(2));
+      art.style.setProperty("--open", (cut ? 0 : 6 + 12 * Math.abs(Math.sin(p * 18))).toFixed(1));
+      if (!cut && p >= 0.55) {
+        cut = true;
+        art.classList.add("is-cut");
+        STB.boxSetFace(box, "lost");
+        STB.boxHop(box);
+        clearTimeout(gone); gone = setTimeout(function () { art.classList.add("is-gone"); }, 650);
+      } else if (cut && p < 0.3) {
+        cut = false;
+        clearTimeout(gone);
+        art.classList.remove("is-cut", "is-gone");
+        STB.boxSetFace(box, "happy");
+      }
+    }
+    function tick() { ticking = false; set(Math.max(0, Math.min(1, scrollY / (cover.offsetHeight * 0.42)))); }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+    tick();
+  })();
+
+  /* ---------- the numbers: snip the end off the bar ----------
+     As the bar comes up the screen the scissors come down the dashed line,
+     opening and closing, and cut through it. Once they are through, the
+     orange end drops to the floor. Scroll back and it goes back on.
+     Reduced motion: the end is shown already cut off. */
+  (function () {
+    var bar = $("#cutBar");
+    if (!bar) return;
+    if (reduced) { bar.classList.add("is-cut", "is-gone"); return; }
+    var track = $(".cutbar-track", bar), cut = false, gone = 0, ticking = false;
+    function set(p) {
+      var H = track.offsetHeight, start = -56, end = H + 18;
+      var y = start + (end - start) * Math.min(1, p / 0.9);
+      bar.style.setProperty("--sy", y.toFixed(1) + "px");
+      bar.style.setProperty("--cut", Math.max(0, Math.min(1, y / H)).toFixed(3));
+      bar.style.setProperty("--open", (cut ? 0 : 4 + 14 * Math.abs(Math.sin(y * 0.11))).toFixed(1));
+      if (!cut && p >= 0.97) {
+        cut = true;
+        bar.classList.add("is-cut");
+        clearTimeout(gone); gone = setTimeout(function () { bar.classList.add("is-gone"); }, 450);
+      } else if (cut && p < 0.7) {
+        cut = false;
+        clearTimeout(gone);
+        bar.classList.remove("is-cut", "is-gone");
+      }
+    }
+    function tick() {
+      ticking = false;
+      var vh = innerHeight, top = track.getBoundingClientRect().top;
+      set(Math.max(0, Math.min(1, (vh * 0.9 - top) / (vh * 0.45))));
+    }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+    addEventListener("resize", tick);
+    tick();
+  })();
 
   /* ---------- sources popup ----------
      Opened by the "Sources" link, by any ¹ footnote (which also highlights

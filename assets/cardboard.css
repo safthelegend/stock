@@ -111,6 +111,12 @@ body[data-cover="mint"] {
   --cover-chip-bg:#2E5A22; --cover-chip-ink:#EAF2DE; --cover-btn-bg:#2E5A22; --cover-btn-ink:#F4F7EC;
   --cover-track:#CFE0BB; --bx-ground:rgba(30,56,21,0.24); --cover-tape:#F6E7B9;
 }
+/* Our Why: deep cardboard brown, cream ink, orange for the hard part */
+body[data-cover="brown"] {
+  --cover-bg:#2B170A; --cover-ink:#FFF1D9; --cover-soft:#E9D3B4; --cover-line:rgba(255,241,217,0.45);
+  --cover-chip-bg:#FFF1D9; --cover-chip-ink:#2B170A; --cover-btn-bg:#E8871E; --cover-btn-ink:#2B170A;
+  --cover-track:#4A2C16; --bx-ground:rgba(0,0,0,0.45); --cover-tape:#F6E7B9;
+}
 .cover { position:relative; z-index:3; isolation:isolate; background:var(--cover-bg); color:var(--cover-ink);
   padding:120px 0 92px; }
 .cover-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:32px; align-items:center; }
