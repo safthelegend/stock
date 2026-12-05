@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — the four process scenes (collect, pack, walk, post)
+   Stock The Block — the four process scenes (collect, pack, walk, post)
    Shared by the home page's Our Process stepper and tracking.html. The
    drawings themselves are built by STB.processScene in assets/site.js.
    A scene animates only where --play is set to running on it.
@@ -87,7 +87,7 @@
 }
 
 .sc-readout {
-  font-family: 'DM Mono', ui-monospace, Menlo, monospace;
+  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   font-size: 8.5px;
   fill: var(--on-brand);
   text-anchor: middle;

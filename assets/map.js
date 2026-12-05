@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — interactive network map
+   Stock The Block — interactive network map
 
    Built for a pitch: it has to show that we understand the scale of food
    insecurity in New York, and what this looks like if it spreads. It plays

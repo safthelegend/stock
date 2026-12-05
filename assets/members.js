@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — members.html (the member portal)
+   Stock The Block — members.html (the member portal)
    Signs people in, runs the tabs, and handles "Log a delivery" and
    "My deliveries". Admins also get the Review tab (assets/admin.js).
    ============================================================================ */

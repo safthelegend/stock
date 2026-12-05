@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — shared code for the member portal (members.html)
+   Stock The Block — shared code for the member portal (members.html)
    ----------------------------------------------------------------------------
    Exposes window.STBP. Loaded after site.js (it uses STB.$ and STB.SITES).
 
@@ -280,7 +280,7 @@
           el("div", { className: "auth-card" },
             el("div", { className: "auth-side" },
               mascot("auth-mascot"),
-              el("p", { className: "auth-kicker" }, "Stock the Block"),
+              el("p", { className: "auth-kicker" }, "Stock The Block"),
               el("h1", { className: "auth-title" }, "Member portal"),
               el("p", { className: "auth-lede" }, "Where our volunteers log deliveries and follow every box from school to fridge."),
               el("ul", { className: "auth-points" },
@@ -321,10 +321,10 @@
   
         const body = needAdmin
           ? [el("h1", { className: "auth-h" }, "Admins only"),
-             el("p", { className: "auth-p" }, "This page is for Stock the Block admins. Your account doesn't have admin access.")]
+             el("p", { className: "auth-p" }, "This page is for Stock The Block admins. Your account doesn't have admin access.")]
           : rejected
           ? [el("h1", { className: "auth-h" }, "This account can't use the portal"),
-             el("p", { className: "auth-p" }, "An admin didn't approve this account, so it can't log deliveries. If you're part of Stock the Block, ask an admin to verify you, then press Check again."),
+             el("p", { className: "auth-p" }, "An admin didn't approve this account, so it can't log deliveries. If you're part of Stock The Block, ask an admin to verify you, then press Check again."),
              el("div", { className: "uid" },
                el("div", { className: "uid-text" }, el("span", { className: "uid-l" }, "Your member ID"), el("code", {}, user.uid)),
                copyButton(user.uid))]
@@ -337,7 +337,7 @@
              el("div", { className: "uid" },
                el("div", { className: "uid-text" }, el("span", { className: "uid-l" }, "Your member ID"), el("code", {}, user.uid)),
                copyButton(user.uid)),
-             el("p", { className: "auth-fine" }, "Send this ID to a Stock the Block admin. Once they've added you, press Check again.")];
+             el("p", { className: "auth-fine" }, "Send this ID to a Stock The Block admin. Once they've added you, press Check again.")];
   
         put(el("div", { className: "auth auth-solo" },
           el("div", { className: "auth-card auth-main" }, who, ...body,

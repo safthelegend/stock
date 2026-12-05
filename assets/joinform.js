@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — the Work With Us form
+   Stock The Block — the Work With Us form
    ----------------------------------------------------------------------------
    Moved unchanged from assets/mainpage.js when the form moved to its own page
    (work-with-us.html): same fields, same two destinations, same spam traps.

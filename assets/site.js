@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — shared behaviour
+   Stock The Block — shared behaviour
    ----------------------------------------------------------------------------
    Everything here was identical in index.html and getting-started.html. It is
    copied over verbatim; the only structural change is that the reusable pieces
@@ -184,7 +184,7 @@ function mascotSolidSVG(state, opts) {
   var coatD = "M" + X + " " + cy.toFixed(1) + " H" + (X + BW) + " V" + (Y + BH - r) + " Q" + (X + BW) + " " + (Y + BH) + " " + (X + BW - r) + " " + (Y + BH) +
     " H" + (X + r) + " Q" + X + " " + (Y + BH) + " " + X + " " + (Y + BH - r) + " Z";
   var informative = !!opts.informative;
-  return '<svg data-mascot data-solid data-state="' + state + '" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="' + (informative ? "false" : "true") + '" role="' + (informative ? "img" : "presentation") + '"' + (informative ? ' aria-label="' + (opts.label || "Stock the Block mascot") + '"' : "") + ' style="width:100%;height:auto;display:block;overflow:visible;">' +
+  return '<svg data-mascot data-solid data-state="' + state + '" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="' + (informative ? "false" : "true") + '" role="' + (informative ? "img" : "presentation") + '"' + (informative ? ' aria-label="' + (opts.label || "Stock The Block mascot") + '"' : "") + ' style="width:100%;height:auto;display:block;overflow:visible;">' +
     /* lid: its top face as a strip, sharing the one lid line with the body */
     '<path d="M' + (X + 10) + " " + (Y - 13) + " H" + (X + BW - 10) + " L" + (X + BW) + " " + Y + " H" + X + ' Z" stroke-width="' + ow + '"' + line + ' style="fill:var(--box-side);stroke:var(--mascot-stroke);"></path>' +
     '<rect x="' + X + '" y="' + Y + '" width="' + BW + '" height="' + BH + '" rx="' + r + '" stroke-width="' + ow + '"' + line + ' style="fill:var(--mascot-fill);stroke:var(--mascot-stroke);"></rect>' +
@@ -213,7 +213,7 @@ function mascotSVG(state, opts) {
   var blinkLAnim = opts.blink ? "blinkL 6s ease-in-out infinite" : "none";
   var blinkRAnim = opts.blink ? "blinkR 6.4s ease-in-out infinite" : "none";
   var informative = !!opts.informative;
-  var label = opts.label || "Stock the Block mascot";
+  var label = opts.label || "Stock The Block mascot";
   var isRecord = state === "record", isConfirmed = state === "confirmed";
   var bodyMk = bare ? "" : (
     '<rect x="20" y="20" width="260" height="200" rx="28" fill="' + fill + '" style="stroke:var(--mascot-stroke);" stroke-width="12"></rect>' +

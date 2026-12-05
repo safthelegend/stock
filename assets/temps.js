@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — temperature recorder on "Log a delivery" (members.html)
+   Stock The Block — temperature recorder on "Log a delivery" (members.html)
    Exposes window.STBT. Loaded after portal.js and tempchart.js.
 
    How the readings get here: the box sensor (an ESP32, temperature_sensor/)

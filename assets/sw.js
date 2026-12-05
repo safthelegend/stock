@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — service worker
+   Stock The Block — service worker
 
    Two strategies, chosen by what the request is for:
 
@@ -19,7 +19,7 @@
    ============================================================================ */
 "use strict";
 
-var CACHE_VERSION = "v55";
+var CACHE_VERSION = "v56";
 var CACHE = "stb-" + CACHE_VERSION;
 
 /* Precached on install. Relative to the worker's scope, so this keeps working
@@ -38,15 +38,15 @@ var PRECACHE = [
   "work-with-us.html",
   "partners.html",
   "404.html",
-  "assets/site.css?v=28",
-  "assets/design.css?v=44",
-  "assets/site.js?v=43",
+  "assets/site.css?v=29",
+  "assets/design.css?v=45",
+  "assets/site.js?v=44",
   "assets/map.js?v=19",
-  "assets/mainpage.css?v=6",
-  "assets/scenes.css?v=1",
+  "assets/mainpage.css?v=7",
+  "assets/scenes.css?v=2",
   "assets/mainpage.js?v=28",
   "assets/firebase-init.js?v=3",
-  "assets/cardboard.css?v=12",
+  "assets/cardboard.css?v=13",
   "assets/box.js?v=3",
   "assets/joinform.js?v=1",
   "assets/vendor/leaflet/leaflet.js?v=13",

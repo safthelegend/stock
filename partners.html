@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Partners &amp; Press: Stock the Block</title>
-<meta name="description" content="The schools, food banks, community fridges and organizations Stock the Block works with, and where we have been in the press.">
-<meta property="og:title" content="Partners &amp; Press: Stock the Block">
+<title>Partners &amp; Press: Stock The Block</title>
+<meta name="description" content="The schools, food banks, community fridges and organizations Stock The Block works with, and where we have been in the press.">
+<meta property="og:title" content="Partners &amp; Press: Stock The Block">
 <meta property="og:image" content="https://stocktheblock.com/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,11 +23,11 @@
 try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dark" || t === "stock") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=28">
-<link rel="stylesheet" href="assets/mainpage.css?v=6">
-<link rel="stylesheet" href="assets/design.css?v=44">
-<link rel="stylesheet" href="assets/cardboard.css?v=12">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/mainpage.css?v=7">
+<link rel="stylesheet" href="assets/design.css?v=45">
+<link rel="stylesheet" href="assets/cardboard.css?v=13">
 <style>
   /* Partners & Press. The organization and press cards are the same
      .endorse-card the home page uses (assets/design.css); when you add one
@@ -35,19 +35,85 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
      STB.SITES and STB.RECEIVING_SITES in assets/site.js, so they only need
      updating in that one place; the rows in the markup are the no-script
      fallback. */
-  .pt-sec { padding:56px 0; border-top:1px solid var(--line); }
-  .pt-sec h2 { margin:0; font-size:clamp(26px,3.2vw,34px); color:var(--text); }
-  .pt-sec .pt-lede { margin:12px 0 36px; max-width:62ch; font-size:17px; line-height:1.6; color:var(--text-secondary); }
-  .pt-sec .endorse-grid { max-width:none; margin:0; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); }
-  .pt-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:0 40px; }
-  .pt-list li { display:flex; align-items:center; gap:16px; padding:16px 0; border-top:1px solid var(--line-soft); min-width:0; }
-  .pt-logo { flex:none; width:48px; height:48px; background:var(--brand);
+  /* ---- below the cover: the same big type, and the same cardboard bits.
+     Every logo is a sticker like the ones on the box, every label a strip of
+     tape, and the rows are split by dashed cut lines. ---- */
+  .pt-sec { padding:84px 0 76px; border-top:2px dashed var(--brand-line-mid); scroll-margin-top:56px; }
+  #organizations.pt-sec { border-top:0; }
+  .pt-sec h2 { margin:0; font-family:var(--cb-display); font-weight:800; font-size:clamp(36px,4.6vw,60px); line-height:1;
+    letter-spacing:-0.045em; color:var(--text); text-wrap:balance; }
+  .pt-sec .pt-lede { margin:14px 0 40px; max-width:52ch; font-size:18px; line-height:1.55; color:var(--text-secondary); }
+
+  /* partner and press cards become rows, logo sticker on the left */
+  .pt-sec .endorse-grid { display:block; max-width:none; margin:0; border-top:2px dashed var(--brand-line-mid); }
+  .pt-sec .endorse-card { display:grid; grid-template-columns:220px minmax(0,1fr); align-items:center; gap:22px 52px;
+    padding:36px 0; background:none; border:0; border-bottom:2px dashed var(--brand-line-mid); border-radius:0; box-shadow:none; }
+  .pt-sec .endorse-logo { height:132px; padding:22px 24px; border-radius:14px; background:#FFFDF6; border:3px solid #3A2416;
+    box-shadow:0 6px 0 -1px rgba(0,0,0,0.3); rotate:-3deg;
+    transition:rotate 280ms cubic-bezier(0.3,1.4,0.5,1), transform 280ms cubic-bezier(0.3,1.4,0.5,1); }
+  .pt-sec .endorse-card:nth-child(even) .endorse-logo { rotate:2.5deg; }
+  .pt-sec .endorse-card:hover .endorse-logo { rotate:0deg; transform:translateY(-4px); border-color:#3A2416; }
+  .pt-sec .endorse-logo:focus-visible { outline:3px solid var(--brand); outline-offset:4px; }
+  .pt-sec .endorse-mark { width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto; background:#2E5A22; }
+  /* each sticker in its own colours, as on the box */
+  .pt-sec .endorse-camba, .pt-sec .endorse-cyn, .pt-sec .endorse-senate { background:#3A2416; }
+  .pt-sec .endorse-icna { background:#A0501A; }
+  .pt-sec .endorse-wapo { background:#1D1D1F; }
+  .pt-sec .endorse-logo:has(.endorse-onelove) { background:#E8871E; }
+  .pt-sec .endorse-onelove { background:#2B170A; }
+  .pt-sec .endorse-logo:has(.endorse-cafcu) { background:#2E5A22; }
+  .pt-sec .endorse-cafcu { background:#EAF2DE; }
+  .pt-sec .endorse-logo:has(.endorse-news12) { background:#F6E7B9; }
+  /* "Partner", "Endorsement", "Press": a strip of masking tape */
+  .pt-sec .endorse-kicker { justify-self:start; align-self:start; display:inline-block; width:max-content; padding:5px 12px 6px;
+    background:#F6E7B9; color:#3A2416; font:700 13px/1.15 var(--cb-display); letter-spacing:-0.005em; text-transform:none; rotate:-2deg;
+    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
+  .pt-sec .endorse-body { align-items:flex-start; }
+  .pt-sec .endorse-name { margin:12px 0 0; font-family:var(--cb-display); font-weight:800; font-size:clamp(26px,2.8vw,36px);
+    line-height:1.05; letter-spacing:-0.04em; color:var(--text); }
+  .pt-sec .endorse-text { margin:10px 0 0; max-width:64ch; font-size:16.5px; line-height:1.6; }
+  .pt-sec .endorse-link { margin-top:16px; gap:10px; font-family:var(--cb-display); font-weight:700; font-size:16px; color:var(--text);
+    text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px; }
+  .pt-sec .endorse-link:hover { color:var(--text); }
+  .pt-sec .endorse-link span { display:inline-block; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
+  .pt-sec .endorse-link:hover span { transform:translateX(5px); }
+
+  /* schools and fridges: a packing list, each with a round sticker */
+  .pt-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:0 52px;
+    border-top:2px dashed var(--brand-line-mid); }
+  .pt-list li { display:flex; align-items:center; gap:18px; padding:18px 0; border-bottom:2px dashed var(--brand-line-mid); min-width:0; }
+  .pt-stk { flex:none; width:60px; height:60px; display:grid; place-items:center; border-radius:50%; background:#FFFDF6;
+    border:2.5px solid #3A2416; box-shadow:0 4px 0 -1px rgba(0,0,0,0.3); rotate:-6deg; }
+  .pt-list li:nth-child(even) .pt-stk { rotate:5deg; }
+  .pt-logo { width:38px; height:38px; background:#2E5A22;
     -webkit-mask:var(--logo) center / contain no-repeat; mask:var(--logo) center / contain no-repeat; }
-  .pt-name { margin:0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700;
-    font-size:16.5px; line-height:1.3; letter-spacing:-0.01em; color:var(--text); }
-  .pt-meta { margin:3px 0 0; font-size:14px; line-height:1.45; color:var(--text-secondary); }
-  .pt-sec { scroll-margin-top:56px; }
-  .pt-cta { background:var(--tint); border-top:1px solid var(--brand-line-soft); }
+  .pt-stk.is-fridge { background:#EAF2DE; color:#1E3815; }
+  .pt-stk.is-fridge svg { width:30px; height:30px; }
+  .pt-name { margin:0; font-family:var(--cb-display); font-weight:800; font-size:19px; line-height:1.25; letter-spacing:-0.025em; color:var(--text); }
+  .pt-meta { margin:4px 0 0; font-size:14.5px; line-height:1.45; color:var(--text-secondary); }
+
+  /* the last word: an orange band, torn along the top, like the Work With Us cover */
+  .pt-cta { position:relative; margin-top:12px; background:#E8871E; color:#2B170A; }
+  .pt-cta::before { content:""; position:absolute; left:0; right:0; bottom:calc(100% - 1px); height:10px; background:#E8871E;
+    -webkit-mask:conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x;
+    mask:conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x; }
+  .pt-cta .wrap { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:28px 56px; padding-top:84px; padding-bottom:92px; }
+  .pt-cta h2 { margin:0 0 16px; font-family:var(--cb-display); font-weight:800; font-size:clamp(40px,5.2vw,74px); line-height:0.98;
+    letter-spacing:-0.05em; color:#2B170A; text-wrap:balance; }
+  .pt-cta p { margin:0; max-width:52ch; font-size:18px; line-height:1.55; color:#3A2416; }
+  .pt-cta-btn { display:inline-flex; align-items:center; gap:10px; min-height:56px; padding:0 26px; border-radius:12px; background:#2B170A;
+    color:#FFF6E6; font-family:var(--cb-display); font-weight:700; font-size:17px; text-decoration:none; white-space:nowrap;
+    transition:transform 180ms cubic-bezier(0.22,1,0.36,1); }
+  .pt-cta-btn:hover { color:#FFF6E6; transform:translateY(-2px); }
+  .pt-cta-btn:focus-visible { outline:3px solid #2B170A; outline-offset:3px; }
+  .pt-cta-btn span { display:inline-block; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
+  .pt-cta-btn:hover span { transform:translateX(4px); }
+  .pt-cta + .site-foot, main:has(.pt-cta) + .site-foot { margin-top:0; }
 
   /* ---- the cover: the box, plastered in stickers from the people it works with ---- */
   /* the stickers hang off the box; keep them from widening the page */
@@ -60,7 +126,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   .packing { margin:34px 0 0; padding:0; list-style:none; max-width:420px; border-top:2px solid var(--cover-ink); }
   .packing a { display:flex; align-items:baseline; gap:10px; padding:11px 2px 10px; border-bottom:1.5px dashed var(--cover-line);
     color:var(--cover-ink); text-decoration:none; }
-  .pk-l { font:500 13px/1 var(--cb-mono); letter-spacing:0.12em; text-transform:uppercase; }
+  .pk-l { font:600 14.5px/1 var(--cb-display); letter-spacing:-0.005em; }
   .pk-dots { flex:1; min-width:16px; border-bottom:2px dotted var(--cover-line); transform:translateY(-3px); }
   .pk-n { font-family:var(--cb-display); font-weight:800; font-size:24px; line-height:1; letter-spacing:-0.03em;
     font-variant-numeric:tabular-nums; min-width:1.4em; text-align:right; }
@@ -104,12 +170,18 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     .stk-art.is-thump .stk-body { animation:none; }
     .stk-art .stk, .pk-go { transition:none !important; }
   }
-  .pt-cta .wrap { padding-top:72px; padding-bottom:72px; }
-  @media (max-width:640px) {
-    .pt-sec { padding:40px 0; }
-    .pt-sec .pt-lede { margin-bottom:24px; font-size:16px; }
+  @media (max-width:760px) {
+    .pt-sec { padding:56px 0 48px; }
+    .pt-sec .pt-lede { margin-bottom:28px; font-size:16.5px; }
+    .pt-sec .endorse-card { grid-template-columns:minmax(0,1fr); gap:22px; padding:30px 0; }
+    .pt-sec .endorse-logo { width:min(100%, 240px); height:112px; }
     .pt-list { grid-template-columns:minmax(0,1fr); }
-    .pt-cta .wrap { padding-top:48px; padding-bottom:48px; }
+    .pt-cta .wrap { grid-template-columns:minmax(0,1fr); padding-top:60px; padding-bottom:64px; }
+    .pt-cta-btn { justify-self:start; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .pt-sec .endorse-logo, .pt-sec .endorse-link span, .pt-cta-btn, .pt-cta-btn span { transition:none; }
+    .pt-sec .endorse-card:hover .endorse-logo { transform:none; }
   }
 </style>
 </head>
@@ -149,7 +221,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     <div class="cover-grid">
       <div class="cover-copy">
         <p class="cover-kicker">Partners &amp; Press</p>
-        <h1 class="cover-title" id="ptHd">Stock the Block only works because other people <em>say yes.</em></h1>
+        <h1 class="cover-title" id="ptHd">Stock The Block only works because other people <em>say yes.</em></h1>
         <!-- The counts are recounted from the lists below once the page loads. -->
         <ul class="packing" aria-label="On this page">
           <li><a href="#organizations"><span class="pk-l">Organizations</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="organizations">7</b><span class="pk-go" aria-hidden="true">→</span></a></li>
@@ -160,7 +232,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       </div>
       <div class="cover-art stk-art" id="stkArt">
         <div class="stk-body">
-          <div data-box data-box-class="bx-main" data-label="The Stock the Block mascot, a cardboard box covered in stickers from the organizations and newsrooms it works with"></div>
+          <div data-box data-box-class="bx-main" data-label="The Stock The Block mascot, a cardboard box covered in stickers from the organizations and newsrooms it works with"></div>
           <span class="stk" style="--x:36;--y:33;--w:31;--ar:2.6;--r:-6deg;--si:#2E5A22" aria-hidden="true"><span class="endorse-mark endorse-gg"></span></span>
           <span class="stk round peel" style="--x:84;--y:49;--w:19;--r:9deg;--sb:#E8871E;--si:#2B170A;--pad:2.6" aria-hidden="true"><span class="endorse-mark endorse-onelove"></span></span>
           <span class="stk" style="--x:17;--y:53;--w:17;--ar:1.15;--r:-11deg;--sb:#F6E7B9;--si:#3A2416" aria-hidden="true"><span class="endorse-mark endorse-camba"></span></span>
@@ -360,10 +432,12 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 
 <section class="pt-cta" aria-labelledby="ctaHd">
   <div class="wrap">
-    <h2 class="hd" id="ctaHd" style="margin-bottom:16px; max-width:640px;">Want to work with us?</h2>
-    <p class="body-p" style="margin:0 0 28px; max-width:60ch;">We’re looking for more schools, food banks and community
-      fridges, and we’re glad to talk to press. Tell us who you are and we’ll get back to you.</p>
-    <a href="work-with-us.html#join" class="btn solid">Get in touch</a>
+    <div>
+      <h2 id="ctaHd">Want to work with us?</h2>
+      <p>We’re looking for more schools, food banks and community
+        fridges, and we’re glad to talk to press. Tell us who you are and we’ll get back to you.</p>
+    </div>
+    <a href="work-with-us.html#join" class="pt-cta-btn">Get in touch <span aria-hidden="true">→</span></a>
   </div>
 </section>
 </main>
@@ -397,7 +471,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   </div>
 </footer>
 
-<script src="assets/site.js?v=43"></script>
+<script src="assets/site.js?v=44"></script>
 <script src="assets/box.js?v=3"></script>
 <script>
 (function () {
@@ -409,15 +483,23 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 
   /* Draw the school and fridge lists from the one set of records in
      assets/site.js, so this page can't drift from the map or the home page. */
+  var FRIDGE = '<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="7" y="3" width="16" height="24" rx="3"/><path d="M7 12h16M11 7v2.5M11 16v4"/></svg>';
   function row(name, meta, logo) {
     var li = document.createElement("li");
+    var stk = document.createElement("span");
+    stk.setAttribute("aria-hidden", "true");
     if (logo) {
       var mark = document.createElement("span");
       mark.className = "pt-logo";
-      mark.setAttribute("aria-hidden", "true");
       mark.style.setProperty("--logo", "url(\"" + new URL(logo, document.baseURI).href + "\")");
-      li.appendChild(mark);
+      stk.className = "pt-stk";
+      stk.appendChild(mark);
+    } else {
+      stk.className = "pt-stk is-fridge";
+      stk.innerHTML = FRIDGE;
     }
+    li.appendChild(stk);
     var box = document.createElement("div"), n = document.createElement("p"), m = document.createElement("p");
     n.className = "pt-name"; n.textContent = name;
     m.className = "pt-meta"; m.textContent = meta;

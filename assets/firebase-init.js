@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — Firebase bootstrap
+   Stock The Block — Firebase bootstrap
    ----------------------------------------------------------------------------
    Firebase's SDK is ESM-only, so this one file is a <script type="module">.
    Every other script stays a classic script and reaches Firebase through

@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — temperature log chart
+   Stock The Block — temperature log chart
    Exposes window.STBTemp. Used by the member portal (members.html) and the
    public delivery log (log.html), so a temperature log looks the same in both.
 
@@ -72,7 +72,7 @@
     const x = (t) => L + (t - t0) / (t1 - t0) * (W - L - R);
     const y = (f) => T + (hi - f) / (hi - lo) * (H - T - B);
     const label = (px, py, text, anchor) => svg("text", { x: px, y: py, "text-anchor": anchor,
-      style: "fill:var(--text-secondary);font:12px 'DM Mono',ui-monospace,Menlo,monospace" }, text);
+      style: "fill:var(--text-secondary);font:600 12px 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums" }, text);
 
     // y axis: bottom, the 41°F line, top
     [lo, hi].forEach((f) => {

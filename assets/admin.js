@@ -1,5 +1,5 @@
 /* ============================================================================
-   Stock the Block — the Review tab on members.html (admins only)
+   Stock The Block — the Review tab on members.html (admins only)
    Every delivery, live. Filter by status, look at the photo, accept or reject
    with a note, fix mistakes, or delete. Also where new accounts are verified:
    anyone can sign in and log deliveries, but theirs wait here, off the public
