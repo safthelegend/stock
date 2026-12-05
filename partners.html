@@ -27,6 +27,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <link rel="stylesheet" href="assets/site.css?v=28">
 <link rel="stylesheet" href="assets/mainpage.css?v=6">
 <link rel="stylesheet" href="assets/design.css?v=44">
+<link rel="stylesheet" href="assets/cardboard.css?v=12">
 <style>
   /* Partners & Press. The organization and press cards are the same
      .endorse-card the home page uses (assets/design.css); when you add one
@@ -45,7 +46,64 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   .pt-name { margin:0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700;
     font-size:16.5px; line-height:1.3; letter-spacing:-0.01em; color:var(--text); }
   .pt-meta { margin:3px 0 0; font-size:14px; line-height:1.45; color:var(--text-secondary); }
+  .pt-sec { scroll-margin-top:56px; }
   .pt-cta { background:var(--tint); border-top:1px solid var(--brand-line-soft); }
+
+  /* ---- the cover: the box, plastered in stickers from the people it works with ---- */
+  /* the stickers hang off the box; keep them from widening the page */
+  .pt-cover { padding-bottom:96px; overflow-x:clip; }
+  .pt-cover .cover-title { font-size:clamp(40px,4.7vw,70px); line-height:0.98; max-width:12.5ch; }
+  .pt-cover .cover-title em { font-style:normal; color:#A0501A; }
+
+  /* A packing list: what's in this box, with dot leaders to the count.
+     Each line jumps to its section. */
+  .packing { margin:34px 0 0; padding:0; list-style:none; max-width:420px; border-top:2px solid var(--cover-ink); }
+  .packing a { display:flex; align-items:baseline; gap:10px; padding:11px 2px 10px; border-bottom:1.5px dashed var(--cover-line);
+    color:var(--cover-ink); text-decoration:none; }
+  .pk-l { font:500 13px/1 var(--cb-mono); letter-spacing:0.12em; text-transform:uppercase; }
+  .pk-dots { flex:1; min-width:16px; border-bottom:2px dotted var(--cover-line); transform:translateY(-3px); }
+  .pk-n { font-family:var(--cb-display); font-weight:800; font-size:24px; line-height:1; letter-spacing:-0.03em;
+    font-variant-numeric:tabular-nums; min-width:1.4em; text-align:right; }
+  .pk-go { font-size:16px; line-height:1; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
+  .packing a:hover .pk-l, .packing a:focus-visible .pk-l { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
+  .packing a:hover .pk-go, .packing a:focus-visible .pk-go { transform:translateX(4px); }
+  .packing a:focus-visible { outline:3px solid var(--cover-ink); outline-offset:2px; border-radius:4px; }
+
+  /* The stickers. Each is placed in cqw (the art's own width) at its centre,
+     --x/--y, with width --w and a tilt --r, so they keep to the same spots on
+     the box at every size. The logos are the same masks the cards below use. */
+  .stk-art .bx-main { width:100%; margin:-20% 0 8% 0; }
+  /* flow-root keeps the box's negative top margin inside this layer, so the
+     stickers and the box share one origin */
+  .stk-body { position:relative; display:flow-root; transform-origin:50% 71cqw; }
+  .pt-cover .cover-art { width:min(115%, 560px); }
+  .stk { position:absolute; left:calc(var(--x) * 1cqw); top:calc(var(--y) * 1cqw); width:calc(var(--w) * 1cqw);
+    aspect-ratio:var(--ar, 1); display:grid; padding:calc(var(--pad, 1.5) * 1cqw); box-sizing:border-box;
+    background:var(--sb, #FFFDF6); border:0.7cqw solid #3A2416; border-radius:1.6cqw;
+    box-shadow:0 0.9cqw 0 -0.1cqw rgba(58,36,22,0.28);
+    transform:translate(-50%,-50%) rotate(var(--r)); }
+  .stk.round { border-radius:50%; }
+  .stk .endorse-mark { width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto; background:var(--si, #2E5A22); }
+  /* a corner that hasn't quite stuck down */
+  .stk.peel::after { content:""; position:absolute; right:-0.7cqw; bottom:-0.7cqw; width:3.4cqw; height:3.4cqw;
+    background:linear-gradient(135deg, transparent 50%, #E9DFC9 50%); border-top-left-radius:0.6cqw;
+    box-shadow:-0.3cqw -0.3cqw 0 -0.05cqw rgba(58,36,22,0.25); }
+  /* With scripts and motion on, they start off the box and slap on as you scroll. */
+  .stk-art.armed .stk { opacity:0; transform:translate(-50%,-50%) rotate(calc(var(--r) + 16deg)) scale(1.7);
+    transition:transform 320ms cubic-bezier(0.3,1.5,0.5,1), opacity 90ms linear; }
+  .stk-art.armed .stk.on { opacity:1; transform:translate(-50%,-50%) rotate(var(--r)) scale(1); }
+  .stk-art.is-thump .stk-body { animation:stkThump 300ms cubic-bezier(0.3,1.3,0.5,1); }
+  @keyframes stkThump { 0% { transform:none; } 35% { transform:translateY(1cqw) scale(1.03,0.96); } 100% { transform:none; } }
+
+  @media (max-width:860px) {
+    .pt-cover .cover-title { max-width:none; }
+    .pt-cover .cover-art { width:min(106%, 440px); }
+    .stk-art .bx-main { margin:-18% 0 -2% 0; width:100%; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .stk-art.is-thump .stk-body { animation:none; }
+    .stk-art .stk, .pk-go { transition:none !important; }
+  }
   .pt-cta .wrap { padding-top:72px; padding-bottom:72px; }
   @media (max-width:640px) {
     .pt-sec { padding:40px 0; }
@@ -56,7 +114,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </style>
 </head>
 
-<body>
+<body class="has-cover" data-cover="mint">
 <a class="skip-link" href="#top">Skip to content</a>
 
 <nav class="bar" id="nav">
@@ -86,12 +144,34 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <p id="themeStatus" class="vh" role="status" aria-live="polite"></p>
 
 <main>
-<header id="top" class="wrap page-head">
-  <a class="page-back" href="index.html#top">← Back to home</a>
-  <h1>Partners &amp; Press</h1>
-  <p class="body-p">Stock the Block only works because other people say yes: the schools that let us collect from their
-    share tables, the fridges and pantries that take the food, and the organizations that back us. This is everyone we
-    work with.</p>
+<header id="top" class="cover pt-cover" aria-labelledby="ptHd" data-no-anchor>
+  <div class="wrap">
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <p class="cover-kicker">Partners &amp; Press</p>
+        <h1 class="cover-title" id="ptHd">Stock the Block only works because other people <em>say yes.</em></h1>
+        <!-- The counts are recounted from the lists below once the page loads. -->
+        <ul class="packing" aria-label="On this page">
+          <li><a href="#organizations"><span class="pk-l">Organizations</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="organizations">7</b><span class="pk-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#schools"><span class="pk-l">Schools</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="schools">9</b><span class="pk-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#fridges"><span class="pk-l">Fridges</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="fridges">9</b><span class="pk-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#press"><span class="pk-l">Press</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="press">2</b><span class="pk-go" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="cover-art stk-art" id="stkArt">
+        <div class="stk-body">
+          <div data-box data-box-class="bx-main" data-label="The Stock the Block mascot, a cardboard box covered in stickers from the organizations and newsrooms it works with"></div>
+          <span class="stk" style="--x:36;--y:33;--w:31;--ar:2.6;--r:-6deg;--si:#2E5A22" aria-hidden="true"><span class="endorse-mark endorse-gg"></span></span>
+          <span class="stk round peel" style="--x:84;--y:49;--w:19;--r:9deg;--sb:#E8871E;--si:#2B170A;--pad:2.6" aria-hidden="true"><span class="endorse-mark endorse-onelove"></span></span>
+          <span class="stk" style="--x:17;--y:53;--w:17;--ar:1.15;--r:-11deg;--sb:#F6E7B9;--si:#3A2416" aria-hidden="true"><span class="endorse-mark endorse-camba"></span></span>
+          <span class="stk peel" style="--x:31;--y:70;--w:29;--ar:2.4;--r:4deg;--si:#A0501A" aria-hidden="true"><span class="endorse-mark endorse-icna"></span></span>
+          <span class="stk" style="--x:68;--y:70;--w:26;--ar:2.1;--r:-5deg;--sb:#2E5A22;--si:#EAF2DE" aria-hidden="true"><span class="endorse-mark endorse-cafcu"></span></span>
+          <span class="stk" style="--x:71;--y:22;--w:17;--ar:1.3;--r:5deg;--si:#1D1D1F" aria-hidden="true"><span class="endorse-mark endorse-wapo"></span></span>
+          <span class="stk round" style="--x:13;--y:32;--w:14;--r:-14deg;--sb:#F6E7B9;--si:#2E5A22;--pad:2.4" aria-hidden="true"><span class="endorse-mark endorse-news12"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <section id="organizations" class="pt-sec" aria-labelledby="orgsHd">
@@ -289,6 +369,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </main>
 
 <footer class="site-foot">
+  <span class="foot-peek" data-box aria-hidden="true"></span>
   <div class="wrap">
     <div class="foot-main">
       <a class="foot-brand" href="index.html">
@@ -317,6 +398,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </footer>
 
 <script src="assets/site.js?v=43"></script>
+<script src="assets/box.js?v=3"></script>
 <script>
 (function () {
   "use strict";
@@ -360,6 +442,46 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     }));
   fill("ptFridges", (STB.RECEIVING_SITES || []).filter(function (s) { return s.status === "active"; })
     .map(function (s) { return row(s.name, s.borough); }));
+
+  /* The packing list on the cover counts what's actually on the page. */
+  var COUNT = {
+    organizations: "#organizations .endorse-card", schools: "#ptSchools > li",
+    fridges: "#ptFridges > li", press: "#press .endorse-card"
+  };
+  Object.keys(COUNT).forEach(function (k) {
+    var el = document.querySelector('[data-count="' + k + '"]');
+    if (el) el.textContent = document.querySelectorAll(COUNT[k]).length;
+  });
+
+  /* The stickers. Two slap onto the box as the page arrives; the rest go on
+     one by one as you scroll down the cover, and peel back off if you scroll
+     up again. With reduced motion they're simply all there. */
+  var art = document.getElementById("stkArt"), cover = document.getElementById("top");
+  var stk = art ? Array.prototype.slice.call(art.querySelectorAll(".stk")) : [];
+  if (art && stk.length && !STB.reduced) {
+    var FIRST = 2, n = stk.length, shown = 0, base = 0, ticking = false;
+    art.classList.add("armed");
+    function thump() {
+      art.classList.remove("is-thump"); void art.offsetWidth; art.classList.add("is-thump");
+    }
+    function show(k) {
+      if (k === shown) return;
+      if (k > shown) thump();
+      stk.forEach(function (el, i) { el.classList.toggle("on", i < k); });
+      shown = k;
+    }
+    function want() {
+      var p = Math.max(0, Math.min(1, scrollY / (cover.offsetHeight * 0.45)));
+      return Math.min(n, base + Math.ceil(p * (n - FIRST)));
+    }
+    addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; show(want()); });
+    }, { passive: true });
+    setTimeout(function () { base = Math.max(base, 1); show(Math.max(shown, want())); }, 500);
+    setTimeout(function () { base = FIRST; show(Math.max(shown, want())); }, 820);
+  }
 })();
 </script>
 </body>

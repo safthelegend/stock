@@ -106,6 +106,12 @@ body[data-cover="cream"] {
   --cover-chip-bg:#3A2416; --cover-chip-ink:#F7E9C6; --cover-btn-bg:#3A2416; --cover-btn-ink:#FFF6E6;
   --cover-track:#E5CFA6; --bx-ground:rgba(58,36,22,0.3); --cover-tape:#EFD893;
 }
+/* Partners: the brand mint, with deep-green ink */
+body[data-cover="mint"] {
+  --cover-bg:#EAF2DE; --cover-ink:#1E3815; --cover-soft:#3A5A2C; --cover-line:rgba(30,56,21,0.45);
+  --cover-chip-bg:#2E5A22; --cover-chip-ink:#EAF2DE; --cover-btn-bg:#2E5A22; --cover-btn-ink:#F4F7EC;
+  --cover-track:#CFE0BB; --bx-ground:rgba(30,56,21,0.24); --cover-tape:#F6E7B9;
+}
 .cover { position:relative; z-index:3; isolation:isolate; background:var(--cover-bg); color:var(--cover-ink);
   padding:120px 0 92px; }
 .cover-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:32px; align-items:center; }
