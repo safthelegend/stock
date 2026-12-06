@@ -46,7 +46,9 @@
      initHeroBox), so the cover colour goes on it, and the torn edge hangs
      off its bottom. The live counter is a shipping label stuck on the cover;
      its markup and ids are untouched (mainpage.js fills them). */
-  #heropin.cover { padding:0; background:var(--cover-bg); }
+  /* clip, not hidden: the hero box can grow past its column without pushing
+     the page sideways, and the pinned header still sticks */
+  #heropin.cover { padding:0; background:var(--cover-bg); overflow-x:clip; }
   #heropin .hero-grid { padding-top:100px; padding-bottom:80px; column-gap:56px; }
   #heroStatus { margin:0 0 24px; }
   #heroStatus .cover-kicker { display:inline-block; margin:0; padding:7px 15px 8px; border:0; border-radius:0; background:var(--cover-tape, #F6E7B9);
