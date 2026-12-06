@@ -1185,7 +1185,10 @@ function processScene(key) {
     var hint = $("#heroBoxHint");
     if (!canvas || !section || !sticky) return null;
 
-    var box = createMascotBox(canvas, { reduced: reduced });
+    /* Colours are read off the canvas, so a page can give the hero box its
+       own palette (the home cover's kraft); otherwise they inherit the
+       theme's, as before. */
+    var box = createMascotBox(canvas, { reduced: reduced, varsFrom: canvas });
 
     /* prefers-reduced-motion: the resting state, drawn once. No scroll
        listener is attached, no drag is armed, nothing animates. */

@@ -241,6 +241,48 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta { font-weight:700; 
 .stamp { display:inline-block; padding:4px 9px 3px; border:2.5px double currentColor; border-radius:4px; font:600 12.5px/1.2 var(--cb-display);
   letter-spacing:-0.005em; transform:rotate(-4deg); }
 
+/* --- postcards: the process scenes, taped to the page ---------------------
+   STB.processScene's drawings on cream paper, with STB.polishScene (box.js)
+   swapping in the cardboard box and the community fridge. The colours are
+   fixed, like a cover's, so the card reads the same in every theme. */
+.postcard { position:relative; border-radius:6px; background:#FFF8EC; border:2px solid rgba(43,23,10,0.12);
+  box-shadow:0 26px 40px -30px rgba(0,0,0,0.75), 0 2px 0 rgba(43,23,10,0.08);
+  --mascot-stroke:#2B170A; --brand:#3D7A2C; --brand-line-mid:#CB9152; --accent:#E8871E; --accent-text:#B85A0A; --on-brand:#FFF6E6;
+  --bg:#FFFDF7; --line:#E9D3B4; --text-secondary:#6B4A2E; --ice:#2F6FA8; --ice-soft:#D4EAF7; }
+.postcard::before { content:""; position:absolute; z-index:1; left:50%; top:-13px; width:104px; height:26px; margin-left:-52px; background:#F6E7B9; opacity:0.94;
+  transform:rotate(-4deg); box-shadow:0 3px 6px -3px rgba(0,0,0,0.35);
+  -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+  mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
+.postcard .sc-bx { --bx-ow:7; }
+.postcard .sc-bx .bx-eyes path, .trk-scene .sc-bx .bx-smile { stroke-width:22; }
+.postcard .sc-tape { display:none; }
+.postcard .sc-table { stroke:#2B170A; stroke-width:2; }
+.postcard .sc-leg { stroke:#2B170A; stroke-width:3.5; }
+.postcard .sc-ground { stroke:#2B170A; stroke-width:2.4; stroke-dasharray:7 5; opacity:0.7; }
+.postcard .sc-apple circle, .trk-scene .sc-banana path.fruit { stroke-width:2.2; }
+.postcard .sc-apple .leaf { fill:#4E8A35; stroke:#2B170A; stroke-width:1.6; }
+.postcard .sc-spark { fill:#F2C14E; stroke:#2B170A; stroke-width:1.6; }
+.postcard .sc-thermo .tube { fill:#FFFDF7; stroke:#2B170A; stroke-width:2.2; }
+.postcard .sc-thermo .bulb { stroke:#2B170A; stroke-width:2.2; }
+.postcard .sc-scale { stroke:#2B170A; stroke-width:2; }
+.postcard .sc-readout { font-weight:700; }
+.postcard .sc-ice rect { stroke:#2B170A; stroke-width:2.2; }
+.postcard .sc-ice path { stroke:#2F6FA8; stroke-width:2.2; }
+.postcard .sc-flakes path { stroke:#2F6FA8; stroke-width:2.2; }
+.postcard .sc-walker .head { fill:#FFF1D9; stroke-width:2.2; }
+.postcard .sc-walker .limb { stroke-width:3.6; }
+.postcard .sc-shirt { fill:#3D7A2C; stroke:#2B170A; stroke-width:2; stroke-linejoin:round; }
+.postcard .sc-check circle { stroke:#2B170A; stroke-width:2; }
+.postcard .sc-screen .win { fill:#FFFDF7; stroke:#2B170A; stroke-width:2.2; }
+.postcard .sc-screen .bar { stroke:#2B170A; stroke-width:2; }
+.postcard .sc-screen .dot { fill:#E8871E; }
+.postcard .sc-screen .base { fill:#6B4A2E; stroke:#2B170A; stroke-width:2; }
+.postcard .sc-rows rect { fill:#EED7B2; }
+.postcard .sc-row-new .hi { fill:#CFE6B5; stroke:#2B170A; stroke-width:1.6; }
+.postcard .sc-row-new .ln { fill:#3D7A2C; }
+.postcard .sc-row-new path { stroke:#2E5A22; stroke-width:2.4; }
+.postcard .sc-packet { stroke:#2B170A; stroke-width:1.6; }
+
 /* ========================= sitewide small things ========================== */
 /* the heading underline is a small smile now */
 .sec-title::after { width:48px; height:15px; border-radius:0; background:var(--accent);

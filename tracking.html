@@ -26,7 +26,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <link rel="stylesheet" href="assets/site.css?v=29">
 <link rel="stylesheet" href="assets/scenes.css?v=2">
 <link rel="stylesheet" href="assets/design.css?v=45">
-<link rel="stylesheet" href="assets/cardboard.css?v=18">
+<link rel="stylesheet" href="assets/cardboard.css?v=19">
 <style>
   /* ---------- the cover: the box walks from a school to a fridge ----------
      The street slides left under the box as the page scrolls (--p, 0 to 1),
@@ -107,51 +107,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   .trk-copy > p.trk-note { font-size:14px; }
   .trk-copy a { color:var(--brand); font-weight:600; }
 
-  /* each scene is a postcard taped to the page: cream paper, ink outlines,
-     the cardboard box from the cover and the cover's community fridge. The
-     drawings are the home page's (STB.processScene); the colours here are
-     fixed, like the cover's, so the card reads the same in every theme. */
-  .trk-scene { position:relative; padding:22px 20px 12px; border-radius:6px; background:#FFF8EC; border:2px solid rgba(43,23,10,0.12);
-    box-shadow:0 26px 40px -30px rgba(0,0,0,0.75), 0 2px 0 rgba(43,23,10,0.08);
-    opacity:0.55; transform:rotate(var(--tilt, 1.4deg)) scale(0.96);
-    --mascot-stroke:#2B170A; --brand:#3D7A2C; --brand-line-mid:#CB9152; --accent:#E8871E; --accent-text:#B85A0A; --on-brand:#FFF6E6;
-    --bg:#FFFDF7; --line:#E9D3B4; --text-secondary:#6B4A2E; --ice:#2F6FA8; --ice-soft:#D4EAF7; }
+  /* each scene is a postcard taped to the page (.postcard, cardboard.css) */
+  .trk-scene { padding:22px 20px 12px; opacity:0.55; transform:rotate(var(--tilt, 1.4deg)) scale(0.96); }
   .trk-step:nth-of-type(even) .trk-scene { --tilt:-1.4deg; }
-  .trk-scene::before { content:""; position:absolute; z-index:1; left:50%; top:-13px; width:104px; height:26px; margin-left:-52px; background:#F6E7B9; opacity:0.94;
-    transform:rotate(-4deg); box-shadow:0 3px 6px -3px rgba(0,0,0,0.35);
-    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
-    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
   .trk-step.is-current .trk-scene { opacity:1; transform:rotate(var(--tilt, 1.4deg)); }
   .trk-step.is-current .scene { --play:running; }
-  .trk-scene .sc-bx { --bx-ow:7; }
-  .trk-scene .sc-bx .bx-eyes path, .trk-scene .sc-bx .bx-smile { stroke-width:22; }
-  .trk-scene .sc-tape { display:none; }
-  .trk-scene .sc-table { stroke:#2B170A; stroke-width:2; }
-  .trk-scene .sc-leg { stroke:#2B170A; stroke-width:3.5; }
-  .trk-scene .sc-ground { stroke:#2B170A; stroke-width:2.4; stroke-dasharray:7 5; opacity:0.7; }
-  .trk-scene .sc-apple circle, .trk-scene .sc-banana path.fruit { stroke-width:2.2; }
-  .trk-scene .sc-apple .leaf { fill:#4E8A35; stroke:#2B170A; stroke-width:1.6; }
-  .trk-scene .sc-spark { fill:#F2C14E; stroke:#2B170A; stroke-width:1.6; }
-  .trk-scene .sc-thermo .tube { fill:#FFFDF7; stroke:#2B170A; stroke-width:2.2; }
-  .trk-scene .sc-thermo .bulb { stroke:#2B170A; stroke-width:2.2; }
-  .trk-scene .sc-scale { stroke:#2B170A; stroke-width:2; }
-  .trk-scene .sc-readout { font-weight:700; }
-  .trk-scene .sc-ice rect { stroke:#2B170A; stroke-width:2.2; }
-  .trk-scene .sc-ice path { stroke:#2F6FA8; stroke-width:2.2; }
-  .trk-scene .sc-flakes path { stroke:#2F6FA8; stroke-width:2.2; }
-  .trk-scene .sc-walker .head { fill:#FFF1D9; stroke-width:2.2; }
-  .trk-scene .sc-walker .limb { stroke-width:3.6; }
-  .trk-scene .sc-shirt { fill:#3D7A2C; stroke:#2B170A; stroke-width:2; stroke-linejoin:round; }
-  .trk-scene .sc-check circle { stroke:#2B170A; stroke-width:2; }
-  .trk-scene .sc-screen .win { fill:#FFFDF7; stroke:#2B170A; stroke-width:2.2; }
-  .trk-scene .sc-screen .bar { stroke:#2B170A; stroke-width:2; }
-  .trk-scene .sc-screen .dot { fill:#E8871E; }
-  .trk-scene .sc-screen .base { fill:#6B4A2E; stroke:#2B170A; stroke-width:2; }
-  .trk-scene .sc-rows rect { fill:#EED7B2; }
-  .trk-scene .sc-row-new .hi { fill:#CFE6B5; stroke:#2B170A; stroke-width:1.6; }
-  .trk-scene .sc-row-new .ln { fill:#3D7A2C; }
-  .trk-scene .sc-row-new path { stroke:#2E5A22; stroke-width:2.4; }
-  .trk-scene .sc-packet { stroke:#2B170A; stroke-width:1.6; }
 
   /* First time a step scrolls in, it rises into place. */
   .trk.is-armed .trk-step:not(.is-in) .trk-copy { opacity:0; transform:translateY(28px); }
@@ -302,7 +262,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <p>At the end of lunch, student volunteers go around and gather the unopened, packaged food left over.</p>
         <ul class="trk-facts"><li>Sealed and unopened only</li><li>At our partner schools</li></ul>
       </div>
-      <div class="trk-scene" aria-hidden="true"></div>
+      <div class="trk-scene postcard" aria-hidden="true"></div>
     </li>
     <li class="trk-step" id="step-2" data-scene="pack">
       <span class="trk-node" aria-hidden="true">2</span>
@@ -312,7 +272,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <p>The food is weighed and packed into an insulated box with an ice pack, which keeps it at <span data-degf="41"></span> or colder. The box gets its own tracking ID, written on its label.</p>
         <ul class="trk-facts"><li>Ice pack in every box</li><li>Weighed before it leaves</li><li>ID like <code>STB-7K3Q9M</code></li></ul>
       </div>
-      <div class="trk-scene" aria-hidden="true"></div>
+      <div class="trk-scene postcard" aria-hidden="true"></div>
     </li>
     <li class="trk-step" id="step-3" data-scene="walk">
       <span class="trk-node" aria-hidden="true">3</span>
@@ -322,7 +282,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <p>Students walk the box to a community fridge near their school the same afternoon, and the drop-off is confirmed on the spot.</p>
         <ul class="trk-facts"><li>A fridge near the school</li><li>Same-afternoon handoff</li></ul>
       </div>
-      <div class="trk-scene" aria-hidden="true"></div>
+      <div class="trk-scene postcard" aria-hidden="true"></div>
     </li>
     <li class="trk-step" id="step-4" data-scene="post">
       <span class="trk-node" aria-hidden="true">4</span>
@@ -333,7 +293,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <ul class="trk-facts"><li>Checked by an admin</li><li>Public for anyone to see</li></ul>
         <p class="trk-note">The public log shows each delivery’s date, weight, number of foods and the school it came from. Volunteers’ names stay private.</p>
       </div>
-      <div class="trk-scene" aria-hidden="true"></div>
+      <div class="trk-scene postcard" aria-hidden="true"></div>
     </li>
   </ol>
 
@@ -392,8 +352,8 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   </div>
 </footer>
 
-<script src="assets/site.js?v=45"></script>
-<script src="assets/box.js?v=6"></script>
+<script src="assets/site.js?v=46"></script>
+<script src="assets/box.js?v=7"></script>
 <script>
 (function () {
   "use strict";
@@ -447,66 +407,16 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 
   /* ---------- the four steps ---------- */
   var list = $("#trk"), steps = $$(".trk-step", list);
-  /* The scenes are the home page's drawings. Here each is polished: the
-     flat outline box becomes the cardboard box from the cover (same place,
-     same size), and the food bank becomes the cover's community fridge. */
-  var FRIDGE = '<svg class="sc-fridge" x="172" y="46" width="58" height="89.6" viewBox="0 0 110 170" overflow="visible">' +
-    '<path d="M14 34 V168 M96 34 V168" fill="none" stroke="#2B170A" stroke-width="5"/> <path d="M3 36 L55 12 L107 36 Z" fill="#CB9152" stroke="#2B170A" stroke-width="4"/> <rect x="25" y="46" width="60" height="122" rx="8" fill="#EAF2DE" stroke="#2B170A" stroke-width="4"/> <path d="M25 90 H85" fill="none" stroke="#2B170A" stroke-width="3.5"/> <path d="M75 58 V78 M75 102 V128" fill="none" stroke="#2B170A" stroke-width="5"/> <path d="M49 148 C40 141 35 137 35 131 C35 126 39 123 43 123 C45.5 123 47.6 124.4 49 126.6 C50.4 124.4 52.5 123 55 123 C59 123 63 126 63 131 C63 137 58 141 49 148 Z" fill="#E8871E" stroke="#2B170A" stroke-width="3"/></svg>';
-  function polish(scene) {
-    $$('svg[viewBox="0 0 300 260"]', scene).forEach(function (host) {
-      var x = +host.getAttribute("x"), y = +host.getAttribute("y"), w = +host.getAttribute("width");
-      /* the flat box's body runs x 20 to 280 and ends at y 220 of its 300 x 260
-         drawing; the cardboard box's front is 0.1656 to 0.8344 of its square
-         and ends at 0.9144 */
-      var x0 = x + w * 20 / 300, x1 = x + w * 280 / 300, foot = y + w * 220 / 300;
-      var S = (x1 - x0) / 0.6688, bx = x0 - 0.1656 * S, by = foot - 0.9144 * S;
-      host.insertAdjacentHTML("afterend", STB.box({ tone: "green", cls: "sc-bx" }));
-      var b = host.nextElementSibling;
-      b.setAttribute("x", bx.toFixed(1)); b.setAttribute("y", by.toFixed(1));
-      b.setAttribute("width", S.toFixed(1)); b.setAttribute("height", S.toFixed(1));
-      b.style.width = S.toFixed(1) + "px"; b.style.height = S.toFixed(1) + "px";
-      host.remove();
-      /* Food that goes into the box is drawn over it, so the open lid can't
-         hide it, and masked out where it passes the front panel, so it
-         drops in. */
-      var food = $$(".sc-apple, .sc-banana, .sc-ice", scene), group = b.closest(".sc-box");
-      if (food.length && group) {
-        var id = "trkFood" + (++masks), k = S / 500;
-        var fx0 = bx + (132.8 - 50) * k, fx1 = bx + (467.2 - 50) * k, fy0 = by + (289.7 - 70) * k;
-        group.insertAdjacentHTML("afterend",
-          '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="-40" y="-60" width="320" height="260">' +
-          '<rect x="-40" y="-60" width="320" height="260" fill="#fff"/>' +
-          '<rect x="' + (fx0 - 1).toFixed(1) + '" y="' + fy0.toFixed(1) + '" width="' + (fx1 - fx0 + 2).toFixed(1) + '" height="120" fill="#000"/></mask>' +
-          '<g mask="url(#' + id + ')"></g>');
-        var into = group.nextElementSibling.nextElementSibling;
-        food.forEach(function (f) { into.appendChild(f); });
-      }
-    });
-    var bank = $(".sc-bank", scene);
-    if (bank) bank.innerHTML = FRIDGE;
-    /* the student gets a shirt instead of a stick body */
-    var body = $(".sc-walker path.limb:not(.leg)", scene);
-    if (body) body.outerHTML = '<path class="sc-shirt" d="M33.5 113 L34.3 98.5 Q35 93.6 40 93.6 Q45 93.6 45.7 98.5 L46.5 113 Z"/>';
-  }
-  var masks = 0;
   steps.forEach(function (s) {
     var holder = $(".trk-scene", s);
     holder.innerHTML = STB.processScene(s.getAttribute("data-scene"));
-    polish($(".scene", holder));
+    STB.polishScene($(".scene", holder));
   });
-  /* The lid opens while the food goes in (collect, pack), in step with the
-     scene's own six-second loop; on the post scene it opens to cheer. */
-  var LID = { collect: [500, 3600], pack: [650, 2650], post: [2500, 4300] }, lidT = [];
+  /* The lid opens while the food goes in, in step with the scene's loop. */
+  var stopLid = function () {};
   function playLid(step) {
-    lidT.forEach(clearTimeout); lidT = [];
-    $$(".trk-scene .sc-bx", list).forEach(function (b) { STB.boxFlaps(b, false); });
-    var t = LID[step.getAttribute("data-scene")], b = $(".trk-scene .sc-bx", step);
-    if (!t || !b || reduced) return;
-    (function loop() {
-      lidT.push(setTimeout(function () { STB.boxFlaps(b, true); }, t[0]));
-      lidT.push(setTimeout(function () { STB.boxFlaps(b, false); }, t[1]));
-      lidT.push(setTimeout(loop, 6000));
-    })();
+    stopLid();
+    stopLid = STB.sceneLid($(".trk-scene", step), step.getAttribute("data-scene"));
   }
 
   var rail = document.createElement("div");

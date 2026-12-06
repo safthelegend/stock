@@ -309,7 +309,8 @@
 
     /* ---------- Our Process: one small animated scene per stage ----------
        The drawings are shared with tracking.html: STB.processScene in
-       assets/site.js, styled by assets/scenes.css. */
+       assets/site.js, styled by assets/scenes.css, and polished into
+       postcards with the cardboard box (STB.polishScene, assets/box.js). */
     var SCENE_FOR = { collect: "collect", pack: "pack", deliver: "walk", record: "post" };
 
     /* ---------- Our Process: a stepper ----------
@@ -334,7 +335,9 @@
         var scene = document.createElement("div");
         scene.className = "proc-scene";
         scene.setAttribute("aria-hidden", "true");
+        scene.setAttribute("data-scene", key);
         scene.innerHTML = STB.processScene(key);
+        if (STB.polishScene) { scene.classList.add("postcard"); STB.polishScene(scene.firstElementChild); }
         var node = document.createElement("button");
         node.type = "button";
         node.className = "proc-node";
@@ -353,6 +356,14 @@
     });
 
     var stage = -1, procTimer = 0, procInView = false, procHeld = false;
+    /* The polished box's lid keeps time with the current scene, while the
+       section is on screen (that's when the scene plays). */
+    var stopLid = function () {};
+    function playLid() {
+        stopLid(); stopLid = function () {};
+        if (reduced || !procInView || !STB.sceneLid || stage < 0) return;
+        stopLid = STB.sceneLid(procScenes[stage], procScenes[stage].getAttribute("data-scene"));
+    }
     // Restarts a scene's animations, so the stage that just lit up plays
     // its little story from the beginning.
     function restartScene(svg) {
@@ -372,7 +383,7 @@
             });
             procScenes.forEach(function (el, j) { el.classList.toggle("is-current", j === i); });
             procTexts.forEach(function (el, j) { el.classList.toggle("is-current", j === i); });
-            if (!reduced) restartScene(procScenes[i].querySelector("svg"));
+            if (!reduced) { restartScene(procScenes[i].querySelector("svg")); playLid(); }
         }
         if (byUser) scheduleStage();   // a tap restarts the clock on that stage
     }
@@ -397,6 +408,8 @@
         new IntersectionObserver(function (es) {
             procInView = es[0].isIntersecting;
             stepsHost.classList.toggle("in-view", procInView);
+            if (procInView && !reduced && stage > -1) restartScene(procScenes[stage].querySelector("svg"));
+            playLid();
             if (procInView) scheduleStage(); else clearTimeout(procTimer);
         }, { threshold: 0.3 }).observe(stepsHost);
     } else {

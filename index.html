@@ -39,9 +39,84 @@
   <link rel="stylesheet" href="assets/mainpage.css?v=7">
   <link rel="stylesheet" href="assets/scenes.css?v=2">
   <link rel="stylesheet" href="assets/design.css?v=45">
+  <link rel="stylesheet" href="assets/cardboard.css?v=19">
+  <style>
+  /* ===== Home: the hero is a green cover, like every other page's =====
+     #heropin is the pinned scroll that opens the 3D box's lid (site.js,
+     initHeroBox), so the cover colour goes on it, and the torn edge hangs
+     off its bottom. The live counter is a shipping label stuck on the cover;
+     its markup and ids are untouched (mainpage.js fills them). */
+  #heropin.cover { padding:0; background:var(--cover-bg); }
+  #heropin .hero-grid { padding-top:100px; padding-bottom:80px; column-gap:56px; }
+  #heroStatus { margin:0 0 24px; }
+  #heroStatus .cover-kicker { display:inline-block; margin:0; padding:7px 15px 8px; border:0; border-radius:0; background:var(--cover-tape, #F6E7B9);
+    color:#3A2416; font:600 13.5px/1.35 var(--cb-display); letter-spacing:-0.005em; box-shadow:0 5px 10px -6px rgba(0,0,0,0.45); }
+  #heroStatus .cover-kicker::before { display:none; }
+  #heropin .hero-h1 { margin:0; max-width:16ch; font-family:var(--cb-display); font-weight:800; font-size:clamp(40px,4.6vw,68px); line-height:0.98;
+    letter-spacing:-0.045em; color:var(--cover-ink); text-wrap:balance; }
+  #heropin .hero-h1 em { display:table; margin-top:0.22em; padding:0.04em 0.14em 0.1em; font-style:normal; letter-spacing:-0.04em;
+    color:#2B170A; background:#E8871E; rotate:-1.5deg; box-shadow:0 8px 16px -10px rgba(0,0,0,0.5); }
+  #heropin .cover-line { font-size:18px; }
+  #heropin .cover-actions { margin-top:30px; }
+
+  /* the live counter: the same white card as before, in its light colours
+     on every theme, so it reads the same on the green cover */
+  #heropin .impact { --text:#1D1D1F; --text-secondary:#6C6C70; --brand:#2E5A22; --accent:#E8871E; --live:#1E9E50;
+    background:#FFFFFF; border:1px solid rgba(46,90,34,0.16);
+    box-shadow:0 1px 2px rgba(0,0,0,0.06), 0 24px 48px -30px rgba(0,0,0,0.5); }
+
+  /* the 3D box, in the logo's green, like the site's other green boxes
+     (site.js reads these off the canvas) */
+  #heroBoxWrap { --mascot-fill:#C8E2A8; --mascot-stroke:#1A3013; --box-side:#8DBB68; --box-interior:#3F6B2E; --accent:#E8871E; }
+  #heroBoxHint { border:0; border-radius:2px; background:#F6E7B9; color:#3A2416; font-weight:600; }
+  #heroBox[tabindex]:focus-visible { outline-color:var(--cover-ink); }
+
+  /* The sections under the cover take the other pages' type: big, tight,
+     left-aligned headings over a dashed cut line. */
+  .home .sec-head { max-width:none; margin:0 0 48px; padding-bottom:30px; text-align:left; border-bottom:2px dashed var(--line); }
+  .home .sec-title { margin:0; color:var(--text); font-family:var(--cb-display); font-size:clamp(42px,5.2vw,68px); line-height:0.98; letter-spacing:-0.05em; }
+  .home .sec-title::after { display:none; }
+  .home #join .sec-head { padding-bottom:0; border-bottom:0; }   /* its rows start with their own cut line */
+  .home .sec-lede { margin:16px 0 0; max-width:62ch; }
+  /* labels on strips of tape, like the Partners page */
+  .home .endorse-kicker, .home .learn-grid .kicker { display:inline-block; width:max-content; padding:5px 12px 6px; background:#F6E7B9; color:#3A2416;
+    font:700 13px/1.15 var(--cb-display); letter-spacing:-0.005em; rotate:-2deg;
+    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
+  .home .learn-grid .kicker { margin:0 0 14px; }
+
+  /* Our Process: the scenes are postcards, like Tracking's */
+  .proc-scene.postcard { margin:14px 14px 34px; padding:18px 12px 6px; border-radius:6px; background:#FFF8EC; border:2px solid rgba(43,23,10,0.12);
+    box-shadow:0 22px 34px -26px rgba(0,0,0,0.75); opacity:0.5; transform:rotate(var(--tilt, 1.4deg)) scale(0.94); }
+  .proc-scene.postcard[data-i="1"], .proc-scene.postcard[data-i="3"] { --tilt:-1.4deg; }
+  .proc-scene.postcard.is-current { opacity:1; transform:rotate(var(--tilt, 1.4deg)); border-color:rgba(43,23,10,0.12); }
+  .proc-scene.postcard::before { width:84px; margin-left:-42px; height:22px; top:-12px; }
+  .proc-scene.postcard .sc-bx { --bx-ow:7; }
+
+  @media (min-width:761px) {
+    #heropin .hero-grid > .visual { margin-top:24px; }
+    #heroBoxWrap { flex:none; width:min(132%, calc(100svh - 360px)); min-width:260px; max-width:none; margin:-40px 0 0; }
+  }
+  @media (max-width:760px) {
+    .home .sec-head { margin-bottom:32px; padding-bottom:22px; }
+    .home .sec-title { font-size:40px; }
+    #heropin .hero-grid { padding-top:68px; padding-bottom:40px; column-gap:14px; }
+    #heroStatus { margin-bottom:16px; }
+    #heroStatus .cover-kicker { font-size:12.5px; }
+    #heropin .hero-h1 { font-size:34px; max-width:none; }
+    #heropin .cover-line { font-size:16px; margin-top:16px; }
+    #heropin .cover-actions { margin-top:22px; }
+    #heropin #top .cover-btn { flex:1 1 0; min-width:0; justify-content:center; min-height:46px; padding:0 12px; font-size:15.5px; }
+    #heropin .impact { padding:14px 16px 12px; border-radius:16px; }
+  }
+  @media (max-width:700px) and (max-height:780px) {
+    #heropin .hero-h1 { font-size:29px; }
+    #heropin .cover-line { font-size:15px; line-height:1.5; }
+  }
+  </style>
 </head>
 
-<body>
+<body class="has-cover home" data-cover="green">
   <a class="skip-link" href="#top">Skip to content</a>
 
   <nav class="bar" id="nav">
@@ -84,22 +159,22 @@
   </nav>
   <p id="themeStatus" class="vh" role="status" aria-live="polite"></p>
 
-  <div id="heropin">
+  <div id="heropin" class="cover">
     <header id="top" class="wrap hero-grid">
       <div class="hero-text">
+        <div class="prelaunch is-live" id="heroStatus">
+          <p class="prelaunch-tag cover-kicker">Now delivering with 10 partner schools across NYC &amp; Long Island.</p>
+        </div>
         <h1 class="hero-h1" style="animation:fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 100ms both;">
           Connecting schools’ leftover lunch food to local food banks/community fridges.
           <em>Every meal tracked.</em>
         </h1>
         <div style="animation:fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) 380ms both;">
-          <p class="body-p" style="margin:20px 0 0;">We pack sealed, unopened food from schools into cold,
+          <p class="cover-line">We pack sealed, unopened food from schools into cold,
             insulated boxes, walk it to a convenient food bank/community fridge, and post the impact.</p>
-          <div class="prelaunch is-live" id="heroStatus">
-            <p class="prelaunch-tag">Now delivering with 10 partner schools across NYC &amp; Long Island.</p>
-          </div>
-          <div style="margin-top:28px; display:flex; flex-wrap:wrap; gap:12px;">
-            <a href="work-with-us.html" class="btn solid">Work with us</a>
-            <a href="#how" class="btn line">How it works</a>
+          <div class="cover-actions">
+            <a href="work-with-us.html" class="cover-btn">Work with us</a>
+            <a href="#how" class="cover-btn ghost">How it works <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
@@ -506,22 +581,22 @@
       </header>
       <div class="cards-grid learn-grid">
         <div class="card" data-reveal>
-          <p class="kicker" data-icon="clipboard-check">How we track every box</p>
+          <p class="kicker">How we track every box</p>
           <p class="body">The sealed box, the temperature loggers, and the public delivery log anyone can check.</p>
           <a class="doc-toggle" href="tracking.html">See the tracking <span aria-hidden="true">→</span></a>
         </div>
         <div class="card" data-reveal>
-          <p class="kicker" data-icon="shield-check">Why this matters now</p>
+          <p class="kicker">Why this matters now</p>
           <p class="body">SNAP is being cut. What that means for NYC, and what rescued food can and can’t fix.</p>
           <a class="doc-toggle" href="why.html">Read why <span aria-hidden="true">→</span></a>
         </div>
         <div class="card" data-reveal>
-          <p class="kicker" data-icon="handshake">Meet the team</p>
+          <p class="kicker">Meet the team</p>
           <p class="body">The students behind this, the schools they come from, and what each role does.</p>
           <a class="doc-toggle" href="team.html">Meet us <span aria-hidden="true">→</span></a>
         </div>
         <div class="card" data-reveal>
-          <p class="kicker" data-icon="ruler">Start it at your school</p>
+          <p class="kicker">Start it at your school</p>
           <p class="body">Step-by-step setup and printable paperwork.</p>
           <a class="doc-toggle" href="getting-started.html">Get started <span aria-hidden="true">→</span></a>
         </div>
@@ -530,6 +605,7 @@
   </section>
 
   <footer class="site-foot">
+    <span class="foot-peek" data-box data-tone="green" aria-hidden="true"></span>
     <div class="wrap">
       <div class="foot-main">
         <a class="foot-brand" href="index.html">
@@ -560,9 +636,10 @@
   <script src="assets/vendor/leaflet/leaflet.js?v=13"></script>
   <script src="assets/vendor/leaflet/leaflet.markercluster.js?v=13"></script>
   <script type="module" src="assets/firebase-init.js?v=3"></script>
-  <script src="assets/site.js?v=45"></script>
+  <script src="assets/site.js?v=46"></script>
+  <script src="assets/box.js?v=7"></script>
   <script src="assets/map.js?v=20"></script>
-  <script src="assets/mainpage.js?v=29"></script>
+  <script src="assets/mainpage.js?v=30"></script>
   
 </body>
 </html>

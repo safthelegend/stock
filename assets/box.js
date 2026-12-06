@@ -32,6 +32,12 @@
      STB.boxBurst(svg)        opens the lid for a moment, then shuts it
      STB.boxHop(svg)          one small hop
      STB.boxSetFace(svg, f)   swap the face: happy, wow or lost
+     STB.polishScene(svg)     a process scene (STB.processScene, site.js) with
+                              this box in place of its flat one, the community
+                              fridge in place of the food bank, and a shirt on
+                              the student. Style it inside a .postcard.
+     STB.sceneLid(el, key)    plays that box's lid in step with the scene's
+                              six-second loop; returns a function that stops it
 
    Motion (blink, hop, lid, items) stops under prefers-reduced-motion: the
    lid then jumps straight to open or shut. Styles: assets/cardboard.css.
@@ -342,6 +348,65 @@
     s.setAttribute("data-face", name);
   }
 
+  /* ---------- the process scenes, polished ----------
+     The scenes' flat outline box becomes this box (same place, same size) in
+     the logo's green, and the food bank becomes the community fridge from
+     the Tracking cover. */
+  var FRIDGE = '<svg class="sc-fridge" x="172" y="46" width="58" height="89.6" viewBox="0 0 110 170" overflow="visible">' +
+    '<path d="M14 34 V168 M96 34 V168" fill="none" stroke="#2B170A" stroke-width="5"/> <path d="M3 36 L55 12 L107 36 Z" fill="#CB9152" stroke="#2B170A" stroke-width="4"/> <rect x="25" y="46" width="60" height="122" rx="8" fill="#EAF2DE" stroke="#2B170A" stroke-width="4"/> <path d="M25 90 H85" fill="none" stroke="#2B170A" stroke-width="3.5"/> <path d="M75 58 V78 M75 102 V128" fill="none" stroke="#2B170A" stroke-width="5"/> <path d="M49 148 C40 141 35 137 35 131 C35 126 39 123 43 123 C45.5 123 47.6 124.4 49 126.6 C50.4 124.4 52.5 123 55 123 C59 123 63 126 63 131 C63 137 58 141 49 148 Z" fill="#E8871E" stroke="#2B170A" stroke-width="3"/></svg>';
+  var masks = 0;
+  function polishScene(scene) {
+    if (!scene) return;
+    Array.prototype.forEach.call(scene.querySelectorAll('svg[viewBox="0 0 300 260"]'), function (host) {
+      var x = +host.getAttribute("x"), y = +host.getAttribute("y"), w = +host.getAttribute("width");
+      /* the flat box's body runs x 20 to 280 and ends at y 220 of its 300 x 260
+         drawing; this box's front is 0.1656 to 0.8344 of its square and ends
+         at 0.9144 */
+      var x0 = x + w * 20 / 300, x1 = x + w * 280 / 300, foot = y + w * 220 / 300;
+      var S = (x1 - x0) / 0.6688, bx = x0 - 0.1656 * S, by = foot - 0.9144 * S;
+      host.insertAdjacentHTML("afterend", box({ tone: "green", cls: "sc-bx" }));
+      var b = host.nextElementSibling;
+      b.setAttribute("x", bx.toFixed(1)); b.setAttribute("y", by.toFixed(1));
+      b.setAttribute("width", S.toFixed(1)); b.setAttribute("height", S.toFixed(1));
+      b.style.width = S.toFixed(1) + "px"; b.style.height = S.toFixed(1) + "px";
+      host.remove();
+      /* Food that goes into the box is drawn over it, so the open lid can't
+         hide it, and masked out where it passes the front panel, so it
+         drops in. */
+      var food = scene.querySelectorAll(".sc-apple, .sc-banana, .sc-ice"), group = b.closest(".sc-box");
+      if (food.length && group) {
+        var id = "scFood" + (++masks), k = S / 500;
+        var fx0 = bx + (132.8 - 50) * k, fx1 = bx + (467.2 - 50) * k, fy0 = by + (289.7 - 70) * k;
+        group.insertAdjacentHTML("afterend",
+          '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="-40" y="-60" width="320" height="260">' +
+          '<rect x="-40" y="-60" width="320" height="260" fill="#fff"/>' +
+          '<rect x="' + (fx0 - 1).toFixed(1) + '" y="' + fy0.toFixed(1) + '" width="' + (fx1 - fx0 + 2).toFixed(1) + '" height="120" fill="#000"/></mask>' +
+          '<g mask="url(#' + id + ')"></g>');
+        var into = group.nextElementSibling.nextElementSibling;
+        Array.prototype.forEach.call(food, function (f) { into.appendChild(f); });
+      }
+    });
+    var bank = scene.querySelector(".sc-bank");
+    if (bank) bank.innerHTML = FRIDGE;
+    var body = scene.querySelector(".sc-walker path.limb:not(.leg)");
+    if (body) body.outerHTML = '<path class="sc-shirt" d="M33.5 113 L34.3 98.5 Q35 93.6 40 93.6 Q45 93.6 45.7 98.5 L46.5 113 Z"/>';
+  }
+
+  /* The lid opens while the food goes in (collect, pack), and to cheer on
+     the post scene: [open at, shut at] in ms of the scene's 6 s loop. */
+  var SCENE_LID = { collect: [500, 3600], pack: [650, 2650], post: [2500, 4300] };
+  function sceneLid(el, key) {
+    var b = el && el.querySelector(".sc-bx"), t = SCENE_LID[key], ids = [];
+    if (b) boxFlaps(b, false);
+    if (!b || !t || reduced) return function () {};
+    (function loop() {
+      ids = [setTimeout(function () { boxFlaps(b, true); }, t[0]),
+             setTimeout(function () { boxFlaps(b, false); }, t[1]),
+             setTimeout(loop, 6000)];
+    })();
+    return function () { ids.forEach(clearTimeout); boxFlaps(b, false); };
+  }
+
   STB.box = box;
   STB.boxSetFace = boxSetFace;
   STB.boxFace = boxFace;
@@ -349,5 +414,7 @@
   STB.boxFlaps = boxFlaps;
   STB.boxBurst = boxBurst;
   STB.boxHop = boxHop;
+  STB.polishScene = polishScene;
+  STB.sceneLid = sceneLid;
   initBoxes(document);
 })(window);

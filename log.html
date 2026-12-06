@@ -88,6 +88,12 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   .dv-photo { aspect-ratio:1; padding:0; border:none; border-radius:10px; overflow:hidden; background:var(--tint); cursor:zoom-in; }
   .dv-photo img { display:block; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 300ms ease; }
   .dv-photo img.is-in { opacity:1; }
+  /* a photo that didn't load: its spot stays, and a tap tries again */
+  .dv-photo.is-failed { position:relative; cursor:pointer; }
+  .dv-photo.is-failed img { display:none; }
+  .dv-photo.is-failed::after { content:"↻  Tap to load"; position:absolute; inset:0; display:grid; place-items:center; padding:8px; text-align:center;
+    font:600 13px/1.3 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:var(--text-secondary); }
+  .dv-thumbs .dv-photo.is-failed::after { content:"↻"; font-size:18px; }
   .dv-photo:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
   /* More than one photo: the first one big, the rest small underneath. */
   .dv-photos { display:grid; gap:6px; }
@@ -217,7 +223,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 <link rel="stylesheet" href="assets/design.css?v=45">
-<link rel="stylesheet" href="assets/cardboard.css?v=18">
+<link rel="stylesheet" href="assets/cardboard.css?v=19">
 </head>
 <body class="has-cover" data-cover="green">
 <a class="skip-link" href="#top">Skip to content</a>
@@ -373,8 +379,8 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </footer>
 
 <script type="module" src="assets/firebase-init.js?v=3"></script>
-<script src="assets/site.js?v=45"></script>
-<script src="assets/box.js?v=6"></script>
+<script src="assets/site.js?v=46"></script>
+<script src="assets/box.js?v=7"></script>
 <script src="assets/tempchart.js?v=4"></script>
 <script>
 (function () {
@@ -974,23 +980,40 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 
   /* A delivery's photos are publicPhotos/<id>, then <id>_2, <id>_3... (see
      assets/portal.js, photoDocId). r.photos says how many, when it's more
-     than one. A photo that's gone takes its spot away with it. */
+     than one. Only a photo that's gone (the database says there's no such
+     photo) takes its spot away with it. One that fails to load (the
+     database busy or over its daily limit, or the network down) keeps its
+     spot and tries again: twice on its own, then whenever it's tapped. */
   function photoId(r, i) { return i === 0 ? r.id : r.id + "_" + (i + 1); }
+  function getPhoto(key, left) {
+    return STB.fetchPublicPhoto(key).catch(function (err) {
+      if (!left) throw err;
+      return new Promise(function (ok) { setTimeout(ok, left === 2 ? 1500 : 5000); })
+        .then(function () { return getPhoto(key, left - 1); });
+    });
+  }
+  function loadPhoto(r, i, btn, wrap, detail) {
+    var key = photoId(r, i), img = btn.querySelector("img");
+    btn.classList.remove("is-failed");
+    btn.setAttribute("aria-label", btn.getAttribute("data-label"));
+    if (!photos[key]) photos[key] = getPhoto(key, 2);
+    photos[key].then(function (url) {
+      if (!url) {
+        if (i === 0) { wrap.remove(); detail.classList.add("no-photo"); } else btn.remove();
+        return;
+      }
+      img.onload = function () { img.classList.add("is-in"); };
+      img.src = url;
+    }, function () {
+      delete photos[key];      // not remembered: the next try asks again
+      btn.classList.add("is-failed");
+      btn.setAttribute("aria-label", "This photo didn’t load. Try again");
+    });
+  }
   function loadPhotos(r, wrap, detail) {
     if (wrap.dataset.loaded) return;
     wrap.dataset.loaded = "1";
-    Array.prototype.forEach.call(wrap.querySelectorAll(".dv-photo"), function (btn, i) {
-      var key = photoId(r, i), img = btn.querySelector("img");
-      if (!photos[key]) photos[key] = STB.fetchPublicPhoto(key).catch(function () { return null; });
-      photos[key].then(function (url) {
-        if (!url) {
-          if (i === 0) { wrap.remove(); detail.classList.add("no-photo"); } else btn.remove();
-          return;
-        }
-        img.onload = function () { img.classList.add("is-in"); };
-        img.src = url;
-      });
-    });
+    Array.prototype.forEach.call(wrap.querySelectorAll(".dv-photo"), function (btn, i) { loadPhoto(r, i, btn, wrap, detail); });
   }
 
   /* The box sensor's readings from pickup to drop-off, as a chart, or null
@@ -1034,18 +1057,20 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       for (var i = 0; i < n; i++) {
         var btn = mk("button", "dv-photo");
         btn.type = "button";
-        btn.setAttribute("aria-label", n === 1 ? "See the photo larger" : "See photo " + (i + 1) + " of " + n + " larger");
+        btn.setAttribute("data-label", n === 1 ? "See the photo larger" : "See photo " + (i + 1) + " of " + n + " larger");
+        btn.setAttribute("aria-label", btn.getAttribute("data-label"));
         var img = mk("img");
         img.alt = n === 1 ? "The food from this delivery" : "The food from this delivery, photo " + (i + 1) + " of " + n;
         btn.appendChild(img);
-        btn.addEventListener("click", (function (img) {
+        btn.addEventListener("click", (function (img, btn, i) {
           return function () {
+            if (btn.classList.contains("is-failed")) { loadPhoto(r, i, btn, photoWrap, detail); return; }
             if (!img.src) return;
             var big = phView.querySelector("img");
             big.src = img.src; big.alt = img.alt;
             phView.showModal();
           };
-        })(img));
+        })(img, btn, i));
         if (i === 0) photoWrap.appendChild(btn);
         else {
           if (!thumbs) photoWrap.appendChild(thumbs = mk("div", "dv-thumbs"));
