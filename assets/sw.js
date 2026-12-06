@@ -19,7 +19,7 @@
    ============================================================================ */
 "use strict";
 
-var CACHE_VERSION = "v58";
+var CACHE_VERSION = "v59";
 var CACHE = "stb-" + CACHE_VERSION;
 
 /* Precached on install. Relative to the worker's scope, so this keeps working
@@ -46,7 +46,7 @@ var PRECACHE = [
   "assets/scenes.css?v=2",
   "assets/mainpage.js?v=29",
   "assets/firebase-init.js?v=3",
-  "assets/cardboard.css?v=15",
+  "assets/cardboard.css?v=16",
   "assets/box.js?v=4",
   "assets/joinform.js?v=1",
   "assets/vendor/leaflet/leaflet.js?v=13",

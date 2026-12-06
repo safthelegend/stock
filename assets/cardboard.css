@@ -123,6 +123,12 @@ body[data-cover="kraft"] {
   --cover-chip-bg:#2B170A; --cover-chip-ink:#FFF1D9; --cover-btn-bg:#2B170A; --cover-btn-ink:#FFF1D9;
   --cover-track:#B57B3F; --bx-ground:rgba(60,30,5,0.3); --cover-tape:#F6E7B9;
 }
+/* Tracking: open sky over the walk, with deep-blue ink */
+body[data-cover="sky"] {
+  --cover-bg:#86C2E4; --cover-ink:#0F2A3D; --cover-soft:#1C3B52; --cover-line:rgba(15,42,61,0.5);
+  --cover-chip-bg:#0F2A3D; --cover-chip-ink:#EAF4FA; --cover-btn-bg:#0F2A3D; --cover-btn-ink:#F4F9FC;
+  --cover-track:#6AAED6; --bx-ground:rgba(15,42,61,0.3); --cover-tape:#F6E7B9;
+}
 .cover { position:relative; z-index:3; isolation:isolate; background:var(--cover-bg); color:var(--cover-ink);
   padding:120px 0 92px; }
 .cover-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:32px; align-items:center; }
