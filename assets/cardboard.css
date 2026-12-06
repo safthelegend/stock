@@ -117,6 +117,12 @@ body[data-cover="brown"] {
   --cover-chip-bg:#FFF1D9; --cover-chip-ink:#2B170A; --cover-btn-bg:#E8871E; --cover-btn-ink:#2B170A;
   --cover-track:#4A2C16; --bx-ground:rgba(0,0,0,0.45); --cover-tape:#F6E7B9;
 }
+/* Getting Started: kraft, the inside of the box, with dark-brown ink */
+body[data-cover="kraft"] {
+  --cover-bg:#CB9152; --cover-ink:#2B170A; --cover-soft:#3A2416; --cover-line:rgba(43,23,10,0.5);
+  --cover-chip-bg:#2B170A; --cover-chip-ink:#FFF1D9; --cover-btn-bg:#2B170A; --cover-btn-ink:#FFF1D9;
+  --cover-track:#B57B3F; --bx-ground:rgba(60,30,5,0.3); --cover-tape:#F6E7B9;
+}
 .cover { position:relative; z-index:3; isolation:isolate; background:var(--cover-bg); color:var(--cover-ink);
   padding:120px 0 92px; }
 .cover-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:32px; align-items:center; }

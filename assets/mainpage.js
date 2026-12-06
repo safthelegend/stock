@@ -8,7 +8,7 @@
     var fmtN = function (n) { return n.toLocaleString("en-US"); };
 
     var STEPS = [
-        { label: "Collect", title: "Collect sealed leftovers", body: "At the end of lunch, students gather unopened, packaged food from the school’s share table.", state: "collect" },
+        { label: "Collect", title: "Collect sealed leftovers", body: "At the end of lunch, students go around and gather unopened, packaged food.", state: "collect" },
         { label: "Pack", title: "Pack it in a cold box", body: "The food is weighed and packed into an insulated box with an ice pack, and the box gets its own tracking ID.", state: "pack" },
         { label: "Deliver", title: "Walk it to a food bank/community fridge", body: "Students walk the box to a nearby food bank/community fridge, and the drop-off is confirmed on the spot.", state: "deliver" },
         { label: "Post", title: "Post it online", body: "Every delivery goes on our public delivery log, so anyone can see how much food was saved.", state: "record" }
@@ -1115,10 +1115,8 @@
         { kind: "section", label: "Our why: the SNAP map", href: "#network", keywords: "map snap need boroughs districts why" },
         { kind: "page", label: "Work with us", href: "work-with-us.html", keywords: "contact signup form join volunteer school food bank fridge" },
         { kind: "section", label: "Learn more", href: "#learn" },
-        { kind: "template", label: "Box spec", href: "getting-started.html#doc-build", keywords: "insulated transport box cut sheet materials" },
-        { kind: "template", label: "Partner agreement", href: "getting-started.html#doc-agreement", keywords: "one page signed school receiving site" },
+        { kind: "template", label: "Logger firmware", href: "getting-started.html#doc-build", keywords: "logger firmware probe calibration wiring" },
         { kind: "template", label: "Intake workflow", href: "getting-started.html#doc-intake", keywords: "pantry receive confirm close out manifest line" },
-        { kind: "tool", label: "Run packet generator", href: "getting-started.html#runPacket", keywords: "print manifest temperature log paperwork" },
         { kind: "tool", label: "Sources", href: "why.html#sources", keywords: "citations footnotes references" }
     ]);
 })();

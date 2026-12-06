@@ -561,7 +561,7 @@
       } else if (t < TL.ACT3B) {
         say("If one school inspires the next: the pattern spreads to the districts where need is highest.");
       } else if (t < TL.ACT3C) {
-        say("Every district above 20% reached — one share table at a time.");
+        say("Every district above 20% reached — one school at a time.");
       } else if (t < TL.ACT4) {
         say("Citywide: a student-run recovery network on top of the need map, feeding food banks and community fridges in every borough.");
       } else {
