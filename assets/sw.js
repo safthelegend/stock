@@ -19,7 +19,7 @@
    ============================================================================ */
 "use strict";
 
-var CACHE_VERSION = "v59";
+var CACHE_VERSION = "v60";
 var CACHE = "stb-" + CACHE_VERSION;
 
 /* Precached on install. Relative to the worker's scope, so this keeps working
@@ -40,14 +40,14 @@ var PRECACHE = [
   "404.html",
   "assets/site.css?v=29",
   "assets/design.css?v=45",
-  "assets/site.js?v=44",
+  "assets/site.js?v=45",
   "assets/map.js?v=20",
   "assets/mainpage.css?v=7",
   "assets/scenes.css?v=2",
   "assets/mainpage.js?v=29",
   "assets/firebase-init.js?v=3",
-  "assets/cardboard.css?v=16",
-  "assets/box.js?v=4",
+  "assets/cardboard.css?v=17",
+  "assets/box.js?v=5",
   "assets/joinform.js?v=1",
   "assets/vendor/leaflet/leaflet.js?v=13",
   "assets/vendor/leaflet/leaflet.markercluster.js?v=13",
@@ -92,9 +92,20 @@ function isStatic(url) {
 }
 
 /* Network-first: try the network, cache what comes back, fall back to cache,
-   then to the offline page if even that misses. */
+   then to the offline page if even that misses. The network try revalidates
+   with the server (cache: no-cache) rather than taking the browser's HTTP
+   cache, so a page is never an old copy right after a release. A navigation
+   can't be re-issued with options, so it is rebuilt from its URL; if that
+   was redirected, the original request goes instead, since a redirected
+   response can't answer a navigation. */
+function fresh(req) {
+  if (req.mode !== "navigate") return fetch(new Request(req, { cache: "no-cache" }));
+  return fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
+    return res.redirected ? fetch(req) : res;
+  });
+}
 function networkFirst(e) {
-  return fetch(e.request).then(function (res) {
+  return fresh(e.request).then(function (res) {
     if (res && res.ok) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });

@@ -221,7 +221,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 <link rel="stylesheet" href="assets/design.css?v=45">
-<link rel="stylesheet" href="assets/cardboard.css?v=16">
+<link rel="stylesheet" href="assets/cardboard.css?v=17">
 </head>
 <body class="has-cover" data-cover="cream">
 <a class="skip-link" href="#top">Skip to content</a>
@@ -604,8 +604,8 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   </div>
 </footer>
 
-<script src="assets/site.js?v=44"></script>
-<script src="assets/box.js?v=4"></script>
+<script src="assets/site.js?v=45"></script>
+<script src="assets/box.js?v=5"></script>
 <script>
 (function () {
   "use strict";
@@ -642,7 +642,13 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   /* Each card gets a small box avatar, tinted for its school: one tint per
      school, in the order the schools first appear on the page. And, only if
      the card has one, its optional line (data-line on the button). */
-  var TINTS = ["#EED7B2", "#F2C9A6", "#D9E7C5", "#F3D7D0", "#D5E2EE", "#E6DAF0", "#F5E3A8", "#CFE7E1", "#EBD3E3"];
+  /* Not every box is kraft: the logo's green leads (the first school on the
+     page gets it), then kraft and the brand's other colours. */
+  var TINTS = [
+    { tint: "#ECF3E1", ink: "#3B592A" }, { tint: "#EED7B2" }, { tint: "#D3E6BE", ink: "#2E5A22" },
+    { tint: "#F6D2A8" }, { tint: "#FAEED6", ink: "#3B592A" }, { tint: "#D5E8F3", ink: "#1C3B52" },
+    { tint: "#E2C08E" }, { tint: "#C8E0B2", ink: "#2E5A22" }, { tint: "#F3D7D0" }
+  ];
   var tintOf = {}, nTint = 0;
   $$(".person").forEach(function (card) {
     var school = card.querySelector(".p-school").textContent.trim();
@@ -650,7 +656,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     var ava = document.createElement("span");
     ava.className = "p-ava";
     ava.setAttribute("aria-hidden", "true");
-    ava.innerHTML = STB.boxFace ? STB.boxFace({ tint: tintOf[school] }) : "";
+    ava.innerHTML = STB.boxFace ? STB.boxFace(tintOf[school]) : "";
     var head = card.querySelector(".p-head");
     head.insertBefore(ava, head.firstChild);
     var note = (card.getAttribute("data-line") || "").trim();

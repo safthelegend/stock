@@ -78,11 +78,14 @@
 /* the small box (STB.boxFace): avatars, bullets, the rider. Drawn from the
    same outline, strokes thickened so it reads at 20px */
 .bx-mini { display:block; width:100%; height:auto; overflow:visible; }
-.bxm-body { fill:var(--bx-tint, var(--cb-front)); stroke:var(--cb-ink); stroke-width:15; stroke-linejoin:round; }
-.bxm-lid { fill:var(--bx-tint, var(--cb-top)); stroke:var(--cb-ink); stroke-width:15; stroke-linejoin:round; }
+/* The small box keeps the big one's proportions: the outline is a steady
+   2.4px at any size (non-scaling), and the face is drawn a little bolder
+   than the big box's so it still reads at icon size, not twice as heavy. */
+.bxm-body { fill:var(--bx-tint, var(--cb-front)); stroke:var(--bx-ink, var(--cb-ink)); stroke-width:2.4px; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+.bxm-lid { fill:var(--bx-tint, var(--cb-top)); stroke:var(--bx-ink, var(--cb-ink)); stroke-width:2.4px; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
 .bxm-lid-shade { fill:#3A2416; fill-opacity:0.14; stroke:none; }
-.bxm-eyes path { fill:none; stroke:var(--cb-ink); stroke-width:32; stroke-linecap:round; stroke-linejoin:round; }
-.bxm-smile { fill:none; stroke:var(--cb-orange); stroke-width:32; stroke-linecap:round; }
+.bxm-eyes path { fill:none; stroke:var(--bx-ink, var(--cb-ink)); stroke-width:22; stroke-linecap:round; stroke-linejoin:round; }
+.bxm-smile { fill:none; stroke:var(--cb-orange); stroke-width:22; stroke-linecap:round; }
 
 /* =============================== the cover ================================
    A full-bleed band in the page's own colour, the box doing that page's job,

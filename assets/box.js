@@ -21,9 +21,10 @@
        cls:   "extra classes"
      STB.boxFace(opts)        -> the same box, small, for avatars and icons
        tint: "#hex"            the cardboard colour
+       ink:  "#hex"            the outline and eyes (the logo's green: #3B592A)
      STB.initBoxes(root)      fills every [data-box] element:
        data-acc="tophat bowtie" data-open data-items="apple milk"
-       data-face="wow" data-label="..." data-flag="#hex" data-face-only data-tint
+       data-face="wow" data-label="..." data-flag="#hex" data-face-only data-tint data-ink
      STB.boxFlaps(svg, open)  opens or shuts the lid
      STB.boxBurst(svg)        opens the lid for a moment, then shuts it
      STB.boxHop(svg)          one small hop
@@ -251,7 +252,8 @@
   })();
   function boxFace(opts) {
     opts = opts || {};
-    var tint = opts.tint ? ' style="--bx-tint:' + esc(opts.tint) + '"' : "";
+    var css = (opts.tint ? "--bx-tint:" + esc(opts.tint) + ";" : "") + (opts.ink ? "--bx-ink:" + esc(opts.ink) + ";" : "");
+    var tint = css ? ' style="' + css + '"' : "";
     return '<svg class="bx-mini' + (opts.cls ? " " + opts.cls : "") + '" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"' +
       a11y(opts.label) + tint + '>' + MINI + '</svg>';
   }
@@ -262,7 +264,7 @@
       el.dataset.boxInit = "1";
       var label = el.getAttribute("data-label");
       el.innerHTML = el.hasAttribute("data-face-only")
-        ? boxFace({ tint: el.getAttribute("data-tint"), label: label })
+        ? boxFace({ tint: el.getAttribute("data-tint"), ink: el.getAttribute("data-ink"), label: label })
         : box({
             acc: el.getAttribute("data-acc"), items: el.getAttribute("data-items"),
             open: el.hasAttribute("data-open"), face: el.getAttribute("data-face") || undefined,

@@ -1960,7 +1960,10 @@ function processScene(key) {
        Service-Worker-Allowed. sw.js is a one-line shim that importScripts()
        the real logic in assets/sw.js. Path stays relative so this works under
        /stock/ without a root-absolute path. */
-    navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+    /* updateViaCache "none": the browser checks sw.js and the assets/sw.js it
+       imports against the server on every check, not its HTTP cache, so a
+       release reaches returning visitors on their next page load. */
+    navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).catch(function () {});
   }
 
   /* ======================================================================
