@@ -26,7 +26,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <link rel="stylesheet" href="assets/site.css?v=29">
 <link rel="stylesheet" href="assets/scenes.css?v=2">
 <link rel="stylesheet" href="assets/design.css?v=45">
-<link rel="stylesheet" href="assets/cardboard.css?v=17">
+<link rel="stylesheet" href="assets/cardboard.css?v=18">
 <style>
   /* ---------- the cover: the box walks from a school to a fridge ----------
      The street slides left under the box as the page scrolls (--p, 0 to 1),
@@ -283,7 +283,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <g class="leg-a"><path class="ln" d="M98 14 V68"/><path class="shoe" d="M78 80 Q78 62 96 62 H106 Q126 62 126 76 Q126 80 122 80 Z"/></g>
         <g class="leg-b"><path class="ln" d="M322 14 V68"/><path class="shoe" d="M302 80 Q302 62 320 62 H330 Q350 62 350 76 Q350 80 346 80 Z"/></g>
       </svg>
-        <div class="trk-walker"><span class="trk-box" data-box data-items="apple milk banana"></span></div>
+        <div class="trk-walker"><span class="trk-box" data-box data-tone="green" data-items="apple milk banana"></span></div>
       </div>
     </div>
   </div>
@@ -357,14 +357,14 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
           <path d="M75 58 V78 M75 102 V128" fill="none" stroke="#2B170A" stroke-width="5"/>
           <path d="M49 148 C40 141 35 137 35 131 C35 126 39 123 43 123 C45.5 123 47.6 124.4 49 126.6 C50.4 124.4 52.5 123 55 123 C59 123 63 126 63 131 C63 137 58 141 49 148 Z" fill="#E8871E" stroke="#2B170A" stroke-width="3"/>
         </svg></span>
-        <span class="trk-end-box" data-box data-open data-items="apple milk banana"></span>
+        <span class="trk-end-box" data-box data-tone="green" data-open data-items="apple milk banana"></span>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <span class="foot-peek" data-box aria-hidden="true"></span>
+  <span class="foot-peek" data-box data-tone="green" aria-hidden="true"></span>
   <div class="wrap">
     <div class="foot-main">
       <a class="foot-brand" href="index.html">
@@ -393,7 +393,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </footer>
 
 <script src="assets/site.js?v=45"></script>
-<script src="assets/box.js?v=5"></script>
+<script src="assets/box.js?v=6"></script>
 <script>
 (function () {
   "use strict";
@@ -460,7 +460,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
          and ends at 0.9144 */
       var x0 = x + w * 20 / 300, x1 = x + w * 280 / 300, foot = y + w * 220 / 300;
       var S = (x1 - x0) / 0.6688, bx = x0 - 0.1656 * S, by = foot - 0.9144 * S;
-      host.insertAdjacentHTML("afterend", STB.box({ cls: "sc-bx" }));
+      host.insertAdjacentHTML("afterend", STB.box({ tone: "green", cls: "sc-bx" }));
       var b = host.nextElementSibling;
       b.setAttribute("x", bx.toFixed(1)); b.setAttribute("y", by.toFixed(1));
       b.setAttribute("width", S.toFixed(1)); b.setAttribute("height", S.toFixed(1));
@@ -512,7 +512,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   var rail = document.createElement("div");
   rail.className = "trk-rail";
   rail.setAttribute("aria-hidden", "true");
-  rail.innerHTML = '<span class="trk-fill"></span><span class="trk-runner"><span class="trk-rider" data-box data-face-only></span></span>';
+  rail.innerHTML = '<span class="trk-fill"></span><span class="trk-runner"><span class="trk-rider" data-box data-face-only data-tone="green"></span></span>';
   list.insertBefore(rail, list.firstChild);
   STB.initBoxes(rail);
 

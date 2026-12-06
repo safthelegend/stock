@@ -221,7 +221,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 <link rel="stylesheet" href="assets/design.css?v=45">
-<link rel="stylesheet" href="assets/cardboard.css?v=17">
+<link rel="stylesheet" href="assets/cardboard.css?v=18">
 </head>
 <body class="has-cover" data-cover="cream">
 <a class="skip-link" href="#top">Skip to content</a>
@@ -261,11 +261,11 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     <nav class="shelf" aria-label="Jump to a crew">
       <ul>
         <li style="--i:0"><a class="crew-pick" href="#founder" data-crew-link="founder"><span class="pick-box" data-box data-acc="tophat"></span><span class="tape"><span class="tape-name">Founder</span><b class="tape-n" data-crew-n="founder"></b></span></a></li>
-        <li style="--i:1"><a class="crew-pick" href="#executive-board" data-crew-link="exec"><span class="pick-box" data-box data-acc="bowtie"></span><span class="tape"><span class="tape-name">Executive Board</span><b class="tape-n" data-crew-n="exec"></b></span></a></li>
+        <li style="--i:1"><a class="crew-pick" href="#executive-board" data-crew-link="exec"><span class="pick-box" data-box data-tone="green" data-acc="bowtie"></span><span class="tape"><span class="tape-name">Executive Board</span><b class="tape-n" data-crew-n="exec"></b></span></a></li>
         <li style="--i:2"><a class="crew-pick" href="#representatives" data-crew-link="rep"><span class="pick-box" data-box data-acc="flag" data-flag="#E8871E"></span><span class="tape"><span class="tape-name">Representatives</span><b class="tape-n" data-crew-n="rep"></b></span></a></li>
-        <li style="--i:3"><a class="crew-pick" href="#site-operators" data-crew-link="ops"><span class="pick-box" data-box data-acc="hardhat"></span><span class="tape"><span class="tape-name">Site Operators</span><b class="tape-n" data-crew-n="ops"></b></span></a></li>
+        <li style="--i:3"><a class="crew-pick" href="#site-operators" data-crew-link="ops"><span class="pick-box" data-box data-tone="green" data-acc="hardhat"></span><span class="tape"><span class="tape-name">Site Operators</span><b class="tape-n" data-crew-n="ops"></b></span></a></li>
         <li style="--i:4"><a class="crew-pick" href="#volunteers" data-crew-link="vol"><span class="pick-box" data-box data-acc="beanie"></span><span class="tape"><span class="tape-name">Volunteers</span><b class="tape-n" data-crew-n="vol"></b></span></a></li>
-        <li style="--i:5"><a class="crew-pick" href="#mentors" data-crew-link="mentor"><span class="pick-box" data-box data-acc="glasses"></span><span class="tape"><span class="tape-name">Mentors</span><b class="tape-n" data-crew-n="mentor"></b></span></a></li>
+        <li style="--i:5"><a class="crew-pick" href="#mentors" data-crew-link="mentor"><span class="pick-box" data-box data-tone="green" data-acc="glasses"></span><span class="tape"><span class="tape-name">Mentors</span><b class="tape-n" data-crew-n="mentor"></b></span></a></li>
       </ul>
     </nav>
   </div>
@@ -293,7 +293,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     <section class="crew crew-exec" data-crew="exec" aria-labelledby="execHd" data-no-anchor>
       <span class="tier-anchor" id="executive-board"></span>
       <div class="crew-head">
-        <span class="tier-mascot" data-tier="exec" data-box data-acc="bowtie" aria-hidden="true"></span>
+        <span class="tier-mascot" data-tier="exec" data-box data-tone="green" data-acc="bowtie" aria-hidden="true"></span>
         <h2 class="crew-title" id="execHd">Executive Board <span class="crew-count"></span></h2>
       </div>
       <ul class="crew-grid">
@@ -394,7 +394,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     <section class="crew crew-ops" data-crew="ops" aria-labelledby="opsHd" data-no-anchor>
       <span class="tier-anchor" id="site-operators"></span>
       <div class="crew-head">
-        <span class="tier-mascot" data-tier="ops" data-box data-acc="hardhat" aria-hidden="true"></span>
+        <span class="tier-mascot" data-tier="ops" data-box data-tone="green" data-acc="hardhat" aria-hidden="true"></span>
         <h2 class="crew-title" id="opsHd">Site Operators <span class="crew-count"></span></h2>
       </div>
       <ul class="crew-grid">
@@ -529,7 +529,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     <section class="crew crew-mentor" data-crew="mentor" aria-labelledby="mentorsHd" data-no-anchor>
       <span class="tier-anchor" id="mentors"></span>
       <div class="crew-head">
-        <span class="tier-mascot" data-tier="mentor" data-box data-acc="glasses" aria-hidden="true"></span>
+        <span class="tier-mascot" data-tier="mentor" data-box data-tone="green" data-acc="glasses" aria-hidden="true"></span>
         <h2 class="crew-title" id="mentorsHd">Mentors <span class="crew-count"></span></h2>
       </div>
       <ul class="crew-grid">
@@ -576,7 +576,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </main>
 
 <footer class="site-foot">
-  <span class="foot-peek" data-box aria-hidden="true"></span>
+  <span class="foot-peek" data-box data-tone="green" aria-hidden="true"></span>
   <div class="wrap">
     <div class="foot-main">
       <a class="foot-brand" href="index.html">
@@ -605,7 +605,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 </footer>
 
 <script src="assets/site.js?v=45"></script>
-<script src="assets/box.js?v=5"></script>
+<script src="assets/box.js?v=6"></script>
 <script>
 (function () {
   "use strict";

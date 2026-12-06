@@ -18,13 +18,16 @@
        label: "..."            gives it role="img" and this aria-label;
                                without one it is decorative (aria-hidden)
        flag:  "#hex"           the pennant's colour (school flag)
+       tone:  "green"          the logo's green instead of kraft
        cls:   "extra classes"
      STB.boxFace(opts)        -> the same box, small, for avatars and icons
+       tone:  "green"          the logo's two colours
        tint: "#hex"            the cardboard colour
        ink:  "#hex"            the outline and eyes (the logo's green: #3B592A)
      STB.initBoxes(root)      fills every [data-box] element:
        data-acc="tophat bowtie" data-open data-items="apple milk"
-       data-face="wow" data-label="..." data-flag="#hex" data-face-only data-tint data-ink
+       data-face="wow" data-label="..." data-flag="#hex" data-tone="green"
+       data-face-only data-tint data-ink
      STB.boxFlaps(svg, open)  opens or shuts the lid
      STB.boxBurst(svg)        opens the lid for a moment, then shuts it
      STB.boxHop(svg)          one small hop
@@ -209,6 +212,9 @@
       '<path class="bx-lid-edge" d="' + L.front + '"/><path class="bx-tape" d="' + L.tapeFront + '"/></g>';
   }
 
+  /* "green" -> " bx-tone-green"; anything else adds nothing */
+  function tone(t) { return t === "green" ? " bx-tone-green" : ""; }
+
   function box(opts) {
     opts = opts || {};
     var id = "bx" + (++uid), acc = list(opts.acc), items = list(opts.items);
@@ -216,7 +222,7 @@
     var blink = (-Math.random() * 5).toFixed(2) + "s";
     var has = function (k) { return acc.indexOf(k) > -1; };
     var style = "--bx-foot:" + FOOT[0] + "px " + FOOT[1] + "px;" + (opts.flag ? "--bx-flag:" + esc(opts.flag) + ";" : "");
-    return '<svg class="bx' + (opts.cls ? " " + opts.cls : "") + '" viewBox="' + VB + '" xmlns="http://www.w3.org/2000/svg"' +
+    return '<svg class="bx' + tone(opts.tone) + (opts.cls ? " " + opts.cls : "") + '" viewBox="' + VB + '" xmlns="http://www.w3.org/2000/svg"' +
       a11y(opts.label) + ' data-open="' + (opts.open ? "true" : "false") + '" style="' + style + '">' +
       '<defs>' +
         '<radialGradient id="' + id + 'g"><stop offset="0" class="bx-g0"/><stop offset="0.55" class="bx-g0"/><stop offset="1" class="bx-g1"/></radialGradient>' +
@@ -254,7 +260,7 @@
     opts = opts || {};
     var css = (opts.tint ? "--bx-tint:" + esc(opts.tint) + ";" : "") + (opts.ink ? "--bx-ink:" + esc(opts.ink) + ";" : "");
     var tint = css ? ' style="' + css + '"' : "";
-    return '<svg class="bx-mini' + (opts.cls ? " " + opts.cls : "") + '" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"' +
+    return '<svg class="bx-mini' + tone(opts.tone) + (opts.cls ? " " + opts.cls : "") + '" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"' +
       a11y(opts.label) + tint + '>' + MINI + '</svg>';
   }
 
@@ -262,10 +268,10 @@
     Array.prototype.forEach.call((root || document).querySelectorAll("[data-box]"), function (el) {
       if (el.dataset.boxInit) return;
       el.dataset.boxInit = "1";
-      var label = el.getAttribute("data-label");
+      var label = el.getAttribute("data-label"), t = el.getAttribute("data-tone");
       el.innerHTML = el.hasAttribute("data-face-only")
-        ? boxFace({ tint: el.getAttribute("data-tint"), ink: el.getAttribute("data-ink"), label: label })
-        : box({
+        ? boxFace({ tint: el.getAttribute("data-tint"), ink: el.getAttribute("data-ink"), tone: t, label: label })
+        : box({ tone: t,
             acc: el.getAttribute("data-acc"), items: el.getAttribute("data-items"),
             open: el.hasAttribute("data-open"), face: el.getAttribute("data-face") || undefined,
             flag: el.getAttribute("data-flag"), label: label, cls: el.getAttribute("data-box-class") || ""

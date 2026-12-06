@@ -30,8 +30,8 @@
 .bx-under { fill:var(--cb-side); stroke:var(--cb-ink); stroke-width:var(--bx-ow); }
 .bx-hole { fill:var(--cb-hole); stroke:var(--cb-ink); stroke-width:calc(var(--bx-ow) * 1.5); }
 .bx-shade { stroke:none; pointer-events:none; }
-.bx-shade-0 { stop-color:#9C6A36; stop-opacity:0; }
-.bx-shade-1 { stop-color:#9C6A36; stop-opacity:0.16; }
+.bx-shade-0 { stop-color:var(--bx-shade, #9C6A36); stop-opacity:0; }
+.bx-shade-1 { stop-color:var(--bx-shade, #9C6A36); stop-opacity:0.16; }
 .bx-tape { fill:var(--cb-tape); stroke:var(--cb-ink); stroke-width:calc(var(--bx-ow) * 0.6); stroke-opacity:0.4; }
 .bx-tape[d=""], .bx-top[d=""], .bx-under[d=""] { display:none; }
 .bx-eyes path { fill:none; stroke:var(--cb-ink); stroke-width:17; }
@@ -83,7 +83,14 @@
    than the big box's so it still reads at icon size, not twice as heavy. */
 .bxm-body { fill:var(--bx-tint, var(--cb-front)); stroke:var(--bx-ink, var(--cb-ink)); stroke-width:2.4px; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
 .bxm-lid { fill:var(--bx-tint, var(--cb-top)); stroke:var(--bx-ink, var(--cb-ink)); stroke-width:2.4px; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
-.bxm-lid-shade { fill:#3A2416; fill-opacity:0.14; stroke:none; }
+.bxm-lid-shade { fill:var(--bx-ink, var(--cb-ink)); fill-opacity:0.14; stroke:none; }
+
+/* The green box: the same box in the logo's green, so not every box on the
+   site is kraft. STB.box({ tone: "green" }) or data-tone="green". The small
+   one takes the logo's own two colours. */
+.bx-tone-green { --cb-front:#C8E2A8; --cb-top:#B2D48D; --cb-side:#8DBB68; --cb-flap-l:#A6CC85;
+  --cb-hole:#20391A; --cb-ink:#22391A; --cb-tape:#F2EDD3; --bx-shade:#2E5A22; }
+.bx-mini.bx-tone-green { --bx-tint:#ECF3E1; --bx-ink:#3B592A; }
 .bxm-eyes path { fill:none; stroke:var(--bx-ink, var(--cb-ink)); stroke-width:22; stroke-linecap:round; stroke-linejoin:round; }
 .bxm-smile { fill:none; stroke:var(--cb-orange); stroke-width:22; stroke-linecap:round; }
 
