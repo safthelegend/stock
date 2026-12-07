@@ -633,6 +633,11 @@ h2.sec-title > .anchor-link { left:auto; right:-1.6em; top:0.2em; }
 .endorse-cyn { height:150px; aspect-ratio:1 / 1;
   -webkit-mask:url("endorsements/mask/city-youth-network.png") center / contain no-repeat;
   mask:url("endorsements/mask/city-youth-network.png") center / contain no-repeat; }
+/* North Brooklyn Mutual Aid: the dark teal is solid; the pale bridge lattice
+   behind the water tower stays a soft tint, as ICNA Relief's wheat does. */
+.endorse-nbkma { height:150px; aspect-ratio:321 / 347;
+  -webkit-mask:url("endorsements/mask/north-brooklyn-mutual-aid.png") center / contain no-repeat;
+  mask:url("endorsements/mask/north-brooklyn-mutual-aid.png") center / contain no-repeat; }
 .endorse-body { display:flex; flex-direction:column; flex:1; }
 .endorse-kicker { margin:0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600; font-size:13.5px; letter-spacing:-0.005em; color:var(--brand); }
 .endorse-name { margin:8px 0 0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800;
@@ -645,7 +650,7 @@ h2.sec-title > .anchor-link { left:auto; right:-1.6em; top:0.2em; }
   .endorse-logo { height:150px; padding:24px; }
   .endorse-camba { height:100px; }
   .endorse-wapo, .endorse-onelove, .endorse-senate, .endorse-news12 { height:100px; }
-  .endorse-cyn { height:110px; }
+  .endorse-cyn, .endorse-nbkma { height:110px; }
 }
 
 /* "Built by students from": full school names, so long ones wrap onto two
