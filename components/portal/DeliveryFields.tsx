@@ -1,0 +1,171 @@
+"use client";
+/* ---------- the delivery fields (portal.js buildFields) ----------
+   The same inputs in two places: the member's new-delivery form and the
+   admin's edit form. The ref handle's read() returns a clean object or
+   throws an Error whose message is shown to the user. The limits match the
+   Firestore rules; if you change one, change the other.
+
+   The box ID is never typed: a new delivery brings one from newBoxId(), and
+   an existing one keeps the one it has. The school and the drop-off can only
+   be picked from the partner lists. A delivery saved before those lists
+   existed keeps what was typed until someone picks a partner.
+   Initial values are read once (remount with a new key to start over). */
+import { useId, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import Combo, { type ComboHandle } from "./Combo";
+import { dropoffs, schools, today, type ComboOption, type DeliveryData, type Item, type Status } from "./shared";
+import { CopyButton, PIcon } from "./ui";
+
+export interface FieldsHandle { read(): DeliveryData }
+
+export interface FieldValues {
+  boxId?: string;
+  status?: Status;
+  date?: string;
+  weightLbs?: number;
+  notes?: string;
+  crew?: string;
+  fromSchool?: string;
+  toSite?: string;
+  items?: Item[];
+}
+
+let rowSeq = 0;
+interface Row { key: number; name: string; qty: string }
+const newRow = (it?: Partial<Item>): Row => ({ key: ++rowSeq, name: (it && it.name) || "", qty: (it && it.qty) || "" });
+
+/* The label is a grid, so its text and "optional" are wrapped in one span;
+   left loose they became two rows and pushed that field lower than its
+   neighbour. */
+const Cap = ({ text, opt }: { text: string; opt?: boolean }) => (
+  <span>{text}{opt ? <span className="p-opt"> optional</span> : null}</span>
+);
+
+function Sec({ n, title, text, children }: { n: number; title: string; text?: string; children: ReactNode }) {
+  return (
+    <section className="f-sec">
+      <header className="f-sec-head"><span className="f-num">{String(n)}</span>
+        <div><h3>{title}</h3>{text ? <p>{text}</p> : null}</div>
+      </header>
+      <div className="f-body">{children}</div>
+    </section>
+  );
+}
+
+export default function DeliveryFields({ values, ref }: { values?: FieldValues; ref?: Ref<FieldsHandle> }) {
+  const v = values || {};
+  const isNew = !v.status;
+  const boxId = v.boxId || "";
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+
+  const [date, setDate] = useState(v.date || today());
+  const [weight, setWeight] = useState(v.weightLbs ? String(v.weightLbs) : "");
+  const [notes, setNotes] = useState(v.notes || "");
+  const [crew, setCrew] = useState(v.crew || "");
+  const [rows, setRows] = useState<Row[]>(() => (v.items && v.items.length ? v.items : [{}]).map(newRow));
+  const rowsRef = useRef(rows);
+  rowsRef.current = rows;
+  const vals = useRef({ date, weight, notes, crew });
+  vals.current = { date, weight, notes, crew };
+
+  const weightEl = useRef<HTMLInputElement>(null);
+  const itemsEl = useRef<HTMLDivElement>(null);
+  const focusNew = useRef(false);
+  const from = useRef<ComboHandle>(null);
+  const to = useRef<ComboHandle>(null);
+
+  const { schoolList, dropList } = useMemo(() => {
+    const earlier = (value: string | undefined, list: ComboOption[]): ComboOption[] => value && !list.some((x) => x.name === value)
+      ? [{ name: value, group: "Typed in before the partner list", meta: "Pick a partner above to replace it" }] : [];
+    const s = schools(), d = dropoffs();
+    return { schoolList: s.concat(earlier(v.fromSchool, s)), dropList: d.concat(earlier(v.toSite, d)) };
+    // Read once, like the original.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useImperativeHandle(ref, () => ({
+    read() {
+      const { date, weight, notes, crew } = vals.current;
+      const items = rowsRef.current.map((r) => ({ name: r.name.trim(), qty: r.qty.trim() })).filter((it) => it.name);
+      const w = parseFloat(weight);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Pick the delivery date.");
+      if (!from.current?.value()) { from.current?.focus(); throw new Error("Pick the school the food came from."); }
+      if (!to.current?.value()) { to.current?.focus(); throw new Error("Pick where the food was delivered."); }
+      if (!items.length) { itemsEl.current?.querySelector("input")?.focus(); throw new Error("List at least one food."); }
+      if (items.length > 50) throw new Error("That's more than 50 foods. Combine some lines.");
+      if (!(w > 0 && w <= 500)) { weightEl.current?.focus(); throw new Error("Weight has to be between 0.1 and 500 lbs."); }
+      return {
+        date, boxId, fromSchool: from.current!.value(), toSite: to.current!.value(),
+        weightLbs: Math.round(w * 10) / 10, items, notes: notes.trim(), crew: crew.trim(),
+      };
+    },
+  }), [boxId]);
+
+  const setRow = (key: number, patch: Partial<Row>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)));
+  const removeRow = (key: number) => setRows((rs) => (rs.length > 1 ? rs.filter((r) => r.key !== key) : rs.map((r) => ({ ...r, name: "", qty: "" }))));
+
+  return (
+    <>
+      <Sec n={1} title="Box" text={isNew ? "This delivery's tracking ID. Write it on the box label." : "The box ID can't be changed."}>
+        {boxId ? (
+          <div className="boxid">
+            <div className="boxid-text"><span className="boxid-l">Box ID</span><code className="boxid-v">{boxId}</code></div>
+            <CopyButton text={boxId} />
+          </div>
+        ) : (
+          <div className="boxid is-none">
+            <div className="boxid-text"><span className="boxid-l">Box ID</span>
+              <span className="p-muted">None. This was logged before box IDs were given out automatically.</span></div>
+          </div>
+        )}
+      </Sec>
+      <Sec n={2} title="Trip" text="Where the food came from and where it went.">
+        <div className="p-grid p-grid-date">
+          <label><Cap text="Delivery date" /><input type="date" required value={date} onChange={(e) => setDate(e.target.value)} /></label>
+        </div>
+        <div className="route">
+          <div className="p-field">
+            <label htmlFor={"cb" + uid + "a"}><Cap text="Picked up from" /></label>
+            <Combo ref={from} id={"cb" + uid + "a"} options={schoolList} value={v.fromSchool}
+              placeholder="Search our partner schools" empty="No partner school matches. Only schools we work with are listed." detailIcon="school" />
+          </div>
+          <div className="p-field">
+            <label htmlFor={"cb" + uid + "b"}><Cap text="Delivered to" /></label>
+            <Combo ref={to} id={"cb" + uid + "b"} options={dropList} value={v.toSite}
+              placeholder="Search our partner fridges" empty="No partner site matches. Only confirmed drop-off sites are listed." />
+          </div>
+        </div>
+        <label className="p-full"><Cap text="Members who helped with this delivery" />
+          <textarea rows={2} maxLength={1000} value={crew} placeholder="e.g. Sonam, Sajid, Priya" onChange={(e) => setCrew(e.target.value)} /></label>
+      </Sec>
+      <Sec n={3} title="What was in the box" text="List each food in the box, then weigh the whole box. Counting how many of each is optional.">
+        <fieldset className="p-fieldset"><legend>Foods</legend>
+          <div className="p-item-head" aria-hidden="true"><span>Food</span><span>Amount<span className="p-opt"> optional</span></span></div>
+          <div className="p-items" ref={itemsEl}>
+            {rows.map((r, i) => (
+              <div className="p-item" key={r.key}>
+                <input type="text" maxLength={80} value={r.name} placeholder="e.g. milk cartons" aria-label="Food"
+                  ref={(el) => { if (el && focusNew.current && i === rows.length - 1) { focusNew.current = false; el.focus(); } }}
+                  onChange={(e) => setRow(r.key, { name: e.target.value })} />
+                <input type="text" maxLength={40} value={r.qty} placeholder="e.g. 24 (optional)" aria-label="Amount (optional)"
+                  onChange={(e) => setRow(r.key, { qty: e.target.value })} />
+                <button type="button" className="p-rm" title="Remove this food" aria-label="Remove this food" onClick={() => removeRow(r.key)}>
+                  <PIcon name="x" />
+                </button>
+              </div>
+            ))}
+          </div>
+          <button type="button" className="p-link p-add" onClick={() => { focusNew.current = true; setRows((rs) => [...rs, newRow()]); }}>
+            <PIcon name="plus" />Add another food
+          </button>
+        </fieldset>
+        <div className="p-grid">
+          <label><Cap text="Total weight (lbs)" />
+            <input ref={weightEl} type="number" min="0.1" max="500" step="0.1" required inputMode="decimal" value={weight}
+              placeholder="e.g. 12.5" onChange={(e) => setWeight(e.target.value)} /></label>
+        </div>
+        <label className="p-full"><Cap text="Notes" opt />
+          <textarea rows={3} maxLength={2000} value={notes} placeholder="Anything the reviewer should know" onChange={(e) => setNotes(e.target.value)} /></label>
+      </Sec>
+    </>
+  );
+}

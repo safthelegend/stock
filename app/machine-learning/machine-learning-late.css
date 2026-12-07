@@ -1,0 +1,90 @@
+  /* ---------- Count the Box palette ----------
+     This page wears the Count the Box colors (the burnt orange ground and the
+     kraft box of its logo) in every theme, so these selectors are written to
+     outrank the theme rules in site.css. The switch still works elsewhere. */
+  :root[data-page="ml"], :root[data-page="ml"][data-theme] {
+    --bg:#A0501A; --surface:#B05E22; --tint:#B05E22; --text:#FBF4EA; --text-secondary:#F3DCC0;
+    --rule:rgba(251,244,234,0.28); --brand:#FBF4EA; --brand-press:#FFFFFF; --on-brand:#4A2C16;
+    --accent:#FFE8CC; --accent-text:#FFE8CC;
+    --line:rgba(251,244,234,0.22); --line-soft:rgba(251,244,234,0.12);
+    --brand-line:rgba(251,244,234,0.35); --brand-line-soft:rgba(251,244,234,0.18); --brand-line-mid:rgba(251,244,234,0.5);
+    --nav-bg:rgba(160,80,26,0.8); --mascot-fill:#EDD5B3; --mascot-stroke:#4A2C16;
+    /* read from the root by the box renderer */
+    --paper-shadow:rgba(70,30,6,0.42); --box-shine:rgba(255,246,232,0.55);
+    color-scheme:dark;
+  }
+  :root[data-page="ml"] body { background:#A0501A; color:#FBF4EA; }
+  :root[data-page="ml"] #themeToggle { display:none; }
+
+  /* ---------- the pinned scene ----------
+     #mlpin is the scroll budget; #top sticks inside it (initScrollScrub sets
+     its height and the sticky styles). Scrolling opens the box, lifts the
+     food out, closes the camera corners in and ticks the tally. */
+  .ml-stage { box-sizing:border-box; padding:72px 24px 32px; }
+  .ml-grid { width:100%; max-width:1100px; margin:0 auto; display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:24px; align-items:center; }
+
+  .ml-kicker { margin:0 0 10px; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:18px; color:#FFE8CC; }
+  .ml-title { margin:0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800;
+    font-size:clamp(46px,7.4vw,84px); line-height:0.98; letter-spacing:-0.035em; color:#FBF4EA; }
+  .ml-line { margin:20px 0 0; max-width:26ch; font-size:19px; line-height:1.45; color:#F3DCC0; }
+  .ml-soon { display:inline-flex; align-items:center; gap:10px; margin:28px 0 0; padding:9px 16px 8px; border-radius:999px;
+    background:#EDD5B3; color:#4A2C16; border:2.5px solid #4A2C16;
+    font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:16px; }
+  .ml-soon i { width:8px; height:8px; border-radius:50%; background:#E08A2E; animation:mlBlink 1.2s ease-in-out infinite; }
+  @keyframes mlBlink { 50% { opacity:0.25; } }
+
+  /* The box's own palette, read by createMascotBox through varsFrom. */
+  .ml-boxwrap { position:relative; justify-self:center; width:min(520px,100%);
+    --mascot-fill:#EDD5B3; --mascot-stroke:#4A2C16; --box-side:#C99A66; --box-interior:#7A4724; --accent:#E08A2E; }
+  .ml-boxwrap canvas { display:block; width:100%; }
+
+  /* Camera corners, drawn like the logo's: thick, cream, rounded. --k runs
+     0..1 with scroll and pulls them from the canvas edges in to the box. */
+  .ml-frame { position:absolute; inset:0; pointer-events:none; --k:0; }
+  .ml-corner { position:absolute; width:16%; height:16%; border:0 solid #FBF4EA; opacity:calc(0.15 + var(--k) * 0.85);
+    transition:opacity 120ms linear; }
+  .ml-corner.tl { left:calc(-8% + var(--k) * 10%); top:calc(-6% + var(--k) * 10%); border-width:9px 0 0 9px; border-top-left-radius:16px; }
+  .ml-corner.tr { right:calc(-8% + var(--k) * 10%); top:calc(-6% + var(--k) * 10%); border-width:9px 9px 0 0; border-top-right-radius:16px; }
+  .ml-corner.bl { left:calc(-8% + var(--k) * 10%); bottom:calc(-4% + var(--k) * 8%); border-width:0 0 9px 9px; border-bottom-left-radius:16px; }
+  .ml-corner.br { right:calc(-8% + var(--k) * 10%); bottom:calc(-4% + var(--k) * 8%); border-width:0 9px 9px 0; border-bottom-right-radius:16px; }
+  .ml-scan { position:absolute; left:18%; right:18%; height:3px; border-radius:2px; background:#FBF4EA;
+    box-shadow:0 0 16px 5px rgba(251,244,234,0.5); top:var(--scan, 30%); opacity:var(--scanOn, 0); }
+
+  /* The tally badge from the logo: four strokes and a strike, one per item
+     the box gives up. */
+  .ml-tally { position:absolute; right:-6%; top:-5%; width:17%; aspect-ratio:1; opacity:calc(var(--k) * 1); }
+  .ml-tally circle { fill:#EDD5B3; stroke:#4A2C16; stroke-width:5; }
+  .ml-tally line { stroke:#4A2C16; stroke-width:6; stroke-linecap:round; opacity:0; transform-box:fill-box; transform-origin:50% 100%;
+    transform:scaleY(0.2); transition:opacity 180ms ease, transform 260ms cubic-bezier(0.34,1.56,0.64,1); }
+  .ml-tally line.strike { stroke:#E08A2E; transform-origin:0 50%; transform:scaleX(0.2); }
+  .ml-tally line.on { opacity:1; transform:none; }
+
+  /* One detection box per item, placed in the same projection the canvas
+     uses, shown once that item is tallied. */
+  .ml-det { position:absolute; box-sizing:border-box; border:2.5px solid #FBF4EA; border-radius:7px; opacity:0;
+    transform:scale(1.25); transition:opacity 160ms ease, transform 240ms cubic-bezier(0.34,1.56,0.64,1); }
+  .ml-det.on { opacity:1; transform:none; }
+  .ml-det b { position:absolute; left:-2.5px; bottom:100%; margin-bottom:3px; padding:2px 6px 1px; border-radius:4px; background:#FBF4EA; color:#4A2C16;
+    font:600 12px/1.3 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; white-space:nowrap; }
+
+  .ml-cue { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:500; font-size:14px; color:#F3DCC0;
+    transition:opacity 300ms ease; }
+  .ml-cue.gone { opacity:0; }
+
+  @media (max-width:860px) {
+    .ml-stage { padding-top:64px; }
+    .ml-grid { grid-template-columns:minmax(0,1fr); gap:4px; text-align:center; }
+    .ml-line { margin-left:auto; margin-right:auto; font-size:17px; }
+    .ml-soon { margin-top:18px; }
+    .ml-boxwrap { width:min(380px,92%); }
+  }
+  @media (max-width:860px) and (max-height:760px) {
+    .ml-title { font-size:42px; }
+    .ml-line { display:none; }
+    .ml-boxwrap { width:min(320px,82%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ml-soon i { animation:none; }
+    .ml-cue { display:none; }
+  }

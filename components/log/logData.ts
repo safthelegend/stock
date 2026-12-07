@@ -1,0 +1,77 @@
+/* The delivery log's rows and the small helpers the page shares (the old
+   log.html inline script). SSR-safe: nothing here touches the DOM.
+
+   Rows come from Firestore's publicLog collection: a trimmed copy of each
+   delivery that holds only { date, weightLbs, foods, status, school, region,
+   site, photo }. school is the school the food came from and site the fridge
+   it went to; photo says it has a public photo (publicPhotos/{id}), photos
+   how many when more than one. temps is the box's temperature log, only when
+   an admin has published it. Older rows may not have them yet. */
+import type { PublicLogRow } from "@/lib/publicLog";
+
+export type LogStatus = "accepted" | "pending";
+
+export interface LogRow extends PublicLogRow {
+  date: string;
+  weightLbs: number;
+  foods: number;
+  status: LogStatus;
+  school?: string;
+  site?: string;
+  photo?: boolean;
+  photos?: number;
+  temps?: unknown;
+}
+
+export const STATUS: Record<LogStatus, string> = { accepted: "Verified", pending: "Awaiting review" };
+export const FILTERS: { key: LogStatus; label: string; title: string }[] = [
+  { key: "accepted", label: "Verified", title: "Verified deliveries" },
+  { key: "pending", label: "Awaiting review", title: "Awaiting review" },
+];
+
+/** Only well-formed rows are shown, so a bad entry can't break the table. */
+export function wellFormed(rows: PublicLogRow[]): LogRow[] {
+  return rows.filter((r): r is LogRow =>
+    typeof r.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+    typeof r.weightLbs === "number" && typeof r.foods === "number" &&
+    (r.status === "accepted" || r.status === "pending"));
+}
+
+function localDate(iso: string): Date {
+  const p = iso.split("-").map(Number);
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+/** "Thursday, October 16, 2026" */
+export function longDay(iso: string): string {
+  return localDate(iso).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+}
+/** "Oct 16, 2026" */
+export function shortDay(iso: string): string {
+  return localDate(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+/** "12.5 lbs" */
+export function lbs(n: number): string {
+  return (Math.round(n * 10) / 10).toLocaleString("en-US") + " lbs";
+}
+
+/* ---------- milestones ----------
+   One list, in pounds. "Next milestone" is always the first one above the
+   current total, never one already passed. Past the end of the list it
+   carries on in the same steps: 25,000, 50,000, 100,000, 250,000... */
+const MILESTONES = [50, 100, 250, 500, 1000, 2500, 5000, 10000];
+function milestone(i: number): number {
+  if (i < MILESTONES.length) return MILESTONES[i];
+  const k = i - MILESTONES.length;
+  return 10000 * [2.5, 5, 10][k % 3] * Math.pow(10, Math.floor(k / 3));
+}
+export function nextGoal(total: number): number { for (let i = 0; ; i++) if (milestone(i) > total) return milestone(i); }
+export function lastPassed(total: number): number | null {
+  let p: number | null = null;
+  for (let i = 0; milestone(i) <= total; i++) p = milestone(i);
+  return p;
+}
+
+/** Total of verified pounds, to one decimal. */
+export function verifiedTotal(rows: LogRow[]): number {
+  return Math.round(rows.filter((r) => r.status === "accepted").reduce((t, r) => t + r.weightLbs, 0) * 10) / 10;
+}

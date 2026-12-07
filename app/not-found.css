@@ -1,0 +1,14 @@
+  :root { --bg: #F5F5F7; --text: #1D1D1F; --text-secondary: #6C6C70; --brand: #2E5A22; --accent: #E8871E; --mascot-fill: #EAF2DE; --mascot-stroke: #2E5A22; --on-brand: #FFFFFF; --brand-press: #234618; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { --bg: #14170F; --text: #F0F2EC; --text-secondary: #9BA093; --brand: #8FBF6F; --accent: #F0A040; --mascot-fill: #252B1D; --mascot-stroke: #8FBF6F; --on-brand: #14170F; --brand-press: #A5D186; }
+  }
+  :root[data-theme="dark"] { --bg: #14170F; --text: #F0F2EC; --text-secondary: #9BA093; --brand: #8FBF6F; --accent: #F0A040; --mascot-fill: #252B1D; --mascot-stroke: #8FBF6F; --on-brand: #14170F; --brand-press: #A5D186; }
+  :root[data-theme="stock"] { --bg: #1B3511; --text: #EAF2DE; --text-secondary: #C4C9BC; --brand: #8FBF6F; --accent: #F0A040; --mascot-fill: #234618; --mascot-stroke: #8FBF6F; --on-brand: #1B3511; --brand-press: #A5D186; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { text-align: center; padding: 48px 24px; }
+  h1 { font-family: 'Archivo', sans-serif; font-size: clamp(28px, 5vw, 40px); font-weight: 700; letter-spacing: -0.035em; margin: 28px 0 8px; }
+  p { font-size: 17px; line-height: 1.6; color: var(--text-secondary); margin: 0 0 28px; }
+  code { font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size: 14px; color: var(--text-secondary); }
+  a.btn { display: inline-block; font-size: 17px; font-weight: 600; background: var(--brand); color: var(--on-brand); padding: 12px 24px; border-radius: 12px; text-decoration: none; }
+  a.btn:hover { background: var(--brand-press); }
+  a.btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

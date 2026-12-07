@@ -1,0 +1,163 @@
+import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import PageSetup from "@/components/site/PageSetup";
+import Nav from "@/components/site/Nav";
+import Footer from "@/components/site/Footer";
+import SiteEffects from "@/components/site/SiteEffects";
+import SiteLink from "@/components/site/SiteLink";
+import StickerBox from "@/components/partners/StickerBox";
+import { PARTNER_ORGS, PRESS, schoolLogo, type EndorseCard } from "@/lib/data/partners";
+import { RECEIVING_SITES, SITES } from "@/lib/data/sites";
+import { logoVar } from "@/lib/data/emblems";
+
+const OG_ALT = "Stock The Block: reducing in-school food waste, one meal at a time. Built by students, for the people.";
+const OG = "https://stocktheblock.com/og-image.png?v=2";
+
+export const metadata: Metadata = {
+  title: { absolute: "Partners & Press: Stock The Block" },
+  description: "The schools, food banks, community fridges and organizations Stock The Block works with, and where we have been in the press.",
+  openGraph: { title: "Partners & Press: Stock The Block", images: [{ url: OG, width: 1200, height: 630, alt: OG_ALT }] },
+  twitter: { card: "summary_large_image", images: OG },
+};
+
+/* The school and fridge lists come from the one set of records in
+   lib/data/sites.ts, so this page can't drift from the map or the home page. */
+const SCHOOL_ROWS = SITES.filter((s) => s.status === "active")
+  .sort((a, b) => (a.joined ?? 0) - (b.joined ?? 0))
+  .map((s) => ({ name: s.name, meta: s.borough + (s.dropoff ? " · delivers to " + s.dropoff : ""), logo: schoolLogo(s.name) }));
+const FRIDGE_ROWS = RECEIVING_SITES.filter((s) => s.status === "active")
+  .map((s) => ({ name: s.name, meta: s.borough, logo: "" }));
+
+/* The packing list on the cover counts what's actually on the page. */
+const PACKING = [
+  { href: "#organizations", label: "Organizations", count: PARTNER_ORGS.length, key: "organizations" },
+  { href: "#schools", label: "Schools", count: SCHOOL_ROWS.length, key: "schools" },
+  { href: "#fridges", label: "Fridges", count: FRIDGE_ROWS.length, key: "fridges" },
+  { href: "#press", label: "Press", count: PRESS.length, key: "press" },
+];
+
+function Card({ c }: { c: EndorseCard }) {
+  const mark = <span className={"endorse-mark " + c.mark} aria-hidden="true" />;
+  return (
+    <article className="endorse-card">
+      {c.logoHref
+        ? <a className="endorse-logo" href={c.logoHref} target="_blank" rel="noopener" aria-label={c.logoLabel}>{mark}</a>
+        : <div className="endorse-logo">{mark}</div>}
+      <div className="endorse-body">
+        <p className="endorse-kicker">{c.kicker}</p>
+        <h3 className="endorse-name">{c.name}</h3>
+        <p className="endorse-text">{c.text}</p>
+        {c.link && (
+          <a className="doc-toggle endorse-link" href={c.link.href} target="_blank" rel="noopener">
+            {c.link.text} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Row({ name, meta, logo }: { name: string; meta: string; logo: string }) {
+  return (
+    <li>
+      {logo
+        ? <span className="pt-stk" aria-hidden="true"><span className="pt-logo" style={{ "--logo": logoVar({ logo }) } as CSSProperties} /></span>
+        : (
+          <span className="pt-stk is-fridge" aria-hidden="true">
+            <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="7" y="3" width="16" height="24" rx="3" /><path d="M7 12h16M11 7v2.5M11 16v4" />
+            </svg>
+          </span>
+        )}
+      <div><p className="pt-name">{name}</p><p className="pt-meta">{meta}</p></div>
+    </li>
+  );
+}
+
+export default function PartnersPage() {
+  return (
+    <>
+      <PageSetup sheets={["site", "mainpage", "design", "cardboard"]} lateCss="app/partners/partners-late.css"
+        bodyClass="has-cover" bodyAttrs={{ "data-cover": "mint" }} />
+      <a className="skip-link" href="#top">Skip to content</a>
+      <Nav current="partners" />
+
+      <main>
+        <header id="top" className="cover pt-cover" aria-labelledby="ptHd" data-no-anchor="">
+          <div className="wrap">
+            <div className="cover-grid">
+              <div className="cover-copy">
+                <p className="cover-kicker">Partners &amp; Press</p>
+                <h1 className="cover-title" id="ptHd">Stock The Block only works because other people <em>say yes.</em></h1>
+                <ul className="packing" aria-label="On this page">
+                  {PACKING.map((p) => (
+                    <li key={p.key}>
+                      <a href={p.href}>
+                        <span className="pk-l">{p.label}</span><span className="pk-dots" aria-hidden="true" />
+                        <b className="pk-n" data-count={p.key}>{p.count}</b><span className="pk-go" aria-hidden="true">→</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <StickerBox />
+            </div>
+          </div>
+        </header>
+
+        <section id="organizations" className="pt-sec" aria-labelledby="orgsHd">
+          <div className="wrap">
+            <h2 id="orgsHd">Partner organizations</h2>
+            <p className="pt-lede">Nonprofits that back our work.</p>
+            <div className="endorse-grid">
+              {PARTNER_ORGS.map((c) => <Card key={c.name} c={c} />)}
+            </div>
+          </div>
+        </section>
+
+        <section id="schools" className="pt-sec" aria-labelledby="schoolsHd">
+          <div className="wrap">
+            <h2 id="schoolsHd">Partner schools</h2>
+            <p className="pt-lede">Schools where students are collecting and delivering food now, in the order they joined.</p>
+            <ul className="pt-list" id="ptSchools">
+              {SCHOOL_ROWS.map((r) => <Row key={r.name} {...r} />)}
+            </ul>
+          </div>
+        </section>
+
+        <section id="fridges" className="pt-sec" aria-labelledby="fridgesHd">
+          <div className="wrap">
+            <h2 id="fridgesHd">Where the food goes</h2>
+            <p className="pt-lede">The community fridges our schools deliver to.</p>
+            <ul className="pt-list" id="ptFridges">
+              {FRIDGE_ROWS.map((r) => <Row key={r.name} {...r} />)}
+            </ul>
+          </div>
+        </section>
+
+        <section id="press" className="pt-sec" aria-labelledby="pressHd">
+          <div className="wrap">
+            <h2 id="pressHd">Press</h2>
+            <p className="pt-lede">Where we’ve been published or covered.</p>
+            <div className="endorse-grid">
+              {PRESS.map((c) => <Card key={c.name} c={c} />)}
+            </div>
+          </div>
+        </section>
+
+        <section className="pt-cta" aria-labelledby="ctaHd">
+          <div className="wrap">
+            <div>
+              <h2 id="ctaHd">Want to work with us?</h2>
+              <p>We’re looking for more schools, food banks and community fridges, and we’re glad to talk to press. Tell us who you are and we’ll get back to you.</p>
+            </div>
+            <SiteLink href="/work-with-us#join" className="pt-cta-btn">Get in touch <span aria-hidden="true">→</span></SiteLink>
+          </div>
+        </section>
+      </main>
+
+      <Footer current="partners" />
+      <SiteEffects />
+    </>
+  );
+}

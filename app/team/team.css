@@ -1,0 +1,194 @@
+
+  /* Six groups, each a grid of cards. */
+  .crew-title { display:flex; align-items:baseline; justify-content:center; gap:10px; margin:0 0 24px; text-align:center;
+    font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800;
+    font-size:clamp(24px,2.6vw,30px); letter-spacing:-0.03em; color:var(--text); }
+  .crew-count { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:500; font-size:13px; letter-spacing:0;
+    color:var(--brand); border:1.5px solid var(--brand-line-mid); border-radius:999px; padding:2px 9px; }
+  /* Four to a row, three on a tablet, one on a phone; a short last row sits
+     in the middle. */
+  .crew-grid { list-style:none; margin:0 auto; padding:0; max-width:1040px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .crew-grid > li { flex:0 1 calc((100% - 36px) / 4); display:flex; }
+  @media (max-width:900px) { .crew-grid > li { flex-basis:calc((100% - 24px) / 3); } }
+
+  /* One person: a small card with their box avatar (tinted by school), name,
+     role and school. What the role does opens in a label under the card on
+     hover (mouse) or tap (phone), over whatever is below, so nothing moves.
+     A card can carry one optional line of its own (data-line on the button);
+     with nothing to say it shows nothing. */
+  .person { all:unset; box-sizing:border-box; position:relative; display:flex; flex-direction:column; width:100%; height:100%;
+    padding:13px 13px 12px; border-radius:12px; cursor:pointer; background:var(--surface); border:1px solid var(--brand-line);
+    transition:transform 220ms cubic-bezier(0.22,1,0.36,1), box-shadow 220ms ease, border-color 220ms ease; }
+  .person:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+  .p-head { display:flex; align-items:center; gap:11px; }
+  .p-ava { flex:none; width:42px; }
+  .p-id { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .p-name { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:16px;
+    line-height:1.25; letter-spacing:-0.01em; color:var(--text); }
+  .p-role { margin-top:3px; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700;
+    font-size:12.5px; line-height:1.3; color:var(--brand); }
+  .p-line { margin-top:4px; font-size:13px; line-height:1.35; color:var(--text); }
+  .p-foot { display:block; flex:1 0 auto; margin-top:10px; padding:8px 22px 0 0; border-top:1.5px dashed var(--brand-line-mid); }
+  .p-school { display:block; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600; font-size:12.5px; line-height:1.4;
+    letter-spacing:-0.005em; color:var(--text-secondary); }
+  /* the role, on a shipping label hung under the card */
+  .p-more { position:absolute; left:-1px; right:-1px; top:calc(100% + 8px); z-index:2; padding:10px 13px 12px; border-radius:8px;
+    background:var(--cb-paper, #FFFDF7); color:#211A12; border:2px solid var(--cb-ink, #3A2416); box-shadow:0 18px 30px -18px rgba(0,0,0,0.65);
+    font-size:13.5px; line-height:1.45; opacity:0; visibility:hidden; transform:translateY(-4px);
+    transition:opacity 180ms ease, transform 220ms cubic-bezier(0.22,1,0.36,1), visibility 0s linear 220ms; }
+  .p-more::before { content:"What they do"; display:block; margin:0 0 6px; padding-bottom:6px; border-bottom:1.5px dashed rgba(42,32,23,0.45);
+    font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600; font-size:11.5px; line-height:1; letter-spacing:-0.005em; color:#6B5843; }
+  /* The school stamp: the same one-colour logos as the "Built by students
+     from" strip, all in brand green. A school with no logo yet gets its
+     initials in a dashed ring instead. */
+  .p-stamp { flex:none; align-self:flex-start; width:30px; height:30px;
+    background:var(--brand); -webkit-mask:var(--logo) center / contain no-repeat; mask:var(--logo) center / contain no-repeat;
+    transition:transform 260ms cubic-bezier(0.22,1,0.36,1); }
+  .p-stamp.is-wide { width:44px; height:22px; }
+  .p-stamp.is-initials { -webkit-mask:none; mask:none; background:none; display:grid; place-items:center; box-sizing:border-box;
+    border:1.5px dashed var(--brand); border-radius:50%; color:var(--brand); font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:500; font-size:10.5px; letter-spacing:0; }
+  .p-plus { position:absolute; bottom:12px; right:12px; width:14px; height:14px; }
+  .p-plus::before, .p-plus::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:2px; margin:-1px 0 0 -5.5px;
+    border-radius:1px; background:var(--brand); transition:transform 220ms ease, opacity 220ms ease; }
+  .p-plus::after { transform:rotate(90deg); }
+  .person.is-open { z-index:6; border-color:var(--brand-line-mid); box-shadow:0 18px 36px -24px var(--paper-shadow); }
+  .person.is-open .p-more { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+  .person.is-open .p-plus::after { transform:rotate(0deg); opacity:0; }
+  @media (hover:hover) {
+    .person:hover { z-index:6; transform:translateY(-3px); border-color:var(--brand-line-mid); box-shadow:0 18px 36px -24px var(--paper-shadow); }
+    .person:hover .p-more { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+    .person:hover .p-plus::after { transform:rotate(0deg); opacity:0; }
+    .person:hover .p-ava .bx-mini { animation:avaHop 520ms cubic-bezier(0.3,1.4,0.5,1); }
+  }
+  @keyframes avaHop { 0%, 100% { transform:none; } 40% { transform:translateY(-5px) rotate(-4deg); } }
+
+  /* Six tiers, each on its own soft panel, told apart without reading the
+     headings. The tints alternate warm and green; the executive board keeps
+     the strongest green and the orange accent along its cards. The founder
+     stands alone in one larger card on a narrower, warmer panel. Site
+     operators and volunteers are the most compact: smaller cards, four to a
+     row, and a plain top edge. */
+  .crew { position:relative; isolation:isolate; padding:40px 32px; border-radius:24px; border:1px solid var(--brand-line);
+    background:var(--tier-bg); }
+  /* Jump-link targets sit above the panel, so a tier scrolled to from the
+     links at the top lands with its mascot in full view below the nav. */
+  .tier-anchor { position:absolute; top:-130px; left:0; scroll-margin-top:96px; }
+  .crew + .crew { margin-top:96px; }
+  .crew-founder { --tier-bg:linear-gradient(160deg, color-mix(in srgb, var(--accent) 17%, var(--surface)), color-mix(in srgb, var(--accent) 6%, var(--surface)));
+    max-width:620px; margin-inline:auto; border-color:color-mix(in srgb, var(--accent) 34%, transparent); }
+  .crew-exec { --tier-bg:linear-gradient(180deg, color-mix(in srgb, var(--brand) 10%, var(--tint)), color-mix(in srgb, var(--tint) 45%, var(--surface))); }
+  .crew-rep, .crew-vol { --tier-bg:color-mix(in srgb, var(--accent) 9%, var(--surface)); border-color:color-mix(in srgb, var(--accent) 28%, transparent); }
+  .crew-ops:not(.crew-vol), .crew-mentor { --tier-bg:color-mix(in srgb, var(--tint) 70%, var(--surface)); }
+
+  /* Each tier's heading sits top left, with a line on what the tier does. */
+  .crew-head { position:relative; margin:0 0 22px; padding-right:calc(var(--mw) * 0.8); }
+  .crew-head .crew-title { justify-content:flex-start; text-align:left; margin:0; }
+  .crew-count:empty { display:none; }
+  .crew-sub { margin:8px 0 0; max-width:52ch; font-size:15.5px; line-height:1.5; color:var(--text-secondary); text-wrap:pretty; }
+  .crew-exec .crew-title { font-size:clamp(28px,3.2vw,36px); color:var(--brand); }
+  .crew-exec .crew-count { background:var(--brand); color:var(--on-brand); border-color:var(--brand); }
+  .crew-exec .person { border-top:3px solid var(--accent); }
+  .crew-ops .crew-title { font-size:clamp(21px,2.3vw,25px); }
+
+  /* The founder: one centred card, a step up. */
+  .crew-founder .crew-grid { max-width:400px; }
+  .crew-founder .crew-grid > li { flex-basis:100%; }
+  .crew-founder .person { border-top:4px solid var(--accent); padding:18px 18px 16px; }
+  .crew-founder .p-name { font-size:21px; }
+  .crew-founder .p-role { font-size:13.5px; }
+  .crew-founder .p-ava { width:54px; }
+  .crew-founder .p-stamp { width:40px; height:40px; }
+  .crew-founder .p-stamp.is-wide { width:60px; height:30px; }
+
+  /* Tier mascots: the cardboard box (assets/box.js) wearing the same
+     accessory as on the cover's plank. It stands at the top right of its
+     tier, tilted, poking up over the panel's edge, its bottom tucked behind
+     the cards: z-index -1 inside the tier's own stacking context puts it
+     above the panel and below every card and heading. Decorative only. */
+  .crew { --mw:220px; }
+  .tier-mascot { position:absolute; z-index:-1; right:-14px; bottom:-44px; width:var(--mw); pointer-events:none;
+    transform:rotate(8deg); transform-origin:50% 80%; }
+  .crew-founder { --mw:180px; }
+  /* When a tier scrolls into view its mascot rises up from behind the cards
+     (only with JavaScript on and motion allowed; see the script below). */
+  .js-peek .tier-mascot { opacity:0; transform:translateY(36px) rotate(3deg);
+    transition:transform 750ms cubic-bezier(0.22,1,0.36,1), opacity 350ms ease; }
+  .js-peek .crew.is-in .tier-mascot { opacity:1; transform:rotate(8deg); }
+
+  /* ---- the cover: the six crews' boxes on a plank, each one a link to its
+     crew, its count on a strip of masking tape. Every number is counted from
+     the cards below (the script after them). ---- */
+  .team-cover { text-align:center; padding-bottom:58px; }
+  .team-cover .cover-title > .t-row { white-space:normal; }
+  .team-cover .cover-title > .t-row > span { display:inline-block; white-space:nowrap; }
+  .team-cover .t-accent { color:var(--cb-ml); }
+  .team-cover .cover-line { margin-inline:auto; }
+  .shelf { max-width:1120px; margin:34px auto 0; }
+  .shelf ul { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); column-gap:18px; margin:0; padding:0 22px; list-style:none; }
+  /* the plank runs on under the gaps between boxes */
+  .shelf li + li .crew-pick::before { left:-18px; }
+  .crew-pick { position:relative; display:block; container-type:inline-size; padding-bottom:62px; color:var(--cb-ink); text-decoration:none; border-radius:14px; }
+  .crew-pick:focus-visible { outline:3px solid var(--cb-ink); outline-offset:4px; }
+  /* The drawing has room around the box for hats and the flag, so it spills
+     past its column; its bottom margin lands the box's floor on the plank. */
+  .pick-box { display:block; width:118%; margin:-12% -9% -10.1%; }
+  .pick-box .bx { animation:pickDrop 760ms cubic-bezier(0.3,1.25,0.5,1) both; animation-delay:calc(140ms + var(--i, 0) * 90ms); }
+  @keyframes pickDrop { 0% { transform:translateY(-42%); opacity:0; } 30% { opacity:1; } 100% { transform:none; } }
+  .crew-pick:hover .bx-body, .crew-pick:focus-visible .bx-body { animation:bxHop 640ms cubic-bezier(0.3,1.4,0.5,1); }
+  /* the plank, one segment under each box, joined end to end */
+  .crew-pick::before { content:""; position:absolute; z-index:-1; left:0; right:0; top:calc(97.9cqw - 7px); height:26px;
+    background:linear-gradient(180deg, #DDAE72 0 8px, #3A2416 8px 10px, #BD854C 10px 100%); border-block:3px solid #3A2416;
+    box-shadow:0 10px 0 0 rgba(58,36,22,0.12); }
+  .shelf li:first-child .crew-pick::before { left:-22px; border-left:3px solid #3A2416; border-radius:7px 0 0 7px; }
+  .shelf li:last-child .crew-pick::before { right:-22px; border-right:3px solid #3A2416; border-radius:0 7px 7px 0; }
+  /* masking tape, torn at both ends */
+  .tape { position:absolute; left:50%; top:calc(97.9cqw + 6px); display:inline-flex; flex-wrap:wrap; align-items:baseline; justify-content:center;
+    gap:2px 7px; width:max-content; max-width:96%; padding:6px 11px 7px; box-sizing:border-box; background:#F6E7B9; color:#3A2416;
+    font-family:var(--cb-display); font-weight:600; font-size:12px; line-height:1.2; letter-spacing:-0.005em;
+    transform:translateX(-50%) rotate(var(--tilt, -2.5deg)); box-shadow:0 4px 8px -4px rgba(58,36,22,0.5);
+    transition:transform 220ms cubic-bezier(0.22,1,0.36,1);
+    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
+  .shelf li:nth-child(even) .tape { --tilt:2deg; }
+  .tape-n { font-family:var(--cb-display); font-weight:800; font-size:15px; letter-spacing:-0.02em; white-space:nowrap; }
+  .crew-pick:hover .tape, .crew-pick:focus-visible .tape { transform:translateX(-50%) translateY(-3px) rotate(0deg); }
+  .team-page { padding:150px 0 40px; }
+  .team-hint { margin:0 auto 150px; text-align:center; font-size:13.5px; color:var(--text-secondary); }
+  @media (max-width:640px) {
+    .shelf ul { grid-template-columns:repeat(3, minmax(0,1fr)); row-gap:10px; padding:0 8px; }
+    .shelf ul { column-gap:12px; }
+    .shelf li .crew-pick::before, .shelf li + li .crew-pick::before { left:-12px; right:0; border-left:0; border-right:0; border-radius:0; }
+    .shelf li:nth-child(3n+1) .crew-pick::before { left:-8px; border-left:3px solid #3A2416; border-radius:7px 0 0 7px; }
+    .shelf li:nth-child(3n) .crew-pick::before { right:-8px; border-right:3px solid #3A2416; border-radius:0 7px 7px 0; }
+    .crew-pick { padding-bottom:70px; }
+    .tape { flex-direction:column; align-items:center; font-size:8.5px; letter-spacing:0.03em; padding:5px 8px 6px; max-width:108%; gap:2px; }
+    .tape-n { font-size:13px; }
+    .crew-pick::before { box-shadow:none; }
+    .team-cover { padding-bottom:64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pick-box .bx { animation:none; } }
+
+  @media (max-width:999px) { .crew { --mw:170px; } .crew-founder { --mw:150px; } }
+  .team-emblems { padding:24px 0 72px; }
+  @media (max-width:640px) {
+    .crew { padding:22px 14px 24px; border-radius:18px; --mw:124px; }
+    .tier-anchor { top:-112px; }
+    .crew-founder { --mw:124px; }
+    .crew + .crew { margin-top:88px; }
+    .team-page { padding-top:110px; }
+    .team-hint { margin-bottom:100px; }
+    /* On a phone the mascot sits just above the heading, over the panel's
+       top edge, so the heading keeps the full width. */
+    .crew-head { padding-right:0; }
+    .tier-mascot { bottom:auto; top:calc(-0.86 * var(--mw)); right:-6px; }
+    .crew-sub { font-size:14.5px; }
+    .crew-grid { gap:10px; }
+    .crew-grid > li { flex-basis:100%; }
+  }
+  @media (max-width:360px) { .crew-exec .crew-title { font-size:24px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
