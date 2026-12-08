@@ -1,7 +1,10 @@
 /* Delivery photo gallery (site.js GALLERY, home page). Hand-picked photos;
    drop the image in public/assets/gallery/ and add a line. The gallery UI
    (initGallery / lightbox) is ported by the home page. */
-export interface GalleryPhoto { src: string; caption?: string }
+export interface GalleryPhoto {
+  src: string;
+  caption?: string;
+}
 
 export const GALLERY: GalleryPhoto[] = [
   { src: "/assets/gallery/EmptyFridge.JPG" },

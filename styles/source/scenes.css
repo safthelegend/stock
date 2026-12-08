@@ -31,7 +31,7 @@
 }
 
 .sc-apple circle {
-  fill: #D9534F;
+  fill: #d9534f;
   stroke: var(--mascot-stroke);
   stroke-width: 2;
 }
@@ -49,7 +49,7 @@
 }
 
 .sc-banana path.fruit {
-  fill: #F2C14E;
+  fill: #f2c14e;
   stroke: var(--mascot-stroke);
   stroke-width: 2;
   stroke-linejoin: round;
@@ -87,7 +87,12 @@
 }
 
 .sc-readout {
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 8.5px;
   fill: var(--on-brand);
   text-anchor: middle;
@@ -177,7 +182,12 @@
 }
 
 .sc-plus {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 800;
   font-size: 12px;
   fill: var(--accent-text);
@@ -241,7 +251,6 @@
 }
 
 @keyframes lidCollect {
-
   0%,
   4% {
     transform: translateY(0) rotate(0deg);
@@ -259,7 +268,6 @@
 }
 
 @keyframes appleIn {
-
   0%,
   12% {
     transform: translate(0, 0);
@@ -298,7 +306,6 @@
 }
 
 @keyframes bananaIn {
-
   0%,
   30% {
     transform: translate(0, 0);
@@ -337,7 +344,6 @@
 }
 
 @keyframes tapeOn {
-
   0%,
   64% {
     opacity: 0;
@@ -363,7 +369,6 @@
 }
 
 @keyframes sparkPop {
-
   0%,
   70% {
     opacity: 0;
@@ -388,7 +393,6 @@
 }
 
 @keyframes boxHop {
-
   0%,
   70% {
     transform: translateY(0);
@@ -429,7 +433,6 @@
 }
 
 @keyframes lidPack {
-
   0%,
   6% {
     transform: translateY(0) rotate(0deg);
@@ -447,7 +450,6 @@
 }
 
 @keyframes iceIn {
-
   0%,
   14% {
     transform: translate(0, 0);
@@ -486,7 +488,6 @@
 }
 
 @keyframes mercuryCool {
-
   0%,
   44% {
     transform: scaleY(1);
@@ -507,7 +508,6 @@
 }
 
 @keyframes bulbCool {
-
   0%,
   44% {
     fill: var(--accent);
@@ -525,7 +525,6 @@
 }
 
 @keyframes flakeTwinkle {
-
   0%,
   46% {
     opacity: 0;
@@ -555,7 +554,6 @@
 }
 
 @keyframes boxShiver {
-
   0%,
   48% {
     transform: translateX(0);
@@ -633,7 +631,6 @@
 }
 
 @keyframes checkPop {
-
   0%,
   62% {
     opacity: 0;
@@ -679,7 +676,6 @@
 }
 
 @keyframes packetFly {
-
   0%,
   6% {
     opacity: 0;
@@ -708,7 +704,6 @@
 }
 
 @keyframes rowsShift {
-
   0%,
   32% {
     transform: translateY(-17px);
@@ -726,7 +721,6 @@
 }
 
 @keyframes rowIn {
-
   0%,
   34% {
     opacity: 0;
@@ -744,7 +738,6 @@
 }
 
 @keyframes plusPop {
-
   0%,
   42% {
     opacity: 0;
@@ -770,7 +763,6 @@
 }
 
 @keyframes boxCheer {
-
   0%,
   44% {
     transform: translateY(0);

@@ -1,10 +1,12 @@
 "use client";
+
+import { isLite, startLite } from "@/lib/stb/motion";
+import { useEffect, useLayoutEffect } from "react";
+
 /* Client half of <PageSetup>: applies the page's <html>/<body> attributes and
    its stylesheet list (<html data-css>) on client-side navigation, and takes
    them away again on unmount. (On a full page load the inline script that
    PageSetup renders has already done it before first paint.) */
-import { useEffect, useLayoutEffect } from "react";
-import { isLite, startLite } from "@/lib/stb/motion";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -18,7 +20,8 @@ export interface PageAttrsProps {
 export default function PageAttrs({ css, bodyClass, bodyAttrs, htmlAttrs }: PageAttrsProps) {
   const key = JSON.stringify([css, bodyClass, bodyAttrs, htmlAttrs]);
   useIsoLayoutEffect(() => {
-    const h = document.documentElement, b = document.body;
+    const h = document.documentElement,
+      b = document.body;
     const classes = (bodyClass || "").split(/\s+/).filter(Boolean);
     h.setAttribute("data-css", css);
     classes.forEach((c) => b.classList.add(c));
@@ -32,7 +35,6 @@ export default function PageAttrs({ css, bodyClass, bodyAttrs, htmlAttrs }: Page
       Object.keys(bodyAttrs || {}).forEach((k) => b.removeAttribute(k));
       Object.keys(htmlAttrs || {}).forEach((k) => h.removeAttribute(k));
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return null;
 }

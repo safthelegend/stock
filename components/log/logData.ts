@@ -1,3 +1,5 @@
+import type { PublicLogRow } from "@/lib/publicLog";
+
 /* The delivery log's rows and the small helpers the page shares (the old
    log.html inline script). SSR-safe: nothing here touches the DOM.
 
@@ -7,7 +9,6 @@
    it went to; photo says it has a public photo (publicPhotos/{id}), photos
    how many when more than one. temps is the box's temperature log, only when
    an admin has published it. Older rows may not have them yet. */
-import type { PublicLogRow } from "@/lib/publicLog";
 
 export type LogStatus = "accepted" | "pending";
 
@@ -23,7 +24,10 @@ export interface LogRow extends PublicLogRow {
   temps?: unknown;
 }
 
-export const STATUS: Record<LogStatus, string> = { accepted: "Verified", pending: "Awaiting review" };
+export const STATUS: Record<LogStatus, string> = {
+  accepted: "Verified",
+  pending: "Awaiting review",
+};
 export const FILTERS: { key: LogStatus; label: string; title: string }[] = [
   { key: "accepted", label: "Verified", title: "Verified deliveries" },
   { key: "pending", label: "Awaiting review", title: "Awaiting review" },
@@ -31,10 +35,20 @@ export const FILTERS: { key: LogStatus; label: string; title: string }[] = [
 
 /** Only well-formed rows are shown, so a bad entry can't break the table. */
 export function wellFormed(rows: PublicLogRow[]): LogRow[] {
-  return rows.filter((r): r is LogRow =>
-    typeof r.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
-    typeof r.weightLbs === "number" && typeof r.foods === "number" &&
-    (r.status === "accepted" || r.status === "pending"));
+  return rows.filter(
+    (r): r is LogRow =>
+      typeof r.date === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+      Number.isFinite(r.weightLbs) &&
+      Number(r.weightLbs) > 0 &&
+      Number(r.weightLbs) <= 500 &&
+      Number.isInteger(r.foods) &&
+      Number(r.foods) >= 0 &&
+      Number(r.foods) <= 50 &&
+      !Number.isNaN(Date.parse(r.date + "T00:00:00Z")) &&
+      new Date(r.date + "T00:00:00Z").toISOString().slice(0, 10) === r.date &&
+      (r.status === "accepted" || r.status === "pending"),
+  );
 }
 
 function localDate(iso: string): Date {
@@ -43,11 +57,20 @@ function localDate(iso: string): Date {
 }
 /** "Thursday, October 16, 2026" */
 export function longDay(iso: string): string {
-  return localDate(iso).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  return localDate(iso).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 /** "Oct 16, 2026" */
 export function shortDay(iso: string): string {
-  return localDate(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return localDate(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 /** "12.5 lbs" */
 export function lbs(n: number): string {
@@ -64,7 +87,9 @@ function milestone(i: number): number {
   const k = i - MILESTONES.length;
   return 10000 * [2.5, 5, 10][k % 3] * Math.pow(10, Math.floor(k / 3));
 }
-export function nextGoal(total: number): number { for (let i = 0; ; i++) if (milestone(i) > total) return milestone(i); }
+export function nextGoal(total: number): number {
+  for (let i = 0; ; i++) if (milestone(i) > total) return milestone(i);
+}
 export function lastPassed(total: number): number | null {
   let p: number | null = null;
   for (let i = 0; milestone(i) <= total; i++) p = milestone(i);
@@ -73,5 +98,9 @@ export function lastPassed(total: number): number | null {
 
 /** Total of verified pounds, to one decimal. */
 export function verifiedTotal(rows: LogRow[]): number {
-  return Math.round(rows.filter((r) => r.status === "accepted").reduce((t, r) => t + r.weightLbs, 0) * 10) / 10;
+  return (
+    Math.round(
+      rows.filter((r) => r.status === "accepted").reduce((t, r) => t + r.weightLbs, 0) * 10,
+    ) / 10
+  );
 }

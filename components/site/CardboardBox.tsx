@@ -1,23 +1,27 @@
 "use client";
-/* The cardboard box mascot (box.js [data-box] slots / STB.box).
-   <CardboardBox as="span" className="pick-box" tone="green" acc="hardhat" />
-   renders <span class="pick-box" data-box><svg class="bx bx-tone-green">…</span>
-   Every data-box option is a prop:
-     tone="green" acc="tophat bowtie" | ["flag"] flag="#E8871E"
-     items="apple milk banana" open face="happy|wow|lost" label="…"
-     boxClassName="bx-main" (data-box-class)
-     faceOnly tint="#hex" ink="#hex"   -> the small avatar (boxFace)
-   Changing `open` swings the lid; changing `face` swaps it (no re-render of
-   the drawing). A ref gets { svg, flaps(open), burst(ms?), hop(), setFace(f) }.
-   Any other prop (aria-hidden, id, data-*, onClick…) goes on the wrapper. */
+
 import {
-  useEffect, useId, useImperativeHandle, useRef, useState,
-  type HTMLAttributes, type Ref,
-} from "react";
-import {
-  box, boxBurst, boxFace, boxFlaps, boxHop, boxSetFace, boxStop, svgOf,
-  type BoxAccessory, type BoxFaceName, type BoxItem,
+  box,
+  boxBurst,
+  boxFace,
+  boxFlaps,
+  boxHop,
+  boxSetFace,
+  boxStop,
+  svgOf,
+  type BoxAccessory,
+  type BoxFaceName,
+  type BoxItem,
 } from "@/lib/stb/box";
+import {
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type Ref,
+} from "react";
 
 export interface CardboardBoxHandle {
   /** the <svg class="bx"> (null for faceOnly) */
@@ -28,7 +32,10 @@ export interface CardboardBoxHandle {
   setFace(face: BoxFaceName): void;
 }
 
-export interface CardboardBoxProps extends Omit<HTMLAttributes<HTMLElement>, "dangerouslySetInnerHTML" | "children"> {
+export interface CardboardBoxProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  "dangerouslySetInnerHTML" | "children"
+> {
   as?: "span" | "div";
   tone?: "green";
   acc?: string | BoxAccessory[];
@@ -45,8 +52,20 @@ export interface CardboardBoxProps extends Omit<HTMLAttributes<HTMLElement>, "da
 }
 
 export default function CardboardBox({
-  as: Tag = "span", tone, acc, flag, items, open = false, face, label, boxClassName,
-  faceOnly, tint, ink, ref, ...rest
+  as: Tag = "span",
+  tone,
+  acc,
+  flag,
+  items,
+  open = false,
+  face,
+  label,
+  boxClassName,
+  faceOnly,
+  tint,
+  ink,
+  ref,
+  ...rest
 }: CardboardBoxProps) {
   const id = useId();
   const host = useRef<HTMLElement>(null);
@@ -56,7 +75,17 @@ export default function CardboardBox({
   const [initial] = useState(() => ({ open, face }));
   const html = faceOnly
     ? boxFace({ tint, ink, tone, label })
-    : box({ id, tone, acc: accKey, items: itemsKey, open: initial.open, face: initial.face, flag, label, cls: boxClassName });
+    : box({
+        id,
+        tone,
+        acc: accKey,
+        items: itemsKey,
+        open: initial.open,
+        face: initial.face,
+        flag,
+        label,
+        cls: boxClassName,
+      });
 
   const seen = useRef({ open: initial.open, face: initial.face });
   useEffect(() => {
@@ -74,13 +103,21 @@ export default function CardboardBox({
     return () => boxStop(el);
   }, []);
 
-  useImperativeHandle(ref, () => ({
-    get svg() { return svgOf(host.current); },
-    flaps: (o: boolean) => boxFlaps(host.current, o),
-    burst: (ms?: number) => boxBurst(host.current, ms),
-    hop: () => boxHop(host.current),
-    setFace: (f: BoxFaceName) => boxSetFace(host.current, f),
-  }), []);
+  useImperativeHandle(
+    ref,
+    () => ({
+      get svg() {
+        return svgOf(host.current);
+      },
+      flaps: (o: boolean) => boxFlaps(host.current, o),
+      burst: (ms?: number) => boxBurst(host.current, ms),
+      hop: () => boxHop(host.current),
+      setFace: (f: BoxFaceName) => boxSetFace(host.current, f),
+    }),
+    [],
+  );
 
-  return <Tag ref={host as never} data-box="" {...rest} dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <Tag ref={host as never} data-box="" {...rest} dangerouslySetInnerHTML={{ __html: html }} />
+  );
 }

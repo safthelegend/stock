@@ -1,22 +1,15 @@
 "use client";
-/* The delivery photo gallery + lightbox (site.js initGallery / openLightbox).
-   One photo in the middle, its neighbours to either side (smaller, blurred),
-   the rest tucked away; each photo's place is data-pos (0 middle, ±1 sides,
-   ±2 hidden) and the CSS animates between places. The middle photo opens
-   larger in a <dialog>; a side photo moves to the middle instead. It moves
-   on every 15 s and loops; the timer is off under reduced motion or with one
-   photo, and pauses on hover, keyboard focus, or while the lightbox is open.
-   Hidden entirely while GALLERY is empty. */
-import { useCallback, useEffect, useRef, useState } from "react";
+
 import { GALLERY, type GalleryPhoto } from "@/lib/data/gallery";
 import { isReduced } from "@/lib/stb/motion";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const ROTATE_MS = 15000;
 
 function posFor(j: number, idx: number, n: number) {
-  let d = (j - idx + n) % n;          // 0 .. n-1 steps to the right
-  if (d > n / 2) d -= n;              // the shorter way round
-  let pos = d === 0 ? 0 : d === 1 ? 1 : d === -1 ? -1 : (d > 0 ? 2 : -2);
+  let d = (j - idx + n) % n; // 0 .. n-1 steps to the right
+  if (d > n / 2) d -= n; // the shorter way round
+  let pos = d === 0 ? 0 : d === 1 ? 1 : d === -1 ? -1 : d > 0 ? 2 : -2;
   if (n === 2 && d !== 0) pos = 1;
   return pos;
 }
@@ -41,9 +34,15 @@ export default function Gallery({ photos = GALLERY }: { photos?: GalleryPhoto[] 
   useEffect(() => {
     // Photos take their places without sliding in; only later moves animate.
     let r2 = 0;
-    const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setReady(true)); });
+    const r1 = requestAnimationFrame(() => {
+      r2 = requestAnimationFrame(() => setReady(true));
+    });
     schedule();
-    return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); stop(); };
+    return () => {
+      cancelAnimationFrame(r1);
+      cancelAnimationFrame(r2);
+      stop();
+    };
   }, [schedule, stop]);
 
   useEffect(() => {
@@ -53,57 +52,162 @@ export default function Gallery({ photos = GALLERY }: { photos?: GalleryPhoto[] 
 
   if (!n) return null;
 
-  const openLightbox = (p: GalleryPhoto) => { stop(); setOpen(p); };
-  const step = (by: number) => { goTo(idx + by); schedule(); };
+  const openLightbox = (p: GalleryPhoto) => {
+    stop();
+    setOpen(p);
+  };
+  const step = (by: number) => {
+    goTo(idx + by);
+    schedule();
+  };
 
   return (
     <div className="impact-gallery" data-gallery-wrap="">
-      <div className="photo-track" data-gallery="" onMouseEnter={stop} onMouseLeave={schedule} onFocus={stop} onBlur={schedule}>
-        <div className={"photo-frame" + (ready ? " is-ready" : "")} role="group" aria-roledescription="carousel" aria-label="Photos of the team doing deliveries"
-          onTouchStart={n > 1 ? (e) => { x0.current = e.touches[0].clientX; } : undefined}
-          onTouchEnd={n > 1 ? (e) => {
-            if (x0.current === null) return;
-            const dx = e.changedTouches[0].clientX - x0.current;
-            x0.current = null;
-            if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
-          } : undefined}>
+      <div
+        className="photo-track"
+        data-gallery=""
+        onMouseEnter={stop}
+        onMouseLeave={schedule}
+        onFocus={stop}
+        onBlur={schedule}
+      >
+        <div
+          className={"photo-frame" + (ready ? " is-ready" : "")}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Photos of the team doing deliveries"
+          onTouchStart={
+            n > 1
+              ? (e) => {
+                  x0.current = e.touches[0].clientX;
+                }
+              : undefined
+          }
+          onTouchEnd={
+            n > 1
+              ? (e) => {
+                  if (x0.current === null) return;
+                  const dx = e.changedTouches[0].clientX - x0.current;
+                  x0.current = null;
+                  if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+                }
+              : undefined
+          }
+        >
           {photos.map((p, j) => {
             const pos = posFor(j, idx, n);
             return (
-              <div key={p.src} className="photo-slide" data-pos={pos} aria-hidden={pos === 0 ? "false" : "true"}>
-                <button type="button" tabIndex={pos === 0 ? 0 : -1}
-                  aria-label={pos === 0 ? "View larger: " + (p.caption || "photo " + (j + 1) + " of " + n) : "Show photo " + (j + 1) + " of " + n}
-                  onClick={() => { if (j === idx) openLightbox(p); else { goTo(j); schedule(); } }}>
+              <div
+                key={p.src}
+                className="photo-slide"
+                data-pos={pos}
+                aria-hidden={pos === 0 ? "false" : "true"}
+              >
+                <button
+                  type="button"
+                  tabIndex={pos === 0 ? 0 : -1}
+                  aria-label={
+                    pos === 0
+                      ? "View larger: " + (p.caption || "photo " + (j + 1) + " of " + n)
+                      : "Show photo " + (j + 1) + " of " + n
+                  }
+                  onClick={() => {
+                    if (j === idx) openLightbox(p);
+                    else {
+                      goTo(j);
+                      schedule();
+                    }
+                  }}
+                >
                   <img src={p.src} alt={p.caption || ""} decoding="async" />
                 </button>
                 {p.caption && <p className="photo-cap">{p.caption}</p>}
               </div>
             );
           })}
-          {n > 1 && <>
-            <button type="button" className="photo-arrow photo-arrow-prev" aria-label="Previous photo" onClick={() => step(-1)}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-            </button>
-            <button type="button" className="photo-arrow photo-arrow-next" aria-label="Next photo" onClick={() => step(1)}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-            </button>
-          </>}
+          {n > 1 && (
+            <>
+              <button
+                type="button"
+                className="photo-arrow photo-arrow-prev"
+                aria-label="Previous photo"
+                onClick={() => step(-1)}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="photo-arrow photo-arrow-next"
+                aria-label="Next photo"
+                onClick={() => step(1)}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </button>
+            </>
+          )}
         </div>
         {n > 1 && (
           <div className="photo-dots">
             {photos.map((p, j) => (
-              <button key={p.src} type="button" className={j === idx ? "is-active" : undefined}
-                aria-label={"Show photo " + (j + 1) + " of " + n} onClick={() => { goTo(j); schedule(); }} />
+              <button
+                key={p.src}
+                type="button"
+                className={j === idx ? "is-active" : undefined}
+                aria-label={"Show photo " + (j + 1) + " of " + n}
+                onClick={() => {
+                  goTo(j);
+                  schedule();
+                }}
+              />
             ))}
           </div>
         )}
       </div>
       {open && (
         // Closes on the button, Esc and a backdrop click; rotation resumes on every path.
-        <dialog ref={dialog} className="photo-lightbox"
-          onClose={() => { setOpen(null); schedule(); }}
-          onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-          <button type="button" className="photo-lightbox-close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
+        <dialog
+          ref={dialog}
+          className="photo-lightbox"
+          onClose={() => {
+            setOpen(null);
+            schedule();
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) e.currentTarget.close();
+          }}
+        >
+          <button
+            type="button"
+            className="photo-lightbox-close"
+            aria-label="Close"
+            onClick={() => dialog.current?.close()}
+          >
+            ×
+          </button>
           <img src={open.src} alt={open.caption || ""} />
           <p className="photo-lightbox-cap">{open.caption || ""}</p>
         </dialog>

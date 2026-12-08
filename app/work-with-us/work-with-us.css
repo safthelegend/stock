@@ -1,67 +1,273 @@
-  /* ---- the cover: welcome, the open box, and three ways in ---- */
-  .wwu-cover { padding-bottom:84px; }
-  .wwu-cover .cover-title > span { white-space:normal; }
-  .wwu-cover .cover-line { max-width:44ch; }
-  .wwu-cover .cover-art { width:min(100%, 420px); }
-  .wwu-cover .cover-art .bx-main { width:112%; margin:-14% -6% -6%; }
-  /* Three ways in, as rows on a manifest: what you'd do, in big type, who
+/* ---- the cover: welcome, the open box, and three ways in ---- */
+.wwu-cover {
+  padding-bottom: 84px;
+}
+.wwu-cover .cover-title > span {
+  white-space: normal;
+}
+.wwu-cover .cover-line {
+  max-width: 44ch;
+}
+.wwu-cover .cover-art {
+  width: min(100%, 420px);
+}
+.wwu-cover .cover-art .bx-main {
+  width: 112%;
+  margin: -14% -6% -6%;
+}
+/* Three ways in, as rows on a manifest: what you'd do, in big type, who
      it's for, a line on it, and where it goes. Dashed cut lines between
      them. The whole row is the link; it flips to dark brown on hover. */
-  .paths { margin:56px 0 0; padding:0; list-style:none; border-top:2px dashed rgba(43,23,10,0.55); }
-  .path { position:relative; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 200px; align-items:center; gap:10px 40px;
-    padding:28px 22px 28px 18px; margin:0 -18px; border-radius:10px; color:#2B170A;
-    transition:background-color 180ms ease, color 180ms ease; }
-  /* the cut line sits inside the row's side padding so it lines up with the one above the list */
-  .path::before { content:""; position:absolute; left:18px; right:18px; bottom:-2px; border-bottom:2px dashed rgba(43,23,10,0.55); pointer-events:none; }
-  .path-name { display:flex; flex-direction:column; gap:6px; }
-  .path-for { margin:0; font-family:var(--cb-display); font-weight:700; font-size:15px; letter-spacing:-0.005em; color:#3A2416; }
-  .path-title { margin:0; font-family:var(--cb-display); font-weight:800; font-size:clamp(30px,3.4vw,46px); line-height:1; letter-spacing:-0.045em; color:inherit; }
-  .path-title a { color:inherit; text-decoration:none; }
-  .path-text { margin:0; max-width:46ch; font-size:16px; line-height:1.55; color:#3A2416; }
-  .path-go { justify-self:end; display:inline-flex; align-items:center; gap:10px; padding:12px 0; white-space:nowrap;
-    font-family:var(--cb-display); font-weight:700; font-size:16px; color:#2B170A; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px; }
-  .path-go span { display:inline-block; font-size:20px; line-height:1; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
-  .path:hover, .path:focus-within { background:#2B170A; color:#FFF1D9; }
-  .path:hover .path-for, .path:hover .path-text, .path:hover .path-go,
-  .path:focus-within .path-for, .path:focus-within .path-text, .path:focus-within .path-go { color:#FFF1D9; }
-  .path:hover .path-go span, .path:focus-within .path-go span { transform:translateX(5px); }
-  .path a:focus-visible { outline:3px solid #FFF1D9; outline-offset:4px; border-radius:4px; }
-  /* the row's main link covers the whole row; the starter-kit link sits above it */
-  .stretch::after { content:""; position:absolute; inset:0; border-radius:10px; }
-  .path .path-go:not(.stretch) { position:relative; z-index:1; }
-  /* hovering a way in makes the box hop */
-  .wwu-cover:has(.path:hover, .path:focus-within) .bx-main .bx-body { animation:bxHop 640ms cubic-bezier(0.3,1.4,0.5,1); }
+.paths {
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px dashed rgba(43, 23, 10, 0.55);
+}
+.path {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 200px;
+  align-items: center;
+  gap: 10px 40px;
+  padding: 28px 22px 28px 18px;
+  margin: 0 -18px;
+  border-radius: 10px;
+  color: #2b170a;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+/* the cut line sits inside the row's side padding so it lines up with the one above the list */
+.path::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -2px;
+  border-bottom: 2px dashed rgba(43, 23, 10, 0.55);
+  pointer-events: none;
+}
+.path-name {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.path-for {
+  margin: 0;
+  font-family: var(--cb-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  color: #3a2416;
+}
+.path-title {
+  margin: 0;
+  font-family: var(--cb-display);
+  font-weight: 800;
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: inherit;
+}
+.path-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.path-text {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3a2416;
+}
+.path-go {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  white-space: nowrap;
+  font-family: var(--cb-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: #2b170a;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.path-go span {
+  display: inline-block;
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.path:hover,
+.path:focus-within {
+  background: #2b170a;
+  color: #fff1d9;
+}
+.path:hover .path-for,
+.path:hover .path-text,
+.path:hover .path-go,
+.path:focus-within .path-for,
+.path:focus-within .path-text,
+.path:focus-within .path-go {
+  color: #fff1d9;
+}
+.path:hover .path-go span,
+.path:focus-within .path-go span {
+  transform: translateX(5px);
+}
+.path a:focus-visible {
+  outline: 3px solid #fff1d9;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+/* the row's main link covers the whole row; the starter-kit link sits above it */
+.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.path .path-go:not(.stretch) {
+  position: relative;
+  z-index: 1;
+}
+/* hovering a way in makes the box hop */
+.wwu-cover:has(.path:hover, .path:focus-within) .bx-main .bx-body {
+  animation: bxHop 640ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
 
-  /* ---- the form, moved here unchanged from the home page ---- */
-  .join-sec { padding:104px 0 96px; scroll-margin-top:40px; }
-  .join-head { max-width:720px; margin:0 auto 34px; }
-  .join-title { margin:0; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800;
-    font-size:clamp(34px,4vw,52px); line-height:1.02; letter-spacing:-0.04em; color:var(--text); }
-  .join-head .sec-lede { margin:14px 0 0; max-width:60ch; text-align:left; }
-  .fld { display:flex; flex-direction:column; gap:7px; min-width:0; }
-  .fld > span { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600; font-size:13px; letter-spacing:-0.005em; color:var(--text-secondary); }
-  form.join .fld.span2 { grid-column:1 / -1; }
-  form.join input, form.join select, form.join textarea { background:var(--surface); }
-  form.join select.is-picked { animation:pickFlash 1200ms ease-out; }
-  @keyframes pickFlash { 0%, 30% { border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); } 100% { box-shadow:0 0 0 0 transparent; } }
-  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .join-wrap { max-width:720px; }
-  .join-wrap .join-foot { justify-content:flex-start; }
-  .join-box { width:92px; flex:none; margin:-18px 0 -6px -8px; }
-  .nw { white-space:nowrap; }
-  .done-card { border:1px solid var(--brand-line); background:var(--tint); padding:32px; }
+/* ---- the form, moved here unchanged from the home page ---- */
+.join-sec {
+  padding: 104px 0 96px;
+  scroll-margin-top: 40px;
+}
+.join-head {
+  max-width: 720px;
+  margin: 0 auto 34px;
+}
+.join-title {
+  margin: 0;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 800;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+.join-head .sec-lede {
+  margin: 14px 0 0;
+  max-width: 60ch;
+  text-align: left;
+}
+.fld {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.fld > span {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  color: var(--text-secondary);
+}
+form.join .fld.span2 {
+  grid-column: 1 / -1;
+}
+form.join input,
+form.join select,
+form.join textarea {
+  background: var(--surface);
+}
+form.join select.is-picked {
+  animation: pickFlash 1200ms ease-out;
+}
+@keyframes pickFlash {
+  0%,
+  30% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.join-wrap {
+  max-width: 720px;
+}
+.join-wrap .join-foot {
+  justify-content: flex-start;
+}
+.join-box {
+  width: 92px;
+  flex: none;
+  margin: -18px 0 -6px -8px;
+}
+.nw {
+  white-space: nowrap;
+}
+.done-card {
+  border: 1px solid var(--brand-line);
+  background: var(--tint);
+  padding: 32px;
+}
 
-  @media (max-width:900px) {
-    .path { grid-template-columns:minmax(0,1fr); padding:24px 16px; margin:0 -16px; gap:12px; }
-    .path::before { left:16px; right:16px; }
-    .path-go { justify-self:start; padding:4px 0 0; }
-    .wwu-cover .cover-art .bx-main { margin:-16% -6% -8%; }
+@media (max-width: 900px) {
+  .path {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 16px;
+    margin: 0 -16px;
+    gap: 12px;
   }
-  @media (max-width:520px) {
-    form.join .fld.span2 { grid-column:auto; }
+  .path::before {
+    left: 16px;
+    right: 16px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .path, .path-go span { transition:none; }
-    .path:hover .path-go span, .path:focus-within .path-go span { transform:none; }
-    form.join select.is-picked { animation:none; }
+  .path-go {
+    justify-self: start;
+    padding: 4px 0 0;
   }
+  .wwu-cover .cover-art .bx-main {
+    margin: -16% -6% -8%;
+  }
+}
+@media (max-width: 520px) {
+  form.join .fld.span2 {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .path,
+  .path-go span {
+    transition: none;
+  }
+  .path:hover .path-go span,
+  .path:focus-within .path-go span {
+    transform: none;
+  }
+  form.join select.is-picked {
+    animation: none;
+  }
+}

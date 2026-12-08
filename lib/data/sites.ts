@@ -5,7 +5,8 @@
 
 export type SiteStatusKey = "active" | "conversation" | "target";
 
-export type Borough = "Bronx" | "Brooklyn" | "Manhattan" | "Queens" | "Staten Island" | "Nassau County";
+export type Borough =
+  "Bronx" | "Brooklyn" | "Manhattan" | "Queens" | "Staten Island" | "Nassau County";
 
 export interface Site {
   name: string;
@@ -28,23 +29,88 @@ export interface ReceivingSite {
 
 export const SITES: Site[] = [
   /* Delivering, in the order they joined. */
-  { name: "Stuyvesant High School", borough: "Manhattan", status: "active", joined: 1, dropoff: "Essex Market Community Fridge" },
-  { name: "Midwood High School", borough: "Brooklyn", status: "active", joined: 2, dropoff: "Brooklyn community fridge" },
-  { name: "Brooklyn Technical High School", borough: "Brooklyn", status: "active", joined: 3, dropoff: "Classon Community Fridge" },
-  { name: "Bronx High School of Science", borough: "Bronx", status: "active", joined: 4, dropoff: "The Friendly Fridge BX" },
-  { name: "Benjamin N. Cardozo High School", borough: "Queens", status: "active", joined: 5, dropoff: "Woodside Ave Community Fridge" },
-  { name: "Aviation High School", borough: "Queens", status: "active", joined: 6, dropoff: "Woodside Ave Community Fridge" },
-  { name: "William Cullen Bryant High School", borough: "Queens", status: "active", joined: 7, dropoff: "Al-Hikmah Mosque Community Fridge" },
-  { name: "Rachel Carson High School for Coastal Studies", borough: "Brooklyn", status: "active", joined: 8, dropoff: "ICNA Relief Community Fridge" },
+  {
+    name: "Stuyvesant High School",
+    borough: "Manhattan",
+    status: "active",
+    joined: 1,
+    dropoff: "Essex Market Community Fridge",
+  },
+  {
+    name: "Midwood High School",
+    borough: "Brooklyn",
+    status: "active",
+    joined: 2,
+    dropoff: "Brooklyn community fridge",
+  },
+  {
+    name: "Brooklyn Technical High School",
+    borough: "Brooklyn",
+    status: "active",
+    joined: 3,
+    dropoff: "Classon Community Fridge",
+  },
+  {
+    name: "Bronx High School of Science",
+    borough: "Bronx",
+    status: "active",
+    joined: 4,
+    dropoff: "The Friendly Fridge BX",
+  },
+  {
+    name: "Benjamin N. Cardozo High School",
+    borough: "Queens",
+    status: "active",
+    joined: 5,
+    dropoff: "Woodside Ave Community Fridge",
+  },
+  {
+    name: "Aviation High School",
+    borough: "Queens",
+    status: "active",
+    joined: 6,
+    dropoff: "Woodside Ave Community Fridge",
+  },
+  {
+    name: "William Cullen Bryant High School",
+    borough: "Queens",
+    status: "active",
+    joined: 7,
+    dropoff: "Al-Hikmah Mosque Community Fridge",
+  },
+  {
+    name: "Rachel Carson High School for Coastal Studies",
+    borough: "Brooklyn",
+    status: "active",
+    joined: 8,
+    dropoff: "ICNA Relief Community Fridge",
+  },
   /* Our first school outside the city. Add its dropoff once settled. */
-  { name: "New Hyde Park Memorial High School", borough: "Nassau County", status: "active", joined: 9 },
+  {
+    name: "New Hyde Park Memorial High School",
+    borough: "Nassau County",
+    status: "active",
+    joined: 9,
+  },
   { name: "James Madison High School", borough: "Brooklyn", status: "target" },
 ];
 
 export const SITE_STATUS: { key: SiteStatusKey; label: string; note: string }[] = [
-  { key: "active", label: "Delivering", note: "Partner school. Food is moving, and every delivery is on the public log." },
-  { key: "conversation", label: "In talks", note: "Talking with staff or administration about starting. Nothing is running yet." },
-  { key: "target", label: "Planned", note: "Schools we plan to reach next. They have not agreed to anything, and listing one here is not a claim that they have." },
+  {
+    key: "active",
+    label: "Delivering",
+    note: "Partner school. Food is moving, and every delivery is on the public log.",
+  },
+  {
+    key: "conversation",
+    label: "In talks",
+    note: "Talking with staff or administration about starting. Nothing is running yet.",
+  },
+  {
+    key: "target",
+    label: "Planned",
+    note: "Schools we plan to reach next. They have not agreed to anything, and listing one here is not a claim that they have.",
+  },
 ];
 
 /** The note shown under the list when no status filter is active. */
@@ -53,21 +119,48 @@ export const SITES_ALL_NOTE =
 
 /** The community fridges partner schools deliver to (pinned on the map). */
 export const RECEIVING_SITES: ReceivingSite[] = [
-  { name: "Essex Market Community Fridge", borough: "Manhattan", status: "active", kind: "receiving" },
+  {
+    name: "Essex Market Community Fridge",
+    borough: "Manhattan",
+    status: "active",
+    kind: "receiving",
+  },
   { name: "Brooklyn community fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
   { name: "Classon Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
   { name: "The Friendly Fridge BX", borough: "Bronx", status: "active", kind: "receiving" },
   { name: "Woodside Ave Community Fridge", borough: "Queens", status: "active", kind: "receiving" },
-  { name: "Al-Hikmah Mosque Community Fridge", borough: "Queens", status: "active", kind: "receiving" },
+  {
+    name: "Al-Hikmah Mosque Community Fridge",
+    borough: "Queens",
+    status: "active",
+    kind: "receiving",
+  },
   { name: "Steinway Community Fridge", borough: "Queens", status: "active", kind: "receiving" },
-  { name: "ICNA Relief Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
-  { name: "Rogers Avenue Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
+  {
+    name: "ICNA Relief Community Fridge",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+  },
+  {
+    name: "Rogers Avenue Community Fridge",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+  },
 ];
 /** The first one, for older callers. */
 export const RECEIVING_SITE = RECEIVING_SITES[0];
 
 /** The five boroughs, plus Nassau County for our Long Island school. */
-export const BOROUGHS: Borough[] = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island", "Nassau County"];
+export const BOROUGHS: Borough[] = [
+  "Bronx",
+  "Brooklyn",
+  "Manhattan",
+  "Queens",
+  "Staten Island",
+  "Nassau County",
+];
 
 export function statusLabel(key: string): { label: string; note: string } {
   return SITE_STATUS.find((s) => s.key === key) || { label: key, note: "" };

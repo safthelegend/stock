@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* ============================================================================
-   Geocode the school list into assets/geo/sites.json.
+   Geocode the school list into public/assets/geo/sites.json.
 
    Why this exists
    ---------------
-   The pin coordinates shipped in assets/geo/sites.json were typed in from
+   The pin coordinates shipped in public/assets/geo/sites.json were typed in from
    publicly known school addresses and never checked against a geocoder. That
    is fine for a first draft and not fine for a map anyone relies on. This
    script replaces them with coordinates from a real geocoding service, so the
@@ -12,10 +12,10 @@
 
    Usage
    -----
-     node tools/geocode.mjs            # dry run: prints what it would write
-     node tools/geocode.mjs --write    # overwrites assets/geo/sites.json
+     npx tsx tools/geocode.mjs            # dry run: prints what it would write
+     npx tsx tools/geocode.mjs --write    # overwrites public/assets/geo/sites.json
 
-   It reads the school NAMES from assets/site.js (the SITES array), so the
+   It reads school names from lib/data/sites.ts (the SITES array), so the
    school list has exactly one source. Adding a school there and re-running
    this is the whole workflow; there is no second list to keep in sync.
 
@@ -34,8 +34,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITES_JSON = join(ROOT, "assets", "geo", "sites.json");
-const SITE_JS = join(ROOT, "assets", "site.js");
+const SITES_JSON = join(ROOT, "public", "assets", "geo", "sites.json");
 
 const UA = "stock-the-block-site-build/1.0 (https://stocktheblock.com/)";
 const ENDPOINT = "https://nominatim.openstreetmap.org/search";
@@ -45,10 +44,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* Pull the school names out of the SITES array rather than duplicating them. */
 async function readSiteNames() {
-  const src = await readFile(SITE_JS, "utf8");
-  const block = src.match(/var SITES = \[([\s\S]*?)\];/);
-  if (!block) throw new Error("Could not find the SITES array in assets/site.js");
-  return [...block[1].matchAll(/name:\s*"([^"]+)"/g)].map((m) => m[1]);
+  const { SITES } = await import("../lib/data/sites.ts");
+  return SITES.map((site) => site.name);
 }
 
 async function geocode(query) {
@@ -60,7 +57,7 @@ async function geocode(query) {
   return {
     lat: Number(Number(hits[0].lat).toFixed(4)),
     lon: Number(Number(hits[0].lon).toFixed(4)),
-    display: hits[0].display_name
+    display: hits[0].display_name,
   };
 }
 
@@ -94,7 +91,7 @@ async function main() {
     const moved = existing && (existing.lat !== hit.lat || existing.lon !== hit.lon);
     if (moved) changed++;
     console.log(
-      `${moved ? "MOVED   " : "OK      "} ${name}\n           -> ${hit.lat}, ${hit.lon}  (${hit.display})`
+      `${moved ? "MOVED   " : "OK      "} ${name}\n           -> ${hit.lat}, ${hit.lon}  (${hit.display})`,
     );
     byName.set(name, { name, lat: hit.lat, lon: hit.lon, precision: "address" });
   }
@@ -109,7 +106,7 @@ async function main() {
 
   console.log(`\n${changed} coordinate(s) would change. ${unresolved.length} unresolved.`);
   if (!write) {
-    console.log("Dry run. Re-run with --write to update assets/geo/sites.json.");
+    console.log("Dry run. Re-run with --write to update public/assets/geo/sites.json.");
     return;
   }
   await writeFile(SITES_JSON, JSON.stringify(doc, null, 2) + "\n");

@@ -1,154 +1,536 @@
-  /* Partners & Press. The organization and press cards are the same
+/* Partners & Press. The organization and press cards are the same
      .endorse-card the home page uses (assets/design.css); when you add one
      there, add it here too. The school and fridge lists are drawn from
      STB.SITES and STB.RECEIVING_SITES in assets/site.js, so they only need
      updating in that one place; the rows in the markup are the no-script
      fallback. */
-  /* ---- below the cover: the same big type, and the same cardboard bits.
+/* ---- below the cover: the same big type, and the same cardboard bits.
      Every logo is a sticker like the ones on the box, every label a strip of
      tape, and the rows are split by dashed cut lines. ---- */
-  .pt-sec { padding:84px 0 76px; border-top:2px dashed var(--brand-line-mid); scroll-margin-top:56px; }
-  #organizations.pt-sec { border-top:0; }
-  .pt-sec h2 { margin:0; font-family:var(--cb-display); font-weight:800; font-size:clamp(36px,4.6vw,60px); line-height:1;
-    letter-spacing:-0.045em; color:var(--text); text-wrap:balance; }
-  .pt-sec .pt-lede { margin:14px 0 40px; max-width:52ch; font-size:18px; line-height:1.55; color:var(--text-secondary); }
+.pt-sec {
+  padding: 84px 0 76px;
+  border-top: 2px dashed var(--brand-line-mid);
+  scroll-margin-top: 56px;
+}
+#organizations.pt-sec {
+  border-top: 0;
+}
+.pt-sec h2 {
+  margin: 0;
+  font-family: var(--cb-display);
+  font-weight: 800;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.pt-sec .pt-lede {
+  margin: 14px 0 40px;
+  max-width: 52ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
 
-  /* partner and press cards become rows, logo sticker on the left */
-  .pt-sec .endorse-grid { display:block; max-width:none; margin:0; border-top:2px dashed var(--brand-line-mid); }
-  .pt-sec .endorse-card { display:grid; grid-template-columns:220px minmax(0,1fr); align-items:center; gap:22px 52px;
-    padding:36px 0; background:none; border:0; border-bottom:2px dashed var(--brand-line-mid); border-radius:0; box-shadow:none; }
-  .pt-sec .endorse-logo { height:132px; padding:22px 24px; border-radius:14px; background:#FFFDF6; border:3px solid #3A2416;
-    box-shadow:0 6px 0 -1px rgba(0,0,0,0.3); rotate:-3deg;
-    transition:rotate 280ms cubic-bezier(0.3,1.4,0.5,1), transform 280ms cubic-bezier(0.3,1.4,0.5,1); }
-  .pt-sec .endorse-card:nth-child(even) .endorse-logo { rotate:2.5deg; }
-  .pt-sec .endorse-card:hover .endorse-logo { rotate:0deg; transform:translateY(-4px); border-color:#3A2416; }
-  .pt-sec .endorse-logo:focus-visible { outline:3px solid var(--brand); outline-offset:4px; }
-  .pt-sec .endorse-mark { width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto; background:#2E5A22; }
-  /* each sticker in its own colours, as on the box */
-  .pt-sec .endorse-camba, .pt-sec .endorse-cyn, .pt-sec .endorse-senate { background:#3A2416; }
-  .pt-sec .endorse-icna { background:#A0501A; }
-  .pt-sec .endorse-wapo { background:#1D1D1F; }
-  .pt-sec .endorse-logo:has(.endorse-onelove) { background:#E8871E; }
-  .pt-sec .endorse-onelove { background:#2B170A; }
-  .pt-sec .endorse-logo:has(.endorse-cafcu) { background:#2E5A22; }
-  .pt-sec .endorse-cafcu { background:#EAF2DE; }
-  .pt-sec .endorse-logo:has(.endorse-news12) { background:#F6E7B9; }
-  /* "Partner", "Endorsement", "Press": a strip of masking tape */
-  .pt-sec .endorse-kicker { justify-self:start; align-self:start; display:inline-block; width:max-content; padding:5px 12px 6px;
-    background:#F6E7B9; color:#3A2416; font:700 13px/1.15 var(--cb-display); letter-spacing:-0.005em; text-transform:none; rotate:-2deg;
-    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
-      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
-      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
-    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
-      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
-      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
-  .pt-sec .endorse-body { align-items:flex-start; }
-  .pt-sec .endorse-name { margin:12px 0 0; font-family:var(--cb-display); font-weight:800; font-size:clamp(26px,2.8vw,36px);
-    line-height:1.05; letter-spacing:-0.04em; color:var(--text); }
-  .pt-sec .endorse-text { margin:10px 0 0; max-width:64ch; font-size:16.5px; line-height:1.6; }
-  .pt-sec .endorse-link { margin-top:16px; gap:10px; font-family:var(--cb-display); font-weight:700; font-size:16px; color:var(--text);
-    text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px; }
-  .pt-sec .endorse-link:hover { color:var(--text); }
-  .pt-sec .endorse-link span { display:inline-block; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
-  .pt-sec .endorse-link:hover span { transform:translateX(5px); }
+/* partner and press cards become rows, logo sticker on the left */
+.pt-sec .endorse-grid {
+  display: block;
+  max-width: none;
+  margin: 0;
+  border-top: 2px dashed var(--brand-line-mid);
+}
+.pt-sec .endorse-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px 52px;
+  padding: 36px 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px dashed var(--brand-line-mid);
+  border-radius: 0;
+  box-shadow: none;
+}
+.pt-sec .endorse-logo {
+  height: 132px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: #fffdf6;
+  border: 3px solid #3a2416;
+  box-shadow: 0 6px 0 -1px rgba(0, 0, 0, 0.3);
+  rotate: -3deg;
+  transition:
+    rotate 280ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    transform 280ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.pt-sec .endorse-card:nth-child(even) .endorse-logo {
+  rotate: 2.5deg;
+}
+.pt-sec .endorse-card:hover .endorse-logo {
+  rotate: 0deg;
+  transform: translateY(-4px);
+  border-color: #3a2416;
+}
+.pt-sec .endorse-logo:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+.pt-sec .endorse-mark {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  background: #2e5a22;
+}
+/* each sticker in its own colours, as on the box */
+.pt-sec .endorse-camba,
+.pt-sec .endorse-cyn,
+.pt-sec .endorse-senate {
+  background: #3a2416;
+}
+.pt-sec .endorse-icna {
+  background: #a0501a;
+}
+.pt-sec .endorse-wapo {
+  background: #1d1d1f;
+}
+.pt-sec .endorse-logo:has(.endorse-onelove) {
+  background: #e8871e;
+}
+.pt-sec .endorse-onelove {
+  background: #2b170a;
+}
+.pt-sec .endorse-logo:has(.endorse-cafcu) {
+  background: #2e5a22;
+}
+.pt-sec .endorse-cafcu {
+  background: #eaf2de;
+}
+.pt-sec .endorse-logo:has(.endorse-news12) {
+  background: #f6e7b9;
+}
+/* "Partner", "Endorsement", "Press": a strip of masking tape */
+.pt-sec .endorse-kicker {
+  justify-self: start;
+  align-self: start;
+  display: inline-block;
+  width: max-content;
+  padding: 5px 12px 6px;
+  background: #f6e7b9;
+  color: #3a2416;
+  font: 700 13px/1.15 var(--cb-display);
+  letter-spacing: -0.005em;
+  text-transform: none;
+  rotate: -2deg;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+  mask:
+    linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+}
+.pt-sec .endorse-body {
+  align-items: flex-start;
+}
+.pt-sec .endorse-name {
+  margin: 12px 0 0;
+  font-family: var(--cb-display);
+  font-weight: 800;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+.pt-sec .endorse-text {
+  margin: 10px 0 0;
+  max-width: 64ch;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.pt-sec .endorse-link {
+  margin-top: 16px;
+  gap: 10px;
+  font-family: var(--cb-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.pt-sec .endorse-link:hover {
+  color: var(--text);
+}
+.pt-sec .endorse-link span {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pt-sec .endorse-link:hover span {
+  transform: translateX(5px);
+}
 
-  /* schools and fridges: a packing list, each with a round sticker */
-  .pt-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:0 52px;
-    border-top:2px dashed var(--brand-line-mid); }
-  .pt-list li { display:flex; align-items:center; gap:18px; padding:18px 0; border-bottom:2px dashed var(--brand-line-mid); min-width:0; }
-  .pt-stk { flex:none; width:60px; height:60px; display:grid; place-items:center; border-radius:50%; background:#FFFDF6;
-    border:2.5px solid #3A2416; box-shadow:0 4px 0 -1px rgba(0,0,0,0.3); rotate:-6deg; }
-  .pt-list li:nth-child(even) .pt-stk { rotate:5deg; }
-  .pt-logo { width:38px; height:38px; background:#2E5A22;
-    -webkit-mask:var(--logo) center / contain no-repeat; mask:var(--logo) center / contain no-repeat; }
-  .pt-stk.is-fridge { background:#EAF2DE; color:#1E3815; }
-  .pt-stk.is-fridge svg { width:30px; height:30px; }
-  .pt-name { margin:0; font-family:var(--cb-display); font-weight:800; font-size:19px; line-height:1.25; letter-spacing:-0.025em; color:var(--text); }
-  .pt-meta { margin:4px 0 0; font-size:14.5px; line-height:1.45; color:var(--text-secondary); }
+/* schools and fridges: a packing list, each with a round sticker */
+.pt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0 52px;
+  border-top: 2px dashed var(--brand-line-mid);
+}
+.pt-list li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 2px dashed var(--brand-line-mid);
+  min-width: 0;
+}
+.pt-stk {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffdf6;
+  border: 2.5px solid #3a2416;
+  box-shadow: 0 4px 0 -1px rgba(0, 0, 0, 0.3);
+  rotate: -6deg;
+}
+.pt-list li:nth-child(even) .pt-stk {
+  rotate: 5deg;
+}
+.pt-logo {
+  width: 38px;
+  height: 38px;
+  background: #2e5a22;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+.pt-stk.is-fridge {
+  background: #eaf2de;
+  color: #1e3815;
+}
+.pt-stk.is-fridge svg {
+  width: 30px;
+  height: 30px;
+}
+.pt-name {
+  margin: 0;
+  font-family: var(--cb-display);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.pt-meta {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
 
-  /* the last word: an orange band, torn along the top, like the Work With Us cover */
-  .pt-cta { position:relative; margin-top:12px; background:#E8871E; color:#2B170A; }
-  .pt-cta::before { content:""; position:absolute; left:0; right:0; bottom:calc(100% - 1px); height:10px; background:#E8871E;
-    -webkit-mask:conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x;
-    mask:conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x; }
-  .pt-cta .wrap { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:28px 56px; padding-top:84px; padding-bottom:92px; }
-  .pt-cta h2 { margin:0 0 16px; font-family:var(--cb-display); font-weight:800; font-size:clamp(40px,5.2vw,74px); line-height:0.98;
-    letter-spacing:-0.05em; color:#2B170A; text-wrap:balance; }
-  .pt-cta p { margin:0; max-width:52ch; font-size:18px; line-height:1.55; color:#3A2416; }
-  .pt-cta-btn { display:inline-flex; align-items:center; gap:10px; min-height:56px; padding:0 26px; border-radius:12px; background:#2B170A;
-    color:#FFF6E6; font-family:var(--cb-display); font-weight:700; font-size:17px; text-decoration:none; white-space:nowrap;
-    transition:transform 180ms cubic-bezier(0.22,1,0.36,1); }
-  .pt-cta-btn:hover { color:#FFF6E6; transform:translateY(-2px); }
-  .pt-cta-btn:focus-visible { outline:3px solid #2B170A; outline-offset:3px; }
-  .pt-cta-btn span { display:inline-block; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
-  .pt-cta-btn:hover span { transform:translateX(4px); }
-  .pt-cta + .site-foot, main:has(.pt-cta) + .site-foot { margin-top:0; }
+/* the last word: an orange band, torn along the top, like the Work With Us cover */
+.pt-cta {
+  position: relative;
+  margin-top: 12px;
+  background: #e8871e;
+  color: #2b170a;
+}
+.pt-cta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 10px;
+  background: #e8871e;
+  -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x;
+  mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x;
+}
+.pt-cta .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px 56px;
+  padding-top: 84px;
+  padding-bottom: 92px;
+}
+.pt-cta h2 {
+  margin: 0 0 16px;
+  font-family: var(--cb-display);
+  font-weight: 800;
+  font-size: clamp(40px, 5.2vw, 74px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: #2b170a;
+  text-wrap: balance;
+}
+.pt-cta p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #3a2416;
+}
+.pt-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 26px;
+  border-radius: 12px;
+  background: #2b170a;
+  color: #fff6e6;
+  font-family: var(--cb-display);
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pt-cta-btn:hover {
+  color: #fff6e6;
+  transform: translateY(-2px);
+}
+.pt-cta-btn:focus-visible {
+  outline: 3px solid #2b170a;
+  outline-offset: 3px;
+}
+.pt-cta-btn span {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pt-cta-btn:hover span {
+  transform: translateX(4px);
+}
+.pt-cta + .site-foot,
+main:has(.pt-cta) + .site-foot {
+  margin-top: 0;
+}
 
-  /* ---- the cover: the box, plastered in stickers from the people it works with ---- */
-  /* the stickers hang off the box; keep them from widening the page */
-  .pt-cover { padding-bottom:96px; overflow-x:clip; }
-  .pt-cover .cover-title { font-size:clamp(40px,4.7vw,70px); line-height:0.98; max-width:12.5ch; }
-  .pt-cover .cover-title em { font-style:normal; color:#A0501A; }
+/* ---- the cover: the box, plastered in stickers from the people it works with ---- */
+/* the stickers hang off the box; keep them from widening the page */
+.pt-cover {
+  padding-bottom: 96px;
+  overflow-x: clip;
+}
+.pt-cover .cover-title {
+  font-size: clamp(40px, 4.7vw, 70px);
+  line-height: 0.98;
+  max-width: 12.5ch;
+}
+.pt-cover .cover-title em {
+  font-style: normal;
+  color: #a0501a;
+}
 
-  /* A packing list: what's in this box, with dot leaders to the count.
+/* A packing list: what's in this box, with dot leaders to the count.
      Each line jumps to its section. */
-  .packing { margin:34px 0 0; padding:0; list-style:none; max-width:420px; border-top:2px solid var(--cover-ink); }
-  .packing a { display:flex; align-items:baseline; gap:10px; padding:11px 2px 10px; border-bottom:1.5px dashed var(--cover-line);
-    color:var(--cover-ink); text-decoration:none; }
-  .pk-l { font:600 14.5px/1 var(--cb-display); letter-spacing:-0.005em; }
-  .pk-dots { flex:1; min-width:16px; border-bottom:2px dotted var(--cover-line); transform:translateY(-3px); }
-  .pk-n { font-family:var(--cb-display); font-weight:800; font-size:24px; line-height:1; letter-spacing:-0.03em;
-    font-variant-numeric:tabular-nums; min-width:1.4em; text-align:right; }
-  .pk-go { font-size:16px; line-height:1; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
-  .packing a:hover .pk-l, .packing a:focus-visible .pk-l { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
-  .packing a:hover .pk-go, .packing a:focus-visible .pk-go { transform:translateX(4px); }
-  .packing a:focus-visible { outline:3px solid var(--cover-ink); outline-offset:2px; border-radius:4px; }
+.packing {
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 420px;
+  border-top: 2px solid var(--cover-ink);
+}
+.packing a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 2px 10px;
+  border-bottom: 1.5px dashed var(--cover-line);
+  color: var(--cover-ink);
+  text-decoration: none;
+}
+.pk-l {
+  font: 600 14.5px/1 var(--cb-display);
+  letter-spacing: -0.005em;
+}
+.pk-dots {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted var(--cover-line);
+  transform: translateY(-3px);
+}
+.pk-n {
+  font-family: var(--cb-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  min-width: 1.4em;
+  text-align: right;
+}
+.pk-go {
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.packing a:hover .pk-l,
+.packing a:focus-visible .pk-l {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.packing a:hover .pk-go,
+.packing a:focus-visible .pk-go {
+  transform: translateX(4px);
+}
+.packing a:focus-visible {
+  outline: 3px solid var(--cover-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 
-  /* The stickers. Each is placed in cqw (the art's own width) at its centre,
+/* The stickers. Each is placed in cqw (the art's own width) at its centre,
      --x/--y, with width --w and a tilt --r, so they keep to the same spots on
      the box at every size. The logos are the same masks the cards below use. */
-  .stk-art .bx-main { width:100%; margin:-20% 0 8% 0; }
-  /* flow-root keeps the box's negative top margin inside this layer, so the
+.stk-art .bx-main {
+  width: 100%;
+  margin: -20% 0 8% 0;
+}
+/* flow-root keeps the box's negative top margin inside this layer, so the
      stickers and the box share one origin */
-  .stk-body { position:relative; display:flow-root; transform-origin:50% 71cqw; }
-  .pt-cover .cover-art { width:min(115%, 560px); }
-  .stk { position:absolute; left:calc(var(--x) * 1cqw); top:calc(var(--y) * 1cqw); width:calc(var(--w) * 1cqw);
-    aspect-ratio:var(--ar, 1); display:grid; padding:calc(var(--pad, 1.5) * 1cqw); box-sizing:border-box;
-    background:var(--sb, #FFFDF6); border:0.7cqw solid #3A2416; border-radius:1.6cqw;
-    box-shadow:0 0.9cqw 0 -0.1cqw rgba(58,36,22,0.28);
-    transform:translate(-50%,-50%) rotate(var(--r)); }
-  .stk.round { border-radius:50%; }
-  .stk .endorse-mark { width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto; background:var(--si, #2E5A22); }
-  /* a corner that hasn't quite stuck down */
-  .stk.peel::after { content:""; position:absolute; right:-0.7cqw; bottom:-0.7cqw; width:3.4cqw; height:3.4cqw;
-    background:linear-gradient(135deg, transparent 50%, #E9DFC9 50%); border-top-left-radius:0.6cqw;
-    box-shadow:-0.3cqw -0.3cqw 0 -0.05cqw rgba(58,36,22,0.25); }
-  /* With scripts and motion on, they start off the box and slap on as you scroll. */
-  .stk-art.armed .stk { opacity:0; transform:translate(-50%,-50%) rotate(calc(var(--r) + 16deg)) scale(1.7);
-    transition:transform 320ms cubic-bezier(0.3,1.5,0.5,1), opacity 90ms linear; }
-  .stk-art.armed .stk.on { opacity:1; transform:translate(-50%,-50%) rotate(var(--r)) scale(1); }
-  .stk-art.is-thump .stk-body { animation:stkThump 300ms cubic-bezier(0.3,1.3,0.5,1); }
-  @keyframes stkThump { 0% { transform:none; } 35% { transform:translateY(1cqw) scale(1.03,0.96); } 100% { transform:none; } }
+.stk-body {
+  position: relative;
+  display: flow-root;
+  transform-origin: 50% 71cqw;
+}
+.pt-cover .cover-art {
+  width: min(115%, 560px);
+}
+.stk {
+  position: absolute;
+  left: calc(var(--x) * 1cqw);
+  top: calc(var(--y) * 1cqw);
+  width: calc(var(--w) * 1cqw);
+  aspect-ratio: var(--ar, 1);
+  display: grid;
+  padding: calc(var(--pad, 1.5) * 1cqw);
+  box-sizing: border-box;
+  background: var(--sb, #fffdf6);
+  border: 0.7cqw solid #3a2416;
+  border-radius: 1.6cqw;
+  box-shadow: 0 0.9cqw 0 -0.1cqw rgba(58, 36, 22, 0.28);
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+.stk.round {
+  border-radius: 50%;
+}
+.stk .endorse-mark {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  background: var(--si, #2e5a22);
+}
+/* a corner that hasn't quite stuck down */
+.stk.peel::after {
+  content: "";
+  position: absolute;
+  right: -0.7cqw;
+  bottom: -0.7cqw;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  background: linear-gradient(135deg, transparent 50%, #e9dfc9 50%);
+  border-top-left-radius: 0.6cqw;
+  box-shadow: -0.3cqw -0.3cqw 0 -0.05cqw rgba(58, 36, 22, 0.25);
+}
+/* With scripts and motion on, they start off the box and slap on as you scroll. */
+.stk-art.armed .stk {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(calc(var(--r) + 16deg)) scale(1.7);
+  transition:
+    transform 320ms cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 90ms linear;
+}
+.stk-art.armed .stk.on {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--r)) scale(1);
+}
+.stk-art.is-thump .stk-body {
+  animation: stkThump 300ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+@keyframes stkThump {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(1cqw) scale(1.03, 0.96);
+  }
+  100% {
+    transform: none;
+  }
+}
 
-  @media (max-width:860px) {
-    .pt-cover .cover-title { max-width:none; }
-    .pt-cover .cover-art { width:min(106%, 440px); }
-    .stk-art .bx-main { margin:-18% 0 -2% 0; width:100%; }
+@media (max-width: 860px) {
+  .pt-cover .cover-title {
+    max-width: none;
   }
-  @media (prefers-reduced-motion:reduce) {
-    .stk-art.is-thump .stk-body { animation:none; }
-    .stk-art .stk, .pk-go { transition:none !important; }
+  .pt-cover .cover-art {
+    width: min(106%, 440px);
   }
-  @media (max-width:760px) {
-    .pt-sec { padding:56px 0 48px; }
-    .pt-sec .pt-lede { margin-bottom:28px; font-size:16.5px; }
-    .pt-sec .endorse-card { grid-template-columns:minmax(0,1fr); gap:22px; padding:30px 0; }
-    .pt-sec .endorse-logo { width:min(100%, 240px); height:112px; }
-    .pt-list { grid-template-columns:minmax(0,1fr); }
-    .pt-cta .wrap { grid-template-columns:minmax(0,1fr); padding-top:60px; padding-bottom:64px; }
-    .pt-cta-btn { justify-self:start; }
+  .stk-art .bx-main {
+    margin: -18% 0 -2% 0;
+    width: 100%;
   }
-  @media (prefers-reduced-motion:reduce) {
-    .pt-sec .endorse-logo, .pt-sec .endorse-link span, .pt-cta-btn, .pt-cta-btn span { transition:none; }
-    .pt-sec .endorse-card:hover .endorse-logo { transform:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stk-art.is-thump .stk-body {
+    animation: none;
   }
+  .stk-art .stk,
+  .pk-go {
+    transition: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .pt-sec {
+    padding: 56px 0 48px;
+  }
+  .pt-sec .pt-lede {
+    margin-bottom: 28px;
+    font-size: 16.5px;
+  }
+  .pt-sec .endorse-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 30px 0;
+  }
+  .pt-sec .endorse-logo {
+    width: min(100%, 240px);
+    height: 112px;
+  }
+  .pt-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-cta .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 60px;
+    padding-bottom: 64px;
+  }
+  .pt-cta-btn {
+    justify-self: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-sec .endorse-logo,
+  .pt-sec .endorse-link span,
+  .pt-cta-btn,
+  .pt-cta-btn span {
+    transition: none;
+  }
+  .pt-sec .endorse-card:hover .endorse-logo {
+    transform: none;
+  }
+}

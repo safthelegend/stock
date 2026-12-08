@@ -1,15 +1,9 @@
 "use client";
-/* The Work With Us page's own behaviour (the old page's inline script):
-   - the cover box opens as the page arrives and the food pops out; scrolled
-     down to the form it is packed (lid shuts), back up it opens again;
-   - the "pick a way in" links ([data-role]) choose the form's role, glide
-     down to the form and focus the role menu;
-   - /work-with-us?as=student|school|dropoff|press picks the role too.
-   Renders nothing; works on the page's markup by id. */
-import { useEffect } from "react";
+
+import { ROLE_FROM_AS } from "@/lib/data/workWithUs";
 import { boxFlaps } from "@/lib/stb/box";
 import { isReduced } from "@/lib/stb/motion";
-import { ROLE_FROM_AS } from "@/lib/data/workWithUs";
+import { useEffect } from "react";
 
 function roleSelect(): HTMLSelectElement | null {
   const form = document.getElementById("joinForm") as HTMLFormElement | null;
@@ -21,7 +15,9 @@ function pick(role: string | null) {
   if (!sel || !role) return;
   if (!Array.prototype.some.call(sel.options, (o: HTMLOptionElement) => o.value === role)) return;
   sel.value = role;
-  sel.classList.remove("is-picked"); void sel.offsetWidth; sel.classList.add("is-picked");
+  sel.classList.remove("is-picked");
+  void sel.offsetWidth;
+  sel.classList.add("is-picked");
 }
 
 export default function WorkWithUsEffects() {
@@ -31,14 +27,20 @@ export default function WorkWithUsEffects() {
     const t = setTimeout(() => boxFlaps(box, true), isReduced() ? 0 : 450);
     let io: IntersectionObserver | undefined;
     if ("IntersectionObserver" in window) {
-      io = new IntersectionObserver((en) => {
-        const e = en[en.length - 1];
-        if (e.intersectionRatio >= 0.6) boxFlaps(box, true);
-        else if (e.intersectionRatio < 0.35) boxFlaps(box, false);
-      }, { threshold: [0, 0.35, 0.6, 1] });
+      io = new IntersectionObserver(
+        (en) => {
+          const e = en[en.length - 1];
+          if (e.intersectionRatio >= 0.6) boxFlaps(box, true);
+          else if (e.intersectionRatio < 0.35) boxFlaps(box, false);
+        },
+        { threshold: [0, 0.35, 0.6, 1] },
+      );
       io.observe(box);
     }
-    return () => { clearTimeout(t); io?.disconnect(); };
+    return () => {
+      clearTimeout(t);
+      io?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -48,11 +50,13 @@ export default function WorkWithUsEffects() {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[data-role]");
       const sel = roleSelect();
-      if (!a || !sel) return;     /* already sent: just follow the link */
+      if (!a || !sel) return; /* already sent: just follow the link */
       e.preventDefault();
       e.stopPropagation();
       pick(a.getAttribute("data-role"));
-      document.getElementById("join")?.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth", block: "start" });
+      document
+        .getElementById("join")
+        ?.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth", block: "start" });
       history.replaceState(history.state, "", "#join");
       sel.focus({ preventScroll: true });
     };

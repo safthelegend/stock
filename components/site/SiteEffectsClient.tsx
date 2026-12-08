@@ -1,10 +1,17 @@
 "use client";
-import { useEffect } from "react";
+
 import {
-  initAnchors, initOffline, initProgress, initScrollFx, initSectionHighlight,
-  initSmoothScroll, renderUnits, startReveals,
+  initAnchors,
+  initOffline,
+  initProgress,
+  initScrollFx,
+  initSectionHighlight,
+  initSmoothScroll,
+  renderUnits,
+  startReveals,
 } from "@/lib/stb/effects";
 import { watchFrames } from "@/lib/stb/motion";
+import { useEffect } from "react";
 
 export interface SiteEffectsOptions {
   /** every option below except smoothScroll/frameWatch (which default on) */
@@ -31,9 +38,15 @@ export interface SiteEffectsOptions {
 
 export default function SiteEffectsClient(o: SiteEffectsOptions) {
   const on = (k: keyof SiteEffectsOptions) => !!(o.all || o[k]);
-  const reveals = on("reveals"), scrollFx = on("scrollFx"), progress = on("progress"), anchors = on("anchors"),
-    section = on("sectionHighlight"), units = on("units"), offline = on("offline");
-  const smooth = o.smoothScroll !== false, frames = o.frameWatch !== false;
+  const reveals = on("reveals"),
+    scrollFx = on("scrollFx"),
+    progress = on("progress"),
+    anchors = on("anchors"),
+    section = on("sectionHighlight"),
+    units = on("units"),
+    offline = on("offline");
+  const smooth = o.smoothScroll !== false,
+    frames = o.frameWatch !== false;
 
   useEffect(() => {
     const cleanups: (() => void)[] = [];
@@ -45,8 +58,10 @@ export default function SiteEffectsClient(o: SiteEffectsOptions) {
     if (units) renderUnits();
     if (offline) cleanups.push(initOffline());
     if (smooth) cleanups.push(initSmoothScroll());
-    if (frames) watchFrames();   // global, once per page load; not stopped on unmount
-    return () => { cleanups.reverse().forEach((c) => c()); };
+    if (frames) watchFrames(); // global, once per page load; not stopped on unmount
+    return () => {
+      cleanups.reverse().forEach((c) => c());
+    };
   }, [reveals, scrollFx, progress, anchors, section, units, offline, smooth, frames]);
   return null;
 }

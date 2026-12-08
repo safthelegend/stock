@@ -1,9 +1,3 @@
-/* ============================================================================
-   Theme: light -> dark -> stock (site.js initTheme).
-   "light" and "dark" mirror the system; "stock" is the opt-in brand mode.
-   The choice persists in localStorage "stb-theme" and is applied before first
-   paint by the inline script in app/layout.tsx (THEME_BOOT_SCRIPT).
-   ============================================================================ */
 export const THEMES = ["light", "dark", "stock"] as const;
 export type Theme = (typeof THEMES)[number];
 export const THEME_LABEL: Record<Theme, string> = { light: "Light", dark: "Dark", stock: "Stock" };
@@ -22,7 +16,9 @@ export function storedTheme(): Theme | null {
   try {
     const t = localStorage.getItem(THEME_KEY);
     return isTheme(t) ? t : null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 /** The mode in force: an explicit choice, else the system's. "light" on the server. */
@@ -56,7 +52,11 @@ export function setTheme(t: Theme): void {
   const html = document.documentElement;
   html.setAttribute("data-theme-anim", "");
   html.setAttribute("data-theme", t);
-  try { localStorage.setItem(THEME_KEY, t); } catch { /* */ }
+  try {
+    localStorage.setItem(THEME_KEY, t);
+  } catch {
+    /* */
+  }
   listeners.forEach((l) => l(t));
 }
 
@@ -66,5 +66,7 @@ export function setTheme(t: Theme): void {
 export function onThemeChange(fn: Listener): () => void {
   bindSystem();
   listeners.add(fn);
-  return () => { listeners.delete(fn); };
+  return () => {
+    listeners.delete(fn);
+  };
 }

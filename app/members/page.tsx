@@ -1,12 +1,13 @@
+import Portal from "@/components/portal/Portal";
+import Footer from "@/components/site/Footer";
+import Nav from "@/components/site/Nav";
+import PageSetup from "@/components/site/PageSetup";
+import SiteEffects from "@/components/site/SiteEffects";
+import type { Metadata } from "next";
+
 /* The member portal (was members.html). Everything after the bar is
    client-side: sign-in, the delivery form, My deliveries and admins'
    Review (components/portal). Members-only: kept out of search results. */
-import type { Metadata } from "next";
-import PageSetup from "@/components/site/PageSetup";
-import Nav from "@/components/site/Nav";
-import Footer from "@/components/site/Footer";
-import SiteEffects from "@/components/site/SiteEffects";
-import Portal from "@/components/portal/Portal";
 
 export const metadata: Metadata = {
   title: { absolute: "Member portal: Stock The Block" },
@@ -17,7 +18,9 @@ export default function MembersPage() {
   return (
     <>
       <PageSetup sheets={["site", "design", "portal"]} bodyClass="portal" />
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Nav variant="portal" />
       <Portal />
       <Footer variant="portal" />

@@ -1,22 +1,15 @@
-/* ============================================================================
-   Firebase Auth: MEMBER PORTAL / ADMIN ONLY. Never import this from a public
-   page (it would put the auth SDK in that page's bundle). Even in the
-   portal, prefer getAuthLazy(), which loads the SDK with a dynamic import
-   the first time it is needed.
-
-     const { auth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
-             sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup } =
-       await getAuthLazy();
-   ============================================================================ */
 import { getFirebaseApp } from "./firebase";
+import { useEmulators } from "./firebase-config";
 
 export async function getAuthLazy() {
   const a = await import("firebase/auth");
+  const auth = a.getAuth(getFirebaseApp());
+  if (useEmulators && !auth.emulatorConfig) {
+    a.connectAuthEmulator(auth, "http://127.0.0.1:9189", { disableWarnings: true });
+  }
   return {
-    auth: a.getAuth(getFirebaseApp()),
+    auth,
     onAuthStateChanged: a.onAuthStateChanged,
-    signInWithEmailAndPassword: a.signInWithEmailAndPassword,
-    sendPasswordResetEmail: a.sendPasswordResetEmail,
     signOut: a.signOut,
     GoogleAuthProvider: a.GoogleAuthProvider,
     signInWithPopup: a.signInWithPopup,

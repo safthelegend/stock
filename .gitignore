@@ -43,3 +43,8 @@ next-env.d.ts
 # Sensor logins (any folder). Copy secrets.example.h to secrets.h; never commit it.
 **/secrets.h
 .claude/
+!.env.example
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+.firebase/

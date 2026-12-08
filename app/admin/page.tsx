@@ -1,7 +1,8 @@
+import AdminRedirect from "@/components/portal/AdminRedirect";
+import type { Metadata } from "next";
+
 /* Review now lives in the member portal. This keeps old /admin links
    working (a static export can't redirect on the server). */
-import type { Metadata } from "next";
-import AdminRedirect from "@/components/portal/AdminRedirect";
 
 export const metadata: Metadata = {
   title: { absolute: "Moved: Stock The Block" },

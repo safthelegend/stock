@@ -1,16 +1,3 @@
-/* ============================================================================
-   Motion: lite mode, reduced motion, viewport factors, easing.
-   Port of the top of assets/site.js (LITE MODE ... EXP/PRO) and of its frame
-   watcher. SSR-safe: nothing touches window at module load. On the server
-   every getter answers the "no motion, desktop" defaults.
-
-   LITE MODE. On a slow or low-memory device the site runs the way it does
-   for someone who has asked for reduced motion: no gliding scroll, no
-   scroll-driven box, no looping scenes, everything simply in place. It turns
-   on when the device has <= 2 GB memory (or <= 4 GB with <= 4 cores), asks to
-   save data, or the frame watcher sees < ~30 fps (remembered for a week).
-   ?lite=1 / ?lite=0 on any URL forces it on/off, and is remembered.
-   ============================================================================ */
 export const LITE_KEY = "stb-lite";
 export const LITE_DAYS = 7;
 
@@ -20,7 +7,10 @@ export const PRO = "cubic-bezier(0.2, 0, 0.38, 0.9)";
 
 const isBrowser = () => typeof window !== "undefined";
 
-interface NavigatorExtras { deviceMemory?: number; connection?: { saveData?: boolean } }
+interface NavigatorExtras {
+  deviceMemory?: number;
+  connection?: { saveData?: boolean };
+}
 
 let liteCache: boolean | null = null;
 function detectLite(): boolean {
@@ -29,13 +19,22 @@ function detectLite(): boolean {
     const q = /[?&]lite=([01])(?:&|$)/.exec(location.search);
     if (q) localStorage.setItem(LITE_KEY, q[1] === "1" ? "on" : "off");
     saved = localStorage.getItem(LITE_KEY);
-  } catch { /* storage blocked */ }
+  } catch {
+    /* storage blocked */
+  }
   if (saved === "off") return false;
   if (saved === "on") return true;
-  if (saved && /^auto:\d+$/.test(saved) && Date.now() - Number(saved.slice(5)) < LITE_DAYS * 864e5) return true;
+  if (saved && /^auto:\d+$/.test(saved) && Date.now() - Number(saved.slice(5)) < LITE_DAYS * 864e5)
+    return true;
   const n = navigator as Navigator & NavigatorExtras;
-  const mem = n.deviceMemory, cores = n.hardwareConcurrency, conn = n.connection;
-  return !!((conn && conn.saveData) || (mem && mem <= 2) || (mem && mem <= 4 && cores && cores <= 4));
+  const mem = n.deviceMemory,
+    cores = n.hardwareConcurrency,
+    conn = n.connection;
+  return !!(
+    (conn && conn.saveData) ||
+    (mem && mem <= 2) ||
+    (mem && mem <= 4 && cores && cores <= 4)
+  );
 }
 
 /** Lite mode is on (slow device, saved data, or ?lite=1). false on the server. */
@@ -67,7 +66,10 @@ const RM = /\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/gi;
 function walkRules(rules: CSSRuleList) {
   for (let i = 0; i < rules.length; i++) {
     const r = rules[i] as CSSRule & { media?: MediaList; cssRules?: CSSRuleList };
-    if (r instanceof CSSMediaRule && /prefers-reduced-motion\s*:\s*reduce/i.test(r.media.mediaText)) {
+    if (
+      r instanceof CSSMediaRule &&
+      /prefers-reduced-motion\s*:\s*reduce/i.test(r.media.mediaText)
+    ) {
       r.media.mediaText = r.media.mediaText.replace(RM, "(min-width: 0px)");
     }
     if (r.cssRules) walkRules(r.cssRules);
@@ -81,23 +83,38 @@ export function startLite(): void {
   if (!isBrowser()) return;
   document.documentElement.classList.add("lite");
   Array.prototype.forEach.call(document.styleSheets, (sh: CSSStyleSheet) => {
-    try { walkRules(sh.cssRules); } catch { /* another origin's sheet (fonts) */ }
+    try {
+      walkRules(sh.cssRules);
+    } catch {
+      /* another origin's sheet (fonts) */
+    }
   });
 }
 
 /* ---------- motion store (for React) ---------- */
 type Listener = () => void;
 const listeners = new Set<Listener>();
-function emit() { listeners.forEach((l) => l()); }
+function emit() {
+  listeners.forEach((l) => l());
+}
 /** Subscribe to lite-mode changes (used by useMotion). */
-export function onMotionChange(l: Listener): () => void { listeners.add(l); return () => { listeners.delete(l); }; }
+export function onMotionChange(l: Listener): () => void {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
+}
 
 /** Turns lite mode on now (the frame watcher calls this). Persists for a week. */
 export function goLite(): void {
   liteCache = true;
   if (isBrowser()) {
     document.documentElement.classList.add("lite");
-    try { localStorage.setItem(LITE_KEY, "auto:" + Date.now()); } catch { /* */ }
+    try {
+      localStorage.setItem(LITE_KEY, "auto:" + Date.now());
+    } catch {
+      /* */
+    }
     window.dispatchEvent(new Event("stb-lite"));
   }
   emit();
@@ -120,7 +137,9 @@ export const REVEAL_ON_SCROLL = false;
 /** Reads a CSS custom property from <html> (or from `el`). "" on the server. */
 export function getVar(name: string, el?: Element): string {
   if (!isBrowser()) return "";
-  return getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+  return getComputedStyle(el || document.documentElement)
+    .getPropertyValue(name)
+    .trim();
 }
 
 /* ======================================================================
@@ -131,32 +150,61 @@ export function getVar(name: string, el?: Element): string {
 let watcherStarted = false;
 export function watchFrames(onLite?: () => void): () => void {
   if (!isBrowser() || watcherStarted || isReduced()) return () => {};
-  try { if (localStorage.getItem(LITE_KEY) === "off") return () => {}; } catch { /* */ }
+  try {
+    if (localStorage.getItem(LITE_KEY) === "off") return () => {};
+  } catch {
+    /* */
+  }
   watcherStarted = true;
-  let slow = 0, smooth = 0, gaps: number[] = [], last = 0, until = 0, running = false, dead = false;
+  let slow = 0,
+    smooth = 0,
+    gaps: number[] = [],
+    last = 0,
+    until = 0,
+    running = false,
+    dead = false;
   function settle() {
-    running = false; last = 0;
+    running = false;
+    last = 0;
     if (gaps.length >= 20) {
       const g = gaps.sort((a, b) => a - b);
-      if (g[g.length >> 1] > 30) slow++; else smooth++;
+      if (g[g.length >> 1] > 30) slow++;
+      else smooth++;
     }
     gaps = [];
-    if (slow >= 2) { stop(); goLite(); onLite?.(); }
-    else if (smooth >= 8) removeEventListener("scroll", onScroll);
+    if (slow >= 2) {
+      stop();
+      goLite();
+      onLite?.();
+    } else if (smooth >= 8) removeEventListener("scroll", onScroll);
   }
   function tick(t: number) {
     if (dead) return;
-    if (document.visibilityState !== "visible") { gaps = []; running = false; last = 0; return; }
+    if (document.visibilityState !== "visible") {
+      gaps = [];
+      running = false;
+      last = 0;
+      return;
+    }
     if (last && t - last < 250) gaps.push(t - last);
     last = t;
-    if (t < until && gaps.length < 60) requestAnimationFrame(tick); else settle();
+    if (t < until && gaps.length < 60) requestAnimationFrame(tick);
+    else settle();
   }
   function watch(ms: number) {
     until = performance.now() + ms;
-    if (!running) { running = true; requestAnimationFrame(tick); }
+    if (!running) {
+      running = true;
+      requestAnimationFrame(tick);
+    }
   }
-  function onScroll() { watch(1200); }
-  function stop() { dead = true; removeEventListener("scroll", onScroll); }
+  function onScroll() {
+    watch(1200);
+  }
+  function stop() {
+    dead = true;
+    removeEventListener("scroll", onScroll);
+  }
   watch(2500);
   addEventListener("scroll", onScroll, { passive: true });
   return stop;

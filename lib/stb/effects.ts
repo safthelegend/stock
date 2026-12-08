@@ -1,14 +1,3 @@
-/* ============================================================================
-   Page effects (site.js initReveals, initScrollFx, initProgress,
-   initSectionHighlight, initAnchors, initUnits/renderUnits, initOffline,
-   initSmoothScroll). Plain DOM functions, client only. Each one RETURNS A
-   CLEANUP that removes its listeners, observers, timers, rAF loops and any
-   DOM it added, so they are safe across next/link navigations.
-
-   Pages normally don't call these directly: <SiteEffects> (components/site)
-   runs them in an effect. Call them yourself only for content you add later
-   (e.g. renderUnits(listEl) after drawing rows).
-   ============================================================================ */
 import { EXP, PRO, REVEAL_ON_SCROLL, isReduced, motionFactor } from "./motion";
 
 type Cleanup = () => void;
@@ -33,12 +22,18 @@ export function initReveals(root: ParentNode = document): Reveals {
   function shot(el: HTMLElement | null, fire: () => void) {
     if (!el || el.dataset.fxd) return;
     el.dataset.fxd = "1";
-    if (!armed) { fire(); return; }
+    if (!armed) {
+      fire();
+      return;
+    }
     shots.push({ el, fire, done: false });
   }
   $$("[data-mask]", root).forEach((mk) => {
     const lines = $$("[data-line]", mk);
-    if (armed) lines.forEach((l) => { l.style.transform = "translateY(110%)"; });
+    if (armed)
+      lines.forEach((l) => {
+        l.style.transform = "translateY(110%)";
+      });
     shot(mk, () => {
       lines.forEach((l, i) => {
         l.style.transition = "transform 700ms " + EXP + " " + i * 80 + "ms";
@@ -47,25 +42,35 @@ export function initReveals(root: ParentNode = document): Reveals {
     });
   });
   $$("[data-reveal]", root).forEach((el) => {
-    if (armed) { el.style.opacity = "0"; el.style.transform = "translateY(" + 20 * f + "px)"; }
+    if (armed) {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(" + 20 * f + "px)";
+    }
     shot(el, () => {
       el.style.transition = "opacity 600ms " + EXP + ", transform 600ms " + EXP;
-      el.style.opacity = "1"; el.style.transform = "translateY(0)";
+      el.style.opacity = "1";
+      el.style.transform = "translateY(0)";
     });
   });
   $$("[data-prow]", root).forEach((row) => {
-    const num = row.querySelector<HTMLElement>("[data-pnum]"), ttl = row.querySelector<HTMLElement>("[data-ptitle]"), bdy = row.querySelector<HTMLElement>("[data-pbody]");
+    const num = row.querySelector<HTMLElement>("[data-pnum]"),
+      ttl = row.querySelector<HTMLElement>("[data-ptitle]"),
+      bdy = row.querySelector<HTMLElement>("[data-pbody]");
     if (!num || !ttl || !bdy) return;
     if (armed) {
       num.style.opacity = "0";
-      ttl.style.opacity = "0"; ttl.style.transform = "translateX(" + -16 * f + "px)";
+      ttl.style.opacity = "0";
+      ttl.style.transform = "translateX(" + -16 * f + "px)";
       bdy.style.opacity = "0";
     }
     shot(row, () => {
-      num.style.transition = "opacity 300ms " + PRO; num.style.opacity = "1";
+      num.style.transition = "opacity 300ms " + PRO;
+      num.style.opacity = "1";
       ttl.style.transition = "opacity 500ms " + PRO + " 80ms, transform 500ms " + PRO + " 80ms";
-      ttl.style.opacity = "1"; ttl.style.transform = "translateX(0)";
-      bdy.style.transition = "opacity 500ms " + PRO + " 140ms"; bdy.style.opacity = "1";
+      ttl.style.opacity = "1";
+      ttl.style.transform = "translateX(0)";
+      bdy.style.transition = "opacity 500ms " + PRO + " 140ms";
+      bdy.style.opacity = "1";
     });
   });
   function tick() {
@@ -73,7 +78,10 @@ export function initReveals(root: ParentNode = document): Reveals {
     for (const s of shots) {
       if (s.done) continue;
       const r = s.el.getBoundingClientRect();
-      if (r.top < vh * 0.85 && r.bottom > 0) { s.done = true; s.fire(); }
+      if (r.top < vh * 0.85 && r.bottom > 0) {
+        s.done = true;
+        s.fire();
+      }
     }
   }
   return { shot, tick };
@@ -85,7 +93,10 @@ export function startReveals(root: ParentNode = document): Cleanup {
   const fx = initReveals(root);
   if (!REVEAL_ON_SCROLL || isReduced()) return noop;
   let raf = 0;
-  const loop = () => { raf = requestAnimationFrame(loop); fx.tick(); };
+  const loop = () => {
+    raf = requestAnimationFrame(loop);
+    fx.tick();
+  };
   raf = requestAnimationFrame(loop);
   return () => cancelAnimationFrame(raf);
 }
@@ -98,13 +109,16 @@ export function initScrollFx(root: ParentNode = document): Cleanup {
     els.forEach((el) => el.classList.add("visible"));
     return noop;
   }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("visible");
-      io.unobserve(en.target);
-    });
-  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("visible");
+        io.unobserve(en.target);
+      });
+    },
+    { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
+  );
   els.forEach((el) => io.observe(el));
   return () => io.disconnect();
 }
@@ -112,10 +126,14 @@ export function initScrollFx(root: ParentNode = document): Cleanup {
 /* ---------------- reading progress bar ---------------- */
 export function initProgress(): Cleanup {
   const bar = document.createElement("div");
-  bar.id = "progressBar"; bar.setAttribute("aria-hidden", "true");
+  bar.id = "progressBar";
+  bar.setAttribute("aria-hidden", "true");
   document.body.appendChild(bar);
-  let dirty = true, raf = 0;
-  const mark = () => { dirty = true; };
+  let dirty = true,
+    raf = 0;
+  const mark = () => {
+    dirty = true;
+  };
   addEventListener("scroll", mark, { passive: true });
   addEventListener("resize", mark, { passive: true });
   const frame = () => {
@@ -129,7 +147,8 @@ export function initProgress(): Cleanup {
   frame();
   return () => {
     cancelAnimationFrame(raf);
-    removeEventListener("scroll", mark); removeEventListener("resize", mark);
+    removeEventListener("scroll", mark);
+    removeEventListener("resize", mark);
     bar.remove();
   };
 }
@@ -145,40 +164,67 @@ export function initSectionHighlight(): Cleanup {
   });
   if (byId.how && !byId.sensors && document.getElementById("sensors")) byId.sensors = byId.how;
   const visible: Record<string, number> = {};
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
-    let best: string | null = null, bestV = 0;
-    Object.keys(visible).forEach((id) => { if (visible[id] > bestV) { bestV = visible[id]; best = id; } });
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
+      });
+      let best: string | null = null,
+        bestV = 0;
+      Object.keys(visible).forEach((id) => {
+        if (visible[id] > bestV) {
+          bestV = visible[id];
+          best = id;
+        }
+      });
+      links.forEach((a) => a.removeAttribute("aria-current"));
+      if (best && byId[best]) byId[best].setAttribute("aria-current", "true");
+    },
+    { threshold: [0, 0.15, 0.4, 0.75], rootMargin: "-48px 0px -40% 0px" },
+  );
+  Object.keys(byId).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+  return () => {
+    io.disconnect();
     links.forEach((a) => a.removeAttribute("aria-current"));
-    if (best && byId[best]) byId[best].setAttribute("aria-current", "true");
-  }, { threshold: [0, 0.15, 0.4, 0.75], rootMargin: "-48px 0px -40% 0px" });
-  Object.keys(byId).forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-  return () => { io.disconnect(); links.forEach((a) => a.removeAttribute("aria-current")); };
+  };
 }
 
 /* ---------------- copy-link buttons on every h2/h3 ---------------- */
-const LINK_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>';
+const LINK_ICON =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>';
 /** Gives every h2/h3 (outside #palette, .packet-doc, [data-no-anchor]) a
     stable id and a copy-link button. Give a heading an explicit id in JSX if
     you link to it. */
 export function initAnchors(root: ParentNode = document): Cleanup {
   const used: Record<string, number> = {};
-  const added: HTMLButtonElement[] = [], idsSet: HTMLElement[] = [], timers: ReturnType<typeof setTimeout>[] = [];
+  const added: HTMLButtonElement[] = [],
+    idsSet: HTMLElement[] = [],
+    timers: ReturnType<typeof setTimeout>[] = [];
   $$("h2, h3", root).forEach((h) => {
     if (h.closest("#palette, .packet-doc, [data-no-anchor]")) return;
     if (h.querySelector(":scope > .anchor-link")) return;
     let id = h.id;
     if (!id) {
-      id = (h.textContent || "").trim().toLowerCase()
-        .replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
+      id = (h.textContent || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[’']/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 48);
       if (!id) return;
-      while (used[id] || document.getElementById(id)) id = id.replace(/-\d+$/, "") + "-" + ((used[id] || 1) + 1);
+      while (used[id] || document.getElementById(id))
+        id = id.replace(/-\d+$/, "") + "-" + ((used[id] || 1) + 1);
       h.id = id;
       idsSet.push(h);
     }
     used[id] = 1;
     const b = document.createElement("button");
-    b.type = "button"; b.className = "anchor-link";
+    b.type = "button";
+    b.className = "anchor-link";
     const name = (h.textContent || "section").trim().replace(/\s+/g, " ").slice(0, 60);
     b.setAttribute("aria-label", "Copy link to “" + name + "”");
     b.innerHTML = LINK_ICON;
@@ -187,13 +233,19 @@ export function initAnchors(root: ParentNode = document): Cleanup {
       const done = () => {
         b.setAttribute("data-copied", "1");
         b.setAttribute("aria-label", "Link copied");
-        timers.push(setTimeout(() => {
-          b.removeAttribute("data-copied");
-          b.setAttribute("aria-label", "Copy link to “" + name + "”");
-        }, 1600));
+        timers.push(
+          setTimeout(() => {
+            b.removeAttribute("data-copied");
+            b.setAttribute("aria-label", "Copy link to “" + name + "”");
+          }, 1600),
+        );
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
-      else { location.hash = h.id; done(); }
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(url).then(done, done);
+      else {
+        location.hash = h.id;
+        done();
+      }
     });
     h.appendChild(b);
     added.push(b);
@@ -210,10 +262,16 @@ export const UNIT_KEY = "stb-units";
 export type UnitMode = "imperial" | "metric";
 let unitToggleOn = false;
 /** Only a page showing <UnitToggle> honours a saved metric choice. */
-export function setUnitToggleOn(on: boolean) { unitToggleOn = on; }
+export function setUnitToggleOn(on: boolean) {
+  unitToggleOn = on;
+}
 export function unitMode(): UnitMode {
   if (!unitToggleOn) return "imperial";
-  try { return localStorage.getItem(UNIT_KEY) === "metric" ? "metric" : "imperial"; } catch { return "imperial"; }
+  try {
+    return localStorage.getItem(UNIT_KEY) === "metric" ? "metric" : "imperial";
+  } catch {
+    return "imperial";
+  }
 }
 /** Rewrites the text of every [data-lbs] / [data-degf] element under root
     from its raw value. Call it again after adding such elements. */
@@ -222,34 +280,42 @@ export function renderUnits(root: ParentNode = document): void {
   $$("[data-lbs]", root).forEach((el) => {
     const raw = parseFloat(el.getAttribute("data-lbs") || "");
     if (isNaN(raw)) return;
-    el.textContent = metric ? (raw * 0.45359237).toFixed(1) + " kg" : raw.toLocaleString("en-US") + " lbs";
+    el.textContent = metric
+      ? (raw * 0.45359237).toFixed(1) + " kg"
+      : raw.toLocaleString("en-US") + " lbs";
   });
   $$("[data-degf]", root).forEach((el) => {
     const raw = parseFloat(el.getAttribute("data-degf") || "");
     if (isNaN(raw)) return;
-    el.textContent = metric ? ((raw - 32) * 5 / 9).toFixed(1) + "°C" : raw + "°F";
+    el.textContent = metric ? (((raw - 32) * 5) / 9).toFixed(1) + "°C" : raw + "°F";
   });
 }
 /** Pure formatters, for text you render in JSX yourself. */
 export function formatLbs(lbs: number, mode: UnitMode = "imperial"): string {
-  return mode === "metric" ? (lbs * 0.45359237).toFixed(1) + " kg" : lbs.toLocaleString("en-US") + " lbs";
+  return mode === "metric"
+    ? (lbs * 0.45359237).toFixed(1) + " kg"
+    : lbs.toLocaleString("en-US") + " lbs";
 }
 export function formatDegF(f: number, mode: UnitMode = "imperial"): string {
-  return mode === "metric" ? ((f - 32) * 5 / 9).toFixed(1) + "°C" : f + "°F";
+  return mode === "metric" ? (((f - 32) * 5) / 9).toFixed(1) + "°C" : f + "°F";
 }
 
 /* ---------------- offline banner + service worker ---------------- */
 export function initOffline(): Cleanup {
   const banner = document.createElement("div");
-  banner.id = "offlineBanner"; banner.setAttribute("role", "status"); banner.setAttribute("aria-live", "polite");
+  banner.id = "offlineBanner";
+  banner.setAttribute("role", "status");
+  banner.setAttribute("aria-live", "polite");
   banner.textContent = "Offline — showing cached version";
   document.body.appendChild(banner);
   const sync = () => banner.classList.toggle("on", navigator.onLine === false);
-  addEventListener("online", sync); addEventListener("offline", sync);
+  addEventListener("online", sync);
+  addEventListener("offline", sync);
   sync();
   registerServiceWorker();
   return () => {
-    removeEventListener("online", sync); removeEventListener("offline", sync);
+    removeEventListener("online", sync);
+    removeEventListener("offline", sync);
     banner.remove();
   };
 }
@@ -259,24 +325,43 @@ let swRegistered = false;
 export function registerServiceWorker(): void {
   if (swRegistered || !("serviceWorker" in navigator)) return;
   if (process.env.NODE_ENV !== "production") return;
-  if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+  if (
+    location.protocol !== "https:" &&
+    location.hostname !== "localhost" &&
+    location.hostname !== "127.0.0.1"
+  )
+    return;
   swRegistered = true;
-  navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(() => {});
+  navigator.serviceWorker
+    .register("/sw.js", { scope: "/", updateViaCache: "none" })
+    .catch(() => {});
 }
 
 /* ---------------- smooth scroll ----------------
    Wheel/trackpad input glides; same-page #links glide too. Off under reduced
    motion / lite. One instance at a time (SiteEffects starts it). */
-export interface SmoothScroll { glideTo(el: Element): void; stop(): void }
+export interface SmoothScroll {
+  glideTo(el: Element): void;
+  stop(): void;
+}
 let smooth: (SmoothScroll & { destroy(): void; refs: number }) | null = null;
-export function getSmoothScroll(): SmoothScroll | null { return smooth; }
+export function getSmoothScroll(): SmoothScroll | null {
+  return smooth;
+}
 
 export function initSmoothScroll(opts: { ease?: number } = {}): Cleanup {
   if (isReduced()) return noop;
-  if (smooth) { smooth.refs++; return releaseSmooth; }
+  if (smooth) {
+    smooth.refs++;
+    return releaseSmooth;
+  }
   const EASE = opts.ease || 0.11;
   const root = document.documentElement;
-  let target = scrollY, current = scrollY, raf = 0, last = 0, ours = false;
+  let target = scrollY,
+    current = scrollY,
+    raf = 0,
+    last = 0,
+    ours = false;
   const prevBehavior = root.style.scrollBehavior;
   root.style.scrollBehavior = "auto";
 
@@ -290,21 +375,41 @@ export function initSmoothScroll(opts: { ease?: number } = {}): Cleanup {
     ours = true;
     scrollTo(0, current);
     if (current !== target) raf = requestAnimationFrame(frame);
-    else { raf = 0; last = 0; }
+    else {
+      raf = 0;
+      last = 0;
+    }
   }
-  const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
-  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; target = current = scrollY; };
+  const run = () => {
+    if (!raf) {
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    }
+  };
+  const stop = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    target = current = scrollY;
+  };
 
   function scrollsItself(el: Element | null): boolean {
     for (; el && el.nodeType === 1 && el !== document.body; el = el.parentElement) {
-      if (el.matches(".leaflet-container.is-engaged, dialog, #palette, select, textarea")) return true;
+      if (el.matches(".leaflet-container.is-engaged, dialog, #palette, select, textarea"))
+        return true;
       const oy = getComputedStyle(el).overflowY;
       if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight + 1) return true;
     }
     return false;
   }
   const onWheel = (e: WheelEvent) => {
-    if (isReduced() || e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || scrollsItself(e.target as Element)) return;
+    if (
+      isReduced() ||
+      e.defaultPrevented ||
+      e.ctrlKey ||
+      Math.abs(e.deltaX) > Math.abs(e.deltaY) ||
+      scrollsItself(e.target as Element)
+    )
+      return;
     e.preventDefault();
     if (!raf) target = current = scrollY;
     const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
@@ -312,10 +417,15 @@ export function initSmoothScroll(opts: { ease?: number } = {}): Cleanup {
     run();
   };
   const onScroll = () => {
-    if (ours) { ours = false; return; }
+    if (ours) {
+      ours = false;
+      return;
+    }
     if (!raf) target = current = scrollY;
   };
-  const onKey = (e: KeyboardEvent) => { if (/^(Arrow|Page|Home|End| )/.test(e.key) || e.key === " ") stop(); };
+  const onKey = (e: KeyboardEvent) => {
+    if (/^(Arrow|Page|Home|End| )/.test(e.key) || e.key === " ") stop();
+  };
 
   function glideTo(el: Element) {
     const nav = document.getElementById("nav");
@@ -324,16 +434,33 @@ export function initSmoothScroll(opts: { ease?: number } = {}): Cleanup {
     target = clamp(el.getBoundingClientRect().top + scrollY - offset);
     run();
     const h = el as HTMLElement;
-    if (!h.hasAttribute("tabindex") && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(h.tagName)) h.setAttribute("tabindex", "-1");
+    if (!h.hasAttribute("tabindex") && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(h.tagName))
+      h.setAttribute("tabindex", "-1");
     h.focus({ preventScroll: true });
   }
   /* Capture phase, so a same-page #link glides before next/link handles it. */
   const onClick = (e: MouseEvent) => {
     const a = (e.target as Element | null)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
-    if (isReduced() || !a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    if (
+      isReduced() ||
+      !a ||
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      a.target
+    )
+      return;
     const url = new URL(a.href, location.href);
     const norm = (p: string) => p.replace(/(index)?(\.html)?$/, "").replace(/\/$/, "") || "/";
-    if (url.origin !== location.origin || norm(url.pathname) !== norm(location.pathname) || url.hash.length < 2) return;
+    if (
+      url.origin !== location.origin ||
+      norm(url.pathname) !== norm(location.pathname) ||
+      url.hash.length < 2
+    )
+      return;
     const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
     if (!el) return;
     e.preventDefault();
@@ -341,7 +468,10 @@ export function initSmoothScroll(opts: { ease?: number } = {}): Cleanup {
     history.pushState(history.state, "", location.pathname + location.search + url.hash);
     glideTo(el);
   };
-  const onLite = () => { stop(); destroy(); };
+  const onLite = () => {
+    stop();
+    destroy();
+  };
 
   addEventListener("wheel", onWheel, { passive: false });
   addEventListener("scroll", onScroll, { passive: true });

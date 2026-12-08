@@ -1,123 +1,537 @@
-  /* ---- the cover: the box opens and the five things you need pop out ---- */
-  .gs-cover .cover-title { font-size:clamp(40px,4.7vw,70px); line-height:0.98; max-width:11.5ch; }
-  .gs-cover .cover-title em { font-style:normal; background:#F6E7B9; padding:0 0.1em; margin:0 -0.04em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-  .gs-cover .cover-art { width:min(118%, 580px); }
-  .gs-body { position:relative; display:flow-root; }
-  .gs-art .bx-main { position:relative; z-index:1; width:66%; margin:15% 0 2% 17%; }
-  .gs-item { position:absolute; z-index:0; left:calc(var(--x) * 1cqw); top:calc(var(--y) * 1cqw); width:calc(var(--w) * 1cqw);
-    display:flex; flex-direction:column; align-items:center; gap:1.2cqw; transform:translate(-50%, -50%) rotate(var(--r)); }
-  .gs-item svg { display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 0.8cqw 0 rgba(58,36,22,0.28)); }
-  .gs-tag { display:block; padding:0.7cqw 1.5cqw 0.8cqw; background:#F6E7B9; color:#3A2416; white-space:nowrap;
-    font:700 max(10px, 2.5cqw)/1.1 var(--cb-display); letter-spacing:-0.01em; box-shadow:0 0.5cqw 0 rgba(58,36,22,0.2); }
-  /* with scripts and motion on, they start inside the box and pop out */
-  .gs-art.armed .gs-item { opacity:0; transform:translate(calc(50cqw - var(--x) * 1cqw - 50%), calc(56cqw - var(--y) * 1cqw - 50%)) rotate(0deg) scale(0.3);
-    transition:transform 560ms cubic-bezier(0.3,1.45,0.5,1), opacity 100ms linear; }
-  .gs-art.armed .gs-item.on { opacity:1; transform:translate(-50%, -50%) rotate(var(--r)) scale(1); }
-  /* ---- below the cover: the cover's type, tape for the small labels,
+/* ---- the cover: the box opens and the five things you need pop out ---- */
+.gs-cover .cover-title {
+  font-size: clamp(40px, 4.7vw, 70px);
+  line-height: 0.98;
+  max-width: 11.5ch;
+}
+.gs-cover .cover-title em {
+  font-style: normal;
+  background: #f6e7b9;
+  padding: 0 0.1em;
+  margin: 0 -0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.gs-cover .cover-art {
+  width: min(118%, 580px);
+}
+.gs-body {
+  position: relative;
+  display: flow-root;
+}
+.gs-art .bx-main {
+  position: relative;
+  z-index: 1;
+  width: 66%;
+  margin: 15% 0 2% 17%;
+}
+.gs-item {
+  position: absolute;
+  z-index: 0;
+  left: calc(var(--x) * 1cqw);
+  top: calc(var(--y) * 1cqw);
+  width: calc(var(--w) * 1cqw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqw;
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+.gs-item svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0.8cqw 0 rgba(58, 36, 22, 0.28));
+}
+.gs-tag {
+  display: block;
+  padding: 0.7cqw 1.5cqw 0.8cqw;
+  background: #f6e7b9;
+  color: #3a2416;
+  white-space: nowrap;
+  font: 700 max(10px, 2.5cqw)/1.1 var(--cb-display);
+  letter-spacing: -0.01em;
+  box-shadow: 0 0.5cqw 0 rgba(58, 36, 22, 0.2);
+}
+/* with scripts and motion on, they start inside the box and pop out */
+.gs-art.armed .gs-item {
+  opacity: 0;
+  transform: translate(calc(50cqw - var(--x) * 1cqw - 50%), calc(56cqw - var(--y) * 1cqw - 50%))
+    rotate(0deg) scale(0.3);
+  transition:
+    transform 560ms cubic-bezier(0.3, 1.45, 0.5, 1),
+    opacity 100ms linear;
+}
+.gs-art.armed .gs-item.on {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--r)) scale(1);
+}
+/* ---- below the cover: the cover's type, tape for the small labels,
      dashed cut lines between sections and rows ---- */
-  .gs-sec { border-top:2px dashed var(--brand-line-mid); scroll-margin-top:56px; }
-  #sequence.gs-sec { border-top:0; }
-  .gs-sec .eyebrow { display:inline-block; width:max-content; margin:0 0 18px; padding:5px 12px 6px; background:#F6E7B9; color:#3A2416;
-    font:700 13.5px/1.15 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-0.005em; rotate:-2deg;
-    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
-      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
-      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
-    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
-      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
-      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
-  .gs-sec .eyebrow::before { display:none; }
-  .gs-sec h2.hd { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:800;
-    font-size:clamp(34px,4.4vw,58px); line-height:1.02; letter-spacing:-0.045em; color:var(--text); max-width:none !important; }
-  .gs-sec .body-p { font-size:18px; }
-  /* the sequence: big numbers, bold titles, dashed rows */
-  #steps { border-top:2px dashed var(--brand-line-mid) !important; }
-  #steps .prow { border-bottom:2px dashed var(--brand-line-mid); }
-  #steps .prow > button { grid-template-columns:96px minmax(0,1fr) 40px; padding:28px 0; gap:8px 20px; }
-  #steps .prow .num { align-self:start; font:800 clamp(36px,4vw,52px)/0.9 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    letter-spacing:-0.05em; color:var(--accent-text); }
-  #steps .prow .ttl { font:800 clamp(21px,2.1vw,27px)/1.15 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-0.03em; }
-  #steps .prow .ttl svg { display:none; }
-  #steps .prow .bdy { font-size:17px; color:var(--text-secondary); }
-  #steps .prow .caret { align-self:start; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; border:2px solid var(--brand-line-mid);
-    font:700 20px/1 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:var(--text); transition:border-color 160ms ease, rotate 200ms ease; }
-  #steps .prow > button:hover .caret { border-color:var(--text); }
-  #steps .prow .pdetail p { padding:0 40px 28px 116px; font-size:15.5px; }
-  /* cadence: the heading on the left, the reasoning on the right */
-  #cadence > .wrap { display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:0 64px; align-items:start; }
-  #cadence > .wrap > .eyebrow { grid-column:1; }
-  #cadence > .wrap > .hd { grid-column:1; font-size:clamp(30px,3.4vw,46px); }
-  #cadence .gs-cad-body { grid-column:2; grid-row:1 / span 2; padding-top:4px; }
-  /* what you'll need: a packing list, drawn like the cover */
-  .gs-needs { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(380px, 1fr)); gap:0 56px;
-    border-top:2px dashed var(--brand-line-mid); }
-  .gs-needs li { display:flex; align-items:center; gap:24px; padding:22px 0; border-bottom:2px dashed var(--brand-line-mid); min-width:0; }
-  .gs-need-art { flex:none; width:92px; display:grid; place-items:center; }
-  .gs-need-art svg { width:100%; height:auto; max-height:76px; overflow:visible; filter:drop-shadow(0 4px 0 rgba(0,0,0,0.22)); }
-  .gs-needs li:nth-child(odd) .gs-need-art { rotate:-5deg; }
-  .gs-needs li:nth-child(even) .gs-need-art { rotate:4deg; }
-  .gs-need-name { display:block; font:800 22px/1.15 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-0.03em; color:var(--text); }
-  .gs-need-body { display:block; margin-top:5px; font-size:15.5px; line-height:1.5; color:var(--text-secondary); }
-  /* the documents: rows, the name big on the left; the text itself on paper */
-  .gs-sec .docs-grid { display:block; border-top:2px dashed var(--brand-line-mid); }
-  .gs-sec .docs-grid .card { display:grid; grid-template-columns:minmax(0,0.75fr) minmax(0,1.25fr); gap:0 56px; padding:30px 0; background:none;
-    border:0; border-bottom:2px dashed var(--brand-line-mid); border-radius:0; box-shadow:none; }
-  .gs-sec .docs-grid .card > * { grid-column:2; }
-  .gs-sec .docs-grid .card > .kicker { grid-column:1; grid-row:1 / span 8; margin:0; display:block;
-    font:800 clamp(24px,2.5vw,32px)/1.08 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-0.035em; color:var(--text); }
-  .gs-sec .docs-grid .card > .kicker svg { display:none; }
-  .gs-sec .docs-grid .card .body { margin:0; font-size:17px; line-height:1.6; }
-  .gs-sec .cards-grid .card .doc-text { background:#FFFDF6; color:#2B170A; border:2.5px solid #3A2416; border-radius:6px; box-shadow:0 5px 0 rgba(0,0,0,0.22); }
-  .gs-sec .cards-grid .card .doc-copy, .gs-sec .cards-grid .card .doc-download { background:transparent; color:var(--text); border:2px solid var(--brand-line-mid);
-    font-weight:700; font-size:14px; padding:8px 14px; border-radius:9px; }
-  .gs-sec .cards-grid .card .doc-copy:hover, .gs-sec .cards-grid .card .doc-download:hover { color:var(--text); border-color:var(--text); }
-  .gs-sec .doc-toggle { font-weight:700; font-size:15px; color:var(--text); }
-  .gs-sec .doc-toggle:hover { color:var(--accent-text); }
-  /* school sites: two packing lists */
-  .gs-sites .sites { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:0 56px; }
-  .gs-sites .tier-label { margin:0 0 12px; font:800 22px/1.1 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing:-0.03em; color:var(--text); }
-  .gs-sites .tier-label .count { display:inline-grid; place-items:center; min-width:30px; height:30px; margin-left:8px; padding:0 6px; border-radius:50%;
-    background:#F6E7B9; color:#3A2416; font-size:15px; vertical-align:2px; }
-  .gs-sites .tier ul { list-style:none; margin:0; padding:0; border-top:2px dashed var(--brand-line-mid); columns:2 240px; column-gap:40px; }
-  .gs-sites .tier:last-child ul { columns:1; }
-  .gs-sites .tier li { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:2px dashed var(--brand-line-mid);
-    break-inside:avoid; font-weight:600; font-size:15.5px; color:var(--text); }
-  .gs-sites .tier .boro { flex:none; font-weight:500; font-size:13.5px; color:var(--text-secondary); }
-  /* get involved: an orange band, torn along the top, like the other pages' last word */
-  .gs-cta { position:relative; margin-top:12px; background:#E8871E; color:#2B170A; }
-  .gs-cta::before { content:""; position:absolute; left:0; right:0; bottom:calc(100% - 1px); height:10px; background:#E8871E;
-    -webkit-mask:conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x;
-    mask:conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x; }
-  .gs-cta .wrap { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:28px 56px; padding-top:84px; padding-bottom:92px; }
-  .gs-cta h2 { margin:0 0 16px; font:800 clamp(40px,5.2vw,74px)/0.98 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    letter-spacing:-0.05em; color:#2B170A; text-wrap:balance; max-width:14ch; }
-  .gs-cta p { margin:0; max-width:52ch; font-size:18px; line-height:1.55; color:#2B170A; }
-  .gs-cta .gs-cta-note { display:flex; align-items:center; gap:14px; margin-top:22px; font-size:15px; line-height:1.5; font-weight:500; }
-  .gs-cta-mini { flex:none; display:block; width:44px; }
-  .gs-cta-btn { display:inline-flex; align-items:center; gap:10px; min-height:56px; padding:0 26px; border-radius:12px; background:#2B170A;
-    color:#FFF6E6; font:700 17px/1 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; text-decoration:none; white-space:nowrap;
-    transition:transform 180ms cubic-bezier(0.22,1,0.36,1); }
-  .gs-cta-btn:hover { color:#FFF6E6; transform:translateY(-2px); }
-  .gs-cta-btn:focus-visible { outline:3px solid #2B170A; outline-offset:3px; }
-  .gs-cta-btn span { display:inline-block; transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
-  .gs-cta-btn:hover span { transform:translateX(4px); }
-  .gs-cta + .gs-sites { border-top:0; }
-  @media (max-width:860px) {
-    #cadence > .wrap { display:block; }
-    .gs-sec .docs-grid .card { display:block; }
-    .gs-sec .docs-grid .card > .kicker { margin-bottom:10px; }
-    .gs-sites .sites { grid-template-columns:minmax(0,1fr); gap:28px; }
-    .gs-cta .wrap { grid-template-columns:minmax(0,1fr); }
-    .gs-cta-btn { justify-content:center; }
+.gs-sec {
+  border-top: 2px dashed var(--brand-line-mid);
+  scroll-margin-top: 56px;
+}
+#sequence.gs-sec {
+  border-top: 0;
+}
+.gs-sec .eyebrow {
+  display: inline-block;
+  width: max-content;
+  margin: 0 0 18px;
+  padding: 5px 12px 6px;
+  background: #f6e7b9;
+  color: #3a2416;
+  font:
+    700 13.5px/1.15 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.005em;
+  rotate: -2deg;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+  mask:
+    linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+}
+.gs-sec .eyebrow::before {
+  display: none;
+}
+.gs-sec h2.hd {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 800;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--text);
+  max-width: none !important;
+}
+.gs-sec .body-p {
+  font-size: 18px;
+}
+/* the sequence: big numbers, bold titles, dashed rows */
+#steps {
+  border-top: 2px dashed var(--brand-line-mid) !important;
+}
+#steps .prow {
+  border-bottom: 2px dashed var(--brand-line-mid);
+}
+#steps .prow > button {
+  grid-template-columns: 96px minmax(0, 1fr) 40px;
+  padding: 28px 0;
+  gap: 8px 20px;
+}
+#steps .prow .num {
+  align-self: start;
+  font:
+    800 clamp(36px, 4vw, 52px)/0.9 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--accent-text);
+}
+#steps .prow .ttl {
+  font:
+    800 clamp(21px, 2.1vw, 27px)/1.15 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+#steps .prow .ttl svg {
+  display: none;
+}
+#steps .prow .bdy {
+  font-size: 17px;
+  color: var(--text-secondary);
+}
+#steps .prow .caret {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-line-mid);
+  font:
+    700 20px/1 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--text);
+  transition:
+    border-color 160ms ease,
+    rotate 200ms ease;
+}
+#steps .prow > button:hover .caret {
+  border-color: var(--text);
+}
+#steps .prow .pdetail p {
+  padding: 0 40px 28px 116px;
+  font-size: 15.5px;
+}
+/* cadence: the heading on the left, the reasoning on the right */
+#cadence > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0 64px;
+  align-items: start;
+}
+#cadence > .wrap > .eyebrow {
+  grid-column: 1;
+}
+#cadence > .wrap > .hd {
+  grid-column: 1;
+  font-size: clamp(30px, 3.4vw, 46px);
+}
+#cadence .gs-cad-body {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding-top: 4px;
+}
+/* what you'll need: a packing list, drawn like the cover */
+.gs-needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 0 56px;
+  border-top: 2px dashed var(--brand-line-mid);
+}
+.gs-needs li {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 2px dashed var(--brand-line-mid);
+  min-width: 0;
+}
+.gs-need-art {
+  flex: none;
+  width: 92px;
+  display: grid;
+  place-items: center;
+}
+.gs-need-art svg {
+  width: 100%;
+  height: auto;
+  max-height: 76px;
+  overflow: visible;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.22));
+}
+.gs-needs li:nth-child(odd) .gs-need-art {
+  rotate: -5deg;
+}
+.gs-needs li:nth-child(even) .gs-need-art {
+  rotate: 4deg;
+}
+.gs-need-name {
+  display: block;
+  font:
+    800 22px/1.15 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.gs-need-body {
+  display: block;
+  margin-top: 5px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+/* the documents: rows, the name big on the left; the text itself on paper */
+.gs-sec .docs-grid {
+  display: block;
+  border-top: 2px dashed var(--brand-line-mid);
+}
+.gs-sec .docs-grid .card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 0 56px;
+  padding: 30px 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px dashed var(--brand-line-mid);
+  border-radius: 0;
+  box-shadow: none;
+}
+.gs-sec .docs-grid .card > * {
+  grid-column: 2;
+}
+.gs-sec .docs-grid .card > .kicker {
+  grid-column: 1;
+  grid-row: 1 / span 8;
+  margin: 0;
+  display: block;
+  font:
+    800 clamp(24px, 2.5vw, 32px)/1.08 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+.gs-sec .docs-grid .card > .kicker svg {
+  display: none;
+}
+.gs-sec .docs-grid .card .body {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.gs-sec .cards-grid .card .doc-text {
+  background: #fffdf6;
+  color: #2b170a;
+  border: 2.5px solid #3a2416;
+  border-radius: 6px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22);
+}
+.gs-sec .cards-grid .card .doc-copy,
+.gs-sec .cards-grid .card .doc-download {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--brand-line-mid);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 9px;
+}
+.gs-sec .cards-grid .card .doc-copy:hover,
+.gs-sec .cards-grid .card .doc-download:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+.gs-sec .doc-toggle {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+.gs-sec .doc-toggle:hover {
+  color: var(--accent-text);
+}
+/* school sites: two packing lists */
+.gs-sites .sites {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0 56px;
+}
+.gs-sites .tier-label {
+  margin: 0 0 12px;
+  font:
+    800 22px/1.1 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.gs-sites .tier-label .count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 50%;
+  background: #f6e7b9;
+  color: #3a2416;
+  font-size: 15px;
+  vertical-align: 2px;
+}
+.gs-sites .tier ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px dashed var(--brand-line-mid);
+  columns: 2 240px;
+  column-gap: 40px;
+}
+.gs-sites .tier:last-child ul {
+  columns: 1;
+}
+.gs-sites .tier li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 2px dashed var(--brand-line-mid);
+  break-inside: avoid;
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--text);
+}
+.gs-sites .tier .boro {
+  flex: none;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+/* get involved: an orange band, torn along the top, like the other pages' last word */
+.gs-cta {
+  position: relative;
+  margin-top: 12px;
+  background: #e8871e;
+  color: #2b170a;
+}
+.gs-cta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 10px;
+  background: #e8871e;
+  -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x;
+  mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 0 / 20px 10px repeat-x;
+}
+.gs-cta .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px 56px;
+  padding-top: 84px;
+  padding-bottom: 92px;
+}
+.gs-cta h2 {
+  margin: 0 0 16px;
+  font:
+    800 clamp(40px, 5.2vw, 74px)/0.98 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: #2b170a;
+  text-wrap: balance;
+  max-width: 14ch;
+}
+.gs-cta p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #2b170a;
+}
+.gs-cta .gs-cta-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.gs-cta-mini {
+  flex: none;
+  display: block;
+  width: 44px;
+}
+.gs-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 26px;
+  border-radius: 12px;
+  background: #2b170a;
+  color: #fff6e6;
+  font:
+    700 17px/1 "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gs-cta-btn:hover {
+  color: #fff6e6;
+  transform: translateY(-2px);
+}
+.gs-cta-btn:focus-visible {
+  outline: 3px solid #2b170a;
+  outline-offset: 3px;
+}
+.gs-cta-btn span {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gs-cta-btn:hover span {
+  transform: translateX(4px);
+}
+.gs-cta + .gs-sites {
+  border-top: 0;
+}
+@media (max-width: 860px) {
+  #cadence > .wrap {
+    display: block;
   }
-  @media (max-width:560px) {
-    .gs-needs { grid-template-columns:minmax(0,1fr); }
-    .gs-needs li { gap:16px; }
-    .gs-need-art { width:72px; }
-    #steps .prow > button { grid-template-columns:64px minmax(0,1fr) 36px; gap:6px 14px; }
-    #steps .prow .pdetail p { padding:0 0 24px 78px; }
+  .gs-sec .docs-grid .card {
+    display: block;
   }
-  @media (max-width:860px) {
-    .gs-cover .cover-title { max-width:none; }
-    .gs-cover .cover-art { width:min(104%, 440px); }
-    .gs-art .bx-main { margin:15% 0 -4% 17%; }
+  .gs-sec .docs-grid .card > .kicker {
+    margin-bottom: 10px;
   }
+  .gs-sites .sites {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .gs-cta .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gs-cta-btn {
+    justify-content: center;
+  }
+}
+@media (max-width: 560px) {
+  .gs-needs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gs-needs li {
+    gap: 16px;
+  }
+  .gs-need-art {
+    width: 72px;
+  }
+  #steps .prow > button {
+    grid-template-columns: 64px minmax(0, 1fr) 36px;
+    gap: 6px 14px;
+  }
+  #steps .prow .pdetail p {
+    padding: 0 0 24px 78px;
+  }
+}
+@media (max-width: 860px) {
+  .gs-cover .cover-title {
+    max-width: none;
+  }
+  .gs-cover .cover-art {
+    width: min(104%, 440px);
+  }
+  .gs-art .bx-main {
+    margin: 15% 0 -4% 17%;
+  }
+}

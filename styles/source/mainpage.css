@@ -1,4 +1,3 @@
-
 html {
   scroll-behavior: smooth;
 }
@@ -16,12 +15,12 @@ canvas:focus-visible {
 @keyframes rowUp {
   from {
     opacity: 0;
-    transform: translateY(12px)
+    transform: translateY(12px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0)
+    transform: translateY(0);
   }
 }
 
@@ -56,7 +55,12 @@ canvas:focus-visible {
 }
 
 .figure {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 700;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
@@ -83,7 +87,12 @@ canvas:focus-visible {
 }
 
 .statband .fig {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 800;
   font-size: clamp(30px, 3vw, 40px);
   line-height: 1.05;
@@ -144,26 +153,26 @@ canvas:focus-visible {
   position: relative;
   width: 220px;
   justify-self: center;
-  --mascot-fill: #EAF2DE;
-  --mascot-stroke: #2E5A22;
-  --box-side: #D3E3C1;
-  --box-interior: #BFD4A8;
+  --mascot-fill: #eaf2de;
+  --mascot-stroke: #2e5a22;
+  --box-side: #d3e3c1;
+  --box-interior: #bfd4a8;
   --cm-glow: color-mix(in srgb, var(--brand) 34%, transparent);
 }
 
 :root[data-theme="dark"] .cold-mascot {
-  --mascot-fill: #2A3A22;
-  --mascot-stroke: #9CCB7A;
+  --mascot-fill: #2a3a22;
+  --mascot-stroke: #9ccb7a;
   --box-side: #223019;
-  --box-interior: #18230F;
+  --box-interior: #18230f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .cold-mascot {
-    --mascot-fill: #2A3A22;
-    --mascot-stroke: #9CCB7A;
+    --mascot-fill: #2a3a22;
+    --mascot-stroke: #9ccb7a;
     --box-side: #223019;
-    --box-interior: #18230F;
+    --box-interior: #18230f;
   }
 }
 
@@ -172,18 +181,18 @@ canvas:focus-visible {
 }
 
 /* A tight, soft glow: small blur, low opacity. */
-.cold-mascot>svg,
-.cold-mascot>canvas {
+.cold-mascot > svg,
+.cold-mascot > canvas {
   filter: drop-shadow(0 0 3px var(--cm-glow));
   transition: filter 250ms ease;
 }
 
-.cold-mascot>canvas {
+.cold-mascot > canvas {
   display: block;
   width: 100%;
 }
 
-.cold-mascot.is-3d>svg {
+.cold-mascot.is-3d > svg {
   display: none !important;
 }
 
@@ -198,13 +207,18 @@ canvas:focus-visible {
   margin-bottom: 10px;
 }
 
-.cold-mascot.is-3d>canvas {
+.cold-mascot.is-3d > canvas {
   margin-top: -12px;
 }
 
 .cold-run {
   margin: 10px 0 0;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 600;
   font-size: 14px;
   color: var(--text);
@@ -217,16 +231,26 @@ canvas:focus-visible {
   padding: 2px 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 10.5px;
-  letter-spacing:0;
+  letter-spacing: 0;
   color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .cold-verdict {
   margin: 2px 0 0;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 700;
   font-size: 17px;
   line-height: 1.3;
@@ -248,7 +272,12 @@ canvas:focus-visible {
   padding: 2px 8px;
   border: 1px dashed var(--accent);
   border-radius: 999px;
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 10.5px;
   color: var(--accent-text);
   white-space: nowrap;
@@ -261,7 +290,12 @@ canvas:focus-visible {
 .cold-reading {
   margin: 8px 0 0;
   min-height: 1.5em;
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 12px;
   line-height: 1.5;
   color: var(--text-secondary);
@@ -289,11 +323,22 @@ canvas:focus-visible {
   background: var(--brand);
   color: var(--on-brand);
   cursor: pointer;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 700;
   font-size: 16px;
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 50%, transparent), 0 6px 18px -6px color-mix(in srgb, var(--brand) 60%, transparent);
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  box-shadow:
+    0 0 0 0 color-mix(in srgb, var(--brand) 50%, transparent),
+    0 6px 18px -6px color-mix(in srgb, var(--brand) 60%, transparent);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .cold-ice:hover {
@@ -308,12 +353,16 @@ canvas:focus-visible {
 
 @keyframes icePulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 55%, transparent), 0 6px 18px -6px color-mix(in srgb, var(--brand) 60%, transparent);
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--brand) 55%, transparent),
+      0 6px 18px -6px color-mix(in srgb, var(--brand) 60%, transparent);
   }
 
   70%,
   100% {
-    box-shadow: 0 0 0 12px color-mix(in srgb, var(--brand) 0%, transparent), 0 6px 18px -6px color-mix(in srgb, var(--brand) 60%, transparent);
+    box-shadow:
+      0 0 0 12px color-mix(in srgb, var(--brand) 0%, transparent),
+      0 6px 18px -6px color-mix(in srgb, var(--brand) 60%, transparent);
   }
 }
 
@@ -324,7 +373,7 @@ canvas:focus-visible {
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--accent);
-  color: #1D1D1F;
+  color: #1d1d1f;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -366,7 +415,9 @@ canvas:focus-visible {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  box-shadow: inset 0 0 28px color-mix(in srgb, var(--ice) 22%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ice) 18%, transparent);
+  box-shadow:
+    inset 0 0 28px color-mix(in srgb, var(--ice) 22%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--ice) 18%, transparent);
   transition: opacity 500ms ease;
 }
 
@@ -384,7 +435,12 @@ canvas:focus-visible {
   border: none;
   border-bottom: 1px solid var(--line-soft);
   background: transparent;
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 400;
   font-size: 12px;
   color: var(--text-secondary);
@@ -438,10 +494,15 @@ canvas:focus-visible {
 }
 
 .cs-threshold-lbl {
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 11px;
   fill: var(--accent-text);
-  letter-spacing:0;
+  letter-spacing: 0;
 }
 
 .cs-line {
@@ -477,7 +538,12 @@ canvas:focus-visible {
 }
 
 .cs-xlabel {
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 11px;
   fill: var(--text-secondary);
 }
@@ -488,7 +554,12 @@ canvas:focus-visible {
 }
 
 .cs-temp {
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   fill: var(--brand);
@@ -610,8 +681,11 @@ canvas:focus-visible {
   border-radius: 0;
   background: none;
   box-shadow: none;
-  background-image: linear-gradient(var(--ice), var(--ice)), linear-gradient(var(--ice), var(--ice));
-  background-size: 9px 1.5px, 1.5px 9px;
+  background-image:
+    linear-gradient(var(--ice), var(--ice)), linear-gradient(var(--ice), var(--ice));
+  background-size:
+    9px 1.5px,
+    1.5px 9px;
   background-position: center;
   background-repeat: no-repeat;
 }
@@ -643,7 +717,7 @@ canvas:focus-visible {
   }
 }
 
-@media (max-width:640px) {
+@media (max-width: 640px) {
   .cold-panel {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "status" "mascot" "chart";
@@ -660,7 +734,7 @@ canvas:focus-visible {
     height: 144px;
   }
 
-  .cold-mascot.is-3d>canvas {
+  .cold-mascot.is-3d > canvas {
     margin-top: -8px;
   }
 
@@ -703,7 +777,12 @@ canvas:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0;
@@ -726,7 +805,12 @@ canvas:focus-visible {
   background: none;
   border: none;
   padding: 0;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 600;
   font-size: 14px;
   color: var(--brand);
@@ -743,11 +827,11 @@ canvas:focus-visible {
   transition: grid-template-rows 300ms ease;
 }
 
-.doc-open>.doc-panel {
+.doc-open > .doc-panel {
   grid-template-rows: 1fr;
 }
 
-.doc-panel>div {
+.doc-panel > div {
   overflow: hidden;
 }
 
@@ -821,7 +905,12 @@ canvas:focus-visible {
   display: flex;
   justify-content: space-between;
   margin-top: 2px;
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 11px;
   color: var(--text-secondary);
 }
@@ -836,7 +925,12 @@ canvas:focus-visible {
 
 .pct-result b {
   display: block;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 800;
   font-size: clamp(22px, 2.4vw, 30px);
   line-height: 1.15;
@@ -850,7 +944,12 @@ canvas:focus-visible {
   padding: 1px 7px;
   border: 1px dashed var(--accent);
   border-radius: 999px;
-  font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 10.5px;
   color: var(--accent-text);
   vertical-align: 2px;
@@ -869,13 +968,13 @@ canvas:focus-visible {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-@media (min-width:1180px) {
+@media (min-width: 1180px) {
   .learn-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (max-width:640px) {
+@media (max-width: 640px) {
   .learn-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -885,7 +984,9 @@ canvas:focus-visible {
   position: relative;
   display: flex;
   flex-direction: column;
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
 }
 
 .learn-grid .card:hover {
@@ -937,7 +1038,12 @@ canvas:focus-visible {
 
 .map-about summary {
   cursor: pointer;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 600;
   font-size: 14px;
   color: var(--brand);
@@ -972,8 +1078,7 @@ canvas:focus-visible {
   background: var(--surface);
 }
 
-@media (max-width:760px) {
-
+@media (max-width: 760px) {
   .hero-grid,
   .two-grid,
   .join-grid {
@@ -981,7 +1086,7 @@ canvas:focus-visible {
     gap: 36px;
   }
 
-  .hero-grid>.visual {
+  .hero-grid > .visual {
     order: -1;
     max-width: 240px;
     margin: 0 auto;
@@ -992,10 +1097,9 @@ canvas:focus-visible {
     gap: 24px;
   }
 
-  .sensor-row>div:first-child {
+  .sensor-row > div:first-child {
     max-width: 150px;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1010,7 +1114,6 @@ canvas:focus-visible {
 }
 
 @media print {
-
   nav.bar,
   .skip-link,
   .box-band,
@@ -1050,28 +1153,94 @@ canvas:focus-visible {
   }
 }
 /* Honeypot: moves the spam-trap field off-screen so people never see it. */
-.hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 /* --- Work With Us band ----------------------------------------------------
    The form moved to work-with-us.html. What's left here is three rows, one
    per kind of visitor, each opening the form with that role picked. Same
    dashed cut lines as the rows on that page. */
-.join-band .jb-ways { list-style:none; margin:8px 0 0; padding:0; border-top:2px dashed var(--brand-line-mid); }
-.join-band .jb-ways li { border-bottom:2px dashed var(--brand-line-mid); }
-.join-band .jb-ways a { display:grid; grid-template-columns:200px minmax(0,1fr) auto; align-items:baseline; gap:6px 32px;
-  padding:22px 8px; color:var(--text); text-decoration:none; border-radius:8px; transition:background-color 180ms ease; }
-.jb-for { font-size:15px; font-weight:600; color:var(--text-secondary); }
-.jb-what { font-weight:800; font-size:clamp(24px,2.6vw,34px); line-height:1.05; letter-spacing:-0.04em; }
-.jb-go { font-size:24px; line-height:1; color:var(--brand); transition:transform 200ms cubic-bezier(0.22,1,0.36,1); }
-.join-band .jb-ways a:hover, .join-band .jb-ways a:focus-visible { background:var(--tint); }
-.join-band .jb-ways a:hover .jb-what, .join-band .jb-ways a:focus-visible .jb-what { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
-.join-band .jb-ways a:hover .jb-go, .join-band .jb-ways a:focus-visible .jb-go { transform:translateX(6px); }
-.jb-foot { margin:24px 0 0; font-size:15px; line-height:1.5; color:var(--text-secondary); }
-.jb-foot a { color:var(--brand); font-weight:600; }
-@media (max-width:640px) {
-  .join-band .jb-ways a { grid-template-columns:minmax(0,1fr) auto; padding:18px 4px; }
-  .jb-for { grid-column:1 / -1; }
+.join-band .jb-ways {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 2px dashed var(--brand-line-mid);
 }
-@media (prefers-reduced-motion:reduce) {
-  .join-band .jb-ways a, .jb-go { transition:none; }
-  .join-band .jb-ways a:hover .jb-go, .join-band .jb-ways a:focus-visible .jb-go { transform:none; }
+.join-band .jb-ways li {
+  border-bottom: 2px dashed var(--brand-line-mid);
+}
+.join-band .jb-ways a {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 32px;
+  padding: 22px 8px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 180ms ease;
+}
+.jb-for {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.jb-what {
+  font-weight: 800;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.jb-go {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--brand);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.join-band .jb-ways a:hover,
+.join-band .jb-ways a:focus-visible {
+  background: var(--tint);
+}
+.join-band .jb-ways a:hover .jb-what,
+.join-band .jb-ways a:focus-visible .jb-what {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.join-band .jb-ways a:hover .jb-go,
+.join-band .jb-ways a:focus-visible .jb-go {
+  transform: translateX(6px);
+}
+.jb-foot {
+  margin: 24px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.jb-foot a {
+  color: var(--brand);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .join-band .jb-ways a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 18px 4px;
+  }
+  .jb-for {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .join-band .jb-ways a,
+  .jb-go {
+    transition: none;
+  }
+  .join-band .jb-ways a:hover .jb-go,
+  .join-band .jb-ways a:focus-visible .jb-go {
+    transform: none;
+  }
 }

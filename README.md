@@ -1,44 +1,67 @@
-# Stock The Block (React / Next.js)
+# Stock The Block
 
-All site pages, the delivery log, interactive map, member portal and admin
-review are React/TypeScript components on Next.js 16. The original HTML
-wrapper and standalone browser scripts have been removed.
+React and TypeScript on Next.js, exported as a static site for GitHub Pages.
+The original visual design, public URLs, delivery log and member/admin portal
+are preserved. See [code structure](docs/ARCHITECTURE.md).
 
-## Run
+## Develop
 
 ```sh
 npm ci
 npm run dev
-npm run typecheck
+```
+
+Use a current Node.js LTS release. Public data uses the existing Firebase backend.
+For local writes and signed-in testing, use the emulators below.
+
+## Check
+
+```sh
+npm run check         # route types, TypeScript, lint, unit tests, formatting
+npm run unused        # unused files and dependencies
+npm run build
+npm run test:export   # GitHub Pages routes, assets, domain files and links
+npm run preview       # serve out/ at http://127.0.0.1:3110
+```
+
+Run `npm run format` after editing. Follow the installed Next.js guides under
+`node_modules/next/dist/docs/` when changing framework behavior.
+
+## Test Firebase locally
+
+Requires Java 21 or newer. The pinned Firebase CLI downloads on demand.
+
+```sh
+npm run test:rules    # isolated Firestore access tests, then stops the emulator
+npm run emulators    # local Auth + Firestore, demo-stock-the-block
+```
+
+In a second terminal:
+
+```sh
+NEXT_PUBLIC_USE_EMULATORS=true npm run dev
+```
+
+Emulators use `127.0.0.1:8180` (Firestore) and `127.0.0.1:9189` (Auth).
+They use a demo project, so emulator testing cannot access production services.
+`.env.example` documents the optional flag. Keep it false in production builds.
+
+## GitHub Pages
+
+```sh
 npm run build
 ```
 
-The production build writes `out/`, including `CNAME` and `.nojekyll`, for
-GitHub Pages or another static host. Clean URLs such as `/team` export as
-`team.html`; old `.html` links still work. Development redirects old URLs.
-`/admin` redirects to `/members#review`.
+Publish **`out/`**, which contains the custom domain, `.nojekyll`, HTML, JavaScript,
+media and service worker. Publishing this source branch directly will not build
+Next.js. Use GitHub Pages' Actions deployment source and a workflow that uploads
+`out/`, or a dedicated branch containing the export. Building locally does not
+deploy anything.
 
-## Maintain
+Clean URLs such as `/team` and old `/team.html` URLs both resolve to the exported
+page. Development redirects old filenames. `/admin` opens `/members#review`.
+The site uses static export, so `next start` is not a supported preview command.
 
-Read `docs/ARCHITECTURE.md` for component APIs and styling conventions.
-`PageSetup` assembles each page's CSS in its original order, preserving
-specificity without styles leaking across client navigation. Edit shared
-styles in `styles/source/`; there is no generated CSS step. `/style-guide`
-provides a noindex component preview.
-
-- `app/`, `components/`, `lib/`: React pages, interaction and data helpers.
-- `public/`: media, map data, icons and the offline service worker.
-- `firestore.rules`: existing Firebase rules; deployment remains manual.
-- `temperature_sensor/`, `CAD/`, `Sensor_Connection_Checker/`: hardware files.
-
-Public data reads use the existing Firestore backend. Authentication loads
-only in the portal. Signed-in delivery submission and admin review require
-real member/admin access; never write test data into production.
-
-The original device screenshots are preserved in
-`docs/reference/device-screenshots/`. Build output and dependencies are ignored
-by Git. Sensor `secrets.h` files remain ignored.
-
-GitHub Pages must publish the generated `out/` directory through a build
-workflow or deployment branch. Publishing this source branch directly will
-not run Next.js. `next start` is not used with a static export.
+Database rules are maintained in `firestore.rules` and deployed separately;
+changing that file does not change production. Hardware sources live in
+`hardware/`. Sensor `secrets.h` files remain ignored.

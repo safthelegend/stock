@@ -1,9 +1,11 @@
 "use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+
 /* A card or block whose panel opens with a "+ / −" button (.doc-toggle):
    the "doc-open" class goes on the wrapper, as before. A wrapper whose id
    starts with "doc-" also opens when the page's URL arrives at (or changes
    to) "#<id>". */
-import { useEffect, useState, type ReactNode } from "react";
 
 export interface DocDisclosureProps {
   id: string;
@@ -18,11 +20,21 @@ export interface DocDisclosureProps {
   children: ReactNode;
 }
 
-export default function DocDisclosure({ id, className, attrs, head, label, panelId, children }: DocDisclosureProps) {
+export default function DocDisclosure({
+  id,
+  className,
+  attrs,
+  head,
+  label,
+  panelId,
+  children,
+}: DocDisclosureProps) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!/^doc-/.test(id)) return;
-    const fromHash = () => { if (location.hash === "#" + id) setOpen(true); };
+    const fromHash = () => {
+      if (location.hash === "#" + id) setOpen(true);
+    };
     fromHash();
     addEventListener("hashchange", fromHash);
     /* router.push("/getting-started#doc-…") (the command palette) changes the
@@ -38,10 +50,21 @@ export default function DocDisclosure({ id, className, attrs, head, label, panel
   return (
     <div className={className + (open ? " doc-open" : "")} id={id} {...attrs}>
       {head}
-      <button type="button" className="doc-toggle" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
-        {label} <span className="doc-caret" aria-hidden="true">{open ? "−" : "+"}</span>
+      <button
+        type="button"
+        className="doc-toggle"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {label}{" "}
+        <span className="doc-caret" aria-hidden="true">
+          {open ? "−" : "+"}
+        </span>
       </button>
-      <div className="doc-panel" id={panelId}>{children}</div>
+      <div className="doc-panel" id={panelId}>
+        {children}
+      </div>
     </div>
   );
 }
