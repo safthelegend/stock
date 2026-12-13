@@ -96,6 +96,10 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   .pt-stk.is-fridge svg { width:30px; height:30px; }
   .pt-name { margin:0; font-family:var(--cb-display); font-weight:800; font-size:19px; line-height:1.25; letter-spacing:-0.025em; color:var(--text); }
   .pt-meta { margin:4px 0 0; font-size:14.5px; line-height:1.45; color:var(--text-secondary); }
+  /* a partner's own group of delivery sites, under the main list */
+  .pt-group { margin:56px 0 0; font-family:var(--cb-display); font-weight:800; font-size:clamp(24px,2.6vw,32px); line-height:1.1;
+    letter-spacing:-0.035em; color:var(--text); }
+  .pt-sec .pt-group-lede { margin:8px 0 24px; max-width:52ch; font-size:16.5px; line-height:1.55; color:var(--text-secondary); }
 
   /* the last word: an orange band, torn along the top, like the Work With Us cover */
   .pt-cta { position:relative; margin-top:12px; background:#E8871E; color:#2B170A; }
@@ -226,7 +230,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <ul class="packing" aria-label="On this page">
           <li><a href="#organizations"><span class="pk-l">Organizations</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="organizations">8</b><span class="pk-go" aria-hidden="true">→</span></a></li>
           <li><a href="#schools"><span class="pk-l">Schools</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="schools">10</b><span class="pk-go" aria-hidden="true">→</span></a></li>
-          <li><a href="#fridges"><span class="pk-l">Delivery sites</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="fridges">10</b><span class="pk-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#fridges"><span class="pk-l">Delivery sites</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="fridges">14</b><span class="pk-go" aria-hidden="true">→</span></a></li>
           <li><a href="#press"><span class="pk-l">Press</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="press">2</b><span class="pk-go" aria-hidden="true">→</span></a></li>
         </ul>
       </div>
@@ -407,6 +411,14 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       <li><div><p class="pt-name">Rogers Avenue Community Fridge</p><p class="pt-meta">Brooklyn</p></div></li>
       <li><div><p class="pt-name">MUNA Center of Jamaica, Masjid Ar-Rayyan (pantry)</p><p class="pt-meta">Queens</p></div></li>
     </ul>
+    <h3 class="pt-group" id="nbkmaHd">North Brooklyn Mutual Aid</h3>
+    <p class="pt-group-lede">Community fridges run by North Brooklyn Mutual Aid in Greenpoint and Williamsburg.</p>
+    <ul class="pt-list" id="ptNbkma" aria-labelledby="nbkmaHd">
+      <li><div><p class="pt-name">SPARŚA Greenpoint (fridge)</p><p class="pt-meta">1066 Manhattan Ave · Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Greenpoint Library (fridge)</p><p class="pt-meta">107 Norman Ave · Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Cooper Park Community Center (fridge)</p><p class="pt-meta">76 Kingsland Ave · Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Leonard Library (fridge)</p><p class="pt-meta">81 Devoe St · Brooklyn</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -489,7 +501,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   </div>
 </footer>
 
-<script src="assets/site.js?v=48"></script>
+<script src="assets/site.js?v=49"></script>
 <script src="assets/box.js?v=7"></script>
 <script>
 (function () {
@@ -540,13 +552,23 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     .map(function (s) {
       return row(s.name, s.borough + (s.dropoff ? " · delivers to " + s.dropoff : ""), logos[s.name]);
     }));
-  fill("ptFridges", (STB.RECEIVING_SITES || []).filter(function (s) { return s.status === "active"; })
-    .map(function (s) { return row(s.type === "pantry" ? s.name + " (pantry)" : s.name, s.borough); }));
+  /* Every delivery site gets its type in parentheses, unless its name
+     already says "fridge" (no "Classon Community Fridge (fridge)"). Sites
+     with a group, like North Brooklyn Mutual Aid's fridges, go in that
+     group's own list under the main one, with their street address. */
+  function siteRow(s) {
+    var type = s.type || "fridge";
+    var name = type === "fridge" && /fridge/i.test(s.name) ? s.name : s.name + " (" + type + ")";
+    return row(name, s.address ? s.address + " · " + s.borough : s.borough);
+  }
+  var delivering = (STB.RECEIVING_SITES || []).filter(function (s) { return s.status === "active"; });
+  fill("ptFridges", delivering.filter(function (s) { return !s.group; }).map(siteRow));
+  fill("ptNbkma", delivering.filter(function (s) { return s.group === "North Brooklyn Mutual Aid"; }).map(siteRow));
 
   /* The packing list on the cover counts what's actually on the page. */
   var COUNT = {
     organizations: "#organizations .endorse-card", schools: "#ptSchools > li",
-    fridges: "#ptFridges > li", press: "#press .endorse-card"
+    fridges: "#fridges .pt-list > li", press: "#press .endorse-card"
   };
   Object.keys(COUNT).forEach(function (k) {
     var el = document.querySelector('[data-count="' + k + '"]');

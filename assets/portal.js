@@ -58,7 +58,12 @@
       // Flatbush, on Rogers Ave just off Church Ave
       { name: "Rogers Avenue Community Fridge", address: "830 Rogers Ave, Brooklyn, NY 11226", borough: "Brooklyn", org: "Rogers Avenue Community Fridge" },
       // Food pantry run by MUNA Social Services at Masjid Ar-Rayyan, Jamaica
-      { name: "MUNA Center of Jamaica, Masjid Ar-Rayyan", address: "196-43 Foothill Ave, Jamaica, NY 11423", borough: "Queens", org: "MUNA Center of Jamaica" }
+      { name: "MUNA Center of Jamaica, Masjid Ar-Rayyan", address: "196-43 Foothill Ave, Jamaica, NY 11423", borough: "Queens", org: "MUNA Center of Jamaica" },
+      // North Brooklyn Mutual Aid's fridges: nbkma.substack.com
+      { name: "SPARŚA Greenpoint", address: "1066 Manhattan Ave, Brooklyn, NY 11222", borough: "Brooklyn", org: "North Brooklyn Mutual Aid" },
+      { name: "Greenpoint Library", address: "107 Norman Ave, Brooklyn, NY 11222", borough: "Brooklyn", org: "North Brooklyn Mutual Aid" },
+      { name: "Cooper Park Community Center", address: "76 Kingsland Ave, Brooklyn, NY 11211", borough: "Brooklyn", org: "North Brooklyn Mutual Aid" },
+      { name: "Leonard Library", address: "81 Devoe St, Brooklyn, NY 11211", borough: "Brooklyn", org: "North Brooklyn Mutual Aid" }
     ];
     const BOROUGH_ORDER = ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island", "Nassau County"];
     const byBorough = (a, b) => (BOROUGH_ORDER.indexOf(a.borough) - BOROUGH_ORDER.indexOf(b.borough)) || a.name.localeCompare(b.name);

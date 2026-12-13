@@ -1676,8 +1676,8 @@ function processScene(key) {
   ];
 
   /* The delivery sites our partner schools deliver to: community fridges
-     and food pantries. type says which, and the partners page shows it in
-     parentheses after the name. They are not schools, so they stay out of
+     and food pantries. type says which; the partners page shows it in
+     parentheses after the name, unless the name already says "fridge". They are not schools, so they stay out of
      SITES, but the map pins each one and draws the route to it. The Brooklyn
      fridge's exact spot isn't published yet, so its pin is borough-level
      (assets/geo/sites.json). */
@@ -1691,7 +1691,13 @@ function processScene(key) {
     { name: "Steinway Community Fridge", borough: "Queens", status: "active", kind: "receiving", type: "fridge" },
     { name: "ICNA Relief Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving", type: "fridge" },
     { name: "Rogers Avenue Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving", type: "fridge" },
-    { name: "MUNA Center of Jamaica, Masjid Ar-Rayyan", borough: "Queens", status: "active", kind: "receiving", type: "pantry" }
+    { name: "MUNA Center of Jamaica, Masjid Ar-Rayyan", borough: "Queens", status: "active", kind: "receiving", type: "pantry" },
+    /* North Brooklyn Mutual Aid's fridges. group puts them under their own
+       heading on the partners page. */
+    { name: "SPARŚA Greenpoint", borough: "Brooklyn", address: "1066 Manhattan Ave", status: "active", kind: "receiving", type: "fridge", group: "North Brooklyn Mutual Aid" },
+    { name: "Greenpoint Library", borough: "Brooklyn", address: "107 Norman Ave", status: "active", kind: "receiving", type: "fridge", group: "North Brooklyn Mutual Aid" },
+    { name: "Cooper Park Community Center", borough: "Brooklyn", address: "76 Kingsland Ave", status: "active", kind: "receiving", type: "fridge", group: "North Brooklyn Mutual Aid" },
+    { name: "Leonard Library", borough: "Brooklyn", address: "81 Devoe St", status: "active", kind: "receiving", type: "fridge", group: "North Brooklyn Mutual Aid" }
   ];
   var RECEIVING_SITE = RECEIVING_SITES[0];   // the first one, for older callers
 
