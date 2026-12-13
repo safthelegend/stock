@@ -396,15 +396,15 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
     <h2 id="fridgesHd">Where the food goes</h2>
     <p class="pt-lede">The community fridges and food pantries our schools deliver to.</p>
     <ul class="pt-list" id="ptFridges">
-      <li><div><p class="pt-name">Essex Market Community Fridge </p><p class="pt-meta">Manhattan</p></div></li>
-      <li><div><p class="pt-name">Brooklyn community Fridge </p><p class="pt-meta">Brooklyn</p></div></li>
-      <li><div><p class="pt-name">Classon Community Fridge </p><p class="pt-meta">Brooklyn</p></div></li>
-      <li><div><p class="pt-name">The Friendly Fridge BX </p><p class="pt-meta">Bronx</p></div></li>
-      <li><div><p class="pt-name">Woodside Ave Community Fridge </p><p class="pt-meta">Queens</p></div></li>
-      <li><div><p class="pt-name">Al-Hikmah Mosque Community Fridge </p><p class="pt-meta">Queens</p></div></li>
-      <li><div><p class="pt-name">Steinway Community Fridge </p><p class="pt-meta">Queens</p></div></li>
-      <li><div><p class="pt-name">ICNA Relief Community Fridge </p><p class="pt-meta">Brooklyn</p></div></li>
-      <li><div><p class="pt-name">Rogers Avenue Community Fridge </p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Essex Market Community Fridge</p><p class="pt-meta">Manhattan</p></div></li>
+      <li><div><p class="pt-name">Brooklyn community fridge</p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Classon Community Fridge</p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">The Friendly Fridge BX</p><p class="pt-meta">Bronx</p></div></li>
+      <li><div><p class="pt-name">Woodside Ave Community Fridge</p><p class="pt-meta">Queens</p></div></li>
+      <li><div><p class="pt-name">Al-Hikmah Mosque Community Fridge</p><p class="pt-meta">Queens</p></div></li>
+      <li><div><p class="pt-name">Steinway Community Fridge</p><p class="pt-meta">Queens</p></div></li>
+      <li><div><p class="pt-name">ICNA Relief Community Fridge</p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Rogers Avenue Community Fridge</p><p class="pt-meta">Brooklyn</p></div></li>
       <li><div><p class="pt-name">MUNA Center of Jamaica, Masjid Ar-Rayyan (pantry)</p><p class="pt-meta">Queens</p></div></li>
     </ul>
   </div>
@@ -541,7 +541,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       return row(s.name, s.borough + (s.dropoff ? " · delivers to " + s.dropoff : ""), logos[s.name]);
     }));
   fill("ptFridges", (STB.RECEIVING_SITES || []).filter(function (s) { return s.status === "active"; })
-    .map(function (s) { return row(s.name + " (" + (s.type || "fridge") + ")", s.borough); }));
+    .map(function (s) { return row(s.type === "pantry" ? s.name + " (pantry)" : s.name, s.borough); }));
 
   /* The packing list on the cover counts what's actually on the page. */
   var COUNT = {
