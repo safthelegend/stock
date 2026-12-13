@@ -1665,6 +1665,7 @@ function processScene(key) {
     /* Our first school outside the city, in Nassau County on Long Island. Add
        its dropoff once its receiving fridge or pantry is settled. */
     { name: "New Hyde Park Memorial High School", borough: "Nassau County", status: "active", joined: 9 },
+    { name: "NYCMC Wellspring Schools", borough: "Queens", status: "active", joined: 10 },
     { name: "James Madison High School", borough: "Brooklyn", status: "target" }
   ];
 
@@ -1674,20 +1675,23 @@ function processScene(key) {
     { key: "target", label: "Planned", note: "Schools we plan to reach next. They have not agreed to anything, and listing one here is not a claim that they have." }
   ];
 
-  /* The community fridges our partner schools deliver to. They are not
-     schools, so they stay out of SITES, but the map pins each one and draws
-     the route to it. The Brooklyn fridge's exact spot isn't published yet,
-     so its pin is borough-level (assets/geo/sites.json). */
+  /* The delivery sites our partner schools deliver to: community fridges
+     and food pantries. type says which, and the partners page shows it in
+     parentheses after the name. They are not schools, so they stay out of
+     SITES, but the map pins each one and draws the route to it. The Brooklyn
+     fridge's exact spot isn't published yet, so its pin is borough-level
+     (assets/geo/sites.json). */
   var RECEIVING_SITES = [
-    { name: "Essex Market Community Fridge", borough: "Manhattan", status: "active", kind: "receiving" },
-    { name: "Brooklyn community fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
-    { name: "Classon Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
-    { name: "The Friendly Fridge BX", borough: "Bronx", status: "active", kind: "receiving" },
-    { name: "Woodside Ave Community Fridge", borough: "Queens", status: "active", kind: "receiving" },
-    { name: "Al-Hikmah Mosque Community Fridge", borough: "Queens", status: "active", kind: "receiving" },
-    { name: "Steinway Community Fridge", borough: "Queens", status: "active", kind: "receiving" },
-    { name: "ICNA Relief Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
-    { name: "Rogers Avenue Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving" }
+    { name: "Essex Market Community Fridge", borough: "Manhattan", status: "active", kind: "receiving", type: "fridge" },
+    { name: "Brooklyn community fridge", borough: "Brooklyn", status: "active", kind: "receiving", type: "fridge" },
+    { name: "Classon Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving", type: "fridge" },
+    { name: "The Friendly Fridge BX", borough: "Bronx", status: "active", kind: "receiving", type: "fridge" },
+    { name: "Woodside Ave Community Fridge", borough: "Queens", status: "active", kind: "receiving", type: "fridge" },
+    { name: "Al-Hikmah Mosque Community Fridge", borough: "Queens", status: "active", kind: "receiving", type: "fridge" },
+    { name: "Steinway Community Fridge", borough: "Queens", status: "active", kind: "receiving", type: "fridge" },
+    { name: "ICNA Relief Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving", type: "fridge" },
+    { name: "Rogers Avenue Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving", type: "fridge" },
+    { name: "MUNA Center of Jamaica, Masjid Ar-Rayyan", borough: "Queens", status: "active", kind: "receiving", type: "pantry" }
   ];
   var RECEIVING_SITE = RECEIVING_SITES[0];   // the first one, for older callers
 

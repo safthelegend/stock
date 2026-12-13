@@ -31,7 +31,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <style>
   /* Partners & Press. The organization and press cards are the same
      .endorse-card the home page uses (assets/design.css); when you add one
-     there, add it here too. The school and fridge lists are drawn from
+     there, add it here too. The school and delivery-site lists are drawn from
      STB.SITES and STB.RECEIVING_SITES in assets/site.js, so they only need
      updating in that one place; the rows in the markup are the no-script
      fallback. */
@@ -225,8 +225,8 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
         <!-- The counts are recounted from the lists below once the page loads. -->
         <ul class="packing" aria-label="On this page">
           <li><a href="#organizations"><span class="pk-l">Organizations</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="organizations">8</b><span class="pk-go" aria-hidden="true">→</span></a></li>
-          <li><a href="#schools"><span class="pk-l">Schools</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="schools">9</b><span class="pk-go" aria-hidden="true">→</span></a></li>
-          <li><a href="#fridges"><span class="pk-l">Fridges</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="fridges">9</b><span class="pk-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#schools"><span class="pk-l">Schools</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="schools">10</b><span class="pk-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#fridges"><span class="pk-l">Delivery sites</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="fridges">10</b><span class="pk-go" aria-hidden="true">→</span></a></li>
           <li><a href="#press"><span class="pk-l">Press</span><span class="pk-dots" aria-hidden="true"></span><b class="pk-n" data-count="press">2</b><span class="pk-go" aria-hidden="true">→</span></a></li>
         </ul>
       </div>
@@ -386,6 +386,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       <li><div><p class="pt-name">William Cullen Bryant High School</p><p class="pt-meta">Queens</p></div></li>
       <li><div><p class="pt-name">Rachel Carson High School for Coastal Studies</p><p class="pt-meta">Brooklyn</p></div></li>
       <li><div><p class="pt-name">New Hyde Park Memorial High School</p><p class="pt-meta">Nassau County</p></div></li>
+      <li><div><p class="pt-name">NYCMC Wellspring Schools</p><p class="pt-meta">Queens</p></div></li>
     </ul>
   </div>
 </section>
@@ -393,17 +394,18 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
 <section id="fridges" class="pt-sec" aria-labelledby="fridgesHd">
   <div class="wrap">
     <h2 id="fridgesHd">Where the food goes</h2>
-    <p class="pt-lede">The community fridges our schools deliver to.</p>
+    <p class="pt-lede">The community fridges and food pantries our schools deliver to.</p>
     <ul class="pt-list" id="ptFridges">
-      <li><div><p class="pt-name">Essex Market Community Fridge</p><p class="pt-meta">Manhattan</p></div></li>
-      <li><div><p class="pt-name">Brooklyn community fridge</p><p class="pt-meta">Brooklyn</p></div></li>
-      <li><div><p class="pt-name">Classon Community Fridge</p><p class="pt-meta">Brooklyn</p></div></li>
-      <li><div><p class="pt-name">The Friendly Fridge BX</p><p class="pt-meta">Bronx</p></div></li>
-      <li><div><p class="pt-name">Woodside Ave Community Fridge</p><p class="pt-meta">Queens</p></div></li>
-      <li><div><p class="pt-name">Al-Hikmah Mosque Community Fridge</p><p class="pt-meta">Queens</p></div></li>
-      <li><div><p class="pt-name">Steinway Community Fridge</p><p class="pt-meta">Queens</p></div></li>
-      <li><div><p class="pt-name">ICNA Relief Community Fridge</p><p class="pt-meta">Brooklyn</p></div></li>
-      <li><div><p class="pt-name">Rogers Avenue Community Fridge</p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Essex Market Community Fridge (fridge)</p><p class="pt-meta">Manhattan</p></div></li>
+      <li><div><p class="pt-name">Brooklyn community fridge (fridge)</p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Classon Community Fridge (fridge)</p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">The Friendly Fridge BX (fridge)</p><p class="pt-meta">Bronx</p></div></li>
+      <li><div><p class="pt-name">Woodside Ave Community Fridge (fridge)</p><p class="pt-meta">Queens</p></div></li>
+      <li><div><p class="pt-name">Al-Hikmah Mosque Community Fridge (fridge)</p><p class="pt-meta">Queens</p></div></li>
+      <li><div><p class="pt-name">Steinway Community Fridge (fridge)</p><p class="pt-meta">Queens</p></div></li>
+      <li><div><p class="pt-name">ICNA Relief Community Fridge (fridge)</p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">Rogers Avenue Community Fridge (fridge)</p><p class="pt-meta">Brooklyn</p></div></li>
+      <li><div><p class="pt-name">MUNA Center of Jamaica, Masjid Ar-Rayyan (pantry)</p><p class="pt-meta">Queens</p></div></li>
     </ul>
   </div>
 </section>
@@ -487,7 +489,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
   </div>
 </footer>
 
-<script src="assets/site.js?v=46"></script>
+<script src="assets/site.js?v=47"></script>
 <script src="assets/box.js?v=7"></script>
 <script>
 (function () {
@@ -539,7 +541,7 @@ try { var t = localStorage.getItem("stb-theme"); if (t === "light" || t === "dar
       return row(s.name, s.borough + (s.dropoff ? " · delivers to " + s.dropoff : ""), logos[s.name]);
     }));
   fill("ptFridges", (STB.RECEIVING_SITES || []).filter(function (s) { return s.status === "active"; })
-    .map(function (s) { return row(s.name, s.borough); }));
+    .map(function (s) { return row(s.name + " (" + (s.type || "fridge") + ")", s.borough); }));
 
   /* The packing list on the cover counts what's actually on the page. */
   var COUNT = {

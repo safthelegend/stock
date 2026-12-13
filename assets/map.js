@@ -191,7 +191,7 @@
     function pinFor(place, coords) {
       var fridge = place.kind === "receiving";
       var live = !fridge && place.status === "active";
-      var label = fridge ? "Community fridge" : (statusOf[place.status] || place.status);
+      var label = fridge ? (place.type === "pantry" ? "Food pantry" : "Community fridge") : (statusOf[place.status] || place.status);
       var icon = L.divIcon({
         className: "",
         html:
