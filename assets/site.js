@@ -2140,8 +2140,8 @@ function processScene(key) {
   var GALLERY = [
     // { src: "assets/gallery/2026-01-stuyvesant-packing.jpg", caption: "Packing boxes at Stuyvesant" },
     {src: "assets/gallery/fridgeday1.jpeg"},
-    {src: "assets/gallery/stbgoodimage.png"},
-    {src: "assets/gallery/stbfridgeimage.png"},
+    {src: "assets/gallery/stbgoodimage.jpg"},
+    {src: "assets/gallery/stbfridgeimage.jpg"},
     {src: "assets/gallery/northmutualaid.JPG"},
     {src: "/assets/gallery/stb2.JPG"},
     {src: "/assets/gallery/stb3.JPG"},
