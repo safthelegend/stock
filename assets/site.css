@@ -247,7 +247,7 @@ footer { background:var(--bg); border-top:1px solid var(--line); }
 .filter-bar { display:grid; gap:10px; margin:0 0 22px; }
 .filter-group { display:grid; grid-template-columns:74px minmax(0,1fr); align-items:center; gap:12px; }
 .filter-label { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  font-weight:700; font-size:11px; letter-spacing:0.09em; text-transform:uppercase; color:var(--text-secondary); }
+  font-weight:700; font-size:13px; letter-spacing:-0.005em; color:var(--text-secondary); }
 .site-filter { display:flex; flex-wrap:wrap; gap:6px; margin:0; }
 .site-filter-opt { position:relative; display:inline-flex; }
 .site-filter-opt input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
@@ -291,7 +291,7 @@ footer { background:var(--bg); border-top:1px solid var(--line); }
   background:var(--bg); border-radius:999px; padding:2px 7px; }
 .site-row .status { grid-area:status; justify-self:end; white-space:nowrap;
   font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  font-size:10px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+  font-size:12px; font-weight:700; letter-spacing:-0.005em;
   padding:3px 8px; border-radius:4px; }
 .site-row .status.s-setup, .site-row .status.s-active { color:var(--on-brand); background:var(--brand); }
 .site-row .status.s-conversation { color:var(--brand); background:var(--tint); border:1px solid var(--brand-line-mid); }
@@ -388,7 +388,7 @@ h2:hover > .anchor-link, h3:hover > .anchor-link, .anchor-link:focus-visible { o
 #paletteList { list-style:none; margin:0; padding:6px; max-height:52vh; overflow-y:auto; }
 #paletteList li { margin:0; }
 #paletteList button { display:flex; align-items:baseline; gap:10px; width:100%; text-align:left; background:none; border:none; border-radius:8px; padding:10px 12px; cursor:pointer; color:var(--text); font-family:inherit; font-size:15px; }
-#paletteList button .kind { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-secondary); flex:none; }
+#paletteList button .kind { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:12.5px; font-weight:600; color:var(--text-secondary); flex:none; }
 #paletteList button mark { background:none; color:var(--brand); font-weight:600; }
 #paletteList li[aria-selected="true"] button { background:var(--tint); }
 #paletteList li[aria-selected="true"] button .kind { color:var(--brand); }
@@ -439,7 +439,7 @@ input::placeholder, textarea::placeholder { color:var(--placeholder); opacity:1;
 .packet-doc .packet-sub { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:12px; color:var(--text-secondary); margin:0 0 16px; }
 .packet-doc table { width:100%; border-collapse:collapse; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:13px; }
 .packet-doc th, .packet-doc td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line-soft); color:var(--text); }
-.packet-doc th { font-size:11px; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-secondary); }
+.packet-doc th { font-size:12.5px; font-weight:700; color:var(--text-secondary); }
 .packet-doc td.num { font-variant-numeric:tabular-nums; }
 .packet-doc .sign { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:22px; margin-top:24px; }
 .packet-doc .sign p { margin:0; font-size:12px; color:var(--text-secondary); border-top:1px solid var(--rule); padding-top:7px; }
@@ -568,7 +568,7 @@ nav.bar:focus-within { opacity:1; pointer-events:auto; }
 .hero-h1 em { font-style:normal; color:var(--brand); }
 #heroBoxWrap { max-width:460px; }
 .prelaunch { position:relative; margin:30px 0 0; padding:16px 20px 18px; background:var(--tint); border-left:3px solid var(--brand); border-radius:0 10px 10px 0; max-width:52ch; }
-.prelaunch-tag { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:500; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--brand); margin:0 0 7px; }
+.prelaunch-tag { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:13px; letter-spacing:-0.005em; color:var(--brand); margin:0 0 7px; }
 .prelaunch-line { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; font-size:clamp(19px,1.9vw,23px); line-height:1.25; letter-spacing:-0.02em; color:var(--text); margin:0; }
 .prelaunch-sub { font-size:14px; line-height:1.6; color:var(--text-secondary); margin:8px 0 0; }
 
@@ -768,7 +768,7 @@ nav.bar:focus-within { opacity:1; pointer-events:auto; }
   background:var(--surface); border:1px solid var(--brand-line-soft); border-radius:8px;
   padding:10px 12px; box-shadow:0 4px 16px var(--paper-shadow); max-width:158px; }
 .map-legend-card .lg-title { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  font-weight:700; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-secondary); }
+  font-weight:700; font-size:12px; letter-spacing:-0.005em; color:var(--text); }
 .map-legend-card .lg-item { font-size:11.5px; }
 .map-legend-card .lg-sw { width:12px; height:12px; border-radius:4px; }
 /* Districts under the cursor animate their edge rather than snapping. */
@@ -852,8 +852,8 @@ nav.bar:focus-within { opacity:1; pointer-events:auto; }
   font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   transition:transform 140ms ease, box-shadow 140ms ease; }
 .pin-cluster b { font-size:13px; font-weight:800; line-height:1; color:var(--brand); }
-.pin-cluster .pin-cluster-lbl { font-size:7px; font-weight:600; letter-spacing:0.06em;
-  text-transform:uppercase; line-height:1; color:var(--text-secondary); margin-top:1px; }
+.pin-cluster .pin-cluster-lbl { font-size:8px; font-weight:600;
+  line-height:1; color:var(--text-secondary); margin-top:1px; }
 /* A cluster holding a live site says so, rather than averaging it away. */
 .pin-cluster-live { background:var(--brand); border-color:var(--surface);
   box-shadow:0 0 0 2px var(--brand), 0 2px 8px var(--paper-shadow); }

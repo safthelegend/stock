@@ -35,7 +35,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=13">
   <link rel="stylesheet" href="assets/vendor/leaflet/MarkerCluster.css?v=13">
-  <link rel="stylesheet" href="assets/site.css?v=29">
+  <link rel="stylesheet" href="assets/site.css?v=30">
   <link rel="stylesheet" href="assets/mainpage.css?v=7">
   <link rel="stylesheet" href="assets/scenes.css?v=2">
   <link rel="stylesheet" href="assets/design.css?v=46">
@@ -95,6 +95,84 @@
   .proc-scene.postcard::before { width:84px; margin-left:-42px; height:22px; top:-12px; }
   .proc-scene.postcard .sc-bx { --bx-ow:7; }
 
+  /* Headings say something: a strip of tape names the section, the
+     heading is a sentence, like Getting Started. */
+  .home .sec-tape { display:block; width:max-content; margin:0 0 18px; padding:5px 12px 6px; background:#F6E7B9; color:#3A2416;
+    font:700 13.5px/1.15 var(--cb-display); letter-spacing:-0.005em; rotate:-2deg;
+    -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
+  .home .sec-head .sec-title { display:block; margin:0; max-width:20ch; font-size:clamp(36px,4.6vw,60px); line-height:1.02; letter-spacing:-0.045em; text-wrap:balance; }
+
+  /* Our Impact: a ledger, not four centred icons. Numbers lead, the
+     drawings sit on each column like stickers. */
+  .home .metrics { gap:0; }
+  .home .metric { position:relative; align-items:flex-start; text-align:left; padding:6px 24px 4px; border-left:2px dashed var(--brand-line-mid); }
+  .home .metric:first-child { border-left:0; padding-left:0; }
+  .home .metric-ico { position:absolute; right:14px; top:-18px; width:72px; rotate:-5deg; }
+  .home .metric:nth-child(even) .metric-ico { rotate:4deg; }
+  .home .mi-blob { display:none; }
+  .home .metric-num { margin:44px 0 0; font-size:clamp(52px,5.6vw,84px); line-height:0.9; letter-spacing:-0.05em; }
+  .home .metric-label { margin:12px 0 0; color:var(--text-secondary); font-weight:600; }
+  .home .metrics-live { margin:40px 0 0; max-width:none; text-align:left; }
+
+  /* the live total is a shipping label, not a floating stat card */
+  #heropin .impact-from { display:none; }
+  @media (min-width:761px) {
+    #heropin .impact { text-align:left; padding:14px 20px 16px; border-radius:6px; background:#FFFDF7; border:2px solid #2A2017; rotate:2deg;
+      box-shadow:0 22px 34px -18px rgba(0,0,0,0.6); }
+    #heropin .impact-live { display:flex; justify-content:space-between; gap:12px; width:100%; padding-bottom:10px;
+      border-bottom:1.5px dashed rgba(42,32,23,0.45); color:#2A2017; font:700 13px/1.3 var(--cb-display); }
+    #heropin .impact-from { display:inline; }
+    #heropin #impactLiveText { color:#6B5843; font-weight:600; }
+    #heropin .impact-meta { margin-top:12px; padding-top:10px; border-top:1.5px dashed rgba(42,32,23,0.45); }
+  }
+  .home .impact .live-dot { display:none; }
+
+  /* Food safety: a plain button, no pulsing ring or "Try it" badge */
+  .home .cold-panel { border-radius:6px; }
+  .home .cold-run { white-space:normal; font-weight:500; color:var(--text-secondary); line-height:1.45; }
+  .home .cold-ice { border-radius:10px; animation:none; box-shadow:none; }
+  .home .cold-ice:hover { transform:none; }
+
+  /* Our Why: open figures between cut lines instead of rounded cards */
+  .home .statband .grid { gap:0 48px; padding:8px 0 20px; }
+  .home .statband .cell { background:none; border:0; border-radius:0; box-shadow:none; padding:28px 0; border-bottom:2px dashed var(--brand-line-mid); }
+  .home .statband .cell:nth-child(2) { padding:28px 0; background:none; border-bottom:0; }
+  .home .statband .cell:nth-child(3) { border-bottom:0; }
+
+  /* the school logos get the same tape label */
+  .home .emblems-title { display:block; width:max-content; margin:8px auto 14px; padding:5px 12px 6px; background:#F6E7B9; color:#3A2416;
+    font:700 14px/1.15 var(--cb-display); rotate:-2deg; -webkit-mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
+    mask:linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y; }
+
+  /* Learn more: rows with cut lines, like Work With Us */
+  .home .sec-head:has(+ .learn-rows) { padding-bottom:0; border-bottom:0; }
+  .learn-rows { list-style:none; margin:8px 0 0; padding:0; border-top:2px dashed var(--brand-line-mid); }
+  .learn-rows li { border-bottom:2px dashed var(--brand-line-mid); }
+  .learn-rows a { display:grid; grid-template-columns:200px minmax(0,1fr) auto; align-items:baseline; gap:6px 32px;
+    padding:22px 8px; color:var(--text); text-decoration:none; border-radius:8px; transition:background-color 180ms ease; }
+  .learn-rows .jb-what { font-size:clamp(20px,2vw,26px); line-height:1.2; letter-spacing:-0.03em; }
+  .learn-rows a:hover, .learn-rows a:focus-visible { background:var(--tint); }
+  .learn-rows a:hover .jb-what, .learn-rows a:focus-visible .jb-what { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px; }
+  .learn-rows a:hover .jb-go { transform:translateX(6px); }
+
+  @media (max-width:860px) {
+    .home .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:36px; }
+    .home .metric:nth-child(3) { border-left:0; padding-left:0; }
+    .home .statband .grid { gap:0; }
+    .home .statband .cell { border-bottom:2px dashed var(--brand-line-mid) !important; }
+  }
+  @media (max-width:760px) {
+    .home .sec-head .sec-title { font-size:34px; }
+    .learn-rows a { grid-template-columns:minmax(0,1fr) auto; padding:18px 4px; }
+    .learn-rows .jb-for { grid-column:1 / -1; }
+  }
+  @media (max-width:480px) {
+    .home .metric { padding-right:8px; }
+    .home .metric-ico { width:52px; right:4px; top:-10px; }
+    .home .metric-num { margin-top:36px; font-size:46px; }
+  }
+
   @media (min-width:761px) {
     #heropin .hero-grid > .visual { margin-top:24px; }
     #heroBoxWrap { flex:none; width:min(132%, calc(100svh - 360px)); min-width:260px; max-width:none; margin:-40px 0 0; }
@@ -109,7 +187,7 @@
     #heropin .cover-line { font-size:16px; margin-top:16px; }
     #heropin .cover-actions { margin-top:22px; }
     #heropin #top .cover-btn { flex:1 1 0; min-width:0; justify-content:center; min-height:46px; padding:0 12px; font-size:15.5px; }
-    #heropin .impact { padding:14px 16px 12px; border-radius:16px; }
+    #heropin .impact { padding:14px 16px 12px; border-radius:6px; background:#FFFDF7; border:2px solid #2A2017; }
   }
   @media (max-width:700px) and (max-height:780px) {
     #heropin .hero-h1 { font-size:29px; }
@@ -186,7 +264,7 @@
            them in step with the public delivery log (log.html). Update both
            now and then so they're never far behind. -->
       <section class="impact" id="impact" aria-labelledby="impactLabel" data-no-anchor data-at="2026-10-23">
-        <p class="impact-live" id="impactLive"><span class="live-dot" aria-hidden="true"></span><span id="impactLiveText">Updating live</span></p>
+        <p class="impact-live" id="impactLive"><span class="impact-from">From the delivery log</span> <span id="impactLiveText">Updating live</span></p>
         <p class="impact-fig"><span class="impact-num" id="impactLbs">1,016</span><span class="impact-unit"> lbs</span></p>
         <h2 class="impact-label" id="impactLabel">of food waste eliminated</h2>
         <p class="impact-meta"><span id="impactCount">40</span> <span id="impactCountWord">verified deliveries</span> · as of <span id="impactDate">October 23rd, 2026</span></p>
@@ -209,7 +287,8 @@
   <section id="our-impact" class="sec" aria-labelledby="ourImpactHd">
     <div class="wrap">
       <header class="sec-head">
-        <h2 class="sec-title" id="ourImpactHd">Our Impact</h2>
+        <p class="sec-tape">Our impact</p>
+        <h2 class="sec-title" id="ourImpactHd">Every pound goes on the record.</h2>
         <p class="sec-lede">Every delivery is checked by an admin and posted to our public delivery log.</p>
       </header>
       <ul class="metrics" id="metrics">
@@ -234,7 +313,7 @@
           <p class="metric-label">Lbs of Food Waste Eliminated</p>
         </li>
       </ul>
-      <p class="metrics-live" id="metricsLive"><span class="live-dot" aria-hidden="true"></span><span>Deliveries and pounds update live from our <a href="log.html">delivery log</a></span></p>
+      <p class="metrics-live" id="metricsLive">Deliveries and pounds come straight from the <a href="log.html">delivery log</a>.</p>
 
       <!-- Photos: assets/site.js, GALLERY. Hidden until there's at least one. -->
       <div class="impact-gallery" data-gallery-wrap hidden>
@@ -249,8 +328,8 @@
   <section id="partners" class="sec" aria-labelledby="endorseHd">
     <div class="wrap">
       <header class="sec-head">
-        <h2 class="sec-title" id="endorseHd">Partners &amp; Press</h2>
-        <p class="sec-lede">Organizations that back our work.</p>
+        <p class="sec-tape">Partners &amp; press</p>
+        <h2 class="sec-title" id="endorseHd">The groups who back us.</h2>
       </header>
       <div class="endorse-grid">
         <article class="endorse-card">
@@ -394,7 +473,8 @@
   <section id="how" class="sec" aria-labelledby="howHd">
     <div class="wrap">
       <header class="sec-head">
-        <h2 class="sec-title" id="howHd">Our Process</h2>
+        <p class="sec-tape">Our process</p>
+        <h2 class="sec-title" id="howHd">From lunch tray to fridge.</h2>
         <p class="sec-lede">Four steps take food from a school to a community fridge the same afternoon.</p>
       </header>
       <!-- Built by mainpage.js from STEPS: a stepper whose green dot moves
@@ -407,7 +487,8 @@
     <section id="sensors" class="sec" aria-labelledby="safetyHd">
      <div class="wrap">
       <header class="sec-head">
-        <h2 class="sec-title" id="safetyHd">Food Safety</h2>
+        <p class="sec-tape">Food safety</p>
+        <h2 class="sec-title" id="safetyHd">Cold the whole way there.</h2>
         <p class="sec-lede">Food safety is our top priority. Every box stays at <span data-degf="41"></span> or colder,
           from the school to the fridge. On this sample trip the box got too warm at the handoff; press
           <strong>Add ice pack</strong> to see how we keep it safe.</p>
@@ -465,8 +546,7 @@
           <p id="coldVerdict" class="cold-verdict is-danger">Too warm once: 43°F at 2:28 pm</p>
           <p id="coldSimTag" class="cold-sim-tag" hidden>simulated, not measured</p>
           <p id="coldReading" class="cold-reading" aria-live="polite"></p>
-          <p class="cold-run">Sample trip · box 0447</p>
-          <p class="cold-tag">an example, not a real delivery</p>
+          <p class="cold-run">Sample trip, box 0447. An example, not a real delivery.</p>
           <button type="button" id="coldIce" class="cold-ice" aria-pressed="false" hidden>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" aria-hidden="true">
@@ -474,8 +554,7 @@
               <path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5" />
             </svg>
             <span class="cold-ice-lbl">Add ice pack</span>
-            <span class="try" aria-hidden="true">Try it</span>
-          </button>
+                      </button>
           <p id="coldIceStatus" class="vh" role="status" aria-live="polite"></p>
         </div>
         <div class="cold-chart">
@@ -500,7 +579,8 @@
   <section id="network" class="sec" aria-labelledby="whyHd">
     <div class="wrap">
       <header class="sec-head">
-        <h2 class="sec-title" id="whyHd">Our Why?</h2>
+        <p class="sec-tape">Our why</p>
+        <h2 class="sec-title" id="whyHd">Good food, thrown out next to empty fridges.</h2>
         <p class="sec-lede">Millions of pounds of edible school food go to waste each year while New Yorkers face food
           insecurity. As SNAP cuts threaten food access, Stock The Block bridges this gap by redirecting sealed, unopened
           surplus food to food pantries and community fridges.</p>
@@ -578,7 +658,8 @@
   <section id="join" class="sec join-band" aria-labelledby="joinHd">
     <div class="wrap">
       <header class="sec-head">
-        <h2 class="sec-title" id="joinHd">Work With Us</h2>
+        <p class="sec-tape">Work with us</p>
+        <h2 class="sec-title" id="joinHd">Pick your way in.</h2>
         <p class="sec-lede">Whether you’re a student who wants to join, a school, or a food bank/community fridge, tell
           us who you are and we’ll get back to you with next steps.</p>
       </header>
@@ -594,31 +675,15 @@
   <section id="learn" class="sec" aria-labelledby="learnHd">
     <div class="wrap">
       <header class="sec-head">
-        <h2 class="sec-title" id="learnHd">Learn More</h2>
-        <p class="sec-lede">How we track every box, why this matters now, who we are, and how to start at your school.</p>
+        <p class="sec-tape">Learn more</p>
+        <h2 class="sec-title" id="learnHd">Keep reading.</h2>
       </header>
-      <div class="cards-grid learn-grid">
-        <div class="card" data-reveal>
-          <p class="kicker">How we track every box</p>
-          <p class="body">The sealed box, the temperature loggers, and the public delivery log anyone can check.</p>
-          <a class="doc-toggle" href="tracking.html">See the tracking <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="card" data-reveal>
-          <p class="kicker">Why this matters now</p>
-          <p class="body">SNAP is being cut. What that means for NYC, and what rescued food can and can’t fix.</p>
-          <a class="doc-toggle" href="why.html">Read why <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="card" data-reveal>
-          <p class="kicker">Meet the team</p>
-          <p class="body">The students behind this, the schools they come from, and what each role does.</p>
-          <a class="doc-toggle" href="team.html">Meet us <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="card" data-reveal>
-          <p class="kicker">Start it at your school</p>
-          <p class="body">Step-by-step setup and printable paperwork.</p>
-          <a class="doc-toggle" href="getting-started.html">Get started <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
+      <ul class="jb-ways learn-rows">
+        <li><a href="tracking.html"><span class="jb-for">Tracking</span><span class="jb-what">The sealed box, the temperature logger, and the public log.</span><span class="jb-go" aria-hidden="true">→</span></a></li>
+        <li><a href="why.html"><span class="jb-for">Our why</span><span class="jb-what">SNAP is being cut. What rescued food can and can’t fix.</span><span class="jb-go" aria-hidden="true">→</span></a></li>
+        <li><a href="team.html"><span class="jb-for">Team</span><span class="jb-what">The students behind this, and what each role does.</span><span class="jb-go" aria-hidden="true">→</span></a></li>
+        <li><a href="getting-started.html"><span class="jb-for">Getting started</span><span class="jb-what">Setup steps and paperwork for your school.</span><span class="jb-go" aria-hidden="true">→</span></a></li>
+      </ul>
     </div>
   </section>
 
