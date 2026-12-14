@@ -6,7 +6,7 @@ import SiteEffects from "@/components/site/SiteEffects";
 import SiteLink from "@/components/site/SiteLink";
 import { logoVar } from "@/lib/data/emblems";
 import { PARTNER_ORGS, PRESS, schoolLogo, type EndorseCard } from "@/lib/data/partners";
-import { RECEIVING_SITES, SITES } from "@/lib/data/sites";
+import { RECEIVING_SITES, SITES, type ReceivingSite } from "@/lib/data/sites";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: OG },
 };
 
-/* The school and fridge lists come from the one set of records in
+/* The school and delivery-site lists come from the one set of records in
    lib/data/sites.ts, so this page can't drift from the map or the home page. */
 const SCHOOL_ROWS = SITES.filter((s) => s.status === "active")
   .sort((a, b) => (a.joined ?? 0) - (b.joined ?? 0))
@@ -34,11 +34,19 @@ const SCHOOL_ROWS = SITES.filter((s) => s.status === "active")
     meta: s.borough + (s.dropoff ? " · delivers to " + s.dropoff : ""),
     logo: schoolLogo(s.name),
   }));
-const FRIDGE_ROWS = RECEIVING_SITES.filter((s) => s.status === "active").map((s) => ({
-  name: s.name,
-  meta: s.borough,
+/* Every delivery site gets its type in parentheses, unless its name already
+   says "fridge" (no "Classon Community Fridge (fridge)"). Sites with a group,
+   like North Brooklyn Mutual Aid's fridges, go in that group's own list under
+   the main one, with their street address. */
+const NBKMA = "North Brooklyn Mutual Aid";
+const siteRow = (s: ReceivingSite) => ({
+  name: s.type === "fridge" && /fridge/i.test(s.name) ? s.name : s.name + " (" + s.type + ")",
+  meta: s.address ? s.address + " · " + s.borough : s.borough,
   logo: "",
-}));
+});
+const DELIVERING = RECEIVING_SITES.filter((s) => s.status === "active");
+const FRIDGE_ROWS = DELIVERING.filter((s) => !s.group).map(siteRow);
+const NBKMA_ROWS = DELIVERING.filter((s) => s.group === NBKMA).map(siteRow);
 
 /* The packing list on the cover counts what's actually on the page. */
 const PACKING = [
@@ -49,7 +57,12 @@ const PACKING = [
     key: "organizations",
   },
   { href: "#schools", label: "Schools", count: SCHOOL_ROWS.length, key: "schools" },
-  { href: "#fridges", label: "Fridges", count: FRIDGE_ROWS.length, key: "fridges" },
+  {
+    href: "#fridges",
+    label: "Delivery sites",
+    count: FRIDGE_ROWS.length + NBKMA_ROWS.length,
+    key: "fridges",
+  },
   { href: "#press", label: "Press", count: PRESS.length, key: "press" },
 ];
 
@@ -189,9 +202,22 @@ export default function PartnersPage() {
         <section id="fridges" className="pt-sec" aria-labelledby="fridgesHd">
           <div className="wrap">
             <h2 id="fridgesHd">Where the food goes</h2>
-            <p className="pt-lede">The community fridges our schools deliver to.</p>
+            <p className="pt-lede">
+              The community fridges and food pantries our schools deliver to.
+            </p>
             <ul className="pt-list" id="ptFridges">
               {FRIDGE_ROWS.map((r) => (
+                <Row key={r.name} {...r} />
+              ))}
+            </ul>
+            <h3 className="pt-group" id="nbkmaHd">
+              {NBKMA}
+            </h3>
+            <p className="pt-group-lede">
+              Community fridges run by North Brooklyn Mutual Aid in Greenpoint and Williamsburg.
+            </p>
+            <ul className="pt-list" id="ptNbkma" aria-labelledby="nbkmaHd">
+              {NBKMA_ROWS.map((r) => (
                 <Row key={r.name} {...r} />
               ))}
             </ul>

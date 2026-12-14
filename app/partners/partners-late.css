@@ -236,6 +236,23 @@
   line-height: 1.45;
   color: var(--text-secondary);
 }
+/* a partner's own group of delivery sites, under the main list */
+.pt-group {
+  margin: 56px 0 0;
+  font-family: var(--cb-display);
+  font-weight: 800;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+.pt-sec .pt-group-lede {
+  margin: 8px 0 24px;
+  max-width: 52ch;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
 
 /* the last word: an orange band, torn along the top, like the Work With Us cover */
 .pt-cta {

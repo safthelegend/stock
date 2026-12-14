@@ -206,7 +206,11 @@ export function mountNetworkMap({
     function pinFor(place: Place, coords: SiteCoords): Leaflet.Marker {
       const fridge = "kind" in place && place.kind === "receiving";
       const live = !fridge && place.status === "active";
-      const label = fridge ? "Community fridge" : statusOf[place.status] || place.status;
+      const label = fridge
+        ? "type" in place && place.type === "pantry"
+          ? "Food pantry"
+          : "Community fridge"
+        : statusOf[place.status] || place.status;
       const icon = L.divIcon({
         className: "",
         html:

@@ -5,8 +5,11 @@
                   (the delivery log changes). Each page that loads is cached,
                   so it opens offline later; offline with no copy falls back
                   to the cached home page.
-   cache-first    for /_next/static/ (content-hashed, never changes) and
-                  /assets/ (images, geo data, video, vendor files), refreshed
+   network-first  for /assets/geo/ too: it holds the map's site list, which
+                  changes whenever a school or fridge is added, so a cached
+                  copy would show last release's pins. Cache only offline.
+   cache-first    for /_next/static/ (content-hashed, never changes) and the
+                  rest of /assets/ (images, video, vendor files), refreshed
                   in the background.
    everything else (Firestore, fonts, the RSC payloads of next/link): network,
                   with a cache fallback when offline.
@@ -16,7 +19,7 @@
    ============================================================================ */
 "use strict";
 
-var VERSION = "next-1";
+var VERSION = "next-2";
 var CACHE = "stb-" + VERSION;
 
 self.addEventListener("install", function (e) {
@@ -70,6 +73,12 @@ self.addEventListener("fetch", function (e) {
   if (/(^|\.)(firestore|identitytoolkit|securetoken)\.googleapis\.com$/.test(url.hostname)) return;
 
   if (req.mode === "navigate") { e.respondWith(networkFirst(req)); return; }
+  if (url.origin === location.origin && url.pathname.indexOf("/assets/geo/") === 0) {
+    e.respondWith(fetch(req).then(function (res) { return put(req, res); }).catch(function () {
+      return caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || Response.error(); });
+    }));
+    return;
+  }
   if (url.origin === location.origin && (url.pathname.indexOf("/_next/static/") === 0 || url.pathname.indexOf("/assets/") === 0)) {
     e.respondWith(cacheFirst(req));
     return;

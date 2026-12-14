@@ -25,6 +25,13 @@ export interface ReceivingSite {
   borough: Borough;
   status: "active";
   kind: "receiving";
+  /** what it is; the partners page shows it in parentheses after the name,
+      unless the name already says "fridge" */
+  type: "fridge" | "pantry";
+  /** a partner's own group of sites, listed under its own heading */
+  group?: string;
+  /** street address, shown for grouped sites */
+  address?: string;
 }
 
 export const SITES: Site[] = [
@@ -92,6 +99,7 @@ export const SITES: Site[] = [
     status: "active",
     joined: 9,
   },
+  { name: "NYCMC Wellspring Schools", borough: "Queens", status: "active", joined: 10 },
   { name: "James Madison High School", borough: "Brooklyn", status: "target" },
 ];
 
@@ -117,36 +125,117 @@ export const SITE_STATUS: { key: SiteStatusKey; label: string; note: string }[] 
 export const SITES_ALL_NOTE =
   "Every school carries an explicit status. Target sites are schools we intend to approach; they have not agreed to anything, and listing one here is not a claim that they have.";
 
-/** The community fridges partner schools deliver to (pinned on the map). */
+/** The delivery sites partner schools deliver to: community fridges and
+    food pantries (pinned on the map). They are not schools, so they stay out
+    of SITES. */
 export const RECEIVING_SITES: ReceivingSite[] = [
   {
     name: "Essex Market Community Fridge",
     borough: "Manhattan",
     status: "active",
     kind: "receiving",
+    type: "fridge",
   },
-  { name: "Brooklyn community fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
-  { name: "Classon Community Fridge", borough: "Brooklyn", status: "active", kind: "receiving" },
-  { name: "The Friendly Fridge BX", borough: "Bronx", status: "active", kind: "receiving" },
-  { name: "Woodside Ave Community Fridge", borough: "Queens", status: "active", kind: "receiving" },
+  {
+    name: "Brooklyn community fridge",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+  },
+  {
+    name: "Classon Community Fridge",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+  },
+  {
+    name: "The Friendly Fridge BX",
+    borough: "Bronx",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+  },
+  {
+    name: "Woodside Ave Community Fridge",
+    borough: "Queens",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+  },
   {
     name: "Al-Hikmah Mosque Community Fridge",
     borough: "Queens",
     status: "active",
     kind: "receiving",
+    type: "fridge",
   },
-  { name: "Steinway Community Fridge", borough: "Queens", status: "active", kind: "receiving" },
+  {
+    name: "Steinway Community Fridge",
+    borough: "Queens",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+  },
   {
     name: "ICNA Relief Community Fridge",
     borough: "Brooklyn",
     status: "active",
     kind: "receiving",
+    type: "fridge",
   },
   {
     name: "Rogers Avenue Community Fridge",
     borough: "Brooklyn",
     status: "active",
     kind: "receiving",
+    type: "fridge",
+  },
+  {
+    name: "MUNA Center of Jamaica, Masjid Ar-Rayyan",
+    borough: "Queens",
+    status: "active",
+    kind: "receiving",
+    type: "pantry",
+  },
+  /* North Brooklyn Mutual Aid's fridges. group puts them under their own
+     heading on the partners page. */
+  {
+    name: "SPARŚA Greenpoint",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+    group: "North Brooklyn Mutual Aid",
+    address: "1066 Manhattan Ave",
+  },
+  {
+    name: "Greenpoint Library",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+    group: "North Brooklyn Mutual Aid",
+    address: "107 Norman Ave",
+  },
+  {
+    name: "Cooper Park Community Center",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+    group: "North Brooklyn Mutual Aid",
+    address: "76 Kingsland Ave",
+  },
+  {
+    name: "Leonard Library",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+    group: "North Brooklyn Mutual Aid",
+    address: "81 Devoe St",
   },
 ];
 /** The first one, for older callers. */

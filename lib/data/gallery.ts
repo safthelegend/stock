@@ -7,10 +7,10 @@ export interface GalleryPhoto {
 }
 
 export const GALLERY: GalleryPhoto[] = [
-  { src: "/assets/gallery/EmptyFridge.JPG" },
   { src: "/assets/gallery/fridgeday1.jpeg" },
-  { src: "/assets/gallery/BagsDay1.jpeg" },
-  { src: "/assets/gallery/stb1.JPG" },
+  { src: "/assets/gallery/stbgoodimage.jpg" },
+  { src: "/assets/gallery/stbfridgeimage.jpg" },
+  { src: "/assets/gallery/northmutualaid.JPG" },
   { src: "/assets/gallery/stb2.JPG" },
   { src: "/assets/gallery/stb3.JPG" },
   { src: "/assets/gallery/stb4.JPG" },
