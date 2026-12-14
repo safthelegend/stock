@@ -1,0 +1,100 @@
+# Stock The Block
+
+The website for [stocktheblock.com](https://stocktheblock.com): a student-run
+program that moves sealed, unopened school lunch leftovers to community fridges
+and food pantries, with every delivery on a public log.
+
+Built with React and TypeScript on Next.js, exported as a static site and
+hosted on GitHub Pages. Deliveries, sign-in and the member/admin portal use
+Firebase. See [code structure](docs/ARCHITECTURE.md) for how it fits together.
+
+## Run it locally
+
+Use Node.js 20 or newer (CI uses 24).
+
+```sh
+npm ci
+npm run dev           # http://localhost:3000
+```
+
+Public pages read the real delivery log. To test signing in or saving
+deliveries without touching production, use the [emulators](#test-firebase-locally).
+
+## Updating content
+
+Most content is typed data in `lib/data/`. Counts on the site (schools,
+delivery sites, partners) are worked out from these lists, so there is no
+number to update by hand.
+
+| To change                    | Edit                                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Partner schools              | `SITES` in `lib/data/sites.ts`, then add its pin to `public/assets/geo/sites.json`                       |
+| Fridges and pantries         | `RECEIVING_SITES` in `lib/data/sites.ts`, `DROPOFFS` in `lib/portal/deliveries.ts`, and the pin as above |
+| Team members                 | `lib/data/team.ts`                                                                                       |
+| Partner organizations, press | `lib/data/partners.ts`                                                                                   |
+| Home page photo gallery      | `lib/data/gallery.ts` (see `public/assets/gallery/README.md`)                                            |
+| School and partner logos     | Add the file to `public/assets/schools/` and run `python3 tools/emblems.py`                              |
+
+`npx tsx tools/geocode.mjs` can look up pin coordinates for every school in
+`SITES` (dry run by default, `--write` to save).
+
+## Check before pushing
+
+```sh
+npm run check         # route types, TypeScript, lint, unit tests, formatting
+npm run unused        # unused files, dependencies and exports
+npm run build         # static export to out/
+npm run test:export   # every page, asset and link in out/ exists
+npm run preview       # serve out/ at http://127.0.0.1:3110
+```
+
+`npm run format` fixes formatting. The same checks run on GitHub for every push
+and pull request.
+
+## Test Firebase locally
+
+Needs Java 21 or newer. The pinned Firebase CLI downloads on demand.
+
+```sh
+npm run test:rules    # Firestore security-rule tests in a throwaway emulator
+npm run emulators     # local Auth + Firestore (demo-stock-the-block)
+npm run seed:emulators
+```
+
+Then, in a second terminal:
+
+```sh
+NEXT_PUBLIC_USE_EMULATORS=true npm run dev
+```
+
+The emulators use a demo project, so nothing here can reach production.
+Never set `NEXT_PUBLIC_USE_EMULATORS=true` for a production build.
+
+## Deploying
+
+`.github/workflows/pages.yml` builds and checks the site on every push. Pushes
+to `main` are also deployed to GitHub Pages. Branches and pull requests are
+only checked, never deployed.
+
+This needs **Settings → Pages → Build and deployment → Source** set to
+**GitHub Actions**. Under "Deploy from a branch", GitHub would serve the source
+files as they are, and the site would break.
+
+Firestore rules in `firestore.rules` are deployed separately, by someone with
+access to the Firebase project:
+
+```sh
+npx firebase-tools deploy --only firestore:rules --project stock-the-block
+```
+
+Pushing a rules change to GitHub does not change production on its own.
+
+## Good to know
+
+- `/team` and the old `/team.html` both work, so older links keep working.
+  `/admin` opens the member portal's review tab.
+- `public/sw.js` is the service worker. It always fetches map data fresh; bump
+  `VERSION` in it if a release must clear visitors' cached files.
+- Sensor firmware and CAD files for the temperature logger are in `hardware/`.
+  Keep Wi-Fi details in `hardware/temperature_sensor/secrets.h` (copied from
+  `secrets.example.h`); it is never committed.

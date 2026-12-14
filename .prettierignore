@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+package-lock.json
+public
+*.tsbuildinfo
+next-env.d.ts
+
+hardware
+firestore-debug.log
+firebase-debug.log

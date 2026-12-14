@@ -1,0 +1,73 @@
+# Code structure
+
+| Folder                                      | Responsibility                                                      |
+| ------------------------------------------- | ------------------------------------------------------------------- |
+| `app/`                                      | Routes, metadata, page composition and page styles                  |
+| `components/site/`                          | Shared navigation, footer, palette, theme controls and artwork      |
+| `components/home/`, `components/log/`, etc. | UI grouped by feature                                               |
+| `components/portal/`                        | Portal screens, form controls and session hooks                     |
+| `lib/data/`                                 | Typed site content and lists                                        |
+| `lib/portal/`                               | Delivery models, review calculations and public-log synchronization |
+| `lib/map/`                                  | Map timeline model and disposable Leaflet controller                |
+| `lib/home/`                                 | Home-page content, cold-chain chart and mascot renderers            |
+| `lib/stb/`                                  | Shared motion, geometry, themes and effects                         |
+| `lib/hooks/`                                | General React hooks                                                 |
+| `styles/source/`                            | Shared stylesheets                                                  |
+| `public/`                                   | Deployed media, map data, icons and service worker                  |
+| `hardware/`                                 | Sensor sketches and CAD sources; excluded from the web export       |
+| `tools/`                                    | Asset maintenance, static preview and export checks                 |
+| `tests/`                                    | Domain regression tests and isolated Firestore rules tests          |
+
+## React boundaries
+
+Pages are server components; browser interaction belongs in small client components.
+The portal separates its gate screens, dashboard, session hook, review cards and
+write feedback. Shared domain code does not import UI components.
+
+Leaflet and canvas/SVG animation use imperative renderers because those APIs own
+their drawing surfaces. Each renderer has an explicit mount/cleanup lifecycle;
+React owns the surrounding content, controls and state. Keeping DOM work inside
+those renderers avoids mixing it into page composition.
+
+Use meaningful names and short functions. Keep comments for constraints that code
+cannot explain, such as public-data privacy or older database-schema fallbacks.
+
+## Styling
+
+`PageSetup` assembles each route's styles in the original order:
+
+`leaflet → site → mainpage → scenes → page css → design → cardboard → portal → lateCss`.
+
+The route owns its style element. React removes it on navigation, so styles from
+another page do not leak. Keeping ordinary specificity preserves the live site's
+look. Shared CSS repeats in route payloads; that is a deliberate compatibility
+tradeoff. Do not reintroduce separate cascade layers for individual sheets.
+
+## Data and privacy
+
+`lib/firebase-config.ts` holds the public Firebase web configuration.
+`lib/publicLog.ts` reads only public records over REST. Public components may
+subscribe through `lib/firebase.ts`; authentication loads lazily in the portal.
+
+The portal saves private deliveries and photos. The admin synchronizer publishes
+only permitted public fields and approved photos/temperatures. `firestore.rules`
+is the access-control boundary; hiding a UI control is not authorization.
+
+`NEXT_PUBLIC_USE_EMULATORS=true` selects the local demo project and emulator URLs.
+It is false by default. Never enable it in the production build.
+
+## Conventions and checks
+
+Use TypeScript strict mode, functional React components, cleanup for every
+subscription/timer/observer, and stable effect dependencies. Internal navigation
+uses `SiteLink`/Next links; downloads and external URLs use ordinary anchors.
+Prettier owns formatting, ESLint checks React/Next patterns, and Knip checks for
+unused files, dependencies and exports. Tests protect behavior rather than snapshots of
+implementation details. See the README for commands.
+
+## Offline and caching
+
+`public/sw.js` (registered in production only) serves pages network-first,
+`/_next/static/` and most of `/assets/` cache-first, and `/assets/geo/`
+network-first so new schools and fridges appear on the map immediately.
+Bump its `VERSION` to clear every visitor's cache on the next visit.
