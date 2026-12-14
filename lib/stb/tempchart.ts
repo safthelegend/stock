@@ -60,7 +60,7 @@ export function describe(temps: unknown): string {
 export const LABEL_STYLE =
   "fill:var(--text-secondary);font:600 12px 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums";
 
-export interface ChartText {
+interface ChartText {
   x: number;
   y: number;
   text: string;

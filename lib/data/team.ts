@@ -384,7 +384,7 @@ export const SCHOOLS: string[] = Array.from(new Set(PEOPLE.map((p) => p.school))
 /* Card avatars: one box tint per school, in the order the schools first
    appear. Not every box is kraft: the logo's green leads (the first school
    on the page gets it), then kraft and the brand's other colours. */
-export const TINTS: { tint: string; ink?: string }[] = [
+const TINTS: { tint: string; ink?: string }[] = [
   { tint: "#ECF3E1", ink: "#3B592A" },
   { tint: "#EED7B2" },
   { tint: "#D3E6BE", ink: "#2E5A22" },

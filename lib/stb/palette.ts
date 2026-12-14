@@ -4,7 +4,7 @@ import type { PaletteItem } from "@/lib/data/palette";
 
 /** Subsequence scoring: every needle character must appear in order.
     Consecutive and word-start hits score higher. null = no match. */
-export function fuzzy(needle: string, hay: string): { score: number; hits: number[] } | null {
+function fuzzy(needle: string, hay: string): { score: number; hits: number[] } | null {
   const n = needle.toLowerCase(),
     h = hay.toLowerCase();
   if (!n) return { score: 0, hits: [] };

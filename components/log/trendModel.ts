@@ -8,12 +8,12 @@ import { nextGoal, type LogRow } from "./logData";
     the total instead. Set this to true to bring all of them back. */
 export const SHOW_PACE = false;
 
-export const DAY = 864e5;
-export function dayNum(iso: string) {
+const DAY = 864e5;
+function dayNum(iso: string) {
   const p = iso.split("-").map(Number);
   return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / DAY);
 }
-export function todayNum() {
+function todayNum() {
   const d = new Date();
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
 }
@@ -41,7 +41,7 @@ export const RANGES = [
 ];
 export const RANGE_KEY = "stb-trend-range";
 
-export interface TrendPoint {
+interface TrendPoint {
   d: number;
   v: number;
   date?: number;

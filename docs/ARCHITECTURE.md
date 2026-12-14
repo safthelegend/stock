@@ -62,5 +62,12 @@ Use TypeScript strict mode, functional React components, cleanup for every
 subscription/timer/observer, and stable effect dependencies. Internal navigation
 uses `SiteLink`/Next links; downloads and external URLs use ordinary anchors.
 Prettier owns formatting, ESLint checks React/Next patterns, and Knip checks for
-unused files and dependencies. Tests protect behavior rather than snapshots of
+unused files, dependencies and exports. Tests protect behavior rather than snapshots of
 implementation details. See the README for commands.
+
+## Offline and caching
+
+`public/sw.js` (registered in production only) serves pages network-first,
+`/_next/static/` and most of `/assets/` cache-first, and `/assets/geo/`
+network-first so new schools and fridges appear on the map immediately.
+Bump its `VERSION` to clear every visitor's cache on the next visit.

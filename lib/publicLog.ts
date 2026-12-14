@@ -1,6 +1,6 @@
 import { firestoreRestBase } from "./firebase-config";
 
-export const PUBLIC_LOG_URL = firestoreRestBase + "/publicLog";
+const PUBLIC_LOG_URL = firestoreRestBase + "/publicLog";
 
 /** A temperature reading: t = time in ms, c = °C. */
 export interface TempReading {
@@ -28,7 +28,7 @@ type FsValue = {
 };
 
 /** Decodes a Firestore REST value (strings, numbers, booleans, lists, maps). */
-export function decodeValue(f: FsValue | undefined): unknown {
+function decodeValue(f: FsValue | undefined): unknown {
   if (!f) return undefined;
   if ("stringValue" in f) return f.stringValue;
   if ("integerValue" in f) return Number(f.integerValue);

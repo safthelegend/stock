@@ -14,7 +14,7 @@ export type MascotState =
   | "inrange"
   | "danger";
 
-export const MASCOT_EYES: Record<MascotState, { l: string; r: string; w: number }> = {
+const MASCOT_EYES: Record<MascotState, { l: string; r: string; w: number }> = {
   idle: { l: "M63 163 L96 131 L128 163", r: "M182 163 L215 131 L247 163", w: 14 },
   warm: { l: "M63 163 L96 131 L128 163", r: "M182 163 L215 131 L247 163", w: 14 },
   record: { l: "M95 146 L96 147 L97 146", r: "M214 146 L215 147 L216 146", w: 38 },
@@ -28,7 +28,7 @@ export const MASCOT_EYES: Record<MascotState, { l: string; r: string; w: number 
   inrange: { l: "M74 152 L96 136 L118 152", r: "M193 152 L215 136 L237 152", w: 13 },
   danger: { l: "M74 146 L96 158 L118 146", r: "M193 146 L215 158 L237 146", w: 13 },
 };
-export const MASCOT_SMILE: Record<MascotState, string> = {
+const MASCOT_SMILE: Record<MascotState, string> = {
   idle: "M110 184 Q151 212 193 184",
   warm: "M110 180 Q151 226 193 180",
   record: "M125 190 L177 190",
@@ -42,11 +42,11 @@ export const MASCOT_SMILE: Record<MascotState, string> = {
   inrange: "M118 202 Q151 222 184 202",
   danger: "M124 205 L178 205",
 };
-export const MASCOT_LID: Partial<Record<MascotState, string>> = {
+const MASCOT_LID: Partial<Record<MascotState, string>> = {
   collect: "translateY(-9px) rotate(-13deg)",
   pack: "translateY(-4px) rotate(-5deg)",
 };
-export const MASCOT_LEAN: Partial<Record<MascotState, string>> = { deliver: "rotate(5deg)" };
+const MASCOT_LEAN: Partial<Record<MascotState, string>> = { deliver: "rotate(5deg)" };
 
 type Pt = [number, number];
 
@@ -174,7 +174,7 @@ function esc(s: string) {
   return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
-export function mascotSolidSVG(stateIn: string, opts: MascotOptions = {}): string {
+function mascotSolidSVG(stateIn: string, opts: MascotOptions = {}): string {
   const state = stateIn === "danger" ? "danger" : "inrange";
   const X = 20,
     Y = 44,

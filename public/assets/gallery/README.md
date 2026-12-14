@@ -1,21 +1,18 @@
 ## Delivery photo gallery
 
-Photos here show up in the photo carousel under "Our Impact" on the home
-page (`index.html#our-impact`): one photo in the middle, its neighbours
-blurred to either side, moving on every 15 seconds. The carousel stays
-hidden until it has at least one photo.
+Photos listed in `lib/data/gallery.ts` appear in the carousel under
+"Our Impact" on the home page, in the order they are listed.
 
 To add a photo:
 
-1. Drop the image file in this folder (`assets/gallery/`). Keep it
-   reasonably sized — a few hundred KB, not a multi-MB phone original — so
-   the page stays fast. Resize/export at roughly 1600px on the long edge.
-2. Open `assets/site.js`, find the `GALLERY` array (search for
-   `DELIVERY PHOTO GALLERY`), and add a line:
+1. Put the image in this folder. Keep it to a few hundred KB, about 1600px on
+   the long edge, not a multi-MB phone original.
+2. Add a line to `GALLERY` in `lib/data/gallery.ts`:
 
-   ```js
-   { src: "assets/gallery/your-file.jpg", caption: "Short caption" },
+   ```ts
+   { src: "/assets/gallery/your-file.jpg", caption: "Short caption" },
    ```
 
-3. Save and reload the home page. The caption is optional but recommended
-   — it's also used as the photo's alt text.
+   The caption is optional but recommended. It is also the photo's alt text.
+
+To remove a photo, delete its line and the file.

@@ -76,10 +76,9 @@ export function partners(): Site[] {
    adding a school never cuts the story short. Each step gets 2.6s, or less
    when there are many, so the act stays under about 18s. TODAY is where the
    map rests; everything after it follows on. */
-export const STORY_STEPS =
-  partners().length + (SITES.some((s) => s.status === "conversation") ? 1 : 0);
-export const STEP_MS = Math.max(1600, Math.min(2600, Math.floor(18000 / Math.max(1, STORY_STEPS))));
-export const TODAY_MS = 7800 + STEP_MS * STORY_STEPS;
+const STORY_STEPS = partners().length + (SITES.some((s) => s.status === "conversation") ? 1 : 0);
+const STEP_MS = Math.max(1600, Math.min(2600, Math.floor(18000 / Math.max(1, STORY_STEPS))));
+const TODAY_MS = 7800 + STEP_MS * STORY_STEPS;
 export const TL = {
   ACT1: 0,
   SPOT_AT: 2600,

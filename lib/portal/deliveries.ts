@@ -79,7 +79,7 @@ export interface Dropoff {
   org: string;
   host?: string;
 }
-export const DROPOFFS: Dropoff[] = [
+const DROPOFFS: Dropoff[] = [
   // One Love Community Fridge: onelovecommunityfridge.org/fridges
   {
     name: "Community Fridge – Bed-Stuy (Lewis Ave)",

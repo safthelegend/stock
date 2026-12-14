@@ -1,5 +1,5 @@
-export const LITE_KEY = "stb-lite";
-export const LITE_DAYS = 7;
+const LITE_KEY = "stb-lite";
+const LITE_DAYS = 7;
 
 /** Easing used by reveals: expressive and productive. */
 export const EXP = "cubic-bezier(0.4, 0.14, 0.3, 1)";
@@ -106,7 +106,7 @@ export function onMotionChange(l: Listener): () => void {
 }
 
 /** Turns lite mode on now (the frame watcher calls this). Persists for a week. */
-export function goLite(): void {
+function goLite(): void {
   liteCache = true;
   if (isBrowser()) {
     document.documentElement.classList.add("lite");
@@ -125,11 +125,9 @@ export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** Remaps the slice [a, b] of a 0..1 progress value onto its own 0..1. */
 export const sub = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-export const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /** Scroll budgets of the home page's scroll-scrubbed boxes (site.js). */
 export const SCRUB_LENGTH_VH = 150;
-export const MID_SCRUB_LENGTH_VH = 120;
 
 /** Reveal-on-scroll is off site-wide (site.js REVEAL_ON_SCROLL). */
 export const REVEAL_ON_SCROLL = false;

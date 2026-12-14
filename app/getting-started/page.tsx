@@ -18,7 +18,7 @@ import {
   INTAKE_CHECKLIST,
 } from "@/lib/data/gettingStarted";
 import { LOGGER_DIAGRAM } from "@/lib/data/kitArt";
-import { SITES } from "@/lib/data/sites";
+import { numberWord, SITES } from "@/lib/data/sites";
 import type { Metadata } from "next";
 
 const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
@@ -41,6 +41,7 @@ export const metadata: Metadata = {
 };
 
 /* "School sites": every school with its status (lib/data/sites). */
+const capitalize = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 const TIERS = [
   { label: "Delivering", sites: SITES.filter((s) => s.status === "active") },
   { label: "Planned", sites: SITES.filter((s) => s.status === "target") },
@@ -306,7 +307,10 @@ export default function GettingStartedPage() {
         <div className="wrap" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
           <p className="eyebrow">School sites</p>
           <p className="body-p" style={{ margin: "0 0 32px", maxWidth: "62ch", fontSize: "17px" }}>
-            Every school below carries an explicit status. Nine are delivering now, and one more is
+            Every school below carries an explicit status.{" "}
+            {capitalize(numberWord(TIERS[0].sites.length))}{" "}
+            {TIERS[0].sites.length === 1 ? "is" : "are"} delivering now, and{" "}
+            {numberWord(TIERS[1].sites.length)} more {TIERS[1].sites.length === 1 ? "is" : "are"}{" "}
             planned.
           </p>
           <div className="sites">

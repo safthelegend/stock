@@ -2,7 +2,6 @@ import { box, FRIDGE, sceneBoxPlacement } from "./box";
 import { sceneMascot } from "./mascot";
 
 export type SceneKey = "collect" | "pack" | "walk" | "post";
-export const SCENE_KEYS: SceneKey[] = ["collect", "pack", "walk", "post"];
 
 /* Each scene in parts, so the polished version can be assembled from the
    same pieces. `mascot` is [state, x, y, w]; `food` is drawn behind the flat
@@ -103,7 +102,7 @@ export interface SceneOptions {
 }
 
 /** The scene's inner markup (no outer <svg>). */
-export function sceneInner(key: SceneKey, opts: SceneOptions = {}): string {
+function sceneInner(key: SceneKey, opts: SceneOptions = {}): string {
   const id = (opts.id || "sc" + key).replace(/[^A-Za-z0-9_-]/g, "");
   if (key === "walk") return walk(!!opts.polished, id);
   const p = PARTS[key];

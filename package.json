@@ -2,6 +2,9 @@
   "name": "stock-the-block",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +13,7 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "unused": "knip --include files,dependencies,unlisted,unresolved",
+    "unused": "knip --include files,dependencies,unlisted,unresolved,exports,types",
     "check": "npm run typecheck && npm run lint && npm test && npm run format:check",
     "test:rules": "npx --yes firebase-tools@15.38.1 emulators:exec --only firestore --project demo-stock-the-block \"node --import tsx --test tests/firestore/*.test.ts\"",
     "emulators": "npx --yes firebase-tools@15.38.1 emulators:start --project demo-stock-the-block --only auth,firestore",

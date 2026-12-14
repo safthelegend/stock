@@ -16,7 +16,7 @@ export type NavKey =
   | "privacy"
   | "roles";
 
-export const NAV_LINKS: { key: NavKey; href: string; label: string; className?: string }[] = [
+const NAV_LINKS: { key: NavKey; href: string; label: string; className?: string }[] = [
   { key: "tracking", href: "/tracking", label: "Tracking" },
   { key: "why", href: "/why", label: "Our Why" },
   { key: "log", href: "/log", label: "Deliveries" },

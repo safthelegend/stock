@@ -147,7 +147,7 @@ for (let wi = 0; wi <= 16; wi++)
 const O = at(256, 392);
 
 export type BoxFaceName = "happy" | "wow" | "lost";
-export const FACES: Record<BoxFaceName, { eyes: [string, string]; mouth: string }> = {
+const FACES: Record<BoxFaceName, { eyes: [string, string]; mouth: string }> = {
   happy: {
     eyes: [
       line([
@@ -285,7 +285,7 @@ const POP_LINES =
   '<path d="M430 162 Q444 178 440 198"/><path d="M414 140 L424 130"/></g>';
 
 /** "a b, c" or ["a","b"] -> ["a","b"] */
-export function list(v: string | readonly string[] | null | undefined): string[] {
+function list(v: string | readonly string[] | null | undefined): string[] {
   return Array.isArray(v)
     ? [...v]
     : String(v || "")
@@ -631,7 +631,7 @@ export function sceneBoxPlacement(x: number, y: number, w: number) {
 }
 
 /* [open at, shut at] in ms of the scene's 6 s loop. */
-export const SCENE_LID: Record<string, [number, number]> = {
+const SCENE_LID: Record<string, [number, number]> = {
   collect: [500, 3600],
   pack: [650, 2650],
   post: [2500, 4300],

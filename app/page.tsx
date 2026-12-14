@@ -8,6 +8,7 @@ import ProcessStepper from "@/components/home/ProcessStepper";
 import EmblemStrip from "@/components/site/EmblemStrip";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
+import { DELIVERING_COUNT } from "@/lib/data/sites";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
 import SiteLink from "@/components/site/SiteLink";
@@ -121,7 +122,7 @@ export default function Home() {
           <div className="hero-text">
             <div className="prelaunch is-live" id="heroStatus">
               <p className="prelaunch-tag cover-kicker">
-                Now delivering with 10 partner schools across NYC &amp; Long Island.
+                Now delivering with {DELIVERING_COUNT} partner schools across NYC &amp; Long Island.
               </p>
             </div>
             <h1
@@ -202,7 +203,7 @@ export default function Home() {
           </header>
           <ul className="metrics" id="metrics">
             <Metric icon="school" label="Partner Schools">
-              <span data-count="10">10</span>
+              <span data-count={DELIVERING_COUNT}>{DELIVERING_COUNT}</span>
             </Metric>
             <Metric icon="people" label="Student Volunteers">
               <span data-count="75">75</span>+

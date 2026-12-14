@@ -6,7 +6,7 @@ type P3 = [number, number, number];
 /** A projected point: screen x, y (device px) and view depth. */
 type SP = [number, number, number];
 
-export const BOX = {
+const BOX = {
   W: 1.6,
   H: 1.2,
   D: 1.2,
@@ -18,22 +18,14 @@ export const BOX = {
   LID_DONE: 0.7,
 } as const;
 
-/** The mid-page container's settings (site.js MID): shut lid, shine + zoom. */
-export const MID = {
-  YAW: (8 * Math.PI) / 180,
-  SCALE_MAX: 1.5,
-  FRAME_Y: -0.15,
-  SHINE_WIDTH: 0.2,
-} as const;
-
-export type FaceKey = "inrange" | "danger";
-export interface BoxItem {
+type FaceKey = "inrange" | "danger";
+interface BoxItem {
   kind: "apple" | "banana";
   p: P3;
   size: number;
   rot?: number;
 }
-export interface BoxState {
+interface BoxState {
   /** lid angle in radians (0 = shut) */
   lid?: number;
   yaw?: number;
@@ -115,7 +107,7 @@ type Poly =
       rot: number;
     };
 
-export function lidAngle(p: number): number {
+function lidAngle(p: number): number {
   let t = p / BOX.LID_DONE;
   if (t > 1) t = 1;
   if (t < 0) t = 0;

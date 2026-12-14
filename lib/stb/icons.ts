@@ -28,16 +28,3 @@ export const ICONS = {
 } as const;
 
 export type IconName = keyof typeof ICONS;
-
-/** The icon's <svg> markup (class "step-icon"), as site.js iconSVG(name, size). */
-export function iconSVG(name: IconName | string, size = 20): string {
-  return (
-    '<svg class="step-icon" width="' +
-    size +
-    '" height="' +
-    size +
-    '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    ((ICONS as Record<string, string>)[name] || "") +
-    "</svg>"
-  );
-}

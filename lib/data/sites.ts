@@ -121,10 +121,6 @@ export const SITE_STATUS: { key: SiteStatusKey; label: string; note: string }[] 
   },
 ];
 
-/** The note shown under the list when no status filter is active. */
-export const SITES_ALL_NOTE =
-  "Every school carries an explicit status. Target sites are schools we intend to approach; they have not agreed to anything, and listing one here is not a claim that they have.";
-
 /** The delivery sites partner schools deliver to: community fridges and
     food pantries (pinned on the map). They are not schools, so they stay out
     of SITES. */
@@ -238,19 +234,34 @@ export const RECEIVING_SITES: ReceivingSite[] = [
     address: "81 Devoe St",
   },
 ];
-/** The first one, for older callers. */
-export const RECEIVING_SITE = RECEIVING_SITES[0];
 
-/** The five boroughs, plus Nassau County for our Long Island school. */
-export const BOROUGHS: Borough[] = [
-  "Bronx",
-  "Brooklyn",
-  "Manhattan",
-  "Queens",
-  "Staten Island",
-  "Nassau County",
+/** How many schools are delivering now; every count on the site uses this. */
+export const DELIVERING_COUNT = SITES.filter((s) => s.status === "active").length;
+
+const NUMBER_WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen",
+  "twenty",
 ];
-
-export function statusLabel(key: string): { label: string; note: string } {
-  return SITE_STATUS.find((s) => s.key === key) || { label: key, note: "" };
+/** 10 -> "ten"; numbers past twenty stay as digits. */
+export function numberWord(n: number): string {
+  return NUMBER_WORDS[n] ?? String(n);
 }

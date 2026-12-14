@@ -6,7 +6,7 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
   Array.from(root.querySelectorAll<T>(sel)) as T[];
 
 /* ---------------- reveals ---------------- */
-export interface Reveals {
+interface Reveals {
   /** register a custom reveal: fire() runs now (reveals are off) or on entry */
   shot(el: HTMLElement | null, fire: () => void): void;
   /** check pending reveals against the viewport (SiteEffects drives it) */
@@ -15,7 +15,7 @@ export interface Reveals {
 /** [data-mask] (with [data-line] children), [data-reveal], [data-prow]
     (with [data-pnum]/[data-ptitle]/[data-pbody]). With REVEAL_ON_SCROLL off
     (it is), each fires at once: its resting state is the finished state. */
-export function initReveals(root: ParentNode = document): Reveals {
+function initReveals(root: ParentNode = document): Reveals {
   const shots: { el: HTMLElement; fire: () => void; done: boolean }[] = [];
   const armed = REVEAL_ON_SCROLL && !isReduced();
   const f = motionFactor();
@@ -258,20 +258,10 @@ export function initAnchors(root: ParentNode = document): Cleanup {
 }
 
 /* ---------------- units: lbs/kg, °F/°C ---------------- */
-export const UNIT_KEY = "stb-units";
 export type UnitMode = "imperial" | "metric";
-let unitToggleOn = false;
-/** Only a page showing <UnitToggle> honours a saved metric choice. */
-export function setUnitToggleOn(on: boolean) {
-  unitToggleOn = on;
-}
+/** No page offers a units toggle any more, so everything shows lbs and °F. */
 export function unitMode(): UnitMode {
-  if (!unitToggleOn) return "imperial";
-  try {
-    return localStorage.getItem(UNIT_KEY) === "metric" ? "metric" : "imperial";
-  } catch {
-    return "imperial";
-  }
+  return "imperial";
 }
 /** Rewrites the text of every [data-lbs] / [data-degf] element under root
     from its raw value. Call it again after adding such elements. */
@@ -289,15 +279,6 @@ export function renderUnits(root: ParentNode = document): void {
     if (isNaN(raw)) return;
     el.textContent = metric ? (((raw - 32) * 5) / 9).toFixed(1) + "°C" : raw + "°F";
   });
-}
-/** Pure formatters, for text you render in JSX yourself. */
-export function formatLbs(lbs: number, mode: UnitMode = "imperial"): string {
-  return mode === "metric"
-    ? (lbs * 0.45359237).toFixed(1) + " kg"
-    : lbs.toLocaleString("en-US") + " lbs";
-}
-export function formatDegF(f: number, mode: UnitMode = "imperial"): string {
-  return mode === "metric" ? (((f - 32) * 5) / 9).toFixed(1) + "°C" : f + "°F";
 }
 
 /* ---------------- offline banner + service worker ---------------- */
@@ -322,7 +303,7 @@ export function initOffline(): Cleanup {
 let swRegistered = false;
 /** Registers /sw.js (https or localhost only; never in `next dev`, where a
     caching worker would serve stale bundles). Once per page load. */
-export function registerServiceWorker(): void {
+function registerServiceWorker(): void {
   if (swRegistered || !("serviceWorker" in navigator)) return;
   if (process.env.NODE_ENV !== "production") return;
   if (
@@ -340,14 +321,11 @@ export function registerServiceWorker(): void {
 /* ---------------- smooth scroll ----------------
    Wheel/trackpad input glides; same-page #links glide too. Off under reduced
    motion / lite. One instance at a time (SiteEffects starts it). */
-export interface SmoothScroll {
+interface SmoothScroll {
   glideTo(el: Element): void;
   stop(): void;
 }
 let smooth: (SmoothScroll & { destroy(): void; refs: number }) | null = null;
-export function getSmoothScroll(): SmoothScroll | null {
-  return smooth;
-}
 
 export function initSmoothScroll(opts: { ease?: number } = {}): Cleanup {
   if (isReduced()) return noop;

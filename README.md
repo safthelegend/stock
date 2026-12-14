@@ -1,67 +1,100 @@
 # Stock The Block
 
-React and TypeScript on Next.js, exported as a static site for GitHub Pages.
-The original visual design, public URLs, delivery log and member/admin portal
-are preserved. See [code structure](docs/ARCHITECTURE.md).
+The website for [stocktheblock.com](https://stocktheblock.com): a student-run
+program that moves sealed, unopened school lunch leftovers to community fridges
+and food pantries, with every delivery on a public log.
 
-## Develop
+Built with React and TypeScript on Next.js, exported as a static site and
+hosted on GitHub Pages. Deliveries, sign-in and the member/admin portal use
+Firebase. See [code structure](docs/ARCHITECTURE.md) for how it fits together.
+
+## Run it locally
+
+Use Node.js 20 or newer (CI uses 24).
 
 ```sh
 npm ci
-npm run dev
+npm run dev           # http://localhost:3000
 ```
 
-Use a current Node.js LTS release. Public data uses the existing Firebase backend.
-For local writes and signed-in testing, use the emulators below.
+Public pages read the real delivery log. To test signing in or saving
+deliveries without touching production, use the [emulators](#test-firebase-locally).
 
-## Check
+## Updating content
+
+Most content is typed data in `lib/data/`. Counts on the site (schools,
+delivery sites, partners) are worked out from these lists, so there is no
+number to update by hand.
+
+| To change                    | Edit                                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Partner schools              | `SITES` in `lib/data/sites.ts`, then add its pin to `public/assets/geo/sites.json`                       |
+| Fridges and pantries         | `RECEIVING_SITES` in `lib/data/sites.ts`, `DROPOFFS` in `lib/portal/deliveries.ts`, and the pin as above |
+| Team members                 | `lib/data/team.ts`                                                                                       |
+| Partner organizations, press | `lib/data/partners.ts`                                                                                   |
+| Home page photo gallery      | `lib/data/gallery.ts` (see `public/assets/gallery/README.md`)                                            |
+| School and partner logos     | Add the file to `public/assets/schools/` and run `python3 tools/emblems.py`                              |
+
+`npx tsx tools/geocode.mjs` can look up pin coordinates for every school in
+`SITES` (dry run by default, `--write` to save).
+
+## Check before pushing
 
 ```sh
 npm run check         # route types, TypeScript, lint, unit tests, formatting
-npm run unused        # unused files and dependencies
-npm run build
-npm run test:export   # GitHub Pages routes, assets, domain files and links
+npm run unused        # unused files, dependencies and exports
+npm run build         # static export to out/
+npm run test:export   # every page, asset and link in out/ exists
 npm run preview       # serve out/ at http://127.0.0.1:3110
 ```
 
-Run `npm run format` after editing. Follow the installed Next.js guides under
-`node_modules/next/dist/docs/` when changing framework behavior.
+`npm run format` fixes formatting. The same checks run on GitHub for every push
+and pull request.
 
 ## Test Firebase locally
 
-Requires Java 21 or newer. The pinned Firebase CLI downloads on demand.
+Needs Java 21 or newer. The pinned Firebase CLI downloads on demand.
 
 ```sh
-npm run test:rules    # isolated Firestore access tests, then stops the emulator
-npm run emulators    # local Auth + Firestore, demo-stock-the-block
+npm run test:rules    # Firestore security-rule tests in a throwaway emulator
+npm run emulators     # local Auth + Firestore (demo-stock-the-block)
+npm run seed:emulators
 ```
 
-In a second terminal:
+Then, in a second terminal:
 
 ```sh
 NEXT_PUBLIC_USE_EMULATORS=true npm run dev
 ```
 
-Emulators use `127.0.0.1:8180` (Firestore) and `127.0.0.1:9189` (Auth).
-They use a demo project, so emulator testing cannot access production services.
-`.env.example` documents the optional flag. Keep it false in production builds.
+The emulators use a demo project, so nothing here can reach production.
+Never set `NEXT_PUBLIC_USE_EMULATORS=true` for a production build.
 
-## GitHub Pages
+## Deploying
+
+`.github/workflows/pages.yml` builds and checks the site on every push. Pushes
+to `main` are also deployed to GitHub Pages. Branches and pull requests are
+only checked, never deployed.
+
+This needs **Settings → Pages → Build and deployment → Source** set to
+**GitHub Actions**. Under "Deploy from a branch", GitHub would serve the source
+files as they are, and the site would break.
+
+Firestore rules in `firestore.rules` are deployed separately, by someone with
+access to the Firebase project:
 
 ```sh
-npm run build
+npx firebase-tools deploy --only firestore:rules --project stock-the-block
 ```
 
-Publish **`out/`**, which contains the custom domain, `.nojekyll`, HTML, JavaScript,
-media and service worker. Publishing this source branch directly will not build
-Next.js. Use GitHub Pages' Actions deployment source and a workflow that uploads
-`out/`, or a dedicated branch containing the export. Building locally does not
-deploy anything.
+Pushing a rules change to GitHub does not change production on its own.
 
-Clean URLs such as `/team` and old `/team.html` URLs both resolve to the exported
-page. Development redirects old filenames. `/admin` opens `/members#review`.
-The site uses static export, so `next start` is not a supported preview command.
+## Good to know
 
-Database rules are maintained in `firestore.rules` and deployed separately;
-changing that file does not change production. Hardware sources live in
-`hardware/`. Sensor `secrets.h` files remain ignored.
+- `/team` and the old `/team.html` both work, so older links keep working.
+  `/admin` opens the member portal's review tab.
+- `public/sw.js` is the service worker. It always fetches map data fresh; bump
+  `VERSION` in it if a release must clear visitors' cached files.
+- Sensor firmware and CAD files for the temperature logger are in `hardware/`.
+  Keep Wi-Fi details in `hardware/temperature_sensor/secrets.h` (copied from
+  `secrets.example.h`); it is never committed.

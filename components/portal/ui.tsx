@@ -49,17 +49,6 @@ export interface StatusMessage {
   kind?: "ok" | "err" | "";
 }
 export const EMPTY_STATUS_MESSAGE: StatusMessage = { text: "", kind: "" };
-export function Msg({ msg, live }: { msg: StatusMessage; live?: boolean }) {
-  return (
-    <p
-      className={"p-msg" + (msg.kind ? " is-" + msg.kind : "")}
-      role="status"
-      aria-live={live ? "polite" : undefined}
-    >
-      {msg.text}
-    </p>
-  );
-}
 
 export function StatusPill({ status }: { status: string }) {
   return <span className={"d-status s-" + status}>{STATUS_LABEL[status] || status}</span>;

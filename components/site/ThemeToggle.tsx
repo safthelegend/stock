@@ -11,7 +11,7 @@ import {
 import { useTheme } from "@/lib/stb/useTheme";
 import { useEffect, useRef } from "react";
 
-export const THEME_ANNOUNCE = "stb-theme-announce";
+const THEME_ANNOUNCE = "stb-theme-announce";
 
 export default function ThemeToggle({ onChange }: { onChange?: (t: Theme) => void }) {
   const theme = useTheme(); // null until hydrated: render like the static HTML

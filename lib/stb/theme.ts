@@ -1,7 +1,7 @@
-export const THEMES = ["light", "dark", "stock"] as const;
+const THEMES = ["light", "dark", "stock"] as const;
 export type Theme = (typeof THEMES)[number];
 export const THEME_LABEL: Record<Theme, string> = { light: "Light", dark: "Dark", stock: "Stock" };
-export const THEME_KEY = "stb-theme";
+const THEME_KEY = "stb-theme";
 
 /** Runs in <head> before first paint (identical to the old pages' script),
     plus the no-reveal mark site.js set (REVEAL_ON_SCROLL is off). */
@@ -10,16 +10,6 @@ export const THEME_BOOT_SCRIPT =
   'document.documentElement.classList.add("no-reveal");';
 
 const isTheme = (t: unknown): t is Theme => THEMES.indexOf(t as Theme) > -1;
-
-/** The saved choice, or null (following the system). */
-export function storedTheme(): Theme | null {
-  try {
-    const t = localStorage.getItem(THEME_KEY);
-    return isTheme(t) ? t : null;
-  } catch {
-    return null;
-  }
-}
 
 /** The mode in force: an explicit choice, else the system's. "light" on the server. */
 export function currentTheme(): Theme {

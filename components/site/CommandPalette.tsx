@@ -5,7 +5,7 @@ import CommandPaletteClient, { type ResolvedPaletteItem } from "./CommandPalette
 /* Server wrapper: combines default and page-specific command palette entries.
    Internal pages use Next navigation; non-page destinations use full loads. */
 
-export function resolvePalette(items: PaletteItem[]): ResolvedPaletteItem[] {
+function resolvePalette(items: PaletteItem[]): ResolvedPaletteItem[] {
   return items.map((it) =>
     it.href && it.href.startsWith("/") ? { ...it, hard: !isReactRoute(it.href) } : it,
   );
