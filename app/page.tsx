@@ -145,6 +145,9 @@ export default function Home() {
                   How it works <span aria-hidden="true">↓</span>
                 </a>
               </div>
+              <p className="hero-need">
+                Need food? <SiteLink href="/fridges">Find a fridge near you</SiteLink>
+              </p>
             </div>
           </div>
           {/* Live impact counter: the typed numbers are the last known totals
@@ -206,7 +209,7 @@ export default function Home() {
               <span data-count={DELIVERING_COUNT}>{DELIVERING_COUNT}</span>
             </Metric>
             <Metric icon="people" label="Student Volunteers">
-              <span data-count="75">75</span>+
+              <span data-count="100">100</span>+
             </Metric>
             <Metric icon="box" live label="Successful Deliveries">
               <span id="metricDeliveries" data-count={IMPACT_TYPED.count}>

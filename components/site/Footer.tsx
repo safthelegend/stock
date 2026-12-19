@@ -4,6 +4,7 @@ import type { NavKey } from "./Nav";
 import SiteLink from "./SiteLink";
 
 const FOOT_LINKS: { key: NavKey; href: string; label: string }[] = [
+  { key: "fridges", href: "/fridges", label: "Find a Fridge" },
   { key: "tracking", href: "/tracking", label: "Tracking" },
   { key: "log", href: "/log", label: "Deliveries" },
   { key: "why", href: "/why", label: "Our Why?" },

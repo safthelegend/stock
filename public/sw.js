@@ -19,7 +19,7 @@
    ============================================================================ */
 "use strict";
 
-var VERSION = "next-2";
+var VERSION = "next-3";
 var CACHE = "stb-" + VERSION;
 
 self.addEventListener("install", function (e) {

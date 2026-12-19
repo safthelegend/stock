@@ -34,6 +34,7 @@ export default function PageSetup({
     mainpage: "mainpage.css",
     scenes: "scenes.css",
     design: "design.css",
+    map: "map.css",
     cardboard: "cardboard.css",
     portal: "portal.css",
   };
@@ -43,7 +44,7 @@ export default function PageSetup({
   const styles = [
     ...shared(["leaflet", "site", "mainpage", "scenes"]),
     css ? readCss(css) : "",
-    ...shared(["design", "cardboard", "portal"]),
+    ...shared(["design", "map", "cardboard", "portal"]),
     lateCss ? readCss(lateCss) : "",
   ].join("\n");
   const dataCss = Array.from(new Set(sheets)).join(" ");

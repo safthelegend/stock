@@ -39,6 +39,13 @@ test("next milestone is strictly greater than the total", () => {
     assert.ok(lastPassed(total) === null || lastPassed(total)! <= total);
   }
 });
+test("milestones go up by 1,000 lbs once the first 500 are passed", () => {
+  assert.deepEqual(
+    [0, 499, 500, 999.9, 1000, 3632, 10000].map(nextGoal),
+    [50, 500, 1000, 1000, 2000, 4000, 11000],
+  );
+  assert.deepEqual([49, 500, 1000, 3632].map(lastPassed), [null, 500, 1000, 3000]);
+});
 test("malformed public rows cannot poison totals or chart dates", () => {
   const rows = [
     accepted,

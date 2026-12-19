@@ -9,3 +9,5 @@ next-env.d.ts
 hardware
 firestore-debug.log
 firebase-debug.log
+
+lib/data/transit

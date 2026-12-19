@@ -438,6 +438,9 @@ body[data-cover="sky"] {
   background: var(--cover-bg);
   color: var(--cover-ink);
   padding: 120px 0 92px;
+  /* Art that spills past the screen's edge must not make the page scroll
+     sideways. clip, unlike hidden, leaves the torn edge free to hang below. */
+  overflow-x: clip;
 }
 .cover-grid {
   display: grid;
@@ -781,6 +784,9 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   letter-spacing: -0.005em;
   transform: rotate(14deg);
 }
+.stamp-verified[hidden] {
+  display: none;
+}
 .ship[data-state="loading"] dd {
   color: #6b5843;
 }
@@ -1103,9 +1109,9 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
     margin: -18% 0 22% -10%;
   }
   .ship {
-    left: 44cqw;
+    left: 42cqw;
     top: 59cqw;
-    width: 58cqw;
+    width: 57cqw;
     font-size: 10.5px;
   }
   .ship-hd {
@@ -1115,7 +1121,7 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   .stamp-verified {
     width: 56px;
     height: 56px;
-    right: -12px;
+    right: -6px;
     top: -26px;
     font-size: 9.5px;
   }

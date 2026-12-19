@@ -1,4 +1,5 @@
-import { SITES, type Borough } from "@/lib/data/sites";
+import { DROPOFFS } from "@/lib/data/dropoffs";
+import { SITES } from "@/lib/data/sites";
 import type { LazyAuth } from "@/lib/firebase-auth";
 import type { TempReading } from "@/lib/stb/tempchart";
 import type { User } from "firebase/auth";
@@ -69,162 +70,8 @@ export interface DeliveryData {
    totals add up per school and per fridge.
 
    Schools come from SITES (lib/data/sites), the same list the map uses:
-   only the ones marked "active" (delivering).
-   Drop-off sites live here. Add one by adding a line; the name is what gets
-   saved with each delivery, so don't rename one that's been used. */
-export interface Dropoff {
-  name: string;
-  address: string;
-  borough: Borough;
-  org: string;
-  host?: string;
-}
-const DROPOFFS: Dropoff[] = [
-  // One Love Community Fridge: onelovecommunityfridge.org/fridges
-  {
-    name: "Community Fridge – Bed-Stuy (Lewis Ave)",
-    address: "173 Lewis Ave, Brooklyn, NY 11221",
-    borough: "Brooklyn",
-    org: "One Love Community Fridge",
-    host: "Cafe Botani",
-  },
-  {
-    name: "Community Fridge – Bed-Stuy (Tompkins Ave)",
-    address: "343 Tompkins Ave, Brooklyn, NY 11216",
-    borough: "Brooklyn",
-    org: "One Love Community Fridge",
-    host: "Sincerely Tommy",
-  },
-  {
-    name: "Community Fridge – Bed-Stuy (Gates Ave)",
-    address: "477 Gates Ave, Brooklyn, NY 11216",
-    borough: "Brooklyn",
-    org: "One Love Community Fridge",
-    host: "Little Grenjai",
-  },
-  {
-    name: "Community Fridge – Bushwick",
-    address: "219 McKibbin St, Brooklyn, NY 11206",
-    borough: "Brooklyn",
-    org: "One Love Community Fridge",
-    host: "Sure We Can",
-  },
-  {
-    name: "Community Fridge – East Williamsburg",
-    address: "65 Scholes St, Brooklyn, NY 11206",
-    borough: "Brooklyn",
-    org: "One Love Community Fridge",
-    host: "HAVEN Boxing",
-  },
-  {
-    name: "Community Fridge – Flatbush",
-    address: "1596 Church Ave, Brooklyn, NY 11226",
-    borough: "Brooklyn",
-    org: "One Love Community Fridge",
-    host: "B’ShERT",
-  },
-  {
-    name: "Community Fridge – Gowanus",
-    address: "303 Bond St, Brooklyn, NY 11231",
-    borough: "Brooklyn",
-    org: "One Love Community Fridge",
-    host: "Van Alen Institute",
-  },
-  {
-    name: "Community Fridge – Upper West Side",
-    address: "801 Amsterdam Ave, New York, NY 10025",
-    borough: "Manhattan",
-    org: "One Love Community Fridge",
-    host: "Ryan Health",
-  },
-  // Essex Market
-  {
-    name: "Community Fridge – Lower East Side (Essex Market)",
-    address: "220 Broome St, New York, NY 10002",
-    borough: "Manhattan",
-    org: "Essex Market Community Fridge",
-  },
-  // Classon Community Fridge (Brooklyn Tech delivers here)
-  {
-    name: "Community Fridge – Prospect Heights (Classon)",
-    address: "543 Grand Ave, Brooklyn, NY 11238",
-    borough: "Brooklyn",
-    org: "Classon Community Fridge",
-  },
-  // The Friendly Fridge BX (Bronx Science delivers here)
-  {
-    name: "Community Fridge – Riverdale (The Friendly Fridge BX)",
-    address: "4670 Manhattan College Pkwy, Bronx, NY 10471",
-    borough: "Bronx",
-    org: "The Friendly Fridge BX",
-  },
-  // Woodside Ave fridge (Cardozo and Aviation deliver here)
-  {
-    name: "Community Fridge – Elmhurst (Woodside Ave)",
-    address: "77-02 Woodside Ave, Queens, NY 11373",
-    borough: "Queens",
-    org: "Woodside Ave Community Fridge",
-  },
-  // Astoria: Al-Hikmah Mosque (across 31st Ave from Bryant) and Steinway St
-  {
-    name: "Community Fridge – Astoria (Al-Hikmah Mosque)",
-    address: "48-01 31st Ave, Astoria, NY 11103",
-    borough: "Queens",
-    org: "Al-Hikmah Mosque",
-  },
-  {
-    name: "Community Fridge – Steinway",
-    address: "25-82 Steinway St, Astoria, NY 11103",
-    borough: "Queens",
-    org: "Steinway Community Fridge",
-  },
-  // Brighton Beach, near Rachel Carson
-  {
-    name: "Community Fridge – Brighton Beach (ICNA Relief)",
-    address: "281 Neptune Ave, Brooklyn, NY 11235",
-    borough: "Brooklyn",
-    org: "ICNA Relief",
-  },
-  // Flatbush, on Rogers Ave just off Church Ave
-  {
-    name: "Rogers Avenue Community Fridge",
-    address: "830 Rogers Ave, Brooklyn, NY 11226",
-    borough: "Brooklyn",
-    org: "Rogers Avenue Community Fridge",
-  },
-  // Food pantry run by MUNA Social Services at Masjid Ar-Rayyan, Jamaica
-  {
-    name: "MUNA Center of Jamaica, Masjid Ar-Rayyan",
-    address: "196-43 Foothill Ave, Jamaica, NY 11423",
-    borough: "Queens",
-    org: "MUNA Center of Jamaica",
-  },
-  // North Brooklyn Mutual Aid's fridges: nbkma.substack.com
-  {
-    name: "SPARŚA Greenpoint",
-    address: "1066 Manhattan Ave, Brooklyn, NY 11222",
-    borough: "Brooklyn",
-    org: "North Brooklyn Mutual Aid",
-  },
-  {
-    name: "Greenpoint Library",
-    address: "107 Norman Ave, Brooklyn, NY 11222",
-    borough: "Brooklyn",
-    org: "North Brooklyn Mutual Aid",
-  },
-  {
-    name: "Cooper Park Community Center",
-    address: "76 Kingsland Ave, Brooklyn, NY 11211",
-    borough: "Brooklyn",
-    org: "North Brooklyn Mutual Aid",
-  },
-  {
-    name: "Leonard Library",
-    address: "81 Devoe St, Brooklyn, NY 11211",
-    borough: "Brooklyn",
-    org: "North Brooklyn Mutual Aid",
-  },
-];
+   only the ones marked "active" (delivering). Drop-off sites come from
+   DROPOFFS (lib/data/dropoffs). */
 const BOROUGH_ORDER = [
   "Manhattan",
   "Brooklyn",
@@ -262,9 +109,6 @@ export function dropoffs(): ComboOption[] {
       search: s.address + " " + s.org + " " + (s.host || ""),
       detail: s.address + " · " + s.org + (s.host ? ", hosted by " + s.host : ""),
     }));
-}
-export function findDropoff(name: string): Dropoff | null {
-  return DROPOFFS.find((s) => s.name === name) || null;
 }
 
 /* ---------- box IDs ----------

@@ -14,8 +14,9 @@ export interface Site {
   status: SiteStatusKey;
   /** order they joined (delivering schools) */
   joined?: number;
-  /** name of the RECEIVING_SITES fridge the map draws this school's route to */
-  dropoff?: string;
+  /** the RECEIVING_SITES fridges this school usually delivers to; the map
+      draws a route to each */
+  dropoffs?: string[];
   /** optional extra tag shown in the list */
   tag?: string;
 }
@@ -41,58 +42,58 @@ export const SITES: Site[] = [
     borough: "Manhattan",
     status: "active",
     joined: 1,
-    dropoff: "Essex Market Community Fridge",
+    dropoffs: ["Essex Market Community Fridge"],
   },
   {
     name: "Midwood High School",
     borough: "Brooklyn",
     status: "active",
     joined: 2,
-    dropoff: "Brooklyn community fridge",
+    dropoffs: ["Flatbush Community Fridge", "Rogers Avenue Community Fridge"],
   },
   {
     name: "Brooklyn Technical High School",
     borough: "Brooklyn",
     status: "active",
     joined: 3,
-    dropoff: "Classon Community Fridge",
+    dropoffs: ["Classon Community Fridge", "Gowanus Community Fridge"],
   },
   {
     name: "Bronx High School of Science",
     borough: "Bronx",
     status: "active",
     joined: 4,
-    dropoff: "The Friendly Fridge BX",
+    dropoffs: ["The Friendly Fridge BX"],
   },
   {
     name: "Benjamin N. Cardozo High School",
     borough: "Queens",
     status: "active",
     joined: 5,
-    dropoff: "Woodside Ave Community Fridge",
+    dropoffs: ["Woodside Ave Community Fridge"],
   },
   {
     name: "Aviation High School",
     borough: "Queens",
     status: "active",
     joined: 6,
-    dropoff: "Woodside Ave Community Fridge",
+    dropoffs: ["Woodside Ave Community Fridge"],
   },
   {
     name: "William Cullen Bryant High School",
     borough: "Queens",
     status: "active",
     joined: 7,
-    dropoff: "Al-Hikmah Mosque Community Fridge",
+    dropoffs: ["Al-Hikmah Mosque Community Fridge"],
   },
   {
     name: "Rachel Carson High School for Coastal Studies",
     borough: "Brooklyn",
     status: "active",
     joined: 8,
-    dropoff: "ICNA Relief Community Fridge",
+    dropoffs: ["ICNA Relief Community Fridge"],
   },
-  /* Our first school outside the city. Add its dropoff once settled. */
+  /* Our first school outside the city. Add its dropoffs once settled. */
   {
     name: "New Hyde Park Memorial High School",
     borough: "Nassau County",
@@ -122,7 +123,8 @@ export const SITE_STATUS: { key: SiteStatusKey; label: string; note: string }[] 
 ];
 
 /** The delivery sites partner schools deliver to: community fridges and
-    food pantries (pinned on the map). They are not schools, so they stay out
+    food pantries (pinned on the map). Each name matches a `title` in
+    lib/data/dropoffs.ts, which holds their addresses. They are not schools, so they stay out
     of SITES. */
 export const RECEIVING_SITES: ReceivingSite[] = [
   {
@@ -133,7 +135,14 @@ export const RECEIVING_SITES: ReceivingSite[] = [
     type: "fridge",
   },
   {
-    name: "Brooklyn community fridge",
+    name: "Flatbush Community Fridge",
+    borough: "Brooklyn",
+    status: "active",
+    kind: "receiving",
+    type: "fridge",
+  },
+  {
+    name: "Gowanus Community Fridge",
     borough: "Brooklyn",
     status: "active",
     kind: "receiving",

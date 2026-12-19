@@ -57,6 +57,3 @@ export const TRK_STEPS: TrkStep[] = [
     note: "The public log shows each delivery’s date, weight, number of foods and the school it came from. Volunteers’ names stay private.",
   },
 ];
-
-/** The totals typed in as a fallback until the public log answers. */
-export const TRK_FALLBACK_TOTALS = { lbs: 1016, count: 40 };

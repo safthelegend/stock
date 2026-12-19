@@ -5,6 +5,7 @@ import { resolve, extname } from "node:path";
 const root = resolve("out");
 const routes = [
   "index",
+  "fridges",
   "tracking",
   "why",
   "log",

@@ -32,10 +32,12 @@ export default function LogTab({
   context,
   hidden,
   onSeeMine,
+  onDirections,
 }: {
   context: PortalContext;
   hidden: boolean;
   onSeeMine: () => void;
+  onDirections: (trip: { from: string; to: string }) => void;
 }) {
   /* Each fresh form gets a new box ID straight away, so the member can write
      it on the box label before they save. If a temperature recording was
@@ -248,7 +250,12 @@ export default function LogTab({
         <form id="deliveryForm" className="p-form d-form" noValidate onSubmit={submit}>
           {/* Sections 1 to 3 (box, trip, contents). */}
           <div id="deliveryFields">
-            <DeliveryFields key={boxId} ref={fields} values={{ boxId }} />
+            <DeliveryFields
+              key={boxId}
+              ref={fields}
+              values={{ boxId }}
+              onDirections={onDirections}
+            />
           </div>
 
           <section className="f-sec">

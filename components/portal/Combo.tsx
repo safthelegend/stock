@@ -31,6 +31,7 @@ export default function Combo({
   placeholder,
   empty,
   detailIcon,
+  onPick,
   ref,
 }: {
   id: string;
@@ -39,12 +40,24 @@ export default function Combo({
   placeholder?: string;
   empty?: string;
   detailIcon?: PortalIconName;
+  /** told the pick's name whenever it changes ("" when cleared) */
+  onPick?: (name: string) => void;
   ref?: Ref<ComboHandle>;
 }) {
   const [picked, setPicked] = useState<ComboOption | null>(
     () => options.find((x) => x.name === value) || null,
   );
   const [text, setText] = useState(() => picked?.name || "");
+  // `value` can change from outside too (the Directions tab is prefilled).
+  const [given, setGiven] = useState(value);
+  if (value !== given) {
+    setGiven(value);
+    if ((value || "") !== (picked?.name || "")) {
+      const x = options.find((o) => o.name === value) || null;
+      setPicked(x);
+      setText(x?.name || "");
+    }
+  }
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
@@ -99,11 +112,13 @@ export default function Combo({
     setText(x.name);
     setInvalid(false);
     close();
+    if (x !== picked) onPick?.(x.name);
   }
   // On leaving: keep an exact match, otherwise go back to the last pick.
   function settle() {
     const typed = norm(text);
     if (!typed) {
+      if (picked) onPick?.("");
       setPicked(null);
       setText("");
       return;

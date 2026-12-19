@@ -98,9 +98,12 @@ function Sec({
 
 export default function DeliveryFields({
   values,
+  onDirections,
   ref,
 }: {
   values?: FieldValues;
+  /** offers directions for the trip, once both ends are picked */
+  onDirections?: (trip: { from: string; to: string }) => void;
   ref?: Ref<FieldsHandle>;
 }) {
   const v = values || {};
@@ -121,6 +124,7 @@ export default function DeliveryFields({
   const focusNew = useRef(false);
   const from = useRef<ComboHandle>(null);
   const to = useRef<ComboHandle>(null);
+  const [trip, setTrip] = useState({ from: v.fromSchool || "", to: v.toSite || "" });
 
   const { schoolList, dropList } = useMemo(() => {
     const earlier = (value: string | undefined, list: ComboOption[]): ComboOption[] =>
@@ -240,6 +244,7 @@ export default function DeliveryFields({
               id={"cb" + uid + "a"}
               options={schoolList}
               value={v.fromSchool}
+              onPick={(name) => setTrip((t) => ({ ...t, from: name }))}
               placeholder="Search our partner schools"
               empty="No partner school matches. Only schools we work with are listed."
               detailIcon="school"
@@ -254,10 +259,17 @@ export default function DeliveryFields({
               id={"cb" + uid + "b"}
               options={dropList}
               value={v.toSite}
+              onPick={(name) => setTrip((t) => ({ ...t, to: name }))}
               placeholder="Search our partner fridges"
               empty="No partner site matches. Only confirmed drop-off sites are listed."
             />
           </div>
+          {onDirections && trip.from && trip.to ? (
+            <button type="button" className="p-link dx-go" onClick={() => onDirections(trip)}>
+              <PortalIcon name="pin" />
+              How to get there
+            </button>
+          ) : null}
         </div>
         <label className="p-full">
           <Cap text="Members who helped with this delivery" />

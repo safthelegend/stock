@@ -116,9 +116,10 @@ export function joinNames(list: { name: string }[]): string {
   const n = list.map((p) => p.name);
   return n.length < 3 ? n.join(" and ") : n.slice(0, -1).join(", ") + ", and " + n[n.length - 1];
 }
-/* "the Essex Market Community Fridge", "The Friendly Fridge BX", and the
-   Brooklyn fridge, whose exact spot isn't published, by borough. */
-export function fridgeName(n: string): string {
-  if (n.indexOf("Brooklyn community fridge") === 0) return "a community fridge in Brooklyn";
-  return /^the /i.test(n) ? n : "the " + n;
+/** ", delivering to the Classon Community Fridge and the Gowanus Community
+    Fridge", or nothing for a school with no fridge yet. */
+export function deliversTo(site: Site): string {
+  if (!site.dropoffs?.length) return "";
+  const the = (n: string) => (/^the /i.test(n) ? n : "the " + n);
+  return ", delivering to " + site.dropoffs.map(the).join(" and ");
 }

@@ -14,11 +14,12 @@ import {
 import { collection, doc, onSnapshot, query, where, type QuerySnapshot } from "firebase/firestore";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import DeliveryDetails from "./DeliveryDetails";
+import DirectionsTab, { type Trip } from "./DirectionsTab";
 import LogTab from "./LogTab";
 import ReviewTab from "./ReviewTab";
 import { PortalIcon, StatusPill } from "./ui";
 
-type Tab = "log" | "mine" | "review";
+type Tab = "log" | "directions" | "mine" | "review";
 
 /* ---------- the signed-in portal ---------- */
 export default function PortalDashboard({
@@ -38,6 +39,9 @@ export default function PortalDashboard({
   const [tab, setTab] = useState<Tab>("log");
   const [mine, setMine] = useState<Delivery[] | null>(null);
   const [mineErr, setMineErr] = useState("");
+  /* Where the Directions tab goes: what was picked, or else this member's
+     last trip, since most people make the same one again. */
+  const [asked, setAsked] = useState<Trip | null>(null);
   const [pending, setPending] = useState(0);
   const live = useMemo(() => ({ ...context, role, verified }), [context, role, verified]);
   const { db, user } = context;
@@ -89,12 +93,13 @@ export default function PortalDashboard({
   );
 
   /* ---------- tabs ----------
-     The tab lives in the URL (#log, #mine, #review), so the back button
+     The tab lives in the URL (#log, #directions, #mine, #review), so the back button
      works and a link like /members#review opens straight to that tab. */
   const showTab = useCallback(
     (want: string) => {
       let id = want as Tab;
-      if (!["log", "mine", "review"].includes(id) || (id === "review" && !isAdmin)) id = "log";
+      if (!["log", "directions", "mine", "review"].includes(id) || (id === "review" && !isAdmin))
+        id = "log";
       setTab(id);
       if (location.hash !== "#" + id) history.replaceState(history.state, "", "#" + id);
     },
@@ -110,6 +115,7 @@ export default function PortalDashboard({
 
   const first = (user.displayName || "").split(" ")[0];
   const rows = mine || [];
+  const trip = asked || { from: rows[0]?.fromSchool || "", to: rows[0]?.toSite || "" };
   const liveRows = rows.filter((d) => d.status !== "rejected");
   const lbs = liveRows.reduce((sum, d) => sum + (Number(d.weightLbs) || 0), 0);
   const n = (x: number) => x.toLocaleString("en-US");
@@ -200,6 +206,16 @@ export default function PortalDashboard({
         <button
           type="button"
           role="tab"
+          id="t-directions"
+          aria-controls="tab-directions"
+          aria-selected={tab === "directions" ? "true" : "false"}
+          onClick={() => showTab("directions")}
+        >
+          Directions
+        </button>
+        <button
+          type="button"
+          role="tab"
           id="t-mine"
           aria-controls="tab-mine"
           aria-selected={tab === "mine" ? "true" : "false"}
@@ -227,7 +243,23 @@ export default function PortalDashboard({
         </button>
       </div>
 
-      <LogTab context={live} hidden={tab !== "log"} onSeeMine={() => showTab("mine")} />
+      <LogTab
+        context={live}
+        hidden={tab !== "log"}
+        onSeeMine={() => showTab("mine")}
+        onDirections={(t) => {
+          setAsked(t);
+          showTab("directions");
+        }}
+      />
+
+      <DirectionsTab
+        hidden={tab !== "directions"}
+        verified={verified || isAdmin}
+        trip={trip}
+        onTrip={setAsked}
+        onLog={() => showTab("log")}
+      />
 
       <section id="tab-mine" role="tabpanel" aria-labelledby="t-mine" hidden={tab !== "mine"}>
         <div id="mine" className="d-list">

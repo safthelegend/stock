@@ -4,6 +4,7 @@ import { ThemeStatus } from "./ThemeToggle";
 
 export type NavKey =
   | "home"
+  | "fridges"
   | "tracking"
   | "why"
   | "log"
@@ -17,6 +18,7 @@ export type NavKey =
   | "roles";
 
 const NAV_LINKS: { key: NavKey; href: string; label: string; className?: string }[] = [
+  { key: "fridges", href: "/fridges", label: "Find a Fridge" },
   { key: "tracking", href: "/tracking", label: "Tracking" },
   { key: "why", href: "/why", label: "Our Why" },
   { key: "log", href: "/log", label: "Deliveries" },

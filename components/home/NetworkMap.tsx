@@ -245,11 +245,9 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
             : ""}
         </p>
         <p className="cite">
-          School pins are placed from public campus addresses and have not been checked against a
-          geocoder; run <code>tools/geocode.mjs</code> to regenerate them from a live service. The
-          Brooklyn community fridge’s exact location is not published yet, so its pin is
-          borough-level. New Hyde Park Memorial High School is in Nassau County, outside the city,
-          so its pin sits east of the shaded districts. Street map © OpenStreetMap contributors.
+          School and fridge pins are placed from public street addresses. New Hyde Park Memorial
+          High School is in Nassau County, outside the city, so its pin sits east of the shaded
+          districts. Street map © OpenStreetMap contributors.
         </p>
       </details>
     </>

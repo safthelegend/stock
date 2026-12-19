@@ -19,7 +19,8 @@
     "emulators": "npx --yes firebase-tools@15.38.1 emulators:start --project demo-stock-the-block --only auth,firestore",
     "preview": "node tools/preview.mjs",
     "test:export": "node tools/check-export.mjs",
-    "seed:emulators": "node --import tsx tools/seed-emulators.ts"
+    "seed:emulators": "node --import tsx tools/seed-emulators.ts",
+    "transit": "node --import tsx tools/transit.ts"
   },
   "dependencies": {
     "firebase": "^12.19.0",

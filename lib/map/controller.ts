@@ -12,8 +12,8 @@ import {
   TILE_ATTR,
   TL,
   classOf,
+  deliversTo,
   fmtTime,
-  fridgeName,
   joinNames,
   lerpCount,
   namesOf,
@@ -235,10 +235,8 @@ export function mountNetworkMap({
         title: place.name,
       });
       const link = fridge
-        ? SITES.filter((s) => s.dropoff === place.name).map((s) => s.name)
-        : (place as Site).dropoff
-          ? [(place as Site).dropoff as string]
-          : [];
+        ? SITES.filter((s) => s.dropoffs?.includes(place.name)).map((s) => s.name)
+        : (place as Site).dropoffs || [];
       mk.bindPopup(
         "<strong>" +
           place.name +
@@ -393,18 +391,18 @@ export function mountNetworkMap({
       }
     }
 
-    /* Real routes only: each delivering school to the fridge it delivers
-         to, revealed in the order the schools joined. n = how many show. */
+    /* Real routes only: each delivering school to the fridges it delivers
+         to, revealed in the order the schools joined. n = how many schools. */
     function syncRoutes(n: number) {
-      const pairs = partners().filter(
-        (p) => p.dropoff && coordsFor(p.name) && coordsFor(p.dropoff),
-      );
-      n = Math.max(0, Math.min(n, pairs.length));
-      while (state.routes.length > n) m.removeLayer(state.routes.pop()!);
-      while (state.routes.length < n) {
-        const p = pairs[state.routes.length],
-          a = coordsFor(p.name)!,
-          b = coordsFor(p.dropoff!)!;
+      const pairs = partners()
+        .slice(0, n)
+        .flatMap((p) => (p.dropoffs || []).map((to) => [p.name, to]))
+        .filter(([from, to]) => coordsFor(from) && coordsFor(to));
+      while (state.routes.length > pairs.length) m.removeLayer(state.routes.pop()!);
+      while (state.routes.length < pairs.length) {
+        const [from, to] = pairs[state.routes.length],
+          a = coordsFor(from)!,
+          b = coordsFor(to)!;
         const line = L.polyline(
           [
             [a.lat, a.lon],
@@ -420,7 +418,7 @@ export function mountNetworkMap({
             className: "route-line" + (reduced ? "" : " route-animate"),
           },
         ).addTo(m);
-        line.bindTooltip(p.name + " → " + p.dropoff, { sticky: true, className: "map-tip" });
+        line.bindTooltip(from + " → " + to, { sticky: true, className: "map-tip" });
         state.routes.push(line);
       }
     }
@@ -486,7 +484,7 @@ export function mountNetworkMap({
       const step = t < TL.ACT2 ? -1 : Math.min(part.length, Math.floor((t - TL.ACT2) / TL.STEP));
       const story = t >= TL.ACT2 && t < TL.TODAY;
       const shown = step < 0 ? [] : part.slice(0, Math.min(step + 1, part.length));
-      const shownFridges = fridges.filter((f) => shown.some((p) => p.dropoff === f.name));
+      const shownFridges = fridges.filter((f) => shown.some((p) => p.dropoffs?.includes(f.name)));
       syncRoutes(t < TL.ACT2 ? 0 : t >= TL.TODAY ? part.length : shown.length);
 
       if (t < TL.ACT2)
@@ -496,7 +494,9 @@ export function mountNetworkMap({
         const lit = namesOf([...shown, ...shownFridges]);
         const focus: Record<string, 1> = {};
         focus[p.name] = 1;
-        if (p.dropoff) focus[p.dropoff] = 1;
+        p.dropoffs?.forEach((to) => {
+          focus[to] = 1;
+        });
         syncPins(lit, focus);
       } else if (story) syncPins(namesOf([...part, ...fridges, ...talks]), namesOf(talks));
       else syncPins(null, null); // today and beyond: all lit
@@ -521,14 +521,10 @@ export function mountNetworkMap({
             " of them, more than 30% of residents are on SNAP.",
         );
       } else if (story && step === 0) {
-        say(
-          "We started at " +
-            part[0].name +
-            (part[0].dropoff ? ", delivering to " + fridgeName(part[0].dropoff) + "." : "."),
-        );
+        say("We started at " + part[0].name + deliversTo(part[0]) + ".");
       } else if (story && step < part.length) {
         const q = part[step],
-          to = q.dropoff ? ", delivering to " + fridgeName(q.dropoff) + "." : ".";
+          to = deliversTo(q) + ".";
         say(
           step === part.length - 1
             ? "We've just added " + q.name + to

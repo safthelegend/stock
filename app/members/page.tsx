@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function MembersPage() {
   return (
     <>
-      <PageSetup sheets={["site", "design", "portal"]} bodyClass="portal" />
+      <PageSetup sheets={["leaflet", "site", "design", "map", "portal"]} bodyClass="portal" />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

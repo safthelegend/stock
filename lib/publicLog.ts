@@ -1,6 +1,41 @@
+import type * as Firestore from "firebase/firestore";
 import { firestoreRestBase } from "./firebase-config";
 
 const PUBLIC_LOG_URL = firestoreRestBase + "/publicLog";
+
+/* Firestore can refuse plain requests ("429 Quota exceeded") while the SDK
+   still reads fine. Anything without a live listener of its own falls back to
+   the SDK, and after one refusal goes straight to it. */
+let refused = false;
+
+function failed(what: string, status: number): Error {
+  if (status === 429) refused = true;
+  return new Error(what + " " + status);
+}
+
+async function orSdk<T>(
+  plain: () => Promise<T>,
+  viaSdk: (fs: typeof Firestore, db: Firestore.Firestore) => Promise<T>,
+  signal?: AbortSignal,
+): Promise<T> {
+  let cause: unknown = new Error("plain requests were refused");
+  if (!refused) {
+    try {
+      return await plain();
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      cause = err;
+    }
+  }
+  try {
+    const [fs, fb] = await Promise.all([import("firebase/firestore"), import("./firebase")]);
+    const result = await viaSdk(fs, fb.getDb());
+    if (!signal?.aborted) return result;
+  } catch {
+    /* report why the plain request failed */
+  }
+  throw cause;
+}
 
 /** A temperature reading: t = time in ms, c = °C. */
 export interface TempReading {
@@ -46,7 +81,8 @@ function decodeValue(f: FsValue | undefined): unknown {
   return undefined;
 }
 
-/** Every publicLog row (follows pagination, 300 a page, no HTTP cache). */
+/** Every publicLog row (follows pagination, 300 a page, no HTTP cache). Plain
+    request only: for pages whose own live listener is the fallback. */
 export async function fetchPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
   const rows: PublicLogRow[] = [];
   let token: string | null = null;
@@ -54,7 +90,7 @@ export async function fetchPublicLog(signal?: AbortSignal): Promise<PublicLogRow
     const url: string =
       PUBLIC_LOG_URL + "?pageSize=300" + (token ? "&pageToken=" + encodeURIComponent(token) : "");
     const r = await fetch(url, { cache: "no-store", signal });
-    if (!r.ok) throw new Error("publicLog " + r.status);
+    if (!r.ok) throw failed("publicLog", r.status);
     const j: {
       documents?: { name: string; fields?: Record<string, FsValue> }[];
       nextPageToken?: string;
@@ -72,12 +108,35 @@ export async function fetchPublicLog(signal?: AbortSignal): Promise<PublicLogRow
   return rows;
 }
 
-/** A delivery's public photo (publicPhotos/{id}) as a data URL, or null. */
-export async function fetchPublicPhoto(id: string, signal?: AbortSignal): Promise<string | null> {
+/** Every publicLog row, for pages without a live listener. */
+export function readPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
+  return orSdk(
+    () => fetchPublicLog(signal),
+    async (fs, db) => {
+      const snap = await fs.getDocsFromServer(fs.collection(db, "publicLog"));
+      return snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+    },
+    signal,
+  );
+}
+
+async function plainPhoto(id: string, signal?: AbortSignal): Promise<string | null> {
   const url = PUBLIC_LOG_URL.replace(/publicLog$/, "publicPhotos") + "/" + encodeURIComponent(id);
   const r = await fetch(url, { signal });
   if (r.status === 404) return null;
-  if (!r.ok) throw new Error("publicPhotos " + r.status);
+  if (!r.ok) throw failed("publicPhotos", r.status);
   const j: { fields?: { dataUrl?: { stringValue?: string } } } = await r.json();
   return (j.fields && j.fields.dataUrl && j.fields.dataUrl.stringValue) || null;
+}
+
+/** A delivery's public photo (publicPhotos/{id}) as a data URL, or null. */
+export function fetchPublicPhoto(id: string, signal?: AbortSignal): Promise<string | null> {
+  return orSdk(
+    () => plainPhoto(id, signal),
+    async (fs, db) => {
+      const photo = await fs.getDocFromServer(fs.doc(db, "publicPhotos", id));
+      return (photo.data()?.dataUrl as string | undefined) || null;
+    },
+    signal,
+  );
 }

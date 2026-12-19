@@ -78,14 +78,13 @@ export function lbs(n: number): string {
 }
 
 /* ---------- milestones ----------
-   One list, in pounds. "Next milestone" is always the first one above the
-   current total, never one already passed. Past the end of the list it
-   carries on in the same steps: 25,000, 50,000, 100,000, 250,000... */
-const MILESTONES = [50, 100, 250, 500, 1000, 2500, 5000, 10000];
+   In pounds. "Next milestone" is always the first one above the current
+   total, never one already passed: 50, 100, 250 and 500 at first, then every
+   1,000, so the next one is never far off. */
+const MILESTONES = [50, 100, 250, 500];
 function milestone(i: number): number {
   if (i < MILESTONES.length) return MILESTONES[i];
-  const k = i - MILESTONES.length;
-  return 10000 * [2.5, 5, 10][k % 3] * Math.pow(10, Math.floor(k / 3));
+  return 1000 * (i - MILESTONES.length + 1);
 }
 export function nextGoal(total: number): number {
   for (let i = 0; ; i++) if (milestone(i) > total) return milestone(i);

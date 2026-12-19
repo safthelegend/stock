@@ -1,6 +1,8 @@
 "use client";
 
+import SiteLink from "@/components/site/SiteLink";
 import TempChart from "@/components/site/TempChart";
+import { findDropoff } from "@/lib/data/dropoffs";
 import { SAFE_MAX_F, describe, summary } from "@/lib/stb/tempchart";
 import { useEffect, useRef, useState } from "react";
 import { STATUS, lbs, shortDay, type LogRow } from "./logData";
@@ -172,6 +174,8 @@ export default function DeliveryItem({
   const hasPhoto = !!r.photo && !noPhoto;
   const n = Math.min(r.photos || 1, 4);
 
+  // A verified delivery puts its fridge on the finder, so it can link there.
+  const fridge = r.status === "accepted" ? findDropoff(r.site) : null;
   const facts: [string, string | undefined][] = [
     ["From", r.school],
     ["Delivered to", r.site],
@@ -229,7 +233,13 @@ export default function DeliveryItem({
               {facts.map(([k, v]) => (
                 <div key={k}>
                   <dt>{k}</dt>
-                  <dd className={v ? undefined : "is-none"}>{v || "Not recorded yet"}</dd>
+                  <dd className={v ? undefined : "is-none"}>
+                    {k === "Delivered to" && fridge ? (
+                      <SiteLink href={"/fridges#" + fridge.slug}>{v}</SiteLink>
+                    ) : (
+                      v || "Not recorded yet"
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

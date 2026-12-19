@@ -1,0 +1,349 @@
+{
+ "bed-stuy-lewis": [
+  {
+   "name": "Myrtle Av",
+   "routes": [
+    "J",
+    "M",
+    "Z"
+   ],
+   "mins": 13
+  },
+  {
+   "name": "Kosciuszko St",
+   "routes": [
+    "J"
+   ],
+   "mins": 13
+  }
+ ],
+ "bed-stuy-tompkins": [
+  {
+   "name": "Kingston-Throop Avs",
+   "routes": [
+    "C"
+   ],
+   "mins": 14
+  },
+  {
+   "name": "Bedford-Nostrand Avs",
+   "routes": [
+    "G"
+   ],
+   "mins": 15
+  }
+ ],
+ "bed-stuy-gates": [
+  {
+   "name": "Bedford-Nostrand Avs",
+   "routes": [
+    "G"
+   ],
+   "mins": 10
+  },
+  {
+   "name": "Nostrand Av",
+   "routes": [
+    "A",
+    "C"
+   ],
+   "mins": 14
+  }
+ ],
+ "bushwick": [
+  {
+   "name": "Montrose Av",
+   "routes": [
+    "L"
+   ],
+   "mins": 5
+  },
+  {
+   "name": "Morgan Av",
+   "routes": [
+    "L"
+   ],
+   "mins": 8
+  }
+ ],
+ "east-williamsburg": [
+  {
+   "name": "Broadway",
+   "routes": [
+    "G"
+   ],
+   "mins": 8
+  },
+  {
+   "name": "Hewes St",
+   "routes": [
+    "J",
+    "M"
+   ],
+   "mins": 8
+  }
+ ],
+ "flatbush": [
+  {
+   "name": "Church Av",
+   "routes": [
+    "B",
+    "Q"
+   ],
+   "mins": 3
+  },
+  {
+   "name": "Beverley Rd",
+   "routes": [
+    "Q"
+   ],
+   "mins": 9
+  }
+ ],
+ "gowanus": [
+  {
+   "name": "Carroll St",
+   "routes": [
+    "F",
+    "G"
+   ],
+   "mins": 7
+  },
+  {
+   "name": "Union St",
+   "routes": [
+    "R"
+   ],
+   "mins": 9
+  }
+ ],
+ "upper-west-side": [
+  {
+   "name": "103 St",
+   "routes": [
+    "1"
+   ],
+   "mins": 7
+  },
+  {
+   "name": "96 St",
+   "routes": [
+    "1",
+    "2",
+    "3"
+   ],
+   "mins": 7
+  }
+ ],
+ "essex-market": [
+  {
+   "name": "Delancey St-Essex St",
+   "routes": [
+    "F",
+    "J",
+    "M",
+    "Z"
+   ],
+   "mins": 2
+  },
+  {
+   "name": "Grand St",
+   "routes": [
+    "B",
+    "D"
+   ],
+   "mins": 7
+  }
+ ],
+ "classon": [
+  {
+   "name": "Clinton-Washington Avs",
+   "routes": [
+    "C"
+   ],
+   "mins": 9
+  },
+  {
+   "name": "Franklin Av",
+   "routes": [
+    "C",
+    "S"
+   ],
+   "mins": 14
+  }
+ ],
+ "friendly-fridge-bx": [
+  {
+   "name": "Van Cortlandt Park-242 St",
+   "routes": [
+    "1"
+   ],
+   "mins": 1
+  },
+  {
+   "name": "238 St",
+   "routes": [
+    "1"
+   ],
+   "mins": 10
+  }
+ ],
+ "woodside-ave": [
+  {
+   "name": "Jackson Hts-Roosevelt Av",
+   "routes": [
+    "7",
+    "E",
+    "F",
+    "M",
+    "R"
+   ],
+   "mins": 6
+  },
+  {
+   "name": "Elmhurst Av",
+   "routes": [
+    "M",
+    "R"
+   ],
+   "mins": 7
+  }
+ ],
+ "al-hikmah": [
+  {
+   "name": "46 St",
+   "routes": [
+    "M",
+    "R"
+   ],
+   "mins": 5
+  },
+  {
+   "name": "Northern Blvd",
+   "routes": [
+    "M",
+    "R"
+   ],
+   "mins": 11
+  }
+ ],
+ "steinway": [
+  {
+   "name": "Astoria Blvd",
+   "routes": [
+    "N",
+    "W"
+   ],
+   "mins": 14
+  },
+  {
+   "name": "30 Av",
+   "routes": [
+    "N",
+    "W"
+   ],
+   "mins": 12
+  }
+ ],
+ "icna-brighton-beach": [
+  {
+   "name": "Brighton Beach",
+   "routes": [
+    "B",
+    "Q"
+   ],
+   "mins": 8
+  },
+  {
+   "name": "Ocean Pkwy",
+   "routes": [
+    "Q"
+   ],
+   "mins": 10
+  }
+ ],
+ "rogers-ave": [
+  {
+   "name": "Church Av",
+   "routes": [
+    "2",
+    "5"
+   ],
+   "mins": 4
+  },
+  {
+   "name": "Beverly Rd",
+   "routes": [
+    "2",
+    "5"
+   ],
+   "mins": 13
+  }
+ ],
+ "muna-jamaica": [],
+ "sparsa": [
+  {
+   "name": "Greenpoint Av",
+   "routes": [
+    "G"
+   ],
+   "mins": 5
+  },
+  {
+   "name": "Vernon Blvd-Jackson Av",
+   "routes": [
+    "7"
+   ],
+   "mins": 18
+  }
+ ],
+ "greenpoint-library": [
+  {
+   "name": "Nassau Av",
+   "routes": [
+    "G"
+   ],
+   "mins": 4
+  },
+  {
+   "name": "Greenpoint Av",
+   "routes": [
+    "G"
+   ],
+   "mins": 11
+  }
+ ],
+ "cooper-park": [
+  {
+   "name": "Graham Av",
+   "routes": [
+    "L"
+   ],
+   "mins": 10
+  },
+  {
+   "name": "Grand St",
+   "routes": [
+    "L"
+   ],
+   "mins": 13
+  }
+ ],
+ "leonard-library": [
+  {
+   "name": "Lorimer St",
+   "routes": [
+    "G",
+    "L"
+   ],
+   "mins": 3
+  },
+  {
+   "name": "Graham Av",
+   "routes": [
+    "L"
+   ],
+   "mins": 5
+  }
+ ]
+}
