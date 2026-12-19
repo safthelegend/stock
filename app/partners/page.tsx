@@ -31,7 +31,7 @@ const SCHOOL_ROWS = SITES.filter((s) => s.status === "active")
   .sort((a, b) => (a.joined ?? 0) - (b.joined ?? 0))
   .map((s) => ({
     name: s.name,
-    meta: s.borough + (s.dropoff ? " · delivers to " + s.dropoff : ""),
+    meta: s.borough + (s.dropoffs ? " · delivers to " + s.dropoffs.join(" and ") : ""),
     logo: schoolLogo(s.name),
   }));
 /* Every delivery site gets its type in parentheses, unless its name already

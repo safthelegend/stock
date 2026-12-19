@@ -15,6 +15,13 @@ export const DEFAULT_PALETTE: PaletteItem[] = [
   { kind: "page", label: "Home", href: "/#top" },
   {
     kind: "page",
+    label: "Find a fridge",
+    href: "/fridges",
+    keywords:
+      "community fridge fridges free food near me map last stocked location directions hungry need food pantry open hours",
+  },
+  {
+    kind: "page",
     label: "How we track every box",
     href: "/tracking",
     keywords:

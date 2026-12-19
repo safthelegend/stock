@@ -154,10 +154,10 @@ export const ICE_DROP_F = 4;
    The last known totals, as of `at`, shown until the live ones load. Update
    them now and then so they're never far behind. */
 export const IMPACT_TYPED = {
-  lbs: 1016,
-  count: 40,
-  at: "2026-10-23",
-  dateText: "October 23rd, 2026",
+  lbs: 3632,
+  count: 132,
+  at: "2026-12-19",
+  dateText: "December 19th, 2026",
 };
 
 /* ---------- Command palette: the home page's own sections ---------- */

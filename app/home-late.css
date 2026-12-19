@@ -243,3 +243,15 @@
     line-height: 1.5;
   }
 }
+
+/* The way in for someone looking for food, not for us. */
+.hero-need {
+  margin: 20px 0 0;
+  font-size: 16px;
+  color: var(--cover-soft);
+}
+.hero-need a {
+  color: var(--cover-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

@@ -368,6 +368,10 @@
   color: var(--text);
   overflow-wrap: anywhere;
 }
+.dv-facts dd a {
+  color: var(--brand);
+  text-underline-offset: 3px;
+}
 .dv-facts dd.is-none {
   color: var(--text-secondary);
 }

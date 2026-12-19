@@ -1,7 +1,7 @@
 "use client";
 
-import { TRK_FALLBACK_TOTALS } from "@/lib/data/tracking";
-import { fetchPublicLog } from "@/lib/publicLog";
+import { IMPACT_TYPED } from "@/lib/home/content";
+import { readPublicLog } from "@/lib/publicLog";
 import { isReduced } from "@/lib/stb/motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -12,8 +12,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 export default function TrackTotal({ button }: { button: ReactNode }) {
-  const [lbs, setLbs] = useState(TRK_FALLBACK_TOTALS.lbs);
-  const [count, setCount] = useState(TRK_FALLBACK_TOTALS.count);
+  const [lbs, setLbs] = useState(IMPACT_TYPED.lbs);
+  const [count, setCount] = useState(IMPACT_TYPED.count);
   const card = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export default function TrackTotal({ button }: { button: ReactNode }) {
       );
       io.observe(card.current);
     } else cardSeen = true;
-    fetchPublicLog(ctrl.signal)
+    readPublicLog(ctrl.signal)
       .then((rows) => {
         const ok = rows.filter((r) => r.status === "accepted" && typeof r.weightLbs === "number");
         totals = {

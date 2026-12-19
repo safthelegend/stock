@@ -38,7 +38,7 @@ export default function PrivacyPage() {
 
         <article className="wrap policy">
           <p className="meta">
-            <b>Effective date:</b> September 29, 2026 · <b>Last updated:</b> October 17, 2026
+            <b>Effective date:</b> September 29, 2026 · <b>Last updated:</b> December 19, 2026
           </p>
 
           <nav className="toc" aria-label="On this page">
@@ -152,17 +152,27 @@ export default function PrivacyPage() {
               browser sends your IP address and browser details to Google.
             </li>
             <li>
-              <b>Map (OpenStreetMap).</b> The map on the home page shows districts, school locations
-              and community fridge locations from files stored on the Site. The street background
-              (“tiles”) comes from the OpenStreetMap Foundation’s tile servers and loads only after
-              you tap, click or select the map. From then on, your browser sends your IP address and
-              the map area being viewed to the OpenStreetMap Foundation.
+              <b>Maps (OpenStreetMap).</b> The maps on the home page, the Find a Fridge page and the
+              member portal show districts, school locations and community fridge locations from
+              files stored on the Site. The street background (“tiles”) comes from the OpenStreetMap
+              Foundation’s tile servers and loads only after you tap, click or select the map, or
+              press a button that shows something on it. From then on, your browser sends your IP
+              address and the map area being viewed to the OpenStreetMap Foundation.
+            </li>
+            <li>
+              <b>Your location, only if you share it.</b> If you press “Find the closest” on the
+              Find a Fridge page, your browser asks whether to share your location. If you allow it,
+              the page uses it on your device to sort the fridges by distance and to mark where you
+              are. It is not sent to us or saved, and it is gone when you leave the page. If you
+              have also turned on the map’s streets, the area shown around you is requested from
+              OpenStreetMap as described above. “Directions” buttons open Google Maps, which has its
+              own privacy policy.
             </li>
             <li>
               <b>Database (Google Firebase).</b> The home page (for the live impact counter and the
-              contact form), the delivery log and the member portal load code from Google&apos;s
-              servers and connect to our Google Firebase database. Google receives your IP address
-              and browser details when this happens.
+              contact form), the delivery log, the Find a Fridge page and the member portal load
+              code from Google&apos;s servers and connect to our Google Firebase database. Google
+              receives your IP address and browser details when this happens.
             </li>
           </ul>
 
@@ -351,7 +361,7 @@ export default function PrivacyPage() {
                     </a>
                     )
                   </td>
-                  <td>Provides the map&apos;s street background, after you tap the map</td>
+                  <td>Provides the maps&apos; street background, after you ask for it</td>
                   <td>IP address and the map area viewed</td>
                 </tr>
               </tbody>
@@ -371,8 +381,8 @@ export default function PrivacyPage() {
             <li>We do not show advertising or share information with advertisers.</li>
             <li>We do not use analytics, tracking pixels, fingerprinting or tracking cookies.</li>
             <li>
-              We do not collect your precise location. The map shows schools and neighborhoods, not
-              you.
+              We do not collect or store your location. The Find a Fridge page can use it on your
+              device, if you allow it, to sort the list.
             </li>
             <li>We do not use personal information for automated decision-making or profiling.</li>
           </ul>

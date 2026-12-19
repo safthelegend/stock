@@ -8,14 +8,15 @@
 | `components/portal/`                        | Portal screens, form controls and session hooks                     |
 | `lib/data/`                                 | Typed site content and lists                                        |
 | `lib/portal/`                               | Delivery models, review calculations and public-log synchronization |
-| `lib/map/`                                  | Map timeline model and disposable Leaflet controller                |
+| `lib/map/`                                  | Home map's timeline and the small places map (Leaflet controllers)  |
+| `lib/transit/`                              | Format of the ready-made directions in `lib/data/transit/`          |
 | `lib/home/`                                 | Home-page content, cold-chain chart and mascot renderers            |
 | `lib/stb/`                                  | Shared motion, geometry, themes and effects                         |
 | `lib/hooks/`                                | General React hooks                                                 |
 | `styles/source/`                            | Shared stylesheets                                                  |
 | `public/`                                   | Deployed media, map data, icons and service worker                  |
 | `hardware/`                                 | Sensor sketches and CAD sources; excluded from the web export       |
-| `tools/`                                    | Asset maintenance, static preview and export checks                 |
+| `tools/`                                    | Asset and transit-direction builders, static preview, export checks |
 | `tests/`                                    | Domain regression tests and isolated Firestore rules tests          |
 
 ## React boundaries
@@ -36,7 +37,7 @@ cannot explain, such as public-data privacy or older database-schema fallbacks.
 
 `PageSetup` assembles each route's styles in the original order:
 
-`leaflet → site → mainpage → scenes → page css → design → cardboard → portal → lateCss`.
+`leaflet → site → mainpage → scenes → page css → design → map → cardboard → portal → lateCss`.
 
 The route owns its style element. React removes it on navigation, so styles from
 another page do not leak. Keeping ordinary specificity preserves the live site's
@@ -46,8 +47,12 @@ tradeoff. Do not reintroduce separate cascade layers for individual sheets.
 ## Data and privacy
 
 `lib/firebase-config.ts` holds the public Firebase web configuration.
-`lib/publicLog.ts` reads only public records over REST. Public components may
+`lib/publicLog.ts` reads only public records over REST, and through the
+Firestore SDK when REST is refused. Public components may
 subscribe through `lib/firebase.ts`; authentication loads lazily in the portal.
+
+Files in `lib/data/transit/` ship with the site. Only the portal links to them,
+but like any static file they are not secret, so keep them to public addresses.
 
 The portal saves private deliveries and photos. The admin synchronizer publishes
 only permitted public fields and approved photos/temperatures. `firestore.rules`

@@ -26,17 +26,39 @@ Most content is typed data in `lib/data/`. Counts on the site (schools,
 delivery sites, partners) are worked out from these lists, so there is no
 number to update by hand.
 
-| To change                    | Edit                                                                                                     |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Partner schools              | `SITES` in `lib/data/sites.ts`, then add its pin to `public/assets/geo/sites.json`                       |
-| Fridges and pantries         | `RECEIVING_SITES` in `lib/data/sites.ts`, `DROPOFFS` in `lib/portal/deliveries.ts`, and the pin as above |
-| Team members                 | `lib/data/team.ts`                                                                                       |
-| Partner organizations, press | `lib/data/partners.ts`                                                                                   |
-| Home page photo gallery      | `lib/data/gallery.ts` (see `public/assets/gallery/README.md`)                                            |
-| School and partner logos     | Add the file to `public/assets/schools/` and run `python3 tools/emblems.py`                              |
+| To change                    | Edit                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Partner schools              | `SITES` in `lib/data/sites.ts`, then add its pin to `public/assets/geo/sites.json`                                                          |
+| Fridges and pantries         | `DROPOFFS` in `lib/data/dropoffs.ts`, `RECEIVING_SITES` in `lib/data/sites.ts`, the pin as above, then [directions](#directions-to-fridges) |
+| Team members                 | `lib/data/team.ts`                                                                                                                          |
+| Partner organizations, press | `lib/data/partners.ts`                                                                                                                      |
+| Home page photo gallery      | `lib/data/gallery.ts` (see `public/assets/gallery/README.md`)                                                                               |
+| School and partner logos     | Add the file to `public/assets/schools/` and run `python3 tools/emblems.py`                                                                 |
 
 `npx tsx tools/geocode.mjs` can look up pin coordinates for every school in
 `SITES` (dry run by default, `--write` to save).
+
+## Directions to fridges
+
+The Find a Fridge page (`/fridges`) lists every drop-off with a verified
+delivery, straight from the public log, so there is nothing to update when a
+delivery is made. The steps in the member portal's Directions tab are made ahead
+of time from the MTA's timetables:
+
+```sh
+npm run transit                 # uses the latest Wednesday's timetable
+npm run transit -- 2027-01-13   # or a normal school-day Wednesday you choose
+```
+
+Run it after adding a school or drop-off, and when the MTA changes its
+timetables (buses change around January, April, June and September). It needs
+`unzip`, downloads about 50 MB to your temp folder, and takes around 15 minutes
+the first time because it looks up walking directions one at a time. Read the
+routes it prints before committing `lib/data/transit/`.
+
+Don't make the site call the MTA's servers from the browser: its
+[data terms](https://www.mta.info/developers/terms-and-conditions) only allow
+sharing the data from our own server, which is why the results are saved here.
 
 ## Check before pushing
 

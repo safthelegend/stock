@@ -502,6 +502,13 @@ nav.bar .links a.cta {
 }
 /* Just above that, with Machine Learning in the row, the links fit on one
    line only once the gaps tighten a little, so they never wrap mid-label. */
+/* Just above the phone menu's width the bar can't hold every page. Machine
+   Learning, still "coming soon", gives way; it's in the footer too. */
+@media (min-width: 881px) and (max-width: 959px) {
+  nav.bar .links a[href="/machine-learning"] {
+    display: none;
+  }
+}
 @media (min-width: 881px) and (max-width: 980px) {
   nav.bar .links {
     gap: 8px;

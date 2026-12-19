@@ -1,0 +1,156 @@
+/* A small map of places (lib/map/placesMap.ts): the fridge finder and the
+   portal's directions. */
+.pm-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--brand-line);
+  border-radius: 12px;
+  background: var(--line-soft);
+}
+.pm-canvas {
+  width: 100%;
+  height: clamp(320px, 56vh, 560px);
+  background: var(--line-soft);
+}
+.pm-canvas:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.pm-land {
+  fill: var(--surface);
+  fill-opacity: 1;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+/* The street map is colourful; greyed (and turned over in the dark themes) it
+   sits quietly under the pins, as on the home page. */
+.pm-canvas .leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.95) brightness(1.04);
+}
+:root[data-theme="dark"] .pm-canvas .leaflet-tile-pane,
+:root[data-theme="stock"] .pm-canvas .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pm-canvas .leaflet-tile-pane {
+    filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9);
+  }
+}
+.pm-gate {
+  position: absolute;
+  z-index: 1000;
+  left: 12px;
+  top: 12px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--brand-line-mid);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--brand);
+  font:
+    600 14px/1 "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.pm-gate:hover {
+  border-color: var(--brand);
+}
+.pm-gate:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pm-pin {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 2px solid var(--brand);
+  background: var(--surface);
+  color: var(--brand);
+}
+.pm-pin svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pm-pin.is-fresh {
+  background: var(--brand);
+  border-color: var(--surface);
+  box-shadow: 0 0 0 1.5px var(--brand);
+  color: var(--on-brand);
+}
+.pm-pin.is-older {
+  border-color: var(--text-secondary);
+  color: var(--text-secondary);
+}
+.pm-pin.is-on {
+  background: var(--accent);
+  border-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent);
+  color: #2b170a;
+}
+.pm-pin.leaflet-interactive:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.pm-school {
+  border-radius: 50%;
+}
+.pm-you {
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1f6fd0;
+  box-shadow: 0 0 0 5px rgba(31, 111, 208, 0.28);
+}
+.pm-line {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 5;
+}
+.pm-line-walk {
+  stroke-width: 4;
+  stroke-dasharray: 1 8;
+}
+
+/* --- subway and bus lines (components/site/LineBadge.tsx) ----------------- */
+.lns {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: middle;
+}
+.ln {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  font:
+    700 13.5px/1 Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.ln.is-subway {
+  width: 22px;
+  border-radius: 50%;
+}
+.ln.is-bus {
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #0062cf;
+  color: #fff;
+  font-size: 12.5px;
+}
+.ln.is-plain {
+  padding: 0 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+}
