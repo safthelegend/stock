@@ -155,9 +155,11 @@ export default function PrivacyPage() {
               <b>Maps (OpenStreetMap).</b> The maps on the home page, the Find a Fridge page and the
               member portal show districts, school locations and community fridge locations from
               files stored on the Site. The street background (“tiles”) comes from the OpenStreetMap
-              Foundation’s tile servers and loads only after you tap, click or select the map, or
-              press a button that shows something on it. From then on, your browser sends your IP
-              address and the map area being viewed to the OpenStreetMap Foundation.
+              Foundation’s tile servers. On the home page and the Find a Fridge page it loads only
+              after you tap, click or select the map, or press a button that shows something on it.
+              In the member portal’s Directions tab it loads with the directions. Once it loads,
+              your browser sends your IP address and the map area being viewed to the OpenStreetMap
+              Foundation.
             </li>
             <li>
               <b>Your location, only if you share it.</b> If you press “Find the closest” on the

@@ -61,6 +61,8 @@ interface Stop extends LatLon {
 }
 interface Trip {
   head: string;
+  /** id of the path it follows, in `shapes` */
+  shape: string;
   arr: number[];
   dep: number[];
 }
@@ -175,6 +177,8 @@ async function loadNetwork(date: string) {
   const stopIndex = new Map<string, number>();
   const patterns = new Map<string, Pattern>();
   const transfers: { from: string; to: string; mins: number }[] = [];
+  const shapes = new Map<string, [number, number][]>(),
+    running = new Set<string>();
 
   const loadFeed = async (feed: string) => {
     const mode = feed === "gtfs_subway" ? ("subway" as const) : ("bus" as const);
@@ -207,6 +211,7 @@ async function loadNetwork(date: string) {
       trips.set(g("trip_id"), {
         route,
         head: mode === "bus" ? busSign(g("trip_headsign")) : g("trip_headsign"),
+        shape: feed + ":" + g("shape_id"),
         seq: [],
         arr: [],
         dep: [],
@@ -258,7 +263,18 @@ async function loadNetwork(date: string) {
         };
         patterns.set(key, p);
       }
-      p.trips.push({ head: t.head, arr: t.arr, dep: t.dep });
+      p.trips.push({ head: t.head, shape: t.shape, arr: t.arr, dep: t.dep });
+      running.add(t.shape);
+    });
+    const order = new Map<string, number[]>();
+    await readTable(feed, "shapes.txt", (g) => {
+      const id = feed + ":" + g("shape_id");
+      if (!running.has(id)) return;
+      push(shapes, id, [Number(g("shape_pt_lat")), Number(g("shape_pt_lon"))] as [number, number]);
+      push(order, id, Number(g("shape_pt_sequence")));
+    });
+    order.forEach((seq, id) => {
+      if (seq.some((n, i) => i > 0 && n < seq[i - 1])) throw new Error(`${id} is out of order`);
     });
     if (mode === "subway")
       await readTable(feed, "transfers.txt", (g) => {
@@ -272,7 +288,7 @@ async function loadNetwork(date: string) {
   for (const feed of FEEDS) await loadFeed(feed); // one at a time: stop_times are huge
   const all = [...patterns.values()];
   all.forEach((p) => p.trips.sort((a, b) => a.dep[0] - b.dep[0]));
-  return { stops, patterns: all, transfers };
+  return { stops, patterns: all, transfers, shapes };
 }
 
 /* ---------- subway doors and platform signs ---------- */
@@ -318,6 +334,69 @@ async function loadStations(): Promise<Map<string, Station>> {
     gives the last stop instead. */
 const platformSign = (label = "") =>
   /^(Out|In|North|South|East|West)bound$|^Last Stop$/i.test(label) ? undefined : label || undefined;
+
+/* ---------- the way a train or bus goes ---------- */
+
+/** The part of a route's path between its first and last stop here, along
+    the real streets and tracks. Falls back to joining up the stops. */
+function follow(path: [number, number][], calls: LatLon[]): [number, number][] {
+  const straight = calls.map((c): [number, number] => [c.lat, c.lon]);
+  const point = (p: [number, number]): LatLon => ({ lat: p[0], lon: p[1] });
+  // The nearest spot on the path to each stop, never going back, so a route
+  // that loops or doubles back is followed the way it runs.
+  const spots: { i: number; at: [number, number] }[] = [];
+  let from = 0;
+  for (const c of calls) {
+    let best = Infinity,
+      spot = { i: from, at: path[from] };
+    for (let i = from; i < path.length - 1; i++) {
+      const a = path[i],
+        b = path[i + 1],
+        k = Math.cos((c.lat * Math.PI) / 180);
+      const dx = (b[1] - a[1]) * k,
+        dy = b[0] - a[0];
+      const t = Math.max(
+        0,
+        Math.min(1, ((c.lon - a[1]) * k * dx + (c.lat - a[0]) * dy) / (dx * dx + dy * dy || 1e-18)),
+      );
+      const at: [number, number] = [a[0] + dy * t, a[1] + (b[1] - a[1]) * t];
+      const m = metres(point(at), c);
+      if (m < best) {
+        best = m;
+        spot = { i, at };
+      } else if (best < 60 && m > best + 500) break;
+    }
+    if (best > 120) return straight;
+    spots.push(spot);
+    from = spot.i;
+  }
+  const a = spots[0],
+    b = spots[spots.length - 1];
+  return thin([a.at, ...path.slice(a.i + 1, b.i + 1), b.at]);
+}
+/** Drops points that a straight line passes within 3 m of (Douglas-Peucker). */
+function thin(line: [number, number][]): [number, number][] {
+  if (line.length < 3) return line;
+  const a = line[0],
+    b = line[line.length - 1],
+    k = Math.cos((a[0] * Math.PI) / 180) * 111320;
+  const bx = (b[1] - a[1]) * k,
+    by = (b[0] - a[0]) * 111320,
+    len = Math.hypot(bx, by);
+  let far = 0,
+    at = 0;
+  for (let i = 1; i < line.length - 1; i++) {
+    const x = (line[i][1] - a[1]) * k,
+      y = (line[i][0] - a[0]) * 111320;
+    const d = len ? Math.abs(x * by - y * bx) / len : Math.hypot(x, y);
+    if (d > far) {
+      far = d;
+      at = i;
+    }
+  }
+  if (far <= 3) return [a, b];
+  return [...thin(line.slice(0, at + 1)).slice(0, -1), ...thin(line.slice(at))];
+}
 
 /* ---------- walking, street by street ---------- */
 
@@ -545,7 +624,7 @@ async function main() {
   if (existsSync(join(CACHE, "walks-raw.json")))
     walks = JSON.parse(await readFile(join(CACHE, "walks-raw.json"), "utf8"));
   const [net, stations] = [await loadNetwork(date), await loadStations()];
-  const { stops, patterns } = net;
+  const { stops, patterns, shapes } = net;
   console.log(`Timetable for ${date}: ${stops.length} stops, ${patterns.length} route patterns.`);
 
   const members = new Map<string, number[]>(); // place -> its stops
@@ -696,7 +775,14 @@ async function main() {
   function service({ from, to }: Found): Service | null {
     const key = from + ">" + to;
     if (services.has(key)) return services.get(key)!;
-    const seen: { route: string; side: number; ride: number; head: string; path: number[] }[] = [];
+    const seen: {
+      route: string;
+      side: number;
+      ride: number;
+      head: string;
+      shape: string;
+      path: number[];
+    }[] = [];
     members.get(from)!.forEach((s) =>
       through.get(s)?.forEach(([pi, i]) => {
         const p = patterns[pi];
@@ -705,7 +791,14 @@ async function main() {
         p.trips.forEach((t) => {
           if (t.dep[i] < WINDOW[0] || t.dep[i] > WINDOW[1]) return;
           const path = p.stops.slice(i, j + 1);
-          seen.push({ route: p.route, side: s, ride: t.arr[j] - t.dep[i], head: t.head, path });
+          seen.push({
+            route: p.route,
+            side: s,
+            ride: t.arr[j] - t.dep[i],
+            head: t.head,
+            shape: t.shape,
+            path,
+          });
         });
       }),
     );
@@ -733,7 +826,15 @@ async function main() {
         const path = common(l.list.map((t) => t.path.join()))[0]
           .split(",")
           .map(Number);
-        return { route: l.route, toward: common(l.list.map((t) => t.head)).slice(0, 2), path };
+        const shape = common(
+          l.list.filter((t) => t.path.join() === path.join()).map((t) => t.shape),
+        )[0];
+        return {
+          route: l.route,
+          toward: common(l.list.map((t) => t.head)).slice(0, 2),
+          path,
+          shape,
+        };
       });
       const before = new Set(usual.map((u) => stops[u.path[u.path.length - 2]].name));
       const mode = stops[mine[0].side].mode;
@@ -748,7 +849,13 @@ async function main() {
         before: before.size === 1 && usual[0].path.length > 2 ? [...before][0] : undefined,
         every: Math.max(1, Math.round((WINDOW[1] - WINDOW[0]) / kept.length)),
         mins: Math.max(1, Math.round(median(kept.map((t) => t.ride)))),
-        line: encodeLine(usual[0].path.map((s) => [stops[s].lat, stops[s].lon])),
+        line: encodeLine(
+          follow(
+            shapes.get(usual[0].shape) || [],
+            usual[0].path.map((s) => stops[s]),
+          ),
+        ),
+        calls: encodeLine(usual[0].path.map((s) => [stops[s].lat, stops[s].lon])),
         side,
       };
     }

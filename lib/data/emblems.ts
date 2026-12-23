@@ -11,6 +11,12 @@ export interface Emblem {
 
 export const EMBLEMS: Emblem[] = [
   {
+    name: "Columbia University",
+    full: "Columbia University",
+    logo: "/assets/schools/mask/columbia.png",
+    wide: true,
+  },
+  {
     name: "CUNY Baruch College",
     full: "Baruch College",
     logo: "/assets/schools/mask/baruch-college.png",
