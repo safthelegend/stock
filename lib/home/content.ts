@@ -30,6 +30,15 @@ export const PARTNERS: Partner[] = [
     text: "A New York nonprofit fighting for dignified food access for all. Every Saturday, its volunteers rescue unsold fresh produce from the Hunts Point Market and bring it to neighbors who need it, through community-led food sites and community fridges: more than 3,000,000 pounds of produce so far.",
   },
   {
+    mark: "rlc",
+    kicker: "Partner",
+    name: "Rescuing Leftover Cuisine",
+    href: "https://www.rescuingleftovercuisine.org/",
+    logoLabel: "Rescuing Leftover Cuisine website (opens in a new tab)",
+    linkText: "Visit rescuingleftovercuisine.org",
+    text: "A New York nonprofit, founded in 2013, whose volunteers pick up good food that restaurants and other businesses would otherwise throw away and bring it to shelters, soup kitchens and other local organizations. In 2023 alone it rescued almost 4 million pounds of food.",
+  },
+  {
     mark: "camba",
     kicker: "Partner",
     name: "CAMBA",
@@ -73,15 +82,6 @@ export const PARTNERS: Partner[] = [
     logoLabel: "North Brooklyn Mutual Aid newsletter (opens in a new tab)",
     linkText: "Visit nbkma.substack.com",
     text: "A volunteer network in Greenpoint and Williamsburg that started in March 2020 to connect neighbors hit by the pandemic with the volunteers and local groups who could help, and soon grew to hundreds of volunteers. Its projects include a community fridge on Nassau Avenue and NBK Essentials, which brings essential items and a weekly meal to unhoused neighbors.",
-  },
-  {
-    mark: "rlc",
-    kicker: "Partner",
-    name: "Rescuing Leftover Cuisine",
-    href: "https://www.rescuingleftovercuisine.org/",
-    logoLabel: "Rescuing Leftover Cuisine website (opens in a new tab)",
-    linkText: "Visit rescuingleftovercuisine.org",
-    text: "A New York nonprofit, founded in 2013, whose volunteers pick up good food that restaurants and other businesses would otherwise throw away and bring it to shelters, soup kitchens and other local organizations. In 2023 alone it rescued almost 4 million pounds of food.",
   },
   /* [TODO] Placeholder mark: the NY State Senate seal was removed from this card. Replace with a logo the campaign has approved. */
   {
