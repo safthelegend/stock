@@ -75,8 +75,6 @@ export const PARTNERS: Partner[] = [
     text: "A volunteer network in Greenpoint and Williamsburg that started in March 2020 to connect neighbors hit by the pandemic with the volunteers and local groups who could help, and soon grew to hundreds of volunteers. Its projects include a community fridge on Nassau Avenue and NBK Essentials, which brings essential items and a weekly meal to unhoused neighbors.",
   },
   {
-    // [TODO] Placeholder mark: the name set in the site's font. Replace with
-    // Rescuing Leftover Cuisine's own logo (then run tools/emblems.py).
     mark: "rlc",
     kicker: "Partner",
     name: "Rescuing Leftover Cuisine",

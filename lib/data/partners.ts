@@ -91,8 +91,6 @@ export const PARTNER_ORGS: EndorseCard[] = [
     link: { href: "https://nbkma.substack.com/", text: "Visit nbkma.substack.com" },
   },
   {
-    // [TODO] Placeholder mark: the name set in the site's font. Replace with
-    // Rescuing Leftover Cuisine's own logo (then run tools/emblems.py).
     kicker: "Partner",
     name: "Rescuing Leftover Cuisine",
     mark: "endorse-rlc",
@@ -178,6 +176,16 @@ export const COVER_STICKERS: CoverSticker[] = [
     sb: "#F6E7B9",
     si: "#2E5A22",
     pad: 2.4,
+    round: true,
+  },
+  {
+    mark: "endorse-rlc-emblem",
+    x: 59,
+    y: 37,
+    w: 14.5,
+    r: 8,
+    si: "#33A4DB",
+    pad: 1.2,
     round: true,
   },
 ];
