@@ -32,6 +32,18 @@ export const PARTNER_ORGS: EndorseCard[] = [
   },
   {
     kicker: "Partner",
+    name: "Rescuing Leftover Cuisine",
+    mark: "endorse-rlc",
+    logoHref: "https://www.rescuingleftovercuisine.org/",
+    logoLabel: "Rescuing Leftover Cuisine website (opens in a new tab)",
+    text: "A New York nonprofit, founded in 2013, whose volunteers pick up good food that restaurants and other businesses would otherwise throw away and bring it to shelters, soup kitchens and other local organizations. In 2023 alone it rescued almost 4 million pounds of food.",
+    link: {
+      href: "https://www.rescuingleftovercuisine.org/",
+      text: "Visit rescuingleftovercuisine.org",
+    },
+  },
+  {
+    kicker: "Partner",
     name: "CAMBA",
     mark: "endorse-camba",
     logoHref: "https://camba.org/",
@@ -89,18 +101,6 @@ export const PARTNER_ORGS: EndorseCard[] = [
     logoLabel: "North Brooklyn Mutual Aid newsletter (opens in a new tab)",
     text: "A volunteer network in Greenpoint and Williamsburg that started in March 2020 to connect neighbors hit by the pandemic with the volunteers and local groups who could help, and soon grew to hundreds of volunteers. Its projects include a community fridge on Nassau Avenue and NBK Essentials, which brings essential items and a weekly meal to unhoused neighbors.",
     link: { href: "https://nbkma.substack.com/", text: "Visit nbkma.substack.com" },
-  },
-  {
-    kicker: "Partner",
-    name: "Rescuing Leftover Cuisine",
-    mark: "endorse-rlc",
-    logoHref: "https://www.rescuingleftovercuisine.org/",
-    logoLabel: "Rescuing Leftover Cuisine website (opens in a new tab)",
-    text: "A New York nonprofit, founded in 2013, whose volunteers pick up good food that restaurants and other businesses would otherwise throw away and bring it to shelters, soup kitchens and other local organizations. In 2023 alone it rescued almost 4 million pounds of food.",
-    link: {
-      href: "https://www.rescuingleftovercuisine.org/",
-      text: "Visit rescuingleftovercuisine.org",
-    },
   },
   {
     // [TODO] Placeholder mark: the NY State Senate seal was removed from this
