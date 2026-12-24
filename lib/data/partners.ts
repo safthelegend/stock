@@ -91,6 +91,20 @@ export const PARTNER_ORGS: EndorseCard[] = [
     link: { href: "https://nbkma.substack.com/", text: "Visit nbkma.substack.com" },
   },
   {
+    // [TODO] Placeholder mark: the name set in the site's font. Replace with
+    // Rescuing Leftover Cuisine's own logo (then run tools/emblems.py).
+    kicker: "Partner",
+    name: "Rescuing Leftover Cuisine",
+    mark: "endorse-rlc",
+    logoHref: "https://www.rescuingleftovercuisine.org/",
+    logoLabel: "Rescuing Leftover Cuisine website (opens in a new tab)",
+    text: "A New York nonprofit, founded in 2013, whose volunteers pick up good food that restaurants and other businesses would otherwise throw away and bring it to shelters, soup kitchens and other local organizations. In 2023 alone it rescued almost 4 million pounds of food.",
+    link: {
+      href: "https://www.rescuingleftovercuisine.org/",
+      text: "Visit rescuingleftovercuisine.org",
+    },
+  },
+  {
     // [TODO] Placeholder mark: the NY State Senate seal was removed from this
     // card. Replace with a logo the campaign has approved.
     kicker: "Endorsement",

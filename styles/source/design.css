@@ -2064,6 +2064,16 @@ h2.sec-title > .anchor-link {
     no-repeat;
   mask: url("/assets/endorsements/mask/north-brooklyn-mutual-aid.png") center / contain no-repeat;
 }
+/* [TODO] Placeholder: the name in the site's font, not Rescuing Leftover
+   Cuisine's logo. Replace the file and the aspect ratio with the real one. */
+.endorse-rlc {
+  height: 128px;
+  aspect-ratio: 427 / 268;
+  -webkit-mask: url("/assets/endorsements/mask/rescuing-leftover-cuisine-placeholder.svg") center /
+    contain no-repeat;
+  mask: url("/assets/endorsements/mask/rescuing-leftover-cuisine-placeholder.svg") center / contain
+    no-repeat;
+}
 .endorse-body {
   display: flex;
   flex-direction: column;
@@ -2128,6 +2138,7 @@ h2.sec-title > .anchor-link {
   .endorse-wapo,
   .endorse-onelove,
   .endorse-senate,
+  .endorse-rlc,
   .endorse-news12 {
     height: 100px;
   }
