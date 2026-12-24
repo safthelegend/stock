@@ -35,7 +35,10 @@ MODE = {"wellsprings-school": "alpha", "camba": "alpha",
         "icna-relief": [(0.36, 0.55, 0.80), (1.0, 0.64, 0.88)],
         # Cafeteria Culture: the green and orange lettering is solid; the pale
         # blue circle and yellow dot behind it stay clear.
-        "cafeteria-culture": [(1.0, 0.70, 0.80)]}
+        "cafeteria-culture": [(1.0, 0.70, 0.80)],
+        # Rescuing Leftover Cuisine: one light blue, solid throughout.
+        "rescuing-leftover-cuisine": [(1.0, 0.62, 0.95)],
+        "rescuing-leftover-cuisine-emblem": [(1.0, 0.62, 0.95)]}
 INK_SOLID, INK_CLEAR = 0.45, 0.78   # luminance: below SOLID is opaque, above CLEAR is clear
 
 

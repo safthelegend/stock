@@ -2064,6 +2064,20 @@ h2.sec-title > .anchor-link {
     no-repeat;
   mask: url("/assets/endorsements/mask/north-brooklyn-mutual-aid.png") center / contain no-repeat;
 }
+.endorse-rlc {
+  width: 300px;
+  aspect-ratio: 655 / 244;
+  -webkit-mask: url("/assets/endorsements/mask/rescuing-leftover-cuisine.png") center / contain
+    no-repeat;
+  mask: url("/assets/endorsements/mask/rescuing-leftover-cuisine.png") center / contain no-repeat;
+}
+/* the emblem on its own, for the round sticker on the Partners cover */
+.endorse-rlc-emblem {
+  -webkit-mask: url("/assets/endorsements/mask/rescuing-leftover-cuisine-emblem.png") center /
+    contain no-repeat;
+  mask: url("/assets/endorsements/mask/rescuing-leftover-cuisine-emblem.png") center / contain
+    no-repeat;
+}
 .endorse-body {
   display: flex;
   flex-direction: column;
