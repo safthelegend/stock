@@ -48,7 +48,7 @@ export default function EmblemStrip({
   className?: string;
   emblems?: Emblem[];
 }) {
-  const items = emblems.filter((s) => s.logo);
+  const items = emblems.filter((s) => s.logo && !s.offStrip);
   const hydrated = useHydrated();
   const { reduced } = useMotion();
   const moving = hydrated && !reduced;

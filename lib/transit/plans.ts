@@ -1,6 +1,8 @@
 /* Ready-made directions from a school to a drop-off, written by
    tools/transit.ts and read by the portal's Directions tab. */
 
+/* `line` is where a leg goes on the map: along the streets and tracks. */
+
 /** On foot. `to` is where it ends; empty means the drop-off itself. */
 export interface WalkLeg {
   kind: "walk";
@@ -25,6 +27,8 @@ export interface RideLeg {
   every: number;
   mins: number;
   line: string;
+  /** each stop's place, first to last, as a map line */
+  calls: string;
 }
 /** Changing lines without leaving the station or stop. */
 interface ChangeLeg {

@@ -6,6 +6,8 @@ import { findDropoff, type Dropoff } from "@/lib/data/dropoffs";
 import { SITES } from "@/lib/data/sites";
 import { mapsUrl } from "@/lib/fridges";
 import type { MapView } from "@/lib/map/placesMap";
+import { isReduced } from "@/lib/stb/motion";
+import { routeColor } from "@/lib/transit/lines";
 import { dropoffs, schools } from "@/lib/portal/deliveries";
 import {
   decodeLine,
@@ -15,7 +17,7 @@ import {
   type RideLeg,
   type SchoolPlans,
 } from "@/lib/transit/plans";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Combo from "./Combo";
 import { PortalIcon, type PortalIconName } from "./ui";
 
@@ -56,16 +58,84 @@ function PlanName({ plan }: { plan: Plan }) {
   ));
 }
 
-function Leg({ leg, next, place }: { leg: PlanLeg; next?: PlanLeg; place: Dropoff }) {
+/** The map's view of a way: each leg along its real streets or tracks in its
+    line's colour, and the stops where you get on, change and get off. */
+function planMap(plan: Plan, school: string, place: Dropoff): Pick<MapView, "lines" | "pins"> {
+  const legs = plan.legs.filter((l) => l.kind !== "change");
+  const stops: MapView["pins"] = [];
+  const stop = (name: string, [lat, lon]: [number, number], color: string, ids: string[]) => {
+    // Getting off one line and onto another at the same place is one stop.
+    const last = stops[stops.length - 1];
+    if (last && last.label === name) {
+      last.tag = ids;
+      return;
+    }
+    stops.push({ id: "stop" + stops.length, kind: "stop", lat, lon, label: name, color, tag: ids });
+  };
+  const lines = legs.map((l) => {
+    const points = decodeLine(l.line);
+    if (l.kind === "walk") return { kind: l.kind, points };
+    const color = routeColor(l.lines[0].id),
+      calls = decodeLine(l.calls);
+    stop(l.from, calls[0], color, lineNames(l));
+    stop(l.to, calls[calls.length - 1], color, []);
+    return { kind: l.kind, points, color, calls };
+  });
+  const [lat, lon] = lines[0].points[0];
+  return {
+    lines,
+    pins: [
+      {
+        id: "end",
+        kind: "fridge",
+        lat: place.lat,
+        lon: place.lon,
+        label: place.title,
+        tone: "fresh",
+        tag: [],
+      },
+      ...stops,
+      { id: "school", kind: "school", lat, lon, label: school, tag: [] },
+    ],
+  };
+}
+
+/** A step's heading, which shows that step on the map. */
+function See({ on, onSee, children }: { on: boolean; onSee?: () => void; children: ReactNode }) {
+  if (!onSee) return <h3>{children}</h3>;
+  return (
+    <h3>
+      <button type="button" className="dx-see" aria-pressed={on} onClick={onSee}>
+        {children}
+      </button>
+    </h3>
+  );
+}
+
+function Leg({
+  leg,
+  next,
+  place,
+  on,
+  onSee,
+}: {
+  leg: PlanLeg;
+  next?: PlanLeg;
+  place: Dropoff;
+  on: boolean;
+  onSee?: () => void;
+}) {
   const icon: PortalIconName =
     leg.kind === "walk" ? "walk" : leg.kind === "change" ? "swap" : leg.mode;
   return (
-    <li className={"dx-leg is-" + leg.kind}>
+    <li className={"dx-leg is-" + leg.kind + (on ? " is-seen" : "")}>
       <PortalIcon name={icon} cls="dx-ico" />
       <div className="dx-body">
         {leg.kind === "walk" ? (
           <>
-            <h3>{"Walk to " + (leg.to || place.title)}</h3>
+            <See on={on} onSee={onSee}>
+              {"Walk to " + (leg.to || place.title)}
+            </See>
             <p className="dx-meta">{leg.mins + " min, " + feet(leg.miles)}</p>
             {leg.steps.length > 0 && (
               <ol className="dx-turns">
@@ -92,10 +162,10 @@ function Leg({ leg, next, place }: { leg: PlanLeg; next?: PlanLeg; place: Dropof
           </>
         ) : (
           <>
-            <h3>
+            <See on={on} onSee={onSee}>
               Take the <Lines ids={lineNames(leg)} /> {leg.mode === "bus" ? "bus" : "train"} to{" "}
               {leg.to}
-            </h3>
+            </See>
             <p className="dx-meta">
               {leg.mins + " min. One comes about every " + leg.every + " min."}
             </p>
@@ -140,28 +210,27 @@ function Plans({
   onLog: () => void;
 }) {
   const [way, setWay] = useState(0);
-  const [streets, setStreets] = useState(false);
+  /* The leg being looked at on the map; null shows the whole trip. Legs that
+     are a change of trains have nothing to draw, so lines skip them. */
+  const [seen, setSeen] = useState<number | null>(null);
+  const mapBox = useRef<HTMLDivElement>(null);
   const plan = plans[way] || plans[0];
-  const view = useMemo<MapView>(() => {
-    const lines = plan.legs.flatMap((l) =>
-      l.kind === "change" ? [] : [{ kind: l.kind, points: decodeLine(l.line) }],
-    );
-    const start = lines[0].points[0];
-    return {
-      lines,
-      pins: [
-        { id: "school", kind: "school", lat: start[0], lon: start[1], label: school },
-        {
-          id: "end",
-          kind: "fridge",
-          lat: place.lat,
-          lon: place.lon,
-          label: place.title,
-          tone: "fresh",
-        },
-      ],
-    };
-  }, [plan, place, school]);
+  const drawn = useMemo(() => planMap(plan, school, place), [plan, school, place]);
+  const view = useMemo<MapView>(
+    () => ({
+      ...drawn,
+      focus:
+        seen === null ? null : plan.legs.slice(0, seen).filter((l) => l.kind !== "change").length,
+    }),
+    [drawn, plan, seen],
+  );
+  const see = (i: number) => {
+    setSeen(i === seen ? null : i);
+    mapBox.current?.scrollIntoView({
+      behavior: isReduced() ? "auto" : "smooth",
+      block: "nearest",
+    });
+  };
   const borough = SITES.find((s) => s.name === school)?.borough || "New York";
   const when = new Date(timetable + "T12:00:00").toLocaleDateString("en-US", {
     month: "long",
@@ -174,7 +243,15 @@ function Plans({
       {plans.length > 1 && (
         <div className="dx-ways" role="group" aria-label="Ways to get there">
           {plans.map((p, i) => (
-            <button key={i} type="button" aria-pressed={p === plan} onClick={() => setWay(i)}>
+            <button
+              key={i}
+              type="button"
+              aria-pressed={p === plan}
+              onClick={() => {
+                setWay(i);
+                setSeen(null);
+              }}
+            >
               <b>
                 <PlanName plan={p} />
               </b>
@@ -186,11 +263,19 @@ function Plans({
       <div className="dx-grid">
         <div className="p-card dx-card">
           <p className="dx-total">
-            <b>{"About " + plan.mins + " min"}</b> door to door, with a typical wait
+            <b>{"About " + plan.mins + " min"}</b> door to door, with a typical wait. Pick a step to
+            see it on the map.
           </p>
           <ol className="dx-legs">
             {plan.legs.map((l, i) => (
-              <Leg key={way + "-" + i} leg={l} next={plan.legs[i + 1]} place={place} />
+              <Leg
+                key={way + "-" + i}
+                leg={l}
+                next={plan.legs[i + 1]}
+                place={place}
+                on={seen === i}
+                onSee={l.kind === "change" ? undefined : () => see(i)}
+              />
             ))}
             <li className="dx-leg is-end">
               <PortalIcon name="check" cls="dx-ico" />
@@ -221,7 +306,7 @@ function Plans({
             OpenStreetMap contributors.
           </p>
         </div>
-        <div className="dx-map">
+        <div className="dx-map" ref={mapBox}>
           <PlacesMap
             label={
               "Map of the way from " +
@@ -231,8 +316,8 @@ function Plans({
               ". The steps are in the list."
             }
             view={view}
-            streets={streets}
-            onStreets={() => setStreets(true)}
+            streets
+            action={seen === null ? undefined : { label: "Whole trip", run: () => setSeen(null) }}
           />
         </div>
       </div>

@@ -7,9 +7,19 @@ export interface Emblem {
   logo: string;
   /** a wide logo gets more room */
   wide?: boolean;
+  /** not in the "Built by students from" strip; its logo is still used on the
+      team cards and the Partners page */
+  offStrip?: boolean;
 }
 
+/** In the order the strip shows them. */
 export const EMBLEMS: Emblem[] = [
+  {
+    name: "Columbia University",
+    full: "Columbia University",
+    logo: "/assets/schools/mask/columbia.png",
+    wide: true,
+  },
   {
     name: "CUNY Baruch College",
     full: "Baruch College",
@@ -22,14 +32,50 @@ export const EMBLEMS: Emblem[] = [
     logo: "/assets/schools/mask/queens-college.png",
   },
   {
-    name: "James Madison High School",
-    full: "James Madison High School",
-    logo: "/assets/schools/mask/james-madison.png",
+    name: "Stuyvesant High School",
+    full: "Stuyvesant High School",
+    logo: "/assets/schools/Stuyvesant.svg",
+  },
+  {
+    name: "Bronx High School of Science",
+    full: "Bronx High School of Science",
+    logo: "/assets/schools/mask/bronx-science.png",
+  },
+  {
+    name: "Brooklyn Technical High School",
+    full: "Brooklyn Technical High School",
+    logo: "/assets/schools/mask/brooklyn-tech.png",
   },
   {
     name: "Midwood High School",
     full: "Midwood High School",
     logo: "/assets/schools/mask/midwood.png",
+  },
+  {
+    name: "James Madison High School",
+    full: "James Madison High School",
+    logo: "/assets/schools/mask/james-madison.png",
+  },
+  {
+    name: "Aviation High School",
+    full: "Aviation High School",
+    logo: "/assets/schools/mask/aviation.png",
+    wide: true,
+  },
+  {
+    name: "New Hyde Park Memorial High School",
+    full: "New Hyde Park Memorial High School",
+    logo: "/assets/schools/mask/new-hyde-park.png",
+  },
+  {
+    name: "William Cullen Bryant High School",
+    full: "William Cullen Bryant High School",
+    logo: "/assets/schools/mask/william-cullen-bryant.png",
+  },
+  {
+    name: "Benjamin Cardozo High School",
+    full: "Benjamin N. Cardozo High School",
+    logo: "/assets/schools/mask/cardozo.png",
   },
   {
     name: "Wellspring Schools",
@@ -41,47 +87,7 @@ export const EMBLEMS: Emblem[] = [
     name: "Rachel Carson High School",
     full: "Rachel Carson High School",
     logo: "/assets/schools/mask/rachel-carson.png",
-  },
-  {
-    name: "Brooklyn Technical High School",
-    full: "Brooklyn Technical High School",
-    logo: "/assets/schools/mask/brooklyn-tech.png",
-  },
-  {
-    name: "Benjamin Cardozo High School",
-    full: "Benjamin N. Cardozo High School",
-    logo: "/assets/schools/mask/cardozo.png",
-  },
-  {
-    name: "Stuyvesant High School",
-    full: "Stuyvesant High School",
-    logo: "/assets/schools/Stuyvesant.svg",
-  },
-  {
-    name: "Aviation High School",
-    full: "Aviation High School",
-    logo: "/assets/schools/mask/aviation.png",
-    wide: true,
-  },
-  {
-    name: "William Cullen Bryant High School",
-    full: "William Cullen Bryant High School",
-    logo: "/assets/schools/mask/william-cullen-bryant.png",
-  },
-  {
-    name: "Baccalaureate School for Global Education",
-    full: "Baccalaureate School for Global Education",
-    logo: "/assets/schools/mask/bsge.png",
-  },
-  {
-    name: "Bronx High School of Science",
-    full: "Bronx High School of Science",
-    logo: "/assets/schools/mask/bronx-science.png",
-  },
-  {
-    name: "New Hyde Park Memorial High School",
-    full: "New Hyde Park Memorial High School",
-    logo: "/assets/schools/mask/new-hyde-park.png",
+    offStrip: true,
   },
 ];
 

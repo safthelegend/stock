@@ -113,6 +113,14 @@ test("every school with a fridge has directions that start and end in the right 
           k = milesBetween(at(end), at(start));
           assert.ok(k < 0.25, `A gap of ${k.toFixed(2)} mi in ${what}`);
         }
+        p.legs.forEach((l) => {
+          if (l.kind !== "ride") return;
+          // The drawn route runs from the first stop to the last one.
+          const line = decodeLine(l.line),
+            calls = decodeLine(l.calls);
+          assert.ok(milesBetween(at(line[0]), at(calls[0])) < 0.08, "Route start: " + what);
+          assert.ok(milesBetween(at(line.pop()!), at(calls.pop()!)) < 0.08, "Route end: " + what);
+        });
         const moving = p.legs.reduce((t, l) => t + l.mins, 0);
         assert.ok(p.mins >= moving && p.mins <= moving + 46, "Odd total: " + what);
       });
