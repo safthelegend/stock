@@ -15,10 +15,9 @@ export interface Emblem {
 /** In the order the strip shows them. */
 export const EMBLEMS: Emblem[] = [
   {
-    name: "Columbia University",
-    full: "Columbia University",
-    logo: "/assets/schools/mask/columbia.png",
-    wide: true,
+    name: "Princeton University",
+    full: "Princeton University",
+    logo: "/assets/schools/mask/princeton.png",
   },
   {
     name: "CUNY Baruch College",
@@ -76,6 +75,36 @@ export const EMBLEMS: Emblem[] = [
     name: "Benjamin Cardozo High School",
     full: "Benjamin N. Cardozo High School",
     logo: "/assets/schools/mask/cardozo.png",
+  },
+  {
+    name: "The Brooklyn Latin School",
+    full: "The Brooklyn Latin School",
+    logo: "/assets/schools/mask/brooklyn-latin.png",
+  },
+  {
+    name: "Bayside High School",
+    full: "Bayside High School",
+    logo: "/assets/schools/mask/bayside.png",
+  },
+  {
+    name: "Whitney High School",
+    full: "Whitney High School",
+    logo: "/assets/schools/mask/whitney.png",
+  },
+  {
+    name: "John Adams High School",
+    full: "John Adams High School",
+    logo: "/assets/schools/mask/john-adams.png",
+  },
+  {
+    name: "HS for Construction Trades, Engineering and Architecture",
+    full: "High School for Construction Trades, Engineering and Architecture",
+    logo: "/assets/schools/mask/ctea.png",
+  },
+  {
+    name: "Academy of Hospitality and Tourism",
+    full: "Academy of Hospitality and Tourism at Erasmus",
+    logo: "/assets/schools/mask/aoht.png",
   },
   {
     name: "Wellspring Schools",

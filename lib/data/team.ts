@@ -174,16 +174,58 @@ export const CREWS: Crew[] = [
           "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
       },
       {
-        name: "Jaami Patwary",
+        name: "Nafees Hye",
         role: "Representative",
-        school: "Rachel Carson High School",
+        school: "New Hyde Park Memorial High School",
         about:
           "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
       },
       {
-        name: "Nafees Hye",
+        name: "Rohit Dey",
         role: "Representative",
-        school: "New Hyde Park Memorial High School",
+        school: "Aviation High School",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Anhar Ahmed",
+        role: "Representative",
+        school: "William Cullen Bryant High School",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Yuvaan Tandon",
+        role: "Representative",
+        school: "Whitney High School",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Wahi Raza",
+        role: "Representative, Policy",
+        school: "Bayside High School",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Justin Pineda",
+        role: "Representative",
+        school: "High School for Construction Trades, Engineering and Architecture",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Iris Cai",
+        role: "Representative",
+        school: "John Adams High School",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Elizabeth Samuels",
+        role: "Representative",
+        school: "John Adams High School",
         about:
           "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
       },
@@ -217,7 +259,7 @@ export const CREWS: Crew[] = [
         about: "Maintains the temperature loggers and keeps Track the Box running on the ground.",
       },
       {
-        name: "Shafeen Basher",
+        name: "Tanvir Hoque",
         role: "Partnerships Operator",
         school: "Stuyvesant High School",
         about:
@@ -228,12 +270,6 @@ export const CREWS: Crew[] = [
         role: "Records & Data Coordinator",
         school: "Stuyvesant High School",
         about: "Keeps pickup logs, manifests, and temperature records organized and auditable.",
-      },
-      {
-        name: "Takla Tsering",
-        role: "Brooklyn Site Operator",
-        school: "Midwood High School",
-        about: "Runs day-to-day pickups at a Brooklyn partner school and is its point of contact.",
       },
     ],
   },
@@ -348,6 +384,78 @@ export const CREWS: Crew[] = [
         school: "Benjamin N. Cardozo High School",
         about: "Helps with food collection, packing, and pickup runs at their school.",
       },
+      {
+        name: "Shafeen Basher",
+        role: "Volunteer",
+        school: "Stuyvesant High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Takla Tsering",
+        role: "Volunteer",
+        school: "Midwood High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Jeremiah Rosario",
+        role: "Volunteer",
+        school: "Midwood High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Barack Hossain",
+        role: "Volunteer",
+        school: "Bronx High School of Science",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Arham Chaudhry",
+        role: "Volunteer",
+        school: "The Brooklyn Latin School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Jaami Patwary",
+        role: "Volunteer",
+        school: "Rachel Carson High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Abiyan Alam",
+        role: "Volunteer",
+        school: "Stuyvesant High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Mahadi Alam",
+        role: "Volunteer",
+        school: "Stuyvesant High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Nith Yamasinghe",
+        role: "Volunteer",
+        school: "Stuyvesant High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Andy Liu",
+        role: "Volunteer",
+        school: "Stuyvesant High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Jarif Saad",
+        role: "Volunteer",
+        school: "Academy of Hospitality and Tourism at Erasmus",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Liqi Chen",
+        role: "Volunteer",
+        school: "Midwood High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
     ],
   },
   {
@@ -369,6 +477,12 @@ export const CREWS: Crew[] = [
         name: "Jaedon Yassin",
         role: "Mentor",
         school: "Baruch College",
+        about: "Advises the student team and supports sites across the program.",
+      },
+      {
+        name: "Ali Chaudhry",
+        role: "Mentor",
+        school: "Princeton University",
         about: "Advises the student team and supports sites across the program.",
       },
     ],
