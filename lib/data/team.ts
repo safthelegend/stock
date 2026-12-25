@@ -208,6 +208,27 @@ export const CREWS: Crew[] = [
         about:
           "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
       },
+      {
+        name: "Justin Pineda",
+        role: "Representative",
+        school: "High School for Construction Trades, Engineering and Architecture",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Iris Cai",
+        role: "Representative",
+        school: "John Adams High School",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Elizabeth Samuels",
+        role: "Representative",
+        school: "John Adams High School",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
     ],
   },
   {
