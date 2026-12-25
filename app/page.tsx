@@ -22,6 +22,7 @@ const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Stock The Block" },
+  alternates: { canonical: "/" },
   description:
     "A student-run program moving sealed surplus cafeteria food from NYC schools to nearby food banks/community fridges, with every delivery on a public log.",
   openGraph: {

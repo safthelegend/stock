@@ -25,6 +25,7 @@ const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Getting started: Stock The Block" },
+  alternates: { canonical: "/getting-started" },
   description:
     "What starting Stock The Block at your school actually looks like: the sequence, the pickup cadence, and what you'll need before the first run.",
   openGraph: {

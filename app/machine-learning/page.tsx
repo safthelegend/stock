@@ -11,6 +11,7 @@ const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Machine Learning: Stock The Block" },
+  alternates: { canonical: "/machine-learning" },
   description:
     "Count the Box: a model that counts the food in every Stock The Block delivery from its photo. Coming soon.",
   openGraph: {

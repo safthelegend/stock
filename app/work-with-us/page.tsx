@@ -12,6 +12,7 @@ const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Work With Us: Stock The Block" },
+  alternates: { canonical: "/work-with-us" },
   description:
     "Work with Stock The Block: join a student crew, start it at your school, or become a drop-off for a food bank or community fridge.",
   openGraph: {

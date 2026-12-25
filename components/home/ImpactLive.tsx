@@ -1,14 +1,13 @@
 "use client";
 
 import { IMPACT_TYPED } from "@/lib/home/content";
-import { fetchPublicLog, type PublicLogRow } from "@/lib/publicLog";
+import { watchPublicLog } from "@/lib/publicLog";
 import { isReduced } from "@/lib/stb/motion";
 import { useEffect } from "react";
 
 /* ---------- live impact: the hero card (#impact) and Our Impact (#metrics) ----------
-   (mainpage.js) Both read the public delivery log. The totals come fast
-   first, from one plain request (fetchPublicLog), then a Firestore
-   onSnapshot listener keeps them live, so they move the moment an admin
+   (mainpage.js) Both read the public delivery log. A Firestore listener
+   (watchPublicLog) keeps them live, so they move the moment an admin
    verifies a delivery ("verified" = accepted, the log page's rule). Until
    then the page holds the best totals it has: the typed ones in the markup
    (IMPACT_TYPED) or, if newer, the ones this browser saw last time. The hero
@@ -272,47 +271,22 @@ export default function ImpactLive() {
       revealHero();
     }
 
-    /* Fast first, then live. Once Firestore has delivered, the quick
-       fetch's answer (if later) is ignored. */
-    let live = false;
-    const ac = new AbortController();
-    cleanups.push(() => ac.abort());
     setState("connecting", "Loading latest");
-    fetchPublicLog(ac.signal)
-      .then((rows: PublicLogRow[]) => {
-        if (live || dead) return;
+    const stopWatching = watchPublicLog({
+      onRows: (rows, live) => {
         update(rows);
-        setState("fresh", "Up to date");
-      })
-      .catch((err: Error) => {
-        if (!dead) console.warn("Impact totals, quick fetch:", err.message || err);
-      });
-
-    let unsub: (() => void) | null = null;
-    Promise.all([import("firebase/firestore"), import("@/lib/firebase")])
-      .then(([fs, fb]) => {
-        if (dead) return;
-        unsub = fs.onSnapshot(
-          fs.collection(fb.getDb(), "publicLog"),
-          (snap) => {
-            live = true;
-            setState("live", "Updating live");
-            update(snap.docs.map((d) => d.data()));
-          },
-          (err) => {
-            console.warn("Live impact counter:", err.code || err);
-            if (loaded) setState("fresh", "Up to date");
-            else setState("offline", "Live updates paused");
-          },
-        );
-      })
-      .catch(() => {
-        if (!dead && !loaded) setState("offline", "Live updates unavailable");
-      });
+        if (live) setState("live", "Updating live");
+        else setState("fresh", "Up to date");
+      },
+      onLost: () => {
+        if (loaded) setState("fresh", "Up to date");
+        else setState("offline", "Live updates paused");
+      },
+    });
 
     return () => {
       dead = true;
-      unsub?.();
+      stopWatching();
       cleanups.forEach((c) => c());
     };
   }, []);

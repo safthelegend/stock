@@ -12,6 +12,7 @@ const OG = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Team Roles: Stock The Block" },
+  alternates: { canonical: "/roles" },
   description:
     "What each role on the Stock The Block team does, from the founder to the collection coordinator.",
   openGraph: { images: [{ url: OG, width: 1200, height: 630, alt: OG_ALT }] },

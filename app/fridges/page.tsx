@@ -13,6 +13,7 @@ const OG = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Find a fridge: Stock The Block" },
+  alternates: { canonical: "/fridges" },
   description:
     "Free food near you: the New York City community fridges Stock The Block students stock, when each one was last filled, and how to get there.",
   openGraph: {
