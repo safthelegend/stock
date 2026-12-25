@@ -21,6 +21,11 @@ export const EMBLEMS: Emblem[] = [
     wide: true,
   },
   {
+    name: "Princeton University",
+    full: "Princeton University",
+    logo: "/assets/schools/mask/princeton.png",
+  },
+  {
     name: "CUNY Baruch College",
     full: "Baruch College",
     logo: "/assets/schools/mask/baruch-college.png",
@@ -76,6 +81,21 @@ export const EMBLEMS: Emblem[] = [
     name: "Benjamin Cardozo High School",
     full: "Benjamin N. Cardozo High School",
     logo: "/assets/schools/mask/cardozo.png",
+  },
+  {
+    name: "The Brooklyn Latin School",
+    full: "The Brooklyn Latin School",
+    logo: "/assets/schools/mask/brooklyn-latin.png",
+  },
+  {
+    name: "Bayside High School",
+    full: "Bayside High School",
+    logo: "/assets/schools/mask/bayside.png",
+  },
+  {
+    name: "Whitney High School",
+    full: "Whitney High School",
+    logo: "/assets/schools/mask/whitney.png",
   },
   {
     name: "Wellspring Schools",

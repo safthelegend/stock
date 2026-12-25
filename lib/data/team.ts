@@ -432,6 +432,24 @@ export const CREWS: Crew[] = [
         school: "Stuyvesant High School",
         about: "Helps with food collection, packing, and pickup runs at their school.",
       },
+      {
+        name: "Nith Yamasinghe",
+        role: "Volunteer",
+        school: "Stuyvesant High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Andy Liu",
+        role: "Volunteer",
+        school: "Stuyvesant High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Jarif Saad",
+        role: "Volunteer",
+        school: "Academy of Hospitality and Tourism at Erasmus",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
     ],
   },
   {
