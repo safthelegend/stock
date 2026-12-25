@@ -107,6 +107,16 @@ export const EMBLEMS: Emblem[] = [
     logo: "/assets/schools/mask/aoht.png",
   },
   {
+    name: "Queens High School for the Sciences",
+    full: "Queens High School for the Sciences at York College",
+    logo: "/assets/schools/mask/qhss.png",
+  },
+  {
+    name: "Scholars’ Academy",
+    full: "Scholars’ Academy",
+    logo: "/assets/schools/mask/scholars-academy.png",
+  },
+  {
     name: "Wellspring Schools",
     full: "NYCMC Wellspring Schools",
     logo: "/assets/schools/mask/wellsprings-school.png",
