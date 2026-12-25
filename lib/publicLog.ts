@@ -81,9 +81,8 @@ function decodeValue(f: FsValue | undefined): unknown {
   return undefined;
 }
 
-/** Every publicLog row (follows pagination, 300 a page, no HTTP cache). Plain
-    request only: for pages whose own live listener is the fallback. */
-export async function fetchPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
+/** Every publicLog row (follows pagination, 300 a page, no HTTP cache). */
+async function fetchPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
   const rows: PublicLogRow[] = [];
   let token: string | null = null;
   do {
@@ -118,6 +117,80 @@ export function readPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
     },
     signal,
   );
+}
+
+interface LogWatcher {
+  /** Every row, on the first load and again on each change. `live` is false
+      when they came from the one-off request, so won't update by themselves. */
+  onRows: (rows: PublicLogRow[], live: boolean) => void;
+  /** The live connection isn't available. Rows already shown still stand. */
+  onLost: () => void;
+}
+
+/** How long the live connection gets before a plain request stands in for it. */
+const LIVE_WAIT_MS = 3000;
+
+/** Every publicLog row, kept live. Each row loaded counts against Firestore's
+    daily quota, so this reads the log once: from the live listener, with one
+    plain request only if the listener fails or is slow. Returns a stop function. */
+export function watchPublicLog({ onRows, onLost }: LogWatcher): () => void {
+  const ac = new AbortController();
+  let stopped = false,
+    live = false,
+    lost = false,
+    asked = false,
+    unsub: (() => void) | null = null;
+
+  const standIn = () => {
+    if (stopped || live || asked) return;
+    asked = true;
+    clearTimeout(slow);
+    fetchPublicLog(ac.signal)
+      .then((rows) => {
+        if (!stopped && !live) onRows(rows, false);
+      })
+      .catch((err) => {
+        if (stopped || live) return;
+        console.warn("Public log, plain request:", err?.message || err);
+        onLost();
+      });
+  };
+  const lose = (err: unknown) => {
+    if (stopped || lost) return;
+    lost = true;
+    console.warn("Public log, live connection:", err);
+    if (live) onLost();
+    else standIn();
+  };
+  const slow = setTimeout(standIn, LIVE_WAIT_MS);
+
+  Promise.all([import("firebase/firestore"), import("./firebase")])
+    .then(([fs, fb]) => {
+      if (stopped) return;
+      unsub = fs.onSnapshot(
+        fs.collection(fb.getDb(), "publicLog"),
+        (snap) => {
+          // Offline, the SDK first reports an empty copy from its own cache.
+          if (stopped || (snap.metadata.fromCache && snap.empty)) return;
+          live = true;
+          clearTimeout(slow);
+          ac.abort();
+          onRows(
+            snap.docs.map((d) => ({ ...d.data(), id: d.id })),
+            true,
+          );
+        },
+        lose,
+      );
+    })
+    .catch(lose);
+
+  return () => {
+    stopped = true;
+    clearTimeout(slow);
+    ac.abort();
+    unsub?.();
+  };
 }
 
 async function plainPhoto(id: string, signal?: AbortSignal): Promise<string | null> {

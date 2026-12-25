@@ -11,6 +11,7 @@ const OG = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy: Stock The Block" },
+  alternates: { canonical: "/privacy" },
   description:
     "What information Stock The Block collects, why, who it is shared with, and the choices you have.",
   openGraph: { images: [{ url: OG, width: 1200, height: 630, alt: OG_ALT }] },

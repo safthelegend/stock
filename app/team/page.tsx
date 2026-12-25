@@ -15,6 +15,7 @@ const OG = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Our Team: Stock The Block" },
+  alternates: { canonical: "/team" },
   description:
     "Our team: the students behind Stock The Block, their roles, and the schools they come from. Built by students, for the public.",
   openGraph: { images: [{ url: OG, width: 1200, height: 630, alt: OG_ALT }] },

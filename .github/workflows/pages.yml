@@ -34,6 +34,13 @@ jobs:
       - run: npm run build
       - run: npm run test:export
 
+      # Database rules, against a local emulator (never the real database).
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm run test:rules
+
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:

@@ -12,6 +12,7 @@ const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Why now: Stock The Block" },
+  alternates: { canonical: "/why" },
   description:
     "Why a student food recovery network matters as SNAP is cut, and what it can and cannot do.",
   openGraph: {

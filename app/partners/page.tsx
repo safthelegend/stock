@@ -16,6 +16,7 @@ const OG = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "Partners & Press: Stock The Block" },
+  alternates: { canonical: "/partners" },
   description:
     "The schools, food banks, community fridges and organizations Stock The Block works with, and where we have been in the press.",
   openGraph: {

@@ -15,6 +15,7 @@ const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: { absolute: "How we track every box: Stock The Block" },
+  alternates: { canonical: "/tracking" },
   description:
     "The four steps every box of recovered school food takes, from a school to a community fridge to our public delivery log.",
   openGraph: {

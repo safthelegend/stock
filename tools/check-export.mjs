@@ -24,10 +24,22 @@ for (const route of routes)
   assert.ok((await stat(resolve(root, route + ".html"))).isFile(), `Missing route: ${route}`);
 assert.equal((await readFile(resolve(root, "CNAME"), "utf8")).trim(), "stocktheblock.com");
 await stat(resolve(root, ".nojekyll"));
+const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
+const robots = await readFile(resolve(root, "robots.txt"), "utf8");
+assert.match(robots, /Sitemap: https:\/\/stocktheblock\.com\/sitemap\.xml/);
 const missing = new Set();
 for (const name of await readdir(root)) {
   if (extname(name) !== ".html") continue;
   const html = await readFile(resolve(root, name), "utf8");
+  // Every page is either in the sitemap with a canonical link, or noindex.
+  const url = "https://stocktheblock.com/" + name.replace(/^index\.html$|\.html$/, "");
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (/<meta name="robots" content="noindex/.test(html))
+    assert.ok(!sitemap.includes(`<loc>${url}</loc>`), `noindex page in sitemap: ${name}`);
+  else {
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Not in app/sitemap.ts: ${name}`);
+    assert.equal(canonical?.replace(/\/$/, ""), url.replace(/\/$/, ""), `Canonical link: ${name}`);
+  }
   for (const match of html.matchAll(/(?:src|href)="(\/[^"#?]*)/g)) {
     const path = decodeURIComponent(match[1]);
     if (path.startsWith("//") || path === "/") continue;

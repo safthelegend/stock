@@ -119,7 +119,12 @@ export default function Gallery({ photos = GALLERY }: { photos?: GalleryPhoto[] 
                     }
                   }}
                 >
-                  <img src={p.src} alt={p.caption || ""} decoding="async" />
+                  <img
+                    src={p.small || p.src}
+                    alt={p.caption || ""}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
                 {p.caption && <p className="photo-cap">{p.caption}</p>}
               </div>

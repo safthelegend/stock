@@ -47,9 +47,11 @@ tradeoff. Do not reintroduce separate cascade layers for individual sheets.
 ## Data and privacy
 
 `lib/firebase-config.ts` holds the public Firebase web configuration.
-`lib/publicLog.ts` reads only public records over REST, and through the
-Firestore SDK when REST is refused. Public components may
-subscribe through `lib/firebase.ts`; authentication loads lazily in the portal.
+`lib/publicLog.ts` reads only public records. The home page and log use
+`watchPublicLog` (a live listener); other pages use `readPublicLog` (one REST
+request). Each falls back to the other's method. Every row loaded counts against
+Firestore's daily quota, so load the log once per page. Authentication loads
+lazily in the portal.
 
 Files in `lib/data/transit/` ship with the site. Only the portal links to them,
 but like any static file they are not secret, so keep them to public addresses.

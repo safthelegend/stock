@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: { absolute: "Delivery log: Stock The Block" },
+  alternates: { canonical: "/log" },
   description:
     "The public record of every Stock The Block delivery: the date, the weight and whether it has been checked.",
   openGraph: {
