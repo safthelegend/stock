@@ -15,12 +15,6 @@ export interface Emblem {
 /** In the order the strip shows them. */
 export const EMBLEMS: Emblem[] = [
   {
-    name: "Columbia University",
-    full: "Columbia University",
-    logo: "/assets/schools/mask/columbia.png",
-    wide: true,
-  },
-  {
     name: "Princeton University",
     full: "Princeton University",
     logo: "/assets/schools/mask/princeton.png",
@@ -96,6 +90,21 @@ export const EMBLEMS: Emblem[] = [
     name: "Whitney High School",
     full: "Whitney High School",
     logo: "/assets/schools/mask/whitney.png",
+  },
+  {
+    name: "John Adams High School",
+    full: "John Adams High School",
+    logo: "/assets/schools/mask/john-adams.png",
+  },
+  {
+    name: "HS for Construction Trades, Engineering and Architecture",
+    full: "High School for Construction Trades, Engineering and Architecture",
+    logo: "/assets/schools/mask/ctea.png",
+  },
+  {
+    name: "Academy of Hospitality and Tourism",
+    full: "Academy of Hospitality and Tourism at Erasmus",
+    logo: "/assets/schools/mask/aoht.png",
   },
   {
     name: "Wellspring Schools",
