@@ -174,13 +174,6 @@ export const CREWS: Crew[] = [
           "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
       },
       {
-        name: "Jaami Patwary",
-        role: "Representative",
-        school: "Rachel Carson High School",
-        about:
-          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
-      },
-      {
         name: "Nafees Hye",
         role: "Representative",
         school: "New Hyde Park Memorial High School",
@@ -205,6 +198,13 @@ export const CREWS: Crew[] = [
         name: "Yuvaan Tandon",
         role: "Representative",
         school: "Whitney High School",
+        about:
+          "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
+      },
+      {
+        name: "Wahi Raza",
+        role: "Representative, Policy",
+        school: "Bayside High School",
         about:
           "Leads Stock The Block at their school: runs the school’s chapter, oversees its site operators, recruits volunteers, and serves as the main point of contact between the school and the executive board.",
       },
@@ -391,6 +391,12 @@ export const CREWS: Crew[] = [
         name: "Arham Chaudhry",
         role: "Volunteer",
         school: "The Brooklyn Latin School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
+      {
+        name: "Jaami Patwary",
+        role: "Volunteer",
+        school: "Rachel Carson High School",
         about: "Helps with food collection, packing, and pickup runs at their school.",
       },
     ],
