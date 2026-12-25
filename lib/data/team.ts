@@ -450,6 +450,12 @@ export const CREWS: Crew[] = [
         school: "Academy of Hospitality and Tourism at Erasmus",
         about: "Helps with food collection, packing, and pickup runs at their school.",
       },
+      {
+        name: "Liqi Chen",
+        role: "Volunteer",
+        school: "Midwood High School",
+        about: "Helps with food collection, packing, and pickup runs at their school.",
+      },
     ],
   },
   {
