@@ -2,7 +2,7 @@ import { EMBLEMS, type Emblem } from "@/lib/data/emblems";
 import type { BoxAccessory } from "@/lib/stb/box";
 
 /* The team page's people (team.html), crew by crew, in page order. Every
-   count on /team (headline, crew badges, shelf tape) is derived from this
+   count on /team (headline and shelf) is derived from this
    list, so add or remove a person here and nothing else. A person's school
    must match an EMBLEMS `full` name (lib/data/emblems.ts) to get its logo
    stamp; otherwise the card shows the school's initials. */
@@ -33,8 +33,6 @@ export interface Crew {
   className: string;
   /** a line under the heading */
   sub?: string;
-  /** the count badge next to the heading (the founder has none) */
-  badge: boolean;
   /** the tier's cardboard box, on the shelf and on the panel */
   box: { tone?: "green"; acc: BoxAccessory; flag?: string };
   people: Person[];
@@ -47,7 +45,6 @@ export const CREWS: Crew[] = [
     anchor: "founder",
     headingId: "founderHd",
     className: "crew-founder",
-    badge: false,
     box: { acc: "tophat" },
     people: [
       {
@@ -65,7 +62,6 @@ export const CREWS: Crew[] = [
     anchor: "executive-board",
     headingId: "execHd",
     className: "crew-exec",
-    badge: true,
     box: { tone: "green", acc: "bowtie" },
     people: [
       {
@@ -128,7 +124,6 @@ export const CREWS: Crew[] = [
     anchor: "representatives",
     headingId: "repsHd",
     className: "crew-rep",
-    badge: true,
     sub: "Lead Stock The Block at their own schools.",
     box: { acc: "flag", flag: "#E8871E" },
     people: [
@@ -238,7 +233,6 @@ export const CREWS: Crew[] = [
     anchor: "site-operators",
     headingId: "opsHd",
     className: "crew-ops",
-    badge: true,
     box: { tone: "green", acc: "hardhat" },
     people: [
       {
@@ -285,7 +279,6 @@ export const CREWS: Crew[] = [
     anchor: "volunteers",
     headingId: "volHd",
     className: "crew-ops crew-vol",
-    badge: true,
     box: { acc: "beanie" },
     people: [
       {
@@ -446,7 +439,6 @@ export const CREWS: Crew[] = [
     anchor: "mentors",
     headingId: "mentorsHd",
     className: "crew-mentor",
-    badge: true,
     box: { tone: "green", acc: "glasses" },
     people: [
       {

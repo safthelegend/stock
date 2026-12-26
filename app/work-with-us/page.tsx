@@ -1,4 +1,3 @@
-import FoodRow from "@/components/site/FoodRow";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
@@ -124,7 +123,6 @@ export default function WorkWithUsPage() {
               <h2 className="join-title" id="joinHd">
                 Tell us who you are.
               </h2>
-              <FoodRow list={["apple", "banana", "milk"]} />
               <p className="sec-lede">
                 Whether you’re a student who wants to join, a school, or a food bank/community
                 fridge, tell us who you are and we’ll get back to you with next steps.

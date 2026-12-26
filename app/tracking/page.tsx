@@ -1,4 +1,3 @@
-import FoodRow from "@/components/site/FoodRow";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
@@ -147,7 +146,6 @@ export default function TrackingPage() {
         <section id="food-safety" className="fs" aria-labelledby="fsHd">
           <div className="wrap">
             <h2 id="fsHd">Food safety</h2>
-            <FoodRow list={["milk", "juice", "orange"]} />
             <p className="fs-lede">
               Food safety is our top priority. Every box stays at <span data-degf="41"></span> or
               colder, from the school to the fridge. On this sample trip the box got too warm at the

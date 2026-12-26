@@ -187,7 +187,6 @@ export default function PartnersPage() {
         <section id="schools" className="pt-sec" aria-labelledby="schoolsHd">
           <div className="wrap">
             <h2 id="schoolsHd">Partner schools</h2>
-            <FoodRow list={["juice", "carrot", "banana"]} />
             <p className="pt-lede">
               Schools where students are collecting and delivering food now, in the order they
               joined.
@@ -203,7 +202,6 @@ export default function PartnersPage() {
         <section id="fridges" className="pt-sec" aria-labelledby="fridgesHd">
           <div className="wrap">
             <h2 id="fridgesHd">Where the food goes</h2>
-            <FoodRow list={["milk", "apple", "orange"]} />
             <p className="pt-lede">
               The community fridges and food pantries our schools deliver to.
             </p>
@@ -229,7 +227,6 @@ export default function PartnersPage() {
         <section id="press" className="pt-sec" aria-labelledby="pressHd">
           <div className="wrap">
             <h2 id="pressHd">Press</h2>
-            <FoodRow list={["banana", "juice", "carrot"]} />
             <p className="pt-lede">Where we’ve been published or covered.</p>
             <div className="endorse-grid">
               {PRESS.map((c) => (

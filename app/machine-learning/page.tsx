@@ -44,9 +44,7 @@ export default function MachineLearningPage() {
           <p className="ml-kicker">Count the Box</p>
           <h1 className="ml-title">Machine Learning</h1>
           <p className="ml-line">A model that counts the food in every box from its photo.</p>
-          <p className="ml-soon">
-            <i aria-hidden="true"></i>Coming soon
-          </p>
+          <p className="ml-soon">Coming soon</p>
         </div>
       </MLScene>
       <Footer current="machine-learning" />

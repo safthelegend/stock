@@ -106,12 +106,6 @@
   font-weight: 700;
   font-size: 16px;
 }
-.ml-soon i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #e08a2e;
-}
 
 /* The box's own palette, read by createMascotBox through varsFrom. */
 .ml-boxwrap {

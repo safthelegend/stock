@@ -1,4 +1,3 @@
-import FoodRow from "@/components/site/FoodRow";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
@@ -237,7 +236,6 @@ export default function WhyPage() {
             <h2 className="hd" id="ourWhyHd">
               Our Why?
             </h2>
-            <FoodRow list={["apple", "juice", "banana"]} />
             <p className="our-why-lede">
               Millions of pounds of edible school food go to waste each year while New Yorkers face
               food insecurity. As SNAP cuts threaten food access, Stock The Block bridges this gap

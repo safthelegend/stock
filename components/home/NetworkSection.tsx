@@ -1,24 +1,6 @@
 import { DROPOFFS } from "@/lib/data/dropoffs";
 import SiteLink from "@/components/site/SiteLink";
-import { SITES } from "@/lib/data/sites";
 import NetworkMap from "./NetworkMap";
-
-/* "9 partner schools delivering, 1 more planned." Counted from the same
-   table the map and the full list read, so the numbers can never drift. */
-function sitesSummaryText(): string {
-  const n = (k: string) => SITES.filter((s) => s.status === k).length;
-  const parts: [number, string][] = [
-    [n("active"), n("active") === 1 ? " partner school delivering" : " partner schools delivering"],
-    [n("conversation"), " in talks"],
-    [n("target"), " more planned"],
-  ];
-  return (
-    parts
-      .filter((p) => p[0])
-      .map((p) => p[0] + p[1])
-      .join(", ") + ". "
-  );
-}
 
 /* Fridges with a delivery on the log, for the pins the route passes. */
 const PINS = DROPOFFS.filter(
@@ -42,8 +24,7 @@ export default function NetworkSection() {
         <NetworkMap
           summary={
             <p className="sites-summary" id="sitesSummary">
-              {sitesSummaryText()}
-              <SiteLink href="/getting-started#sites">See the full list</SiteLink>
+              <SiteLink href="/getting-started#sites">See every school and its status</SiteLink>
             </p>
           }
         />

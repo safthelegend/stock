@@ -137,12 +137,6 @@ export default function TeamCrews() {
             />
             <h2 className="crew-title" id={c.headingId}>
               {c.title}
-              {c.badge && (
-                <>
-                  {" "}
-                  <span className="crew-count">{c.people.length}</span>
-                </>
-              )}
             </h2>
             {c.sub && <p className="crew-sub">{c.sub}</p>}
           </div>

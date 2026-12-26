@@ -135,9 +135,6 @@ export default function GettingStartedPage() {
         className="wrap gs-sec"
         style={{ paddingTop: "88px", paddingBottom: "72px" }}
       >
-        <p className="eyebrow" data-reveal="">
-          The sequence
-        </p>
         <h2 className="hd" data-mask="" style={{ marginBottom: "40px", maxWidth: "640px" }}>
           <TwoLines a="Five things, roughly" b="in this order." />
         </h2>
@@ -146,9 +143,6 @@ export default function GettingStartedPage() {
 
       <section id="cadence" className="gs-sec">
         <div className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <p className="eyebrow" data-reveal="">
-            Pickup cadence
-          </p>
           <h2 className="hd" data-mask="" style={{ marginBottom: "24px", maxWidth: "640px" }}>
             <TwoLines a="Start at whatever cadence" b="you can actually keep." />
           </h2>
@@ -171,9 +165,6 @@ export default function GettingStartedPage() {
 
       <section id="needs" className="gs-sec">
         <div className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <p className="eyebrow" data-reveal="">
-            What you&apos;ll need
-          </p>
           <h2 className="hd" data-mask="" style={{ marginBottom: "32px", maxWidth: "640px" }}>
             <TwoLines a="Four things, before" b="the first pickup." />
           </h2>
@@ -195,9 +186,6 @@ export default function GettingStartedPage() {
 
       <section id="documents" className="gs-sec">
         <div className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <p className="eyebrow" data-reveal="">
-            Source documents
-          </p>
           <h2 className="hd" data-mask="" style={{ marginBottom: "32px", maxWidth: "640px" }}>
             <TwoLines a="Everything we use" b="is yours to copy." />
           </h2>
@@ -255,9 +243,6 @@ export default function GettingStartedPage() {
 
       <section id="tech-spec" className="gs-sec">
         <div className="wrap" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
-          <p className="eyebrow" data-reveal="">
-            Open tech spec
-          </p>
           <h2 className="hd" data-mask="" style={{ marginBottom: "16px", maxWidth: "640px" }}>
             <TwoLines a="The hardware, for anyone" b="who wants to build one." />
           </h2>
