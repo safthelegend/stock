@@ -1,6 +1,8 @@
 /* Content of the Our Why page (/why): the numbered sources shown in the
    Sources popup, and the "limits" grid. */
 
+import { DELIVERING_COUNT, numberWord } from "./sites";
+
 export interface WhySource {
   /** footnote number: the entry's id is "src-<n>" */
   n: number;
@@ -62,7 +64,7 @@ export const WHY_LIMITS: WhyLimit[] = [
   },
   {
     label: "What has to go right",
-    body: "Many more schools than the one we are setting up in. Routes that keep running after students graduate. Food banks that can take fresh food the same day.",
+    body: `Many more schools than the ${numberWord(DELIVERING_COUNT)} delivering now. Routes that keep running after students graduate. Food banks that can take fresh food the same day.`,
   },
   {
     label: "How you’d know it isn’t working",
