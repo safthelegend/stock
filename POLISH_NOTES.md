@@ -14,7 +14,8 @@ Work through the list in order, one commit per task, so any one can be undone wi
   Group headings come in two colors and three sizes.
 - **Partners:** a "Partner" or "Press" label sits above every row, repeating the section heading.
 - **Team Roles (/roles):** no page links to it. It can only be found through search.
-- **Machine Learning:** a big empty gap between the picture and the footer.
+- **Machine Learning:** looked like a big empty gap in the screenshot, but that space is where
+  scrolling opens the box. Not a bug, left alone.
 - **Getting Started:** the "People" picture is two tiny overlapping boxes.
 - **Menu:** eight links plus Sign in. Work With Us isn't in the footer.
 - **404 page:** the heading isn't in the site's font.
@@ -26,8 +27,52 @@ Work through the list in order, one commit per task, so any one can be undone wi
 - Task 7: the section background is already warm off-white (`#faf5e9`), with its own dark mode.
 - Task 8: Our Why has a worried face, and Machine Learning has no "Scroll".
 
+## What changed, and how to undo it
+
+Each line is one commit. `git revert <commit>` undoes just that one, newest first if several.
+
+- `af9caac` Hero: the open box stands on the ticket, with matching outlines.
+- `a164843` New hero headline, one-color headlines, four-link menu, bigger Team labels, People drawing.
+- `4f0db58` Home: the box's trip down the page, the delivery receipt, one outline color everywhere.
+- `69b784c` Team cards drawn as boxes. Map: real names, fridge pins, new key.
+- `257a820` Map button, plain total on Tracking, bigger Team Roles title.
+
 ## Decisions
+
+- The receipt's box shows the real total on a line from 0 to the next milestone (3,939 of 4,000).
+- The receipt says "From" and "To", like the shipping label on Deliveries.
+- The Latest delivery section keeps the photo, much larger, and says the rest in one sentence.
+- The box only follows the dashed line on screens 1,260px and wider with motion allowed. Everyone
+  else sees the box standing at each stop.
+- The map's speed buttons are gone. Its "what if" warning is shorter but still on the map.
+- New wording that should be checked: "Then it's free for anyone.", "Open the door and take what you
+  need.", "Help fill the next one."
+- Team Roles is now in the footer, so every page can be reached.
+
+## Tested
+
+Build, types, lint, 23 unit tests and the export check pass. Every page was looked at in light and
+dark, at 375px and 1440px, with no sideways scroll or page errors. Scrolling the home page ran at
+about 60 frames a second in a test browser. Checked the receipt with no connection, and with a new
+delivery arriving. Not tested: real phones, Safari, a screen reader, or the database rules (unchanged).
 
 ## Skipped
 
+`~/.claude/usage.json` doesn't exist here, so per the usage rule nothing new was started after the
+homepage, except the Team cards and map, which were asked for afterwards.
+
+- Two other tracker ideas on a preview page.
+- Box wall, mascot moods. (Orange, carrot, juice and the 4,000 lb celebration already existed.)
+- Lost-box 404 page, empty states, shipping-box footer, new link preview image and browser icon.
+- Button press and box blink on hover, smoother opening of delivery details.
+- The second and third art director rounds, and removing one thing from every page.
+- Outside links could not be opened from here, so only links inside the site were checked.
+
 ## Questions
+
+1. Should donating be required or voluntary? The policy page says required, the draft says voluntary.
+2. What are the real fridge hours?
+3. Is it 15 fridges, or 14 fridges and a pantry?
+4. Was the first delivery September 30 (the log) or October 1 (the News 12 blurb)?
+5. Our Why says "we stay inside one borough", but a Queens school delivered to Manhattan on
+   December 23. Remove it?
