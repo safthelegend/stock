@@ -33,27 +33,6 @@ canvas:focus-visible {
   padding-bottom: 88px;
 }
 
-.two-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.join-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.sensor-row {
-  display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
-}
-
 .figure {
   font-family:
     "Plus Jakarta Sans",
@@ -423,33 +402,6 @@ canvas:focus-visible {
 
 .cold-chart.is-frost::after {
   opacity: 1;
-}
-
-.cold-rows .row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  align-items: baseline;
-  width: 100%;
-  padding: 7px 8px;
-  border: none;
-  border-bottom: 1px solid var(--line-soft);
-  background: transparent;
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  color: var(--text-secondary);
-  text-align: left;
-}
-
-.cold-rows .row .temp {
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
 }
 
 .cold-spark {
@@ -1079,9 +1031,7 @@ canvas:focus-visible {
 }
 
 @media (max-width: 760px) {
-  .hero-grid,
-  .two-grid,
-  .join-grid {
+  .hero-grid {
     grid-template-columns: 1fr;
     gap: 36px;
   }
@@ -1090,15 +1040,6 @@ canvas:focus-visible {
     order: -1;
     max-width: 240px;
     margin: 0 auto;
-  }
-
-  .sensor-row {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .sensor-row > div:first-child {
-    max-width: 150px;
   }
 }
 
@@ -1116,7 +1057,6 @@ canvas:focus-visible {
 @media print {
   nav.bar,
   .skip-link,
-  .box-band,
   #heroBoxWrap,
   #formWrap {
     display: none !important;

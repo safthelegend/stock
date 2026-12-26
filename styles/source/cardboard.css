@@ -1006,12 +1006,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
     center / contain no-repeat;
 }
 
-/* shipping-label metadata: mono caps */
-.label-mono {
-  font: 600 13px/1.4 var(--cb-display);
-  letter-spacing: -0.005em;
-}
-
 /* the box peeking over the footer's top edge */
 .site-foot {
   position: relative;

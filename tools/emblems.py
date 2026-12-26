@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the school emblems in public/assets/schools/ into one-colour masks.
+"""Turn the school emblems in artwork/logos/schools/ into one-colour masks.
 
 The team page paints every emblem in the brand green with a CSS mask, which
 reads only a picture's transparency. A JPEG has none, and a full-colour logo
@@ -7,10 +7,11 @@ would come out as one solid blob, so each raster emblem is rebuilt here as a
 transparent PNG: the logo's dark ink becomes solid, its paper becomes clear.
 
     python3 tools/emblems.py                      # school emblems
-    python3 tools/emblems.py public/assets/endorsements  # endorsers' logos
+    python3 tools/emblems.py endorsements         # endorsers' logos
 
-Writes <folder>/mask/<name>.png for every .png/.jpg/.jpeg/.webp in the
-folder (public/assets/schools/ unless another is given). SVGs are skipped: an SVG whose light areas are real holes
+Writes public/assets/<folder>/mask/<name>.png for every .png/.jpg/.jpeg/.webp
+in artwork/logos/<folder>/ (schools unless another is given). The originals
+stay out of public/, so visitors only ever get the masks. SVGs are skipped: an SVG whose light areas are real holes
 (like Stuyvesant's) already works as a mask and is used as-is.
 
 No dependencies beyond the Python standard library and macOS's `sips`, which
@@ -19,8 +20,9 @@ decodes every source format into a plain bitmap this script can read.
 import os, re, struct, subprocess, sys, tempfile, zlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SRC = os.path.join(ROOT, "public", "assets", "schools")
-OUT = os.path.join(SRC, "mask")
+LOGOS = os.path.join(ROOT, "artwork", "logos")
+SRC = os.path.join(LOGOS, "schools")
+OUT = os.path.join(ROOT, "public", "assets", "schools", "mask")
 GREEN = (0x2E, 0x5A, 0x22)          # brand green; the CSS mask recolours it per theme
 
 # How each emblem's shape is read. "ink": dark marks are the logo (drawn on a
@@ -122,8 +124,11 @@ def convert(name):
 def main():
     global SRC, OUT
     if len(sys.argv) > 1:
-        SRC = os.path.abspath(sys.argv[1])
-        OUT = os.path.join(SRC, "mask")
+        name = os.path.basename(sys.argv[1].rstrip("/"))
+        SRC = os.path.join(LOGOS, name)
+        OUT = os.path.join(ROOT, "public", "assets", name, "mask")
+        if not os.path.isdir(SRC):
+            sys.exit("no such folder: artwork/logos/" + name)
     os.makedirs(OUT, exist_ok=True)
     names = sorted(n for n in os.listdir(SRC)
                    if os.path.isfile(os.path.join(SRC, n)) and n.lower().endswith((".png", ".jpg", ".jpeg", ".webp")))

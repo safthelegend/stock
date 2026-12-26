@@ -161,12 +161,6 @@ nav.bar .links a[aria-current="page"]:hover {
     box-shadow: 0 0 0 0 rgba(232, 135, 30, 0);
   }
 }
-.prelaunch-line {
-  font-size: clamp(18px, 1.7vw, 21px);
-}
-.prelaunch-sub {
-  max-width: 52ch;
-}
 @media (prefers-reduced-motion: reduce) {
   .prelaunch-tag::before {
     animation: none !important;
@@ -349,7 +343,6 @@ nav.bar .links a[aria-current="page"]:hover {
     --grid-minor: transparent;
   }
 }
-.instrument .box-band,
 .instrument #tracker {
   background: transparent;
   border: none;
@@ -406,9 +399,6 @@ nav.bar .links a[aria-current="page"]:hover {
 .instrument .thead {
   background: var(--surface);
 }
-.instrument .mrow:hover {
-  background: color-mix(in srgb, var(--brand) 6%, transparent);
-}
 /* The threshold is the one line that matters on the chart, so it glows. */
 .instrument .cs-threshold {
   stroke: var(--accent);
@@ -428,16 +418,6 @@ nav.bar .links a[aria-current="page"]:hover {
 .instrument .cs-xlabel {
   letter-spacing: 0.04em;
 }
-.instrument .sim-btn {
-  background: transparent;
-}
-.instrument .sim-btn.is-on {
-  background: var(--brand);
-  color: var(--on-brand);
-}
-.instrument .sim-banner {
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-}
 .instrument .btn-sm {
   background: transparent;
 }
@@ -455,22 +435,18 @@ nav.bar .links a[aria-current="page"]:hover {
 /* --- cards: one radius, one lift ---------------------------------------- */
 .cards-grid .card,
 .done-card,
-.site-row,
 .statband .cell,
-.map-shell,
-.sim-banner {
+.map-shell {
   border-radius: 12px;
 }
-.cards-grid .card,
-.site-row {
+.cards-grid .card {
   transition:
     transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 200ms ease,
     border-color 160ms ease,
     background-color 160ms ease;
 }
-.cards-grid .card:hover,
-.site-row:hover {
+.cards-grid .card:hover {
   transform: translateY(-2px);
   box-shadow:
     0 10px 28px -14px var(--paper-shadow),
@@ -492,57 +468,8 @@ nav.bar .links a[aria-current="page"]:hover {
 }
 
 /* --- school list: status pills ------------------------------------------ */
-/* A later rule set .site-row { padding:14px 0 }, which zeroed the side
-   padding and left every school name touching its card edge. */
-.site-row {
-  padding: 16px 16px 14px;
-}
-.site-row:hover {
-  background: var(--surface);
-  border-color: var(--brand-line-mid);
-}
-.site-row .status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 999px;
-  padding: 4px 10px 4px 8px;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  border: 1.5px solid transparent;
-}
-.site-row .status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  flex: none;
-}
-/* Delivering (and the older "setup"/"operating"): green outline. */
-.site-row .status.s-active,
-.site-row .status.s-setup,
-.site-row .status.s-operating {
-  color: var(--brand);
-  background: transparent;
-  border-color: var(--brand);
-}
-/* In conversation: orange. */
-.site-row .status.s-conversation {
-  color: var(--accent-text);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-}
-/* Target: gray. */
-.site-row .status.s-target {
-  color: var(--text-secondary);
-  background: var(--line-soft);
-  border: 1.5px solid var(--line);
-}
 /* Map pins wear the same three colours. */
-.pin-dot.pin-active,
-.pin-dot.pin-setup,
-.pin-dot.pin-operating {
+.pin-dot.pin-active {
   border-radius: 50%;
   background: var(--surface);
   border: 3.5px solid var(--brand);
@@ -562,16 +489,6 @@ nav.bar .links a[aria-current="page"]:hover {
   border: 2px solid var(--text-secondary);
   opacity: 0.9;
 }
-.pin-cluster-live {
-  background: var(--surface);
-  border-color: var(--brand);
-}
-.pin-cluster-live b {
-  color: var(--brand);
-}
-.pin-cluster-live .pin-cluster-lbl {
-  color: var(--text-secondary);
-}
 /* Status key in the map legend, built by map.js from SITE_STATUS. */
 .map-legend-card .lg-sep {
   height: 1px;
@@ -588,9 +505,7 @@ nav.bar .links a[aria-current="page"]:hover {
 .map-legend-card .lg-pin .pin-dot {
   box-shadow: none;
 }
-.map-legend-card .lg-pin .pin-dot.pin-active,
-.map-legend-card .lg-pin .pin-dot.pin-setup,
-.map-legend-card .lg-pin .pin-dot.pin-operating {
+.map-legend-card .lg-pin .pin-dot.pin-active {
   border-width: 3px;
 }
 /* Community fridge: a small filled square, so it never reads as a school. */
@@ -683,12 +598,10 @@ form.join textarea {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .manifest .thead,
-  .manifest .mrow {
+  .manifest .thead {
     min-width: 560px;
   }
   .manifest #mempty,
-  .manifest .manifest-foot,
   .manifest .mhead {
     position: sticky;
     left: 0;
@@ -1439,28 +1352,8 @@ h2.sec-title > .anchor-link {
   stroke-width: 2.6;
   stroke-linejoin: round;
 }
-.mi-side {
-  fill: var(--box-side);
-}
 .mi-body {
   fill: var(--mascot-fill);
-}
-.mi-smile {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3.6;
-  stroke-linecap: round;
-}
-.mi-badge circle {
-  fill: var(--brand);
-}
-.mi-tick {
-  fill: none;
-  stroke: var(--on-brand);
-  stroke-width: 3.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 24;
 }
 .mi-leaf {
   fill: var(--brand);
@@ -1493,10 +1386,6 @@ h2.sec-title > .anchor-link {
   transform-box: view-box;
   transform-origin: 73px 76px;
 }
-.mi-badge {
-  transform-box: view-box;
-  transform-origin: 90px 38px;
-}
 .mi-needle {
   transform-box: view-box;
   transform-origin: 60px 81px;
@@ -1517,12 +1406,6 @@ h2.sec-title > .anchor-link {
 }
 .metrics.is-in .mi-crate {
   animation: miHop 800ms cubic-bezier(0.3, 1.5, 0.5, 1) 600ms;
-}
-.metrics.is-in .mi-badge {
-  animation: miPop 600ms cubic-bezier(0.3, 1.6, 0.5, 1) 1000ms both;
-}
-.metrics.is-in .mi-tick {
-  animation: miTick 450ms ease-out 1350ms both;
 }
 .metrics.is-in .mi-food {
   animation: miDrop 900ms cubic-bezier(0.3, 1.4, 0.5, 1) 750ms both;
@@ -1573,22 +1456,6 @@ h2.sec-title > .anchor-link {
   }
   40% {
     transform: translateY(-10px);
-  }
-}
-@keyframes miPop {
-  0% {
-    transform: scale(0);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-@keyframes miTick {
-  0% {
-    stroke-dashoffset: 24;
-  }
-  100% {
-    stroke-dashoffset: 0;
   }
 }
 @keyframes miDrop {

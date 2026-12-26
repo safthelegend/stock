@@ -1,23 +1,24 @@
 # Code structure
 
-| Folder                                      | Responsibility                                                      |
-| ------------------------------------------- | ------------------------------------------------------------------- |
-| `app/`                                      | Routes, metadata, page composition and page styles                  |
-| `components/site/`                          | Shared navigation, footer, palette, theme controls and artwork      |
-| `components/home/`, `components/log/`, etc. | UI grouped by feature                                               |
-| `components/portal/`                        | Portal screens, form controls and session hooks                     |
-| `lib/data/`                                 | Typed site content and lists                                        |
-| `lib/portal/`                               | Delivery models, review calculations and public-log synchronization |
-| `lib/map/`                                  | Home map's timeline and the small places map (Leaflet controllers)  |
-| `lib/transit/`                              | Format of the ready-made directions in `lib/data/transit/`          |
-| `lib/home/`                                 | Home-page content, cold-chain chart and mascot renderers            |
-| `lib/stb/`                                  | Shared motion, geometry, themes and effects                         |
-| `lib/hooks/`                                | General React hooks                                                 |
-| `styles/source/`                            | Shared stylesheets                                                  |
-| `public/`                                   | Deployed media, map data, icons and service worker                  |
-| `hardware/`                                 | Sensor sketches and CAD sources; excluded from the web export       |
-| `tools/`                                    | Asset and transit-direction builders, static preview, export checks |
-| `tests/`                                    | Domain regression tests and isolated Firestore rules tests          |
+| Folder                                      | Responsibility                                                                   |
+| ------------------------------------------- | -------------------------------------------------------------------------------- |
+| `app/`                                      | Routes, metadata, page composition and page styles                               |
+| `components/site/`                          | Shared navigation, footer, palette, theme controls and artwork                   |
+| `components/home/`, `components/log/`, etc. | UI grouped by feature                                                            |
+| `components/portal/`                        | Portal screens, form controls and session hooks                                  |
+| `lib/data/`                                 | Typed site content and lists                                                     |
+| `lib/portal/`                               | Delivery models, review calculations and public-log synchronization              |
+| `lib/map/`                                  | Home map's timeline and the small places map (Leaflet controllers)               |
+| `lib/transit/`                              | Format of the ready-made directions in `lib/data/transit/`                       |
+| `lib/home/`                                 | Home-page content, cold-chain chart and mascot renderers                         |
+| `lib/stb/`                                  | Shared motion, geometry, themes and effects                                      |
+| `lib/hooks/`                                | General React hooks                                                              |
+| `styles/source/`                            | Shared stylesheets                                                               |
+| `public/`                                   | Deployed media, map data, icons and service worker                               |
+| `artwork/`                                  | Original school and partner logos; `tools/emblems.py` builds the site's versions |
+| `hardware/`                                 | Sensor sketches and CAD sources; excluded from the web export                    |
+| `tools/`                                    | Asset and transit-direction builders, static preview, export checks              |
+| `tests/`                                    | Domain regression tests and isolated Firestore rules tests                       |
 
 ## React boundaries
 
