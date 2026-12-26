@@ -1,4 +1,12 @@
-import { doc, getDoc, setDoc, writeBatch, type Firestore } from "firebase/firestore";
+import { totalsOf, type PublicTotals } from "@/lib/publicLog";
+import {
+  doc,
+  getDoc,
+  serverTimestamp,
+  setDoc,
+  writeBatch,
+  type Firestore,
+} from "firebase/firestore";
 import {
   errCode,
   photoCount,
@@ -26,6 +34,10 @@ export function createPublicLogSync(db: Firestore) {
     /* photosOff stops copying photos if the database refuses (rules not
        published yet). */
     photosOff: false,
+    /* What publicTotals/log says now: null if it isn't there, undefined until
+       it has loaded (or if the database won't share it), and then it's left
+       alone. */
+    totals: undefined as PublicTotals | null | undefined,
     alive: true,
   };
   // How many public photos a public log entry says it has.
@@ -54,6 +66,21 @@ export function createPublicLogSync(db: Firestore) {
     !!d.hasPhoto &&
     d.photoPublic !== false;
   const sVerified = (uid: string) => state.rolesState !== "ok" || state.verified.has(uid);
+
+  /* The home page's totals, written after the entries they add up. On its own:
+     a refusal here (rules not published yet) mustn't stop the log. */
+  async function syncTotals(entries: PublicEntry[]): Promise<void> {
+    const had = state.totals,
+      now = totalsOf(entries.map((e) => ({ ...e })));
+    if (!state.alive || had === undefined) return;
+    if (had && had.lbs === now.lbs && had.count === now.count) return;
+    try {
+      await setDoc(doc(db, "publicTotals", "log"), { ...now, updatedAt: serverTimestamp() });
+    } catch (err) {
+      if (errCode(err) === "permission-denied") state.totals = undefined;
+      console.error("Couldn't update the public totals:", err);
+    }
+  }
 
   async function syncPublicLog(): Promise<void> {
     if (!state.alive || !state.pub || !state.loaded || state.rolesState === "loading") return;
@@ -139,6 +166,7 @@ export function createPublicLogSync(db: Firestore) {
         if (!state.alive) return;
         await b.commit();
       }
+      await syncTotals(Object.values(want));
     } catch (err) {
       if (errCode(err) === "permission-denied" && state.withRegion) {
         state.withRegion = false;

@@ -1302,6 +1302,8 @@ nav.bar .links a[aria-current="true"] {
   justify-content: center;
   width: 1.6em;
   height: 1.6em;
+  min-width: 24px;
+  min-height: 24px;
   margin-left: 0.3em;
   padding: 0;
   border: none;

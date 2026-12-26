@@ -10,6 +10,7 @@ import {
   type PublicEntry,
 } from "@/lib/portal/deliveries";
 import { createPublicLogSync } from "@/lib/portal/publicLogSync";
+import type { PublicTotals } from "@/lib/publicLog";
 import { waitingMembers, type Person, type RolesState } from "@/lib/portal/review";
 import {
   collection,
@@ -79,6 +80,8 @@ export default function ReviewTab({
     const stop = onSnapshot(
       query(collection(db, "deliveries"), orderBy("createdAt", "desc")),
       (snap) => {
+        // Offline, this is an empty copy from the SDK's cache, not "no deliveries".
+        if (snap.metadata.fromCache && snap.empty) return;
         const rows = snap.docs.map(
           (d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }) as Delivery,
         );
@@ -106,6 +109,17 @@ export default function ReviewTab({
         syncPublicLog();
       },
       (err) => console.error("Couldn't read the public delivery log:", err),
+    );
+    const stopTotals = onSnapshot(
+      doc(db, "publicTotals", "log"),
+      { includeMetadataChanges: true },
+      (snap) => {
+        if (snap.metadata.fromCache && !snap.exists()) return;
+        const first = syncState.totals === undefined;
+        syncState.totals = snap.exists() ? (snap.data() as PublicTotals) : null;
+        if (first) syncPublicLog();
+      },
+      (err) => console.error("Couldn't read the public totals:", err),
     );
     const stopRoles = onSnapshot(
       collection(db, "roles"),
@@ -147,11 +161,13 @@ export default function ReviewTab({
     return () => {
       stop();
       stopPub();
+      stopTotals();
       stopRoles();
       stopPeople();
       stopSync();
       syncState.all = [];
       syncState.pub = null;
+      syncState.totals = undefined;
       syncState.loaded = false;
       syncState.verified = new Set();
       syncState.rolesState = "loading";

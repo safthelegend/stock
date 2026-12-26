@@ -1,13 +1,13 @@
 "use client";
 
 import { IMPACT_TYPED } from "@/lib/home/content";
-import { watchPublicLog } from "@/lib/publicLog";
+import { watchPublicTotals, type PublicTotals } from "@/lib/publicLog";
 import { isReduced } from "@/lib/stb/motion";
 import { useEffect } from "react";
 
 /* ---------- live impact: the hero card (#impact) and Our Impact (#metrics) ----------
-   (mainpage.js) Both read the public delivery log. A Firestore listener
-   (watchPublicLog) keeps them live, so they move the moment an admin
+   (mainpage.js) Both show the public delivery log's totals. A Firestore
+   listener (watchPublicTotals) keeps them live, so they move the moment an admin
    verifies a delivery ("verified" = accepted, the log page's rule). Until
    then the page holds the best totals it has: the typed ones in the markup
    (IMPACT_TYPED) or, if newer, the ones this browser saw last time. The hero
@@ -238,16 +238,7 @@ export default function ImpactLive() {
     }
 
     let loaded = false;
-    function update(rows: Record<string, unknown>[]) {
-      const ok = rows.filter(
-        (r) =>
-          r.status === "accepted" &&
-          typeof r.date === "string" &&
-          /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
-          typeof r.weightLbs === "number" &&
-          typeof r.foods === "number",
-      );
-      const lbs = Math.round(ok.reduce((t, r) => t + (r.weightLbs as number), 0) * 10) / 10;
+    function update({ lbs, count }: PublicTotals) {
       const grew = loaded && revealed && !!heroLbs && lbs > heroLbs.value();
       loaded = true;
       if (grew && card) {
@@ -259,12 +250,12 @@ export default function ImpactLive() {
           sr.textContent =
             lbs.toLocaleString("en-US") +
             " pounds of food waste eliminated, from " +
-            ok.length +
-            (ok.length === 1 ? " verified delivery." : " verified deliveries.");
+            count +
+            (count === 1 ? " verified delivery." : " verified deliveries.");
       }
-      showTotals(lbs, ok.length, new Date());
+      showTotals(lbs, count, new Date());
       try {
-        localStorage.setItem(CACHE, JSON.stringify({ lbs, count: ok.length, at: Date.now() }));
+        localStorage.setItem(CACHE, JSON.stringify({ lbs, count, at: Date.now() }));
       } catch {
         /* fine */
       }
@@ -272,9 +263,9 @@ export default function ImpactLive() {
     }
 
     setState("connecting", "Loading latest");
-    const stopWatching = watchPublicLog({
-      onRows: (rows, live) => {
-        update(rows);
+    const stopWatching = watchPublicTotals({
+      onValue: (totals, live) => {
+        update(totals);
         if (live) setState("live", "Updating live");
         else setState("fresh", "Up to date");
       },

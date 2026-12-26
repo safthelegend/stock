@@ -127,6 +127,7 @@ export default function CommandPaletteClient({ items }: { items: ResolvedPalette
           type="text"
           autoComplete="off"
           spellCheck={false}
+          aria-label="Jump to a section or page"
           placeholder="Jump to a section, template or page…"
           role="combobox"
           aria-expanded="true"

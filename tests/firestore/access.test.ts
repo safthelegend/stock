@@ -220,3 +220,52 @@ test("admin synchronization publishes approved photos and removes private copies
   assert.equal((await getDoc(doc(store, "publicLog", "photoDelivery"))).data()?.photo, undefined);
   sync.stop();
 });
+
+test("only admins can write the public totals, and anyone can read them", async () => {
+  const totals = { lbs: 12.5, count: 1, updatedAt: serverTimestamp() };
+  const ref = (store: ReturnType<typeof db>) => doc(store, "publicTotals", "log");
+  await assertFails(setDoc(ref(db("member")), totals));
+  await assertFails(setDoc(ref(environment.unauthenticatedContext().firestore()), totals));
+  await assertFails(setDoc(ref(db("admin")), { ...totals, lbs: -1 }));
+  await assertFails(setDoc(ref(db("admin")), { ...totals, memberEmail: "member@example.test" }));
+  await assertFails(setDoc(doc(db("admin"), "publicTotals", "other"), totals));
+  await assertSucceeds(setDoc(ref(db("admin")), totals));
+  await assertSucceeds(getDoc(ref(environment.unauthenticatedContext().firestore())));
+});
+
+test("admin synchronization keeps the totals in step with accepted deliveries", async () => {
+  const { createPublicLogSync } = await import("../../lib/portal/publicLogSync");
+  type Row = import("../../lib/portal/deliveries").Delivery;
+  const store = db("admin");
+  const add = async (id: string, status: string, weightLbs: number) => {
+    const row = { ...delivery("member"), status, weightLbs };
+    await environment.withSecurityRulesDisabled((c) =>
+      setDoc(doc(c.firestore(), "deliveries", id), row),
+    );
+    return { ...row, id } as unknown as Row;
+  };
+  const read = async () => (await getDoc(doc(store, "publicTotals", "log"))).data();
+  const sync = createPublicLogSync(store as unknown as import("firebase/firestore").Firestore);
+  sync.state.all = [
+    await add("total1", "accepted", 10.2),
+    await add("total2", "accepted", 5.1),
+    await add("total3", "pending", 40),
+  ];
+  sync.state.loaded = true;
+  sync.state.rolesState = "ok";
+  sync.state.verified = new Set(["member"]);
+  sync.state.pub = {};
+  const before = await read();
+  await sync.sync(); // the totals haven't loaded: leave them alone
+  assert.deepEqual(await read(), before);
+  sync.state.totals = null;
+  await sync.sync();
+  assert.equal((await read())?.lbs, 15.3);
+  assert.equal((await read())?.count, 2);
+  sync.state.totals = { lbs: 15.3, count: 2 };
+  sync.state.all = [sync.state.all[0], await add("total2", "rejected", 5.1)];
+  await sync.sync();
+  assert.equal((await read())?.lbs, 10.2);
+  assert.equal((await read())?.count, 1);
+  sync.stop();
+});

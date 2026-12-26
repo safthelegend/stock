@@ -22,7 +22,7 @@ export default function LogApp({ trackingLink }: { trackingLink: ReactNode }) {
   useEffect(
     () =>
       watchPublicLog({
-        onRows: (r, isLive) => {
+        onValue: (r, isLive) => {
           setRows(wellFormed(r));
           setLive(isLive);
         },

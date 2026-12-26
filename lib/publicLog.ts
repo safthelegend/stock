@@ -2,6 +2,7 @@ import type * as Firestore from "firebase/firestore";
 import { firestoreRestBase } from "./firebase-config";
 
 const PUBLIC_LOG_URL = firestoreRestBase + "/publicLog";
+const TOTALS_URL = firestoreRestBase + "/publicTotals/log";
 
 /* Firestore can refuse plain requests ("429 Quota exceeded") while the SDK
    still reads fine. Anything without a live listener of its own falls back to
@@ -119,21 +120,30 @@ export function readPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
   );
 }
 
-interface LogWatcher {
-  /** Every row, on the first load and again on each change. `live` is false
-      when they came from the one-off request, so won't update by themselves. */
-  onRows: (rows: PublicLogRow[], live: boolean) => void;
-  /** The live connection isn't available. Rows already shown still stand. */
+interface Watcher<T> {
+  /** The value, on the first load and again on each change. `live` is false
+      when it came from the one-off request, so won't update by itself. */
+  onValue: (value: T, live: boolean) => void;
+  /** The live connection isn't available. A value already shown still stands. */
   onLost: () => void;
 }
 
 /** How long the live connection gets before a plain request stands in for it. */
 const LIVE_WAIT_MS = 3000;
 
-/** Every publicLog row, kept live. Each row loaded counts against Firestore's
-    daily quota, so this reads the log once: from the live listener, with one
-    plain request only if the listener fails or is slow. Returns a stop function. */
-export function watchPublicLog({ onRows, onLost }: LogWatcher): () => void {
+/** A public value kept live. Each document loaded counts against Firestore's
+    daily quota, so this loads it once: from the live listener, with one plain
+    request only if the listener fails or is slow. Returns a stop function. */
+function watchLive<T>(
+  listen: (
+    fs: typeof Firestore,
+    db: Firestore.Firestore,
+    next: (value: T) => void,
+    fail: (err: unknown) => void,
+  ) => () => void,
+  plain: (signal: AbortSignal) => Promise<T>,
+  { onValue, onLost }: Watcher<T>,
+): () => void {
   const ac = new AbortController();
   let stopped = false,
     live = false,
@@ -145,9 +155,9 @@ export function watchPublicLog({ onRows, onLost }: LogWatcher): () => void {
     if (stopped || live || asked) return;
     asked = true;
     clearTimeout(slow);
-    fetchPublicLog(ac.signal)
-      .then((rows) => {
-        if (!stopped && !live) onRows(rows, false);
+    plain(ac.signal)
+      .then((value) => {
+        if (!stopped && !live) onValue(value, false);
       })
       .catch((err) => {
         if (stopped || live) return;
@@ -167,18 +177,15 @@ export function watchPublicLog({ onRows, onLost }: LogWatcher): () => void {
   Promise.all([import("firebase/firestore"), import("./firebase")])
     .then(([fs, fb]) => {
       if (stopped) return;
-      unsub = fs.onSnapshot(
-        fs.collection(fb.getDb(), "publicLog"),
-        (snap) => {
-          // Offline, the SDK first reports an empty copy from its own cache.
-          if (stopped || (snap.metadata.fromCache && snap.empty)) return;
+      unsub = listen(
+        fs,
+        fb.getDb(),
+        (value) => {
+          if (stopped) return;
           live = true;
           clearTimeout(slow);
           ac.abort();
-          onRows(
-            snap.docs.map((d) => ({ ...d.data(), id: d.id })),
-            true,
-          );
+          onValue(value, true);
         },
         lose,
       );
@@ -191,6 +198,110 @@ export function watchPublicLog({ onRows, onLost }: LogWatcher): () => void {
     ac.abort();
     unsub?.();
   };
+}
+
+/** Every publicLog row, kept live (see watchLive). */
+export function watchPublicLog(watcher: Watcher<PublicLogRow[]>): () => void {
+  return watchLive(
+    (fs, db, next, fail) =>
+      fs.onSnapshot(
+        fs.collection(db, "publicLog"),
+        (snap) => {
+          // Offline, the SDK first reports an empty copy from its own cache.
+          if (snap.metadata.fromCache && snap.empty) return;
+          next(snap.docs.map((d) => ({ ...d.data(), id: d.id })));
+        },
+        fail,
+      ),
+    fetchPublicLog,
+    watcher,
+  );
+}
+
+/* ---------- the totals ----------
+   publicTotals/log holds the two numbers the home and tracking pages show, so
+   they load one document instead of every delivery. Admins' portals keep it in
+   step (lib/portal/publicLogSync.ts). Where it doesn't exist yet, the totals
+   are added up from the whole log. */
+
+/** Verified deliveries: how many, and their pounds together. */
+export interface PublicTotals {
+  lbs: number;
+  count: number;
+}
+
+/** The totals of some publicLog rows. Only accepted deliveries count. */
+export function totalsOf(rows: Record<string, unknown>[]): PublicTotals {
+  const ok = rows.filter(
+    (r) =>
+      r.status === "accepted" &&
+      typeof r.date === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+      typeof r.weightLbs === "number" &&
+      typeof r.foods === "number",
+  );
+  return {
+    lbs: Math.round(ok.reduce((t, r) => t + (r.weightLbs as number), 0) * 10) / 10,
+    count: ok.length,
+  };
+}
+
+function asTotals(d: Record<string, unknown> | undefined): PublicTotals | null {
+  return d && typeof d.lbs === "number" && typeof d.count === "number"
+    ? { lbs: d.lbs, count: d.count }
+    : null;
+}
+
+/** The totals document, or null if there isn't one (or it isn't public yet). */
+async function fetchTotals(signal?: AbortSignal): Promise<PublicTotals | null> {
+  const r = await fetch(TOTALS_URL, { cache: "no-store", signal });
+  if (r.status === 404 || r.status === 403) return null;
+  if (!r.ok) throw failed("publicTotals", r.status);
+  const j: { fields?: Record<string, FsValue> } = await r.json();
+  return asTotals({ lbs: decodeValue(j.fields?.lbs), count: decodeValue(j.fields?.count) });
+}
+
+/** The totals, kept live. */
+export function watchPublicTotals({ onValue, onLost }: Watcher<PublicTotals>): () => void {
+  let stopLog: (() => void) | null = null;
+  const stopTotals = watchLive<PublicTotals | null>(
+    (fs, db, next, fail) =>
+      fs.onSnapshot(
+        fs.doc(db, "publicTotals", "log"),
+        { includeMetadataChanges: true }, // so "not there" is reported once the server says so
+        (snap) => {
+          if (snap.metadata.fromCache && !snap.exists()) return;
+          next(asTotals(snap.data()));
+        },
+        fail,
+      ),
+    fetchTotals,
+    {
+      onValue: (totals, live) => {
+        if (totals) onValue(totals, live);
+        else {
+          stopTotals();
+          stopLog = watchPublicLog({ onValue: (rows, l) => onValue(totalsOf(rows), l), onLost });
+        }
+      },
+      onLost,
+    },
+  );
+  return () => {
+    stopTotals();
+    stopLog?.();
+  };
+}
+
+/** The totals, once, for pages without a live listener. */
+export async function readPublicTotals(signal?: AbortSignal): Promise<PublicTotals> {
+  const totals = await orSdk(
+    () => fetchTotals(signal),
+    async (fs, db) =>
+      asTotals((await fs.getDocFromServer(fs.doc(db, "publicTotals", "log"))).data()),
+    signal,
+  );
+  return totals || totalsOf(await readPublicLog(signal));
 }
 
 async function plainPhoto(id: string, signal?: AbortSignal): Promise<string | null> {
