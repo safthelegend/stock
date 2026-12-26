@@ -30,9 +30,9 @@ number to update by hand.
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Partner schools              | `SITES` in `lib/data/sites.ts`, then add its pin to `public/assets/geo/sites.json`                                                            |
 | Fridges and pantries         | `DROPOFFS` in `lib/data/dropoffs.ts`, `RECEIVING_SITES` in `lib/data/sites.ts`, the pin as above, then [directions](#directions-to-fridges)   |
+| Policy page                  | `lib/data/policy.ts`                                                                                                                          |
 | Team members                 | `lib/data/team.ts`                                                                                                                            |
 | Partner organizations, press | `lib/data/partners.ts`                                                                                                                        |
-| Home page photo gallery      | `lib/data/gallery.ts` (see `public/assets/gallery/README.md`)                                                                                 |
 | School and partner logos     | Add the file to `artwork/logos/schools/` (or `endorsements/`) and run `python3 tools/emblems.py` (or `python3 tools/emblems.py endorsements`) |
 
 `npx tsx tools/geocode.mjs` can look up pin coordinates for every school in

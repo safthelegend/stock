@@ -3,7 +3,7 @@
 import CardboardBox, { type CardboardBoxHandle } from "@/components/site/CardboardBox";
 import { SAFE_MAX_F, summary } from "@/lib/stb/tempchart";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { lbs, nextGoal, shortDay, verifiedTotal, type LogRow } from "./logData";
+import { latestDelivery, lbs, nextGoal, shortDay, verifiedTotal, type LogRow } from "./logData";
 import { useCounter } from "./useCounter";
 
 /* The cover. The figures, the milestone and the label on the box are all
@@ -66,17 +66,7 @@ export default function LogCover({
     };
   }, [p, total]);
 
-  const latest = useMemo(
-    () =>
-      ok
-        .slice()
-        .sort(
-          (a, b) =>
-            String(b.date).localeCompare(String(a.date)) ||
-            String(a.school || "~").localeCompare(String(b.school || "~")),
-        )[0] as LogRow | undefined,
-    [ok],
-  );
+  const latest = useMemo(() => latestDelivery(rows || []), [rows]);
   const bars = useMemo(() => (latest ? barcode(String(latest.id)) : []), [latest]);
   const t = latest ? summary(latest.temps) : null;
   const tempText =
@@ -94,7 +84,9 @@ export default function LogCover({
             data-live={live === null ? undefined : live ? "on" : "off"}
           >
             <i aria-hidden="true"></i>
-            <span id="liveText">{live ? "Delivery log · updating live" : "Delivery log"}</span>
+            <span id="liveText">
+              {live ? "Updating live" : live === null ? "Loading" : "Up to date"}
+            </span>
           </p>
           <h1 className="cover-title" id="coverHd">
             <span>Every box,</span> <span>on the record.</span>
@@ -161,7 +153,7 @@ export default function LogCover({
           </div>
           <div className="cover-actions">
             <a className="cover-btn" href="#log">
-              See every delivery <span aria-hidden="true">↓</span>
+              See every delivery
             </a>
             {trackingLink}
           </div>

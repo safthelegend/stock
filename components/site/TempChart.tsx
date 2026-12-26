@@ -81,7 +81,7 @@ export default function TempChart({
               x2={m.safe.x2}
               y1={m.safe.y}
               y2={m.safe.y}
-              style={{ stroke: "var(--accent)", strokeWidth: 1.5, strokeDasharray: "5 4" }}
+              style={{ stroke: "var(--accent-text)", strokeWidth: 1.5, strokeDasharray: "5 4" }}
             />
             {m.labels.slice(2).map((t, i) => (
               <text key={"t" + i} x={t.x} y={t.y} textAnchor={t.anchor} style={LABEL}>
@@ -106,7 +106,7 @@ export default function TempChart({
                 r={d.warm ? 4 : 3}
                 style={
                   d.warm
-                    ? { fill: "var(--accent)" }
+                    ? { fill: "var(--accent-text)" }
                     : { fill: "var(--surface)", stroke: "var(--brand)", strokeWidth: 2 }
                 }
               />

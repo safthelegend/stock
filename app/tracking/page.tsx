@@ -1,9 +1,11 @@
+import FoodRow from "@/components/site/FoodRow";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
 import SiteLink from "@/components/site/SiteLink";
+import ColdChain from "@/components/tracking/ColdChain";
 import TrackingCover from "@/components/tracking/TrackingCover";
 import TrackSteps from "@/components/tracking/TrackSteps";
 import TrackTotal from "@/components/tracking/TrackTotal";
@@ -76,6 +78,7 @@ export default function TrackingPage() {
     <>
       <PageSetup
         sheets={["site", "scenes", "design", "cardboard"]}
+        css="app/tracking/food-safety.css"
         lateCss="app/tracking/tracking-late.css"
         bodyClass="has-cover"
         bodyAttrs={{ "data-cover": "sky" }}
@@ -89,7 +92,6 @@ export default function TrackingPage() {
         <div className="wrap">
           <div className="cover-grid">
             <div className="cover-copy">
-              <p className="cover-kicker">How we track</p>
               <h1 className="cover-title" id="trkHd">
                 Every box takes the same <em>four steps</em>.
               </h1>
@@ -99,7 +101,7 @@ export default function TrackingPage() {
               </p>
               <div className="cover-actions">
                 <a className="cover-btn" href="#step-1">
-                  Follow a box <span aria-hidden="true">↓</span>
+                  Follow a box
                 </a>{" "}
                 <SiteLink className="cover-btn ghost" href="/log">
                   See every delivery
@@ -142,12 +144,24 @@ export default function TrackingPage() {
 
       <main className="trk-page">
         <TrackSteps steps={steps} />
-        <section className="trk-end" aria-labelledby="trkTotalLabel" data-no-anchor="">
+        <section id="food-safety" className="fs" aria-labelledby="fsHd">
+          <div className="wrap">
+            <h2 id="fsHd">Food safety</h2>
+            <FoodRow list={["milk", "juice", "orange"]} />
+            <p className="fs-lede">
+              Food safety is our top priority. Every box stays at <span data-degf="41"></span> or
+              colder, from the school to the fridge. On this sample trip the box got too warm at the
+              handoff; press <strong>Add ice pack</strong> to see how we keep it safe.
+            </p>
+            <ColdChain />
+          </div>
+        </section>
+        <section className="trk-end" aria-label="Every box, so far" data-no-anchor="">
           <div className="wrap trk-end-in">
             <TrackTotal
               button={
                 <SiteLink className="trk-end-btn" href="/log">
-                  See every delivery <span aria-hidden="true">→</span>
+                  See every delivery
                 </SiteLink>
               }
             />

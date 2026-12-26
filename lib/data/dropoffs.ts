@@ -22,6 +22,8 @@ export interface Dropoff {
   lon: number;
   org: string;
   host?: string;
+  /** opening hours, only once someone has confirmed them: "Open 24/7" */
+  hours?: string;
   /** has had a delivery: listed before the log loads (or if it can't) */
   stocked?: true;
 }

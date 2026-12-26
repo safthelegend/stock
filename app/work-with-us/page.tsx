@@ -1,3 +1,4 @@
+import FoodRow from "@/components/site/FoodRow";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
@@ -47,7 +48,6 @@ export default function WorkWithUsPage() {
           <div className="wrap">
             <div className="cover-grid">
               <div className="cover-copy">
-                <p className="cover-kicker">Work with us</p>
                 <h1 className="cover-title" id="wwuHd">
                   <span>Welcome to</span> <span>the block.</span>
                 </h1>
@@ -78,7 +78,7 @@ export default function WorkWithUsPage() {
                   food, pack it cold, walk it to a fridge.
                 </p>
                 <a className="path-go stretch" href="#join" data-role="Student, I want to join">
-                  Sign up to volunteer <span aria-hidden="true">→</span>
+                  Sign up to volunteer
                 </a>
               </li>
               <li className="path">
@@ -92,7 +92,7 @@ export default function WorkWithUsPage() {
                 </div>
                 <p className="path-text">No share table needed. We’ll help with the rest.</p>
                 <SiteLink className="path-go" href="/getting-started">
-                  See the starter kit <span aria-hidden="true">→</span>
+                  See the starter kit
                 </SiteLink>
               </li>
               <li className="path">
@@ -111,7 +111,7 @@ export default function WorkWithUsPage() {
                   href="#join"
                   data-role="Partner organization / food bank / community fridge"
                 >
-                  Talk to us <span aria-hidden="true">→</span>
+                  Talk to us
                 </a>
               </li>
             </ul>
@@ -124,14 +124,25 @@ export default function WorkWithUsPage() {
               <h2 className="join-title" id="joinHd">
                 Tell us who you are.
               </h2>
+              <FoodRow list={["apple", "banana", "milk"]} />
               <p className="sec-lede">
                 Whether you’re a student who wants to join, a school, or a food bank/community
                 fridge, tell us who you are and we’ll get back to you with next steps.
               </p>
             </header>
-            <JoinForm
-              privacyLink={<SiteLink href="/privacy#collect-contact">Privacy Policy</SiteLink>}
-            />
+            <div className="paper join-paper">
+              <div className="paper-to">
+                <p>
+                  <small>To</small>Stock The Block
+                </p>
+                <p>
+                  <small>From</small>You
+                </p>
+              </div>
+              <JoinForm
+                privacyLink={<SiteLink href="/privacy#collect-contact">Privacy Policy</SiteLink>}
+              />
+            </div>
           </div>
         </section>
       </main>

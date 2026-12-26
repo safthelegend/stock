@@ -1,3 +1,4 @@
+import FoodRow from "@/components/site/FoodRow";
 import FridgeFinder, { type NearbyStations } from "@/components/fridges/FridgeFinder";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
@@ -47,7 +48,7 @@ export default function FridgesPage() {
       <header id="top" className="cover fr-cover" aria-labelledby="frTitle" data-no-anchor="">
         <div className="wrap cover-grid">
           <div className="cover-copy">
-            <p className="cover-kicker">Free food, open 24/7</p>
+            <p className="cover-kicker">Free food</p>
             <h1 className="cover-title" id="frTitle">
               <span>Find a fridge</span> <span>near you.</span>
             </h1>
@@ -57,7 +58,7 @@ export default function FridgesPage() {
             </p>
             <div className="cover-actions">
               <a className="cover-btn" href="#fridges">
-                See the fridges <span aria-hidden="true">↓</span>
+                See the fridges
               </a>
             </div>
           </div>
@@ -74,6 +75,7 @@ export default function FridgesPage() {
           <h2 className="sec-title" id="frAboutHd">
             Before you go
           </h2>
+          <FoodRow list={["apple", "carrot", "milk"]} />
           <ul>
             <li>
               <b>The dates only cover our deliveries.</b> Neighbors and other groups fill these

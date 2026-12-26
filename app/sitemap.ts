@@ -17,6 +17,7 @@ const PAGES = [
   "/machine-learning",
   "/work-with-us",
   "/getting-started",
+  "/policy",
   "/privacy",
 ];
 

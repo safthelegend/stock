@@ -43,6 +43,29 @@ function PersonCard({
 }) {
   const t = schoolTint(p.school);
   const line = (p.line || "").trim();
+  const face = (
+    <>
+      <span className="p-head">
+        <BoxFace className="p-ava" tint={t.tint} ink={t.ink} />
+        <span className="p-id">
+          <span className="p-name">{p.name}</span>
+          {p.role !== "Volunteer" && <span className="p-role">{p.role}</span>}
+          {line && <span className="p-line">{line}</span>}
+        </span>
+        <Stamp school={p.school} />
+      </span>
+      <span className="p-foot">
+        <span className="p-school">{p.school}</span>
+        {p.about && (
+          <span className="p-more" id={id}>
+            {p.about}
+          </span>
+        )}
+      </span>
+    </>
+  );
+  // Nothing more to say about them: a plain card, not a button.
+  if (!p.about) return <div className="person is-plain">{face}</div>;
   return (
     <button
       type="button"
@@ -51,21 +74,7 @@ function PersonCard({
       aria-describedby={id}
       onClick={onToggle}
     >
-      <span className="p-head">
-        <BoxFace className="p-ava" tint={t.tint} ink={t.ink} />
-        <span className="p-id">
-          <span className="p-name">{p.name}</span>
-          <span className="p-role">{p.role}</span>
-          {line && <span className="p-line">{line}</span>}
-        </span>
-        <Stamp school={p.school} />
-      </span>
-      <span className="p-foot">
-        <span className="p-school">{p.school}</span>
-        <span className="p-more" id={id}>
-          {p.about}
-        </span>
-      </span>
+      {face}
       <span className="p-plus" aria-hidden="true" />
     </button>
   );
@@ -105,7 +114,9 @@ export default function TeamCrews() {
 
   return (
     <div className={"wrap" + (peek ? " js-peek" : "")} ref={root}>
-      <p className="team-hint">Hover over anyone, or tap them on a phone, to see what they do.</p>
+      <p className="team-hint">
+        Hover over a card with a plus, or tap it on a phone, to see what they do.
+      </p>
 
       {CREWS.map((c) => (
         <section

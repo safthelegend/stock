@@ -5,7 +5,8 @@ import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
 import TeamCrews from "@/components/team/TeamCrews";
-import { CREWS, PEOPLE, SCHOOLS, peopleLabel } from "@/lib/data/team";
+import { numberWord } from "@/lib/data/sites";
+import { CREWS, PEOPLE, peopleLabel } from "@/lib/data/team";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 
@@ -24,8 +25,11 @@ export const metadata: Metadata = {
 
 export default function TeamPage() {
   // The headline and every count are counted from the data, so none can go stale.
-  const n = PEOPLE.length,
-    k = SCHOOLS.length;
+  // Mentors are counted on their own, and so are their colleges.
+  const mentors = CREWS.find((c) => c.key === "mentor")?.people ?? [];
+  const students = PEOPLE.filter((p) => !mentors.includes(p));
+  const n = students.length,
+    k = new Set(students.map((p) => p.school)).size;
   return (
     <>
       <PageSetup
@@ -42,9 +46,6 @@ export default function TeamPage() {
       <main>
         <header id="top" className="cover team-cover" aria-labelledby="teamHd">
           <div className="wrap">
-            <p className="cover-kicker">
-              <i aria-hidden="true"></i>Our team
-            </p>
             <h1 className="cover-title" id="teamHd">
               <span className="t-row">
                 <span data-hd="people">{n + (n === 1 ? " student." : " students.")}</span>{" "}
@@ -52,7 +53,15 @@ export default function TeamPage() {
               </span>{" "}
               <span className="t-row t-accent">One box.</span>
             </h1>
-            <p className="cover-line">Built by students, for the public.</p>
+            <p className="cover-line">
+              Built by students, for the public, with {numberWord(mentors.length)}{" "}
+              {mentors.length === 1 ? "mentor" : "mentors"} from{" "}
+              {mentors
+                .map((m) => m.school)
+                .join(", ")
+                .replace(/, ([^,]*)$/, " and $1")}
+              .
+            </p>
             <nav className="shelf" aria-label="Jump to a crew">
               <ul>
                 {CREWS.map((c, i) => (

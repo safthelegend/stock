@@ -1,7 +1,7 @@
 "use client";
 
 import { TORN_FILTERS } from "@/lib/data/why";
-import { boxHop, boxSetFace } from "@/lib/stb/box";
+import { boxHop } from "@/lib/stb/box";
 import { isReduced } from "@/lib/stb/motion";
 import { useEffect } from "react";
 
@@ -11,8 +11,8 @@ export default function WhyEffects() {
   /* ---------- the cover: scissors snip the tag ----------
      Scrolling the cover's first third brings the scissors in along the
      string, opening and closing as they go; past halfway they snip. The tag
-     drops to the floor and the box looks worried. Scroll back up and the tag
-     is hung back on and the box cheers up. Reduced motion: no scissors. */
+     drops to the floor and the box jumps. Scroll back up and the tag is hung
+     back on. The box looks worried throughout. Reduced motion: no scissors. */
   useEffect(() => {
     const art = document.getElementById("cutArt"),
       cover = document.getElementById("top"),
@@ -29,7 +29,6 @@ export default function WhyEffects() {
       if (!cut && p >= 0.55) {
         cut = true;
         art!.classList.add("is-cut");
-        boxSetFace(box, "lost");
         boxHop(box);
         clearTimeout(gone);
         gone = setTimeout(() => art!.classList.add("is-gone"), 650);
@@ -37,7 +36,6 @@ export default function WhyEffects() {
         cut = false;
         clearTimeout(gone);
         art!.classList.remove("is-cut", "is-gone");
-        boxSetFace(box, "happy");
       }
     }
     const tick = () => {

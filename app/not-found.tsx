@@ -54,7 +54,7 @@ export default function NotFound() {
           <path
             d="M125 192 Q151 184 176 194"
             fill="none"
-            style={{ stroke: "var(--accent)" }}
+            style={{ stroke: "var(--smile)" }}
             strokeWidth="14"
             strokeLinecap="round"
           ></path>

@@ -133,7 +133,7 @@
   cursor: pointer;
 }
 .doc-toggle:hover {
-  color: var(--accent-text);
+  color: var(--brand);
 }
 .doc-panel {
   display: grid;

@@ -1,10 +1,13 @@
+import FoodRow from "@/components/site/FoodRow";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
+import SiteLink from "@/components/site/SiteLink";
 import Snips from "@/components/why/Snips";
 import WhyEffects from "@/components/why/WhyEffects";
+import WhyStats from "@/components/why/WhyStats";
 import { TORN_FILTERS, WHY_LIMITS, WHY_SOURCES } from "@/lib/data/why";
 import type { Metadata } from "next";
 
@@ -44,6 +47,7 @@ export default function WhyPage() {
       <PageSetup
         sheets={["site", "design", "cardboard"]}
         css="app/why/why.css"
+        lateCss="app/why/our-why.css"
         bodyClass="has-cover"
         bodyAttrs={{ "data-cover": "brown" }}
       />
@@ -57,7 +61,6 @@ export default function WhyPage() {
           <div className="wrap">
             <div className="cover-grid">
               <div className="cover-copy">
-                <p className="cover-kicker">Why this matters now</p>
                 <h1 className="cover-title" id="whyHd">
                   <span>Food help is being cut.</span>{" "}
                   <span className="hard">Here’s what we can and can’t do about it.</span>
@@ -74,8 +77,9 @@ export default function WhyPage() {
                     as="div"
                     id="cutBox"
                     tone="green"
+                    face="lost"
                     boxClassName="bx-main"
-                    label="The Stock The Block mascot, a cardboard box with a tag hanging off it. As you scroll, scissors snip the tag's string, the tag drops and the box looks worried."
+                    label="The Stock The Block mascot, a cardboard box with a tag hanging off it. As you scroll, scissors snip the tag's string, the tag drops. The box looks worried."
                   />
                   <svg
                     className="why-string"
@@ -163,7 +167,7 @@ export default function WhyPage() {
 
               <div className="whynow-col-right">
                 <div className="whynow-stats" data-reveal="">
-                  <div className="whynow-stat">
+                  <div className="whynow-stat ticket">
                     <p className="strip-term-fig">$187 billion</p>
                     <p className="strip-term-cap">cut from SNAP over ten years</p>
                     <p className="whynow-stat-source">
@@ -171,7 +175,7 @@ export default function WhyPage() {
                       <Src n={1} />
                     </p>
                   </div>
-                  <div className="whynow-stat">
+                  <div className="whynow-stat ticket">
                     <p className="strip-term-fig">$9 billion</p>
                     <p className="strip-term-cap">
                       in new costs pushed onto states, for the first time ever
@@ -228,6 +232,21 @@ export default function WhyPage() {
           </div>
         </section>
 
+        <section id="our-why" aria-labelledby="ourWhyHd">
+          <div className="wrap">
+            <h2 className="hd" id="ourWhyHd">
+              Our Why?
+            </h2>
+            <FoodRow list={["apple", "juice", "banana"]} />
+            <p className="our-why-lede">
+              Millions of pounds of edible school food go to waste each year while New Yorkers face
+              food insecurity. As SNAP cuts threaten food access, Stock The Block bridges this gap
+              by redirecting sealed, unopened surplus food to food pantries and community fridges.
+            </p>
+            <WhyStats />
+          </div>
+        </section>
+
         <section
           id="limits"
           style={{ background: "var(--surface)", borderTop: "1px solid var(--line)" }}
@@ -252,6 +271,19 @@ export default function WhyPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="why-act" aria-labelledby="whyActHd">
+          <div className="wrap">
+            <h2 id="whyActHd">So we’re writing a law.</h2>
+            <p>
+              The School Food Recovery Act would have New York City schools donate good food instead
+              of throwing it out.
+            </p>
+            <SiteLink className="cover-btn" href="/policy">
+              See the plan
+            </SiteLink>
           </div>
         </section>
 

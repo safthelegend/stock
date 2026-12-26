@@ -9,7 +9,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 /* The four steps: each with its process scene (the cardboard version), a
    rail that fills as you scroll with a little box riding it, the current
    step highlighted, its scene restarted and its box lid played in step
-   with the loop; each step rises into place the first time it scrolls in. */
+   with the loop. */
 
 export interface TrackStepView {
   scene: SceneKey;
@@ -102,29 +102,11 @@ export default function TrackSteps({ steps }: { steps: TrackStepView[] }) {
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onResize, { passive: true });
     addEventListener("load", onResize);
-    // Each step rises into place the first time it scrolls in.
-    let io: IntersectionObserver | undefined;
-    if (!reduced && "IntersectionObserver" in window) {
-      list.classList.add("is-armed");
-      io = new IntersectionObserver(
-        (es) => {
-          es.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("is-in");
-              io!.unobserve(e.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -12% 0px" },
-      );
-      stepEls.forEach((s) => io!.observe(s));
-    }
     return () => {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onResize);
       removeEventListener("load", onResize);
       cancelAnimationFrame(raf);
-      io?.disconnect();
       stopLid();
     };
   }, []);

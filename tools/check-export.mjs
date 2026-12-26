@@ -14,6 +14,7 @@ const routes = [
   "machine-learning",
   "work-with-us",
   "getting-started",
+  "policy",
   "privacy",
   "roles",
   "members",

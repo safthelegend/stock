@@ -51,7 +51,7 @@ tradeoff. Do not reintroduce separate cascade layers for individual sheets.
 `lib/publicLog.ts` reads only public records. The home and tracking pages show
 only totals, so they load one document, `publicTotals/log`, which an admin's
 portal keeps in step (`lib/portal/publicLogSync.ts`); if it is missing they add
-up the whole log. The log page uses `watchPublicLog` (a live listener) and Find a
+up the whole log. The home page's latest delivery asks for the newest few rows (`readNewestRows`). The log page uses `watchPublicLog` (a live listener) and Find a
 Fridge uses `readPublicLog` (one REST request). Each falls back to the other's method. Every row loaded counts against
 Firestore's daily quota, so load the log once per page. Authentication loads
 lazily in the portal.
