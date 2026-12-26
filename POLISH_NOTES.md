@@ -45,6 +45,17 @@ Each line is one commit. `git revert <commit>` undoes just that one, newest firs
 - `1e7645a` Friendlier empty states, larger delivery photos, bolder phone menu, solid menu bar. Fixes
   the Deliveries cover saying "Up to date" and "Loading" forever when the log can't load.
 
+- `c5dbf12` The vibe-coded tells, taken out (list below).
+
+## Vibe-coded tells
+
+Looked up what people point to online, then checked every page. Taken out: the Inter font, pill badges
+and meaningless status dots, small labels over headings, 01 to 05 numbering, the reading progress
+bar, custom wheel scrolling, fade-in headings, numbers that count up, the see-through menu bar, extra
+tight headline spacing, copy-link icons on headings, and slogan writing. Getting Started no longer
+says the public log is "planned and not yet published", and Our Why no longer says we stay inside one
+borough, because the log shows a Queens school delivering to Manhattan.
+
 ## Decisions
 
 - The receipt's box shows the real total on a line from 0 to the next milestone (3,939 of 4,000).
@@ -83,5 +94,3 @@ has the three tracker ideas and the six mascot moods. Nothing on it is used else
 2. What are the real fridge hours?
 3. Is it 15 fridges, or 14 fridges and a pantry?
 4. Was the first delivery September 30 (the log) or October 1 (the News 12 blurb)?
-5. Our Why says "we stay inside one borough", but a Queens school delivered to Manhattan on
-   December 23. Remove it?
