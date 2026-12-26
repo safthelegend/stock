@@ -5,6 +5,7 @@ import { model } from "../components/log/trendModel";
 import type { PaletteItem } from "../lib/data/palette";
 import { classOf, lerpCount, partners, TL } from "../lib/map/model";
 import { newBoxId, photoCount, photoDocId, publicEntry } from "../lib/portal/deliveries";
+import { totalsOf } from "../lib/publicLog";
 import { searchPalette } from "../lib/stb/palette";
 import { chartModel, clean, summary } from "../lib/stb/tempchart";
 
@@ -144,4 +145,18 @@ test("the map separates current partners from the hypothetical projection", () =
   assert.ok(partners().every((p) => p.status === "active"));
   assert.ok(TL.ACT3A > TL.TODAY);
   assert.ok(TL.END > TL.ACT4);
+});
+test("public totals count accepted, well-formed deliveries and round to a tenth", () => {
+  const bad = { ...accepted, date: "soon" };
+  assert.deepEqual(
+    totalsOf([
+      { ...accepted, weightLbs: 0.1 },
+      { ...accepted, weightLbs: 0.2 },
+    ]),
+    {
+      lbs: 0.3,
+      count: 2,
+    },
+  );
+  assert.deepEqual(totalsOf([{ ...accepted }, { ...pending }, bad]), { lbs: 12.5, count: 1 });
 });

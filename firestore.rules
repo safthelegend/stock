@@ -197,6 +197,20 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---------- publicTotals/log: { lbs, count, updatedAt } ----------
+    // The verified deliveries in publicLog added up, so the home and tracking
+    // pages load one document instead of the whole log. Admins' portals keep
+    // it in step (lib/portal/publicLogSync.ts).
+    match /publicTotals/log {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['lbs', 'count', 'updatedAt'])
+        && request.resource.data.lbs is number && request.resource.data.lbs >= 0
+        && request.resource.data.count is int && request.resource.data.count >= 0
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
     // ---------- publicPhotos/{photoId}: { dataUrl } ----------
     // The public copy of a delivery's photo, shown on the delivery log. Only
     // an admin's portal writes it, once the delivery is accepted and unless

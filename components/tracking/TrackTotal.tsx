@@ -1,7 +1,7 @@
 "use client";
 
 import { IMPACT_TYPED } from "@/lib/home/content";
-import { readPublicLog } from "@/lib/publicLog";
+import { readPublicTotals, type PublicTotals } from "@/lib/publicLog";
 import { isReduced } from "@/lib/stb/motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -17,7 +17,7 @@ export default function TrackTotal({ button }: { button: ReactNode }) {
   const card = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let totals: { lbs: number; count: number } | null = null,
+    let totals: PublicTotals | null = null,
       done = false,
       cardSeen = false,
       raf = 0;
@@ -54,13 +54,9 @@ export default function TrackTotal({ button }: { button: ReactNode }) {
       );
       io.observe(card.current);
     } else cardSeen = true;
-    readPublicLog(ctrl.signal)
-      .then((rows) => {
-        const ok = rows.filter((r) => r.status === "accepted" && typeof r.weightLbs === "number");
-        totals = {
-          lbs: Math.round(ok.reduce((t, r) => t + (r.weightLbs as number), 0) * 10) / 10,
-          count: ok.length,
-        };
+    readPublicTotals(ctrl.signal)
+      .then((t) => {
+        totals = t;
         countUp();
       })
       .catch(() => {
