@@ -114,7 +114,7 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
               else pendingEngage.current = true;
             }}
           >
-            <span>Tap to explore the map and show streets</span>
+            <span>Tap to explore and show streets</span>
           </button>
           {meta && (
             /* Kept on the map itself, so it can't be scrolled away from the

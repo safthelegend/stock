@@ -110,6 +110,7 @@ export function mountNetworkMap({
 
     /* Panes keep the draw order stable no matter what order things load in. */
     m.createPane("choro").style.zIndex = "400";
+    m.createPane("names").style.zIndex = "440";
     m.createPane("routes").style.zIndex = "450";
     m.createPane("pins").style.zIndex = "600";
 
@@ -199,7 +200,7 @@ export function mountNetworkMap({
         if (b === "all") return;
         const v = state.sites!.boroughView[b];
         L.marker([v.lat, v.lon], {
-          pane: "choro",
+          pane: "names",
           interactive: false,
           icon: L.divIcon({
             className: "",

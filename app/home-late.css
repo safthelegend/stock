@@ -1205,6 +1205,15 @@
   .home .pin-text {
     display: none;
   }
+  .home .map-gate {
+    left: 58px;
+    right: 10px;
+    bottom: 26px;
+    width: auto;
+    padding: 0 8px;
+    translate: none;
+    font-size: 13px;
+  }
   #how {
     margin-top: 56px;
     padding: 56px 0 40px;

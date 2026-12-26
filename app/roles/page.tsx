@@ -31,7 +31,7 @@ export default function RolesPage() {
       <main>
         <header id="top" className="wrap roles-head">
           <SiteLink className="roles-back" href="/team">
-            ← Back to the team
+            Back to the team
           </SiteLink>
           <h1>Team Roles</h1>
           <p className="body-p">What each role on the team is responsible for.</p>
