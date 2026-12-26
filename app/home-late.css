@@ -9,8 +9,8 @@
   color: var(--cover-ink);
 }
 .hero > .wrap {
-  padding-top: 100px;
-  padding-bottom: 72px;
+  padding-top: 92px;
+  padding-bottom: 56px;
 }
 .hero-grid {
   display: grid;
@@ -24,98 +24,74 @@
   line-height: 1.5;
   color: var(--cover-soft);
 }
+/* Everything in the picture is sized in its own width (cqw), so it scales as
+   one drawing. */
 .hero-art {
-  order: 1;
-  width: min(100%, 500px);
-  margin: 0 auto;
-}
-.hero-rain {
   position: relative;
-  aspect-ratio: 100 / 66;
+  order: 1;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  container-type: inline-size;
 }
-/* The canvas is square with the box in its middle band: it hangs below the
-   rain so the box's floor meets the scale's plate. */
-.hero-box {
+.hero-drop {
+  --u: 0.148cqw;
   position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: -12%;
-  width: 72%;
-  aspect-ratio: 1;
-  translate: -50% 0;
-  cursor: grab;
-  touch-action: pan-y;
-  outline-offset: -20px;
-  --mascot-fill: #c8e2a8;
-  --mascot-stroke: #1a3013;
-  --box-side: #8dbb68;
-  --box-interior: #3f6b2e;
+  z-index: 1;
+  translate: -50% -50%;
+  rotate: var(--r);
+  animation: heroDrop 620ms cubic-bezier(0.3, 1.25, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
 }
-.hero-box:active {
-  cursor: grabbing;
+@keyframes heroDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
 }
-.hero-box:focus-visible {
-  outline-color: #ffffff;
+.scale {
+  position: relative;
+  width: 82cqw;
+  margin: 0 auto;
+  padding-top: 26cqw;
+  color: #22391a;
+  text-align: center;
 }
-.hero-art.is-bump .hero-box {
+.scale p {
+  margin: 0;
+}
+.scale-art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.scale-needle {
+  transform-origin: 342px 664px;
+  transition: transform 1700ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.hero-art.is-bump .scale-box {
   animation: heroHop 700ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 @keyframes heroHop {
   40% {
-    transform: translateY(-5%);
+    transform: translateY(-34px);
   }
 }
-/* The scale, drawn like the logo: cream, thick green lines, a cream edge. */
-.scale {
-  --ink: #3b592a;
-  --cream: #ecf3e1;
-  position: relative;
-  text-align: center;
-  color: #1e3815;
-}
-.scale-plate {
-  position: relative;
-  z-index: 1;
-  width: 70%;
-  height: 22px;
-  margin: 0 auto;
-  box-sizing: border-box;
-  border: 6px solid var(--ink);
-  border-radius: 999px;
-  background: #86b255;
-  outline: 6px solid var(--cream);
-}
-.scale-plate::after {
-  content: "";
+/* The words sit over the drawing; bottoms are measured from its foot. */
+.scale-dial {
   position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 26%;
-  height: 26px;
-  translate: -50% 0;
-  background: var(--ink);
-  border-inline: 6px solid var(--cream);
-}
-.scale-body {
-  position: relative;
-  margin-top: 20px;
-  padding: 16px 22px 18px;
-  border: 7px solid var(--ink);
-  border-radius: 34px;
-  background: var(--cream);
-  outline: 7px solid var(--cream);
+  left: 18%;
+  right: 18%;
+  bottom: 29cqw;
 }
 .scale-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
-  font: 700 14px/1.2 var(--cb-display);
-  color: #2e5a22;
+  gap: 0.5em;
+  font: 600 max(12px, 2.7cqw) / 1.2 var(--cb-display);
 }
 .scale-status i {
-  width: 9px;
-  height: 9px;
+  width: 0.65em;
+  height: 0.65em;
   border-radius: 50%;
   background: #8b9a80;
 }
@@ -128,22 +104,17 @@
     opacity: 0.25;
   }
 }
-.scale-display {
+.scale-number {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  margin: 0;
-  padding: 12px 14px 14px;
-  border-radius: 16px;
-  background: #1f3f16;
-  color: var(--pop);
-  font: 800 clamp(58px, 6.6vw, 88px) / 1 var(--cb-display);
-  letter-spacing: -0.03em;
+  font: 800 13.4cqw/1.08 var(--cb-display);
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
-.scale-display small {
+.scale-number small {
   margin-left: 0.14em;
-  font-size: 0.36em;
+  font-size: 0.38em;
   letter-spacing: -0.02em;
 }
 .roll {
@@ -151,7 +122,7 @@
 }
 .roll-digit {
   display: inline-block;
-  height: 1em;
+  height: 1.08em;
   overflow: hidden;
 }
 .roll-digit > span {
@@ -160,41 +131,41 @@
 }
 .roll-digit i {
   display: block;
-  height: 1em;
+  height: 1.08em;
   font-style: normal;
 }
 .scale-label {
-  margin: 14px 0 0;
-  font: 800 21px/1.2 var(--cb-display);
-  letter-spacing: -0.025em;
+  font: 800 max(11.5px, 3.1cqw) / 1.25 var(--cb-display);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
 }
-.scale-meta {
-  margin: 6px 0 0;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: #4a5f3d;
+.scale-ends {
+  position: absolute;
+  left: 14%;
+  right: 11%;
+  bottom: 22.4cqw;
+  display: flex;
+  justify-content: space-between;
+  font: 600 max(12px, 2.6cqw) / 1 var(--cb-display);
 }
-.scale-meta b {
-  color: #1e3815;
+.scale-foot {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 4cqw;
+  height: 15cqw;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  font: 600 max(13px, 2.9cqw) / 1.35 var(--cb-display);
 }
-.scale-meta a {
-  color: #2e5a22;
-  font-weight: 700;
+.scale-foot a {
+  color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.hero-drop {
-  position: absolute;
-  translate: -50% -50%;
-  rotate: var(--r);
-  animation: heroDrop 620ms cubic-bezier(0.3, 1.25, 0.5, 1) both;
-  animation-delay: calc(var(--i) * 45ms);
-}
-@keyframes heroDrop {
-  from {
-    opacity: 0;
-    transform: translateY(-160%);
-  }
 }
 .hero-h1 {
   margin: 0;
@@ -399,7 +370,7 @@
   --tk: #ffe08a;
 }
 .join-cards .sticker {
-  width: 72px;
+  --u: 0.58px;
 }
 .jc-tear {
   margin: 14px -4px 12px;
@@ -438,14 +409,13 @@
     gap: 18px;
   }
   .hero-art {
-    width: min(100%, 360px);
-    margin-top: 14px;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 34px;
   }
-  .scale-display {
-    font-size: 60px;
-  }
-  .scale-body {
-    padding: 14px 14px 16px;
+  .scale-foot {
+    justify-content: center;
+    column-gap: 18px;
   }
   .hero-h1 {
     font-size: 36px;
@@ -525,7 +495,7 @@
   animation: partyFall var(--t) cubic-bezier(0.35, 0.1, 0.7, 1) var(--w) both;
 }
 .party-food {
-  width: 56px;
+  --u: 0.5px;
 }
 .party-bit {
   width: 11px;

@@ -1071,12 +1071,16 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 /* --- food stickers (FoodSticker): the logo's friends --------------------- */
 .sticker {
   display: block;
-  width: 100%;
+  flex: none;
+  width: calc(var(--fw) * var(--u, 0.5px));
   overflow: visible;
 }
-.sticker-cut {
+.sticker-cut path {
   fill: #fff;
   stroke: #fff;
+}
+.sticker-cut path + path {
+  fill: none;
 }
 /* a row of them standing on the footer's line, beside the box */
 .foot-foods {
@@ -1088,23 +1092,19 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   gap: 12px;
 }
 .foot-foods .sticker {
-  width: 40px;
+  --u: 0.34px;
   margin-bottom: -2px;
 }
 .foot-foods .sticker:nth-child(1) {
   rotate: -10deg;
 }
-.foot-foods .sticker:nth-child(3) {
-  width: 48px;
-}
 
 /* a few of them at the end of a heading's row */
 .food-row {
+  --u: 0.48px;
   display: flex;
+  align-items: flex-end;
   gap: 14px;
-}
-.food-row .sticker {
-  width: 58px;
 }
 .food-row .sticker:nth-child(1) {
   rotate: -8deg;
@@ -1136,8 +1136,8 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   float: none;
 }
 @media (max-width: 640px) {
-  .food-row .sticker {
-    width: 40px;
+  .food-row {
+    --u: 0.34px;
   }
   .food-row .sticker:nth-child(n + 2),
   :not(.sec-head, .food-head) > .food-row {

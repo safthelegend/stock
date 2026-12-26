@@ -12,8 +12,6 @@ const PARTY_AT = 4000;
 /** Past this it's old news, so newcomers aren't shown it. */
 const PARTY_UNTIL = 5000;
 const SEEN = "stb-party-4000";
-/** HeroBox listens for this and pops its lid. */
-export const POP_EVENT = "stb-pop";
 
 const FOODS: Food[] = ["apple", "milk", "banana", "orange", "carrot", "juice"];
 const COLORS = ["#ffd04a", "#c94438", "#8aa9e0", "#ecf3e1", "#86b255"];
@@ -35,10 +33,7 @@ export default function Milestone({ lbs }: { lbs: number | null }) {
         return; // can't remember it, so don't risk showing it every visit
       }
       setOn(true);
-      if (!isReduced()) {
-        setRain(true);
-        dispatchEvent(new Event(POP_EVENT));
-      }
+      if (!isReduced()) setRain(true);
     }, 1700);
     return () => clearTimeout(t);
   }, [lbs, on]);

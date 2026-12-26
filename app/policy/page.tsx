@@ -40,13 +40,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: OG_IMAGE },
 };
 
-const RAIN: { food: Food; x: number; y: number; w: number; r: number }[] = [
-  { food: "apple", x: 9, y: 22, w: 15, r: -8 },
-  { food: "milk", x: 91, y: 20, w: 15, r: 9 },
-  { food: "orange", x: 6, y: 72, w: 13, r: 6 },
-  { food: "carrot", x: 95, y: 66, w: 13, r: -8 },
-  { food: "juice", x: 24, y: 97, w: 11, r: -6 },
-  { food: "banana", x: 78, y: 96, w: 13, r: 5 },
+const RAIN: { food: Food; x: number; y: number; r: number }[] = [
+  { food: "apple", x: 9, y: 22, r: -8 },
+  { food: "milk", x: 91, y: 20, r: 9 },
+  { food: "orange", x: 6, y: 72, r: 6 },
+  { food: "carrot", x: 95, y: 66, r: -8 },
+  { food: "juice", x: 24, y: 97, r: -6 },
+  { food: "banana", x: 78, y: 96, r: 5 },
 ];
 
 const pct = (n: number) => Math.round((n / GAP.buildings) * 100);
@@ -93,12 +93,11 @@ export default function PolicyPage() {
                     {
                       left: s.x + "%",
                       top: s.y + "%",
-                      width: s.w + "%",
                       rotate: s.r + "deg",
                     } as CSSProperties
                   }
                 >
-                  <FoodSticker food={s.food} falling />
+                  <FoodSticker food={s.food} falling={s.y < 40} />
                 </span>
               ))}
             </div>
