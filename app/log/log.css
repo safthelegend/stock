@@ -278,13 +278,13 @@
   color: var(--brand);
 }
 .dv-more:hover {
-  color: var(--accent-text);
+  color: var(--text);
 }
 
 .dv-detail {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 28px;
   align-items: start;
   padding: 2px 0 18px;
 }
@@ -292,10 +292,10 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .dv-photo {
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   padding: 0;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--tint);
   cursor: zoom-in;
@@ -464,8 +464,20 @@
   padding: 48px 24px 52px;
   text-align: center;
 }
-.empty-state .mascot-slot {
-  width: 80px;
+.empty-box {
+  width: 210px;
+  margin: -34px 0 -4px;
+}
+.empty-msg {
+  font:
+    800 30px/1.1 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.empty-sub {
+  max-width: 44ch;
+  font-size: 16px;
+  color: var(--text-secondary);
 }
 .empty-state p {
   margin: 0;
@@ -505,7 +517,7 @@
     gap: 14px;
   }
   .dv-photos {
-    max-width: 260px;
+    max-width: none;
   }
   #manifest {
     overflow: hidden;

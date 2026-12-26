@@ -181,13 +181,13 @@ export default function DeliveryLog({ rows, failed }: { rows: LogRow[] | null; f
     emptySub =
       "Nothing has been logged yet. Every delivery will show up here as soon as a member logs it.";
   } else if (rows && !shown.length) {
-    emptyMsg = filter === "pending" ? "Nothing awaiting review." : "No verified deliveries yet.";
+    emptyMsg = filter === "pending" ? "All caught up." : "No verified deliveries yet.";
     emptySub =
       filter === "pending"
         ? "Every delivery logged so far has been checked."
         : "Deliveries show up here once an admin checks them.";
   } else if (!rows && failed) {
-    emptyMsg = "The log couldn't load.";
+    emptyMsg = "This box can’t find the log.";
     emptySub = "Check your connection and reload the page.";
   }
 
@@ -227,14 +227,16 @@ export default function DeliveryLog({ rows, failed }: { rows: LogRow[] | null; f
           className="empty-state"
           style={{ display: shown.length ? "none" : "flex" }}
         >
-          <CardboardBox as="div" tone="green" style={{ width: "96px" }} />
-          <p style={{ fontWeight: 500, fontSize: "14px", color: "var(--text)" }} id="emptyMsg">
+          <CardboardBox
+            as="div"
+            className="empty-box"
+            tone="green"
+            face={!rows && failed ? "lost" : "happy"}
+          />
+          <p className="empty-msg" id="emptyMsg">
             {emptyMsg}
           </p>
-          <p
-            style={{ fontSize: "12px", color: "var(--text-secondary)", maxWidth: "44ch" }}
-            id="emptySub"
-          >
+          <p className="empty-sub" id="emptySub">
             {emptySub}
           </p>
         </div>

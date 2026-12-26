@@ -397,6 +397,10 @@
   width: 118%;
   margin: -12% -9% -10.1%;
 }
+.pick-box .bx-ground,
+.tier-mascot .bx-ground {
+  display: none;
+}
 .pick-box .bx {
   animation: pickDrop 760ms cubic-bezier(0.3, 1.25, 0.5, 1) both;
   animation-delay: calc(140ms + var(--i, 0) * 90ms);
@@ -584,5 +588,13 @@
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .tape {
+    font-size: 21px;
+  }
+  .tape-n {
+    font-size: 30px;
   }
 }

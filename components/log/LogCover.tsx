@@ -36,10 +36,12 @@ function barcode(seed: string): { x: number; w: number }[] {
 export default function LogCover({
   rows,
   live,
+  failed,
   trackingLink,
 }: {
   rows: LogRow[] | null;
   live: boolean | null;
+  failed: boolean;
   trackingLink: ReactNode;
 }) {
   const hero = useRef<CardboardBoxHandle>(null);
@@ -85,7 +87,13 @@ export default function LogCover({
           >
             <i aria-hidden="true"></i>
             <span id="liveText">
-              {live ? "Updating live" : live === null ? "Loading" : "Up to date"}
+              {live
+                ? "Updating live"
+                : live === null
+                  ? "Loading"
+                  : rows
+                    ? "Up to date"
+                    : "The numbers didn’t load. Try reloading."}
             </span>
           </p>
           <h1 className="cover-title" id="coverHd">
@@ -186,7 +194,7 @@ export default function LogCover({
             id="ship"
             aria-label="Latest verified delivery"
             data-state={latest ? undefined : "loading"}
-            hidden={!!rows && !latest}
+            hidden={(!!rows || failed) && !latest}
           >
             <p className="ship-hd">
               <span>Stock The Block</span>

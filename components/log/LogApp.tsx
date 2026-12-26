@@ -36,7 +36,7 @@ export default function LogApp({ trackingLink }: { trackingLink: ReactNode }) {
 
   return (
     <>
-      <LogCover rows={rows} live={live} trackingLink={trackingLink} />
+      <LogCover rows={rows} live={live} failed={failed} trackingLink={trackingLink} />
       <section id="log" className="wrap" aria-label="Delivery log">
         <DeliveryLog rows={rows} failed={failed} />
         {/* Progress: cumulative pounds from verified deliveries. */}
