@@ -41,7 +41,9 @@ Each line is one commit. `git revert <commit>` undoes just that one, newest firs
 - `d87ca2c` The box is drawn flat everywhere, with one outline. Mascot moods on the preview page.
 - `f1c66eb` One unneeded thing taken off each page.
 - `a0bcbc9` Policy: a section on how donating gets enforced.
-- The last commit: Team page on tablets, and these notes.
+- `4cfbcac` Team page on tablets.
+- `1e7645a` Friendlier empty states, larger delivery photos, bolder phone menu, solid menu bar. Fixes
+  the Deliveries cover saying "Up to date" and "Loading" forever when the log can't load.
 
 ## Decisions
 
