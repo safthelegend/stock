@@ -456,3 +456,95 @@ body.policy {
   border-color: #ff8f8f;
   color: #ff8f8f;
 }
+
+/* how it's enforced: three stops on one dashed line */
+.po-rule {
+  background: #1b2247;
+  color: #ffffff;
+}
+.po-rule h2 {
+  max-width: 14ch;
+  color: #ffffff;
+  font-size: clamp(42px, 6vw, 84px);
+  line-height: 0.96;
+}
+.po-rule ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.po-rule ol::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34px;
+  border-top: 3px dashed #7f8bbf;
+}
+.po-rule li {
+  position: relative;
+}
+.po-rule li > span {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 10px #1b2247;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1b2247;
+  font: 800 34px/1 var(--cb-display);
+}
+.po-rule li:last-child > span {
+  background: #d0444b;
+  color: #ffffff;
+}
+.po-rule h3 {
+  margin: 24px 0 8px;
+  font: 800 34px/1.05 var(--cb-display);
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+.po-rule p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #d5daef;
+}
+@media (max-width: 760px) {
+  .po-rule ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    margin-top: 44px;
+  }
+  .po-rule ol::before {
+    left: 28px;
+    right: auto;
+    top: 0;
+    bottom: 60px;
+    border-top: 0;
+    border-left: 3px dashed #7f8bbf;
+  }
+  .po-rule li {
+    padding-left: 84px;
+  }
+  .po-rule li > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58px;
+    height: 58px;
+    font-size: 28px;
+  }
+  .po-rule h3 {
+    margin-top: 0;
+    padding-top: 8px;
+    font-size: 28px;
+  }
+}

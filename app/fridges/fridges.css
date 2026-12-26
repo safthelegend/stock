@@ -338,6 +338,10 @@
   border-width: 2.5px;
 }
 .fr-map .pm-gate {
+  top: auto;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
   border: 2.5px solid #22391a;
   border-radius: 9px;
   background: #fffdf7;

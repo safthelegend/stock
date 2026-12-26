@@ -21,7 +21,7 @@ export const TENETS: { food: Food; title: string; body: string }[] = [
   {
     food: "orange",
     title: "The city enforces it.",
-    body: "Every building reports what it donated, and the city publishes it each year. A school that isn’t donating gets a deadline to start.",
+    body: "Every building has to report what it donated, every year. No report, or no donations, and the city steps in.",
   },
   {
     food: "banana",
@@ -42,6 +42,22 @@ export const TENETS: { food: Food; title: string; body: string }[] = [
     food: "juice",
     title: "It stays safe.",
     body: "Sealed food and whole fruit only. Anything cold travels on ice and goes straight into a fridge.",
+  },
+];
+
+/** How the rule gets enforced, in order. */
+export const ENFORCE: { title: string; body: string }[] = [
+  {
+    title: "Report it.",
+    body: "Every school building weighs what it donates and sends the city the total.",
+  },
+  {
+    title: "Publish it.",
+    body: "The city puts every building’s total online each year, so anyone can check their school.",
+  },
+  {
+    title: "Fix it.",
+    body: "A school that isn’t donating gets a deadline to start, and help from the city to meet it.",
   },
 ];
 

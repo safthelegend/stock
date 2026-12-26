@@ -10,6 +10,7 @@ import ActBox from "@/components/policy/ActBox";
 import {
   CANT_GO,
   CAN_GO,
+  ENFORCE,
   GAP,
   GAP_SOURCE,
   LESSONS,
@@ -172,6 +173,21 @@ export default function PolicyPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className="po-sec po-rule" aria-labelledby="ruleHd">
+          <div className="wrap">
+            <h2 id="ruleHd">Throwing it out stops being an option.</h2>
+            <ol>
+              {ENFORCE.map((e, i) => (
+                <li key={e.title}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  <h3>{e.title}</h3>
+                  <p>{e.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

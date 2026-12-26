@@ -82,7 +82,7 @@
   row-gap: 4px;
   align-items: start;
   background: var(--surface);
-  border: 3px solid #22391a;
+  border: 3px solid var(--mascot-stroke);
   border-radius: 14px;
   padding: 14px 20px 16px;
   transform-origin: 50% 50%;
