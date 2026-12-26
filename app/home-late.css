@@ -1,41 +1,20 @@
-/* ===== Home: the hero is a green cover, like every other page's =====
-     #heropin is the pinned scroll that opens the 3D box's lid (site.js,
-     initHeroBox), so the cover colour goes on it, and the torn edge hangs
-     off its bottom. The live counter is a shipping label stuck on the cover;
-     its markup and ids are untouched (mainpage.js fills them). */
-/* clip, not hidden: the hero box can grow past its column without pushing
-     the page sideways, and the pinned header still sticks */
-#heropin.cover {
-  padding: 0;
+/* ===== Home =====
+   A green hero with one photo under it, then flat sections: no gradients,
+   glows, shadows or scroll fades. The only cards are the three ways to work
+   with us. */
+
+/* ---------- hero ---------- */
+.hero {
   background: var(--cover-bg);
-  overflow-x: clip;
+  color: var(--cover-ink);
 }
-#heropin .hero-grid {
+.hero > .wrap {
   padding-top: 100px;
-  padding-bottom: 80px;
-  column-gap: 56px;
+  padding-bottom: 44px;
 }
-#heroStatus {
-  margin: 0 0 24px;
-}
-#heroStatus .cover-kicker {
-  display: inline-block;
+.hero-h1 {
   margin: 0;
-  padding: 7px 15px 8px;
-  border: 0;
-  border-radius: 0;
-  background: var(--cover-tape, #f6e7b9);
-  color: #3a2416;
-  font: 600 13.5px/1.35 var(--cb-display);
-  letter-spacing: -0.005em;
-  box-shadow: 0 5px 10px -6px rgba(0, 0, 0, 0.45);
-}
-#heroStatus .cover-kicker::before {
-  display: none;
-}
-#heropin .hero-h1 {
-  margin: 0;
-  max-width: 16ch;
+  max-width: 21ch;
   font-family: var(--cb-display);
   font-weight: 800;
   font-size: clamp(40px, 4.6vw, 68px);
@@ -44,67 +23,32 @@
   color: var(--cover-ink);
   text-wrap: balance;
 }
-#heropin .hero-h1 em {
+.hero-h1 em {
   display: table;
-  margin-top: 0.22em;
-  padding: 0.04em 0.14em 0.1em;
+  margin-top: 0.16em;
   font-style: normal;
-  letter-spacing: -0.04em;
-  color: #2b170a;
-  background: #e8871e;
-  rotate: -1.5deg;
-  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.5);
+  color: #f0a040;
 }
-#heropin .cover-line {
+.hero-totals {
+  margin: 22px 0 0;
+  min-height: 1.5em;
   font-size: 18px;
+  line-height: 1.5;
+  color: var(--cover-soft);
 }
-#heropin .cover-actions {
-  margin-top: 30px;
-}
-
-/* the live counter: the same white card as before, in its light colours
-     on every theme, so it reads the same on the green cover */
-#heropin .impact {
-  --text: #1d1d1f;
-  --text-secondary: #6c6c70;
-  --brand: #2e5a22;
-  --accent: #e8871e;
-  --live: #1e9e50;
-  background: #ffffff;
-  border: 1px solid rgba(46, 90, 34, 0.16);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.06),
-    0 24px 48px -30px rgba(0, 0, 0, 0.5);
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 52vh, 560px);
+  object-fit: cover;
+  object-position: 50% 62%;
 }
 
-/* the 3D box, in the logo's green, like the site's other green boxes
-     (site.js reads these off the canvas) */
-#heroBoxWrap {
-  --mascot-fill: #c8e2a8;
-  --mascot-stroke: #1a3013;
-  --box-side: #8dbb68;
-  --box-interior: #3f6b2e;
-  --accent: #e8871e;
-}
-#heroBoxHint {
-  border: 0;
-  border-radius: 2px;
-  background: #f6e7b9;
-  color: #3a2416;
-  font-weight: 600;
-}
-#heroBox[tabindex]:focus-visible {
-  outline-color: var(--cover-ink);
-}
-
-/* The sections under the cover take the other pages' type: big, tight,
-     left-aligned headings over a dashed cut line. */
+/* ---------- section headings: big, tight and left-aligned ---------- */
 .home .sec-head {
   max-width: none;
-  margin: 0 0 48px;
-  padding-bottom: 30px;
+  margin: 0 0 40px;
   text-align: left;
-  border-bottom: 2px dashed var(--line);
 }
 .home .sec-title {
   margin: 0;
@@ -117,141 +61,261 @@
 .home .sec-title::after {
   display: none;
 }
-.home #join .sec-head {
-  padding-bottom: 0;
-  border-bottom: 0;
-} /* its rows start with their own cut line */
 .home .sec-lede {
   margin: 16px 0 0;
   max-width: 62ch;
 }
-/* labels on strips of tape, like the Partners page */
-.home .endorse-kicker,
-.home .learn-grid .kicker {
-  display: inline-block;
-  width: max-content;
-  padding: 5px 12px 6px;
-  background: #f6e7b9;
-  color: #3a2416;
-  font: 700 13px/1.15 var(--cb-display);
-  letter-spacing: -0.005em;
-  rotate: -2deg;
-  -webkit-mask:
-    linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
-    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
-    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
-  mask:
-    linear-gradient(#000 0 0) 50% 0 / calc(100% - 8px) 100% no-repeat,
-    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0 / 4px 6px repeat-y,
-    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0 / 4px 6px repeat-y;
-}
-.home .learn-grid .kicker {
-  margin: 0 0 14px;
+.text-link {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Our Process: the scenes are postcards, like Tracking's */
-.proc-scene.postcard {
-  margin: 14px 14px 34px;
+/* ---------- latest delivery ---------- */
+.latest {
+  min-height: 260px;
+}
+.latest.has-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px 56px;
+  align-items: center;
+}
+.latest-photo {
+  aspect-ratio: 4 / 3;
+  background: var(--tint);
+}
+.latest-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.latest dl {
+  margin: 0 0 28px;
+}
+.latest dl > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.latest dt {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.latest dd {
+  margin: 2px 0 0;
+  font: 700 20px/1.3 var(--cb-display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.latest-note {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+}
+
+/* ---------- how it works: the drawings sit flat, not as postcards ---------- */
+.home .proc-scene.postcard {
+  margin: 0 12px 26px;
   padding: 18px 12px 6px;
-  border-radius: 6px;
-  background: #fff8ec;
-  border: 2px solid rgba(43, 23, 10, 0.12);
-  box-shadow: 0 22px 34px -26px rgba(0, 0, 0, 0.75);
-  opacity: 0.5;
-  transform: rotate(var(--tilt, 1.4deg)) scale(0.94);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
 }
-.proc-scene.postcard[data-i="1"],
-.proc-scene.postcard[data-i="3"] {
-  --tilt: -1.4deg;
-}
-.proc-scene.postcard.is-current {
-  opacity: 1;
-  transform: rotate(var(--tilt, 1.4deg));
-  border-color: rgba(43, 23, 10, 0.12);
-}
-.proc-scene.postcard::before {
-  width: 84px;
-  margin-left: -42px;
-  height: 22px;
-  top: -12px;
-}
-.proc-scene.postcard .sc-bx {
-  --bx-ow: 7;
+.home .proc-scene.postcard::before {
+  display: none;
 }
 
-@media (min-width: 761px) {
-  #heropin .hero-grid > .visual {
+/* ---------- map ---------- */
+.home .pin-live::before {
+  display: none;
+}
+.home .map-shell,
+.home .map-shell::after,
+.home .map-legend-card,
+.home .map-watermark,
+.home .map-shell .leaflet-bar {
+  box-shadow: none;
+}
+.home .map-hud {
+  background: var(--surface);
+}
+.home .boro-label {
+  text-shadow: none;
+}
+
+/* ---------- partners and press ---------- */
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.logo-row li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.logo-row a {
+  display: block;
+  padding: 8px 0;
+}
+.logo-row .endorse-mark {
+  width: 100%;
+  height: 76px;
+  aspect-ratio: auto;
+}
+.press-story {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.press-story .endorse-mark {
+  width: 100%;
+  height: auto;
+}
+.press-story h3 {
+  margin: 0;
+  font: 800 26px/1.15 var(--cb-display);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.press-story p {
+  margin: 12px 0 18px;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---------- work with us: the page's only cards ---------- */
+.join-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.join-cards a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 26px 24px 30px;
+  border: 1px solid var(--brand-line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.join-cards a:hover {
+  border-color: var(--brand);
+}
+.jc-who {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.jc-what {
+  font: 800 28px/1.08 var(--cb-display);
+  letter-spacing: -0.035em;
+}
+.join-cards a:hover .jc-what {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.join-email {
+  margin: 24px 0 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.join-email a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .hero > .wrap {
+    padding-top: 80px;
+    padding-bottom: 28px;
+  }
+  .hero-h1 {
+    font-size: 36px;
+    max-width: none;
+  }
+  .hero .cover-actions {
     margin-top: 24px;
   }
-  #heroBoxWrap {
-    flex: none;
-    width: min(132%, calc(100svh - 360px));
-    min-width: 260px;
-    max-width: none;
-    margin: -40px 0 0;
+  .hero .cover-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 12px;
+    white-space: nowrap;
   }
-}
-@media (max-width: 760px) {
+  .hero-totals {
+    margin-top: 18px;
+    min-height: 3em;
+    font-size: 16px;
+  }
+  .hero-photo {
+    height: 300px;
+  }
   .home .sec-head {
-    margin-bottom: 32px;
-    padding-bottom: 22px;
+    margin-bottom: 28px;
   }
   .home .sec-title {
     font-size: 40px;
   }
-  #heropin .hero-grid {
-    padding-top: 68px;
-    padding-bottom: 40px;
-    column-gap: 14px;
+  .latest.has-photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
-  #heroStatus {
-    margin-bottom: 16px;
+  .latest dd {
+    font-size: 18px;
   }
-  #heroStatus .cover-kicker {
-    font-size: 12.5px;
+  .home .proc-scene.postcard {
+    margin: 20px auto 0;
   }
-  #heropin .hero-h1 {
-    font-size: 34px;
-    max-width: none;
+  /* Still one row on a phone: it scrolls sideways, edge to edge. */
+  .logo-row {
+    gap: 28px;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
   }
-  #heropin .cover-line {
-    font-size: 16px;
-    margin-top: 16px;
+  .logo-row li {
+    flex: 0 0 108px;
   }
-  #heropin .cover-actions {
-    margin-top: 22px;
+  .logo-row .endorse-mark {
+    height: 64px;
   }
-  #heropin #top .cover-btn {
-    flex: 1 1 0;
-    min-width: 0;
-    justify-content: center;
-    min-height: 46px;
-    padding: 0 12px;
-    font-size: 15.5px;
+  .press-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 32px;
+    padding-top: 32px;
   }
-  #heropin .impact {
-    padding: 14px 16px 12px;
-    border-radius: 16px;
+  .press-story .endorse-mark {
+    width: 72px;
   }
-}
-@media (max-width: 700px) and (max-height: 780px) {
-  #heropin .hero-h1 {
-    font-size: 29px;
+  .join-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
-  #heropin .cover-line {
-    font-size: 15px;
-    line-height: 1.5;
+  .join-cards a {
+    padding: 20px;
   }
-}
-
-/* The way in for someone looking for food, not for us. */
-.hero-need {
-  margin: 20px 0 0;
-  font-size: 16px;
-  color: var(--cover-soft);
-}
-.hero-need a {
-  color: var(--cover-ink);
-  font-weight: 600;
-  text-underline-offset: 3px;
+  .jc-what {
+    font-size: 24px;
+  }
 }

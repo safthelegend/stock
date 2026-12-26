@@ -78,7 +78,7 @@ export default function WorkWithUsPage() {
                   food, pack it cold, walk it to a fridge.
                 </p>
                 <a className="path-go stretch" href="#join" data-role="Student, I want to join">
-                  Sign up to volunteer <span aria-hidden="true">→</span>
+                  Sign up to volunteer
                 </a>
               </li>
               <li className="path">
@@ -92,7 +92,7 @@ export default function WorkWithUsPage() {
                 </div>
                 <p className="path-text">No share table needed. We’ll help with the rest.</p>
                 <SiteLink className="path-go" href="/getting-started">
-                  See the starter kit <span aria-hidden="true">→</span>
+                  See the starter kit
                 </SiteLink>
               </li>
               <li className="path">
@@ -111,7 +111,7 @@ export default function WorkWithUsPage() {
                   href="#join"
                   data-role="Partner organization / food bank / community fridge"
                 >
-                  Talk to us <span aria-hidden="true">→</span>
+                  Talk to us
                 </a>
               </li>
             </ul>

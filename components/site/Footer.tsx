@@ -7,7 +7,7 @@ const FOOT_LINKS: { key: NavKey; href: string; label: string }[] = [
   { key: "fridges", href: "/fridges", label: "Find a Fridge" },
   { key: "tracking", href: "/tracking", label: "Tracking" },
   { key: "log", href: "/log", label: "Deliveries" },
-  { key: "why", href: "/why", label: "Our Why?" },
+  { key: "why", href: "/why", label: "About" },
   { key: "team", href: "/team", label: "Team" },
   { key: "partners", href: "/partners", label: "Partners & Press" },
   { key: "getting-started", href: "/getting-started", label: "Getting Started" },

@@ -14,7 +14,7 @@ export default function ColdChain() {
   }, []);
 
   return (
-    <div className="cold-panel" data-reveal="" ref={panelRef}>
+    <div className="cold-panel" ref={panelRef}>
       <div
         id="coldMascot"
         className="cold-mascot is-danger"

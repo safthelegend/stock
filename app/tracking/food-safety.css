@@ -1,0 +1,575 @@
+/* Food safety, moved here from the home page: the sample trip's chart and the
+   "Add ice pack" what-if. */
+.fs {
+  padding: 40px 0 0;
+}
+.fs h2 {
+  margin: 0;
+  font-family: var(--cb-display);
+  font-weight: 800;
+  font-size: clamp(34px, 4.2vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+.fs-lede {
+  margin: 16px 0 32px;
+  max-width: 62ch;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@keyframes csPulse {
+  0% {
+    opacity: 0.08;
+  }
+
+  35% {
+    opacity: 0.26;
+  }
+
+  100% {
+    opacity: 0.08;
+  }
+}
+
+@keyframes iceDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--drop, -120px)) rotate(-12deg);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes iceLift {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+@keyframes frostOut {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.4) rotate(90deg);
+  }
+}
+.cold-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-areas: "mascot chart" "status chart";
+  column-gap: 28px;
+  row-gap: 4px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--brand-line);
+  border-radius: 12px;
+  padding: 14px 20px 16px;
+  transform-origin: 50% 50%;
+}
+
+.cold-status {
+  grid-area: status;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cold-mascot {
+  grid-area: mascot;
+  position: relative;
+  width: 220px;
+  justify-self: center;
+  --mascot-fill: #eaf2de;
+  --mascot-stroke: #2e5a22;
+  --box-side: #d3e3c1;
+  --box-interior: #bfd4a8;
+}
+
+:root[data-theme="dark"] .cold-mascot {
+  --mascot-fill: #2a3a22;
+  --mascot-stroke: #9ccb7a;
+  --box-side: #223019;
+  --box-interior: #18230f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .cold-mascot {
+    --mascot-fill: #2a3a22;
+    --mascot-stroke: #9ccb7a;
+    --box-side: #223019;
+    --box-interior: #18230f;
+  }
+}
+
+.cold-mascot.is-danger {
+}
+.cold-mascot > svg,
+.cold-mascot > canvas {
+}
+
+.cold-mascot > canvas {
+  display: block;
+  width: 100%;
+}
+
+.cold-mascot.is-3d > svg {
+  display: none !important;
+}
+.cold-mascot.is-3d {
+  height: 200px;
+}
+.cold-mascot {
+  margin-bottom: 10px;
+}
+
+.cold-mascot.is-3d > canvas {
+  margin-top: -12px;
+}
+
+.cold-run {
+  margin: 10px 0 0;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cold-tag {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.cold-verdict {
+  margin: 2px 0 0;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.cold-verdict.is-danger {
+  color: var(--accent-text);
+}
+
+.cold-verdict.is-safe {
+  color: var(--brand);
+}
+
+.cold-sim-tag {
+  display: block;
+  width: max-content;
+  margin: 6px 0 0;
+  padding: 2px 8px;
+  border: 1px dashed var(--accent);
+  border-radius: 999px;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 10.5px;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.cold-sim-tag[hidden] {
+  display: none;
+}
+
+.cold-reading {
+  margin: 8px 0 0;
+  min-height: 1.5em;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.cold-reading b {
+  font-weight: 500;
+  color: var(--text);
+}
+.cold-ice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 16px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  cursor: pointer;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.cold-ice:hover {
+  background: var(--brand-press);
+  border-color: var(--brand-press);
+  transform: translateY(-1px);
+}
+
+.cold-ice .try {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #1d1d1f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.cold-ice.tried .try {
+  display: none;
+}
+
+.cold-ice[aria-pressed="true"] {
+  background: var(--ice-soft);
+  border-color: var(--ice);
+  color: var(--ice);
+}
+
+.cold-ice[hidden] {
+  display: none;
+}
+
+.cold-ice svg {
+  flex: none;
+}
+
+.cold-chart {
+  grid-area: chart;
+  align-self: center;
+  position: relative;
+  min-width: 0;
+  border-radius: 10px;
+}
+.cold-chart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  border: 1px solid var(--ice);
+  transition: opacity 500ms ease;
+}
+
+.cold-chart.is-frost::after {
+  opacity: 1;
+}
+
+.cold-spark {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.cs-zone {
+  fill: var(--accent);
+  opacity: 0.08;
+  transition: opacity 800ms ease;
+}
+
+.cs-zone.cs-pulse {
+  animation: csPulse 700ms ease-out 1;
+}
+
+.is-ice .cs-zone {
+  opacity: 0;
+}
+
+.cs-threshold {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.cs-threshold-lbl {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 11px;
+  fill: var(--accent-text);
+  letter-spacing: 0;
+}
+
+.cs-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cs-ghost {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.is-ice .cs-ghost {
+  opacity: 0.45;
+}
+
+.cs-dot {
+  fill: var(--brand);
+  stroke: var(--surface);
+  stroke-width: 2;
+  r: 4;
+  transition: r 140ms ease;
+}
+
+.cs-dot.danger {
+  fill: var(--accent);
+}
+
+.cs-xlabel {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 11px;
+  fill: var(--text-secondary);
+}
+
+.cs-xlabel .cs-note {
+  fill: var(--text-secondary);
+  opacity: 0.75;
+}
+
+.cs-temp {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-temp.danger {
+  fill: var(--accent-text);
+}
+
+.cs-pt {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 260ms ease;
+}
+
+.cs-pt.cs-pending {
+  opacity: 0;
+}
+
+.cs-hit {
+  fill: transparent;
+}
+
+.cs-pt:focus-visible .cs-dot,
+.cs-pt:hover .cs-dot,
+.cs-pt.active .cs-dot {
+  r: 6;
+}
+
+.cs-pt:focus-visible .cs-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+}
+#coldSpark .cs-pt:focus-visible {
+  outline: none;
+}
+.cold-icepack {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 24px;
+  margin: -12px 0 0 -15px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cold-icepack.is-in {
+  opacity: 1;
+  animation: iceDrop 720ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.cold-icepack.is-out {
+  animation: iceLift 320ms ease-in both;
+}
+
+.cold-frost {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.cold-frost i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ice);
+  animation: frostOut 600ms ease-out both;
+}
+
+.cold-frost i.flake {
+  width: 9px;
+  height: 9px;
+  left: -4.5px;
+  top: -4.5px;
+  border-radius: 0;
+  background: none;
+  background-image:
+    linear-gradient(var(--ice), var(--ice)), linear-gradient(var(--ice), var(--ice));
+  background-size:
+    9px 1.5px,
+    1.5px 9px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cold-panel {
+    transform: none !important;
+  }
+
+  .cold-icepack.is-in {
+    animation: none;
+    opacity: 1;
+  }
+
+  .cold-frost {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cold-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "status" "mascot" "chart";
+    row-gap: 12px;
+    padding: 16px 16px 12px;
+  }
+
+  .cold-mascot {
+    width: 160px;
+    margin-bottom: 0;
+  }
+
+  .cold-mascot.is-3d {
+    height: 144px;
+  }
+
+  .cold-mascot.is-3d > canvas {
+    margin-top: -8px;
+  }
+
+  .cold-ice {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .cs-xlabel {
+    font-size: 10px;
+  }
+
+  .cs-temp {
+    font-size: 11px;
+  }
+
+  .cs-threshold-lbl {
+    font-size: 10px;
+  }
+}

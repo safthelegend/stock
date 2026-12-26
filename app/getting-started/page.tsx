@@ -18,7 +18,7 @@ import {
   INTAKE_CHECKLIST,
 } from "@/lib/data/gettingStarted";
 import { LOGGER_DIAGRAM } from "@/lib/data/kitArt";
-import { numberWord, SITES } from "@/lib/data/sites";
+import { DELIVERING_COUNT, numberWord, SITES } from "@/lib/data/sites";
 import type { Metadata } from "next";
 
 const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
@@ -218,7 +218,7 @@ export default function GettingStartedPage() {
                   href={FIRMWARE_README_URL}
                   download="stock-the-block-firmware-readme.md"
                 >
-                  Download firmware-readme.md ↓
+                  Download firmware-readme.md
                 </a>
               </div>
             </div>
@@ -294,12 +294,13 @@ export default function GettingStartedPage() {
               <span>
                 Student-run. Publicly logged.
                 <br />
-                Delivering now from ten partner schools in NYC and Long Island.
+                Delivering now from {numberWord(DELIVERING_COUNT)} partner schools in NYC and Long
+                Island.
               </span>
             </p>
           </div>
           <SiteLink href="/work-with-us?as=school#join" className="gs-cta-btn">
-            Go to the sign-up form <span aria-hidden="true">→</span>
+            Go to the sign-up form
           </SiteLink>
         </div>
       </section>

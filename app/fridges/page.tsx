@@ -57,7 +57,7 @@ export default function FridgesPage() {
             </p>
             <div className="cover-actions">
               <a className="cover-btn" href="#fridges">
-                See the fridges <span aria-hidden="true">↓</span>
+                See the fridges
               </a>
             </div>
           </div>

@@ -90,7 +90,7 @@ function Card({ c }: { c: EndorseCard }) {
         <p className="endorse-text">{c.text}</p>
         {c.link && (
           <a className="doc-toggle endorse-link" href={c.link.href} target="_blank" rel="noopener">
-            {c.link.text} <span aria-hidden="true">→</span>
+            {c.link.text}
           </a>
         )}
       </div>
@@ -160,9 +160,6 @@ export default function PartnersPage() {
                         <b className="pk-n" data-count={p.key}>
                           {p.count}
                         </b>
-                        <span className="pk-go" aria-hidden="true">
-                          →
-                        </span>
                       </a>
                     </li>
                   ))}
@@ -247,7 +244,7 @@ export default function PartnersPage() {
               </p>
             </div>
             <SiteLink href="/work-with-us#join" className="pt-cta-btn">
-              Get in touch <span aria-hidden="true">→</span>
+              Get in touch
             </SiteLink>
           </div>
         </section>

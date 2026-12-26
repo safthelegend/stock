@@ -1,28 +1,13 @@
-## Delivery photo gallery
+## Delivery photos
 
-Photos listed in `lib/data/gallery.ts` appear in the carousel under
-"Our Impact" on the home page, in the order they are listed.
+`hero.webp` is the photo across the home page's hero. It was made from
+`stb2.JPG`. The other photos aren't on a page at the moment.
 
-To add a photo:
+To change it, from the main folder of the repo:
 
-1. Put the image in this folder. Keep it to a few hundred KB, about 1600px on
-   the long edge, not a multi-MB phone original.
-2. Make the smaller copy the carousel shows, from the main folder of the repo:
+```sh
+npx sharp-cli -i public/assets/gallery/your-file.jpg -o public/assets/gallery/hero.webp -f webp -q 80
+```
 
-   ```sh
-   npx sharp-cli -i public/assets/gallery/your-file.jpg -o public/assets/gallery/small/your-file.webp -f webp -q 78 resize 840 1120 --fit outside
-   ```
-
-3. Add a line to `GALLERY` in `lib/data/gallery.ts`:
-
-   ```ts
-   {
-     src: "/assets/gallery/your-file.jpg",
-     small: "/assets/gallery/small/your-file.webp",
-     caption: "Short caption",
-   },
-   ```
-
-   The caption is optional but recommended. It is also the photo's alt text.
-
-To remove a photo, delete its line and both files.
+Then update the photo's `alt`, `width` and `height` in `components/home/HeroPhoto.tsx`. It's
+cropped to a wide strip, so pick one that works that way.

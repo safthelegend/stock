@@ -82,6 +82,16 @@ function decodeValue(f: FsValue | undefined): unknown {
   return undefined;
 }
 
+type FsDocument = { name: string; fields?: Record<string, FsValue> };
+function decodeRow(d: FsDocument): PublicLogRow {
+  const f = d.fields || {},
+    row: PublicLogRow = { id: d.name.split("/").pop() || "" };
+  Object.keys(f).forEach((k) => {
+    row[k] = decodeValue(f[k]);
+  });
+  return row;
+}
+
 /** Every publicLog row (follows pagination, 300 a page, no HTTP cache). */
 async function fetchPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
   const rows: PublicLogRow[] = [];
@@ -92,17 +102,10 @@ async function fetchPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
     const r = await fetch(url, { cache: "no-store", signal });
     if (!r.ok) throw failed("publicLog", r.status);
     const j: {
-      documents?: { name: string; fields?: Record<string, FsValue> }[];
+      documents?: FsDocument[];
       nextPageToken?: string;
     } = await r.json();
-    (j.documents || []).forEach((d) => {
-      const f = d.fields || {},
-        row: PublicLogRow = { id: d.name.split("/").pop() || "" };
-      Object.keys(f).forEach((k) => {
-        row[k] = decodeValue(f[k]);
-      });
-      rows.push(row);
-    });
+    rows.push(...(j.documents || []).map(decodeRow));
     token = j.nextPageToken || null;
   } while (token);
   return rows;
@@ -114,6 +117,40 @@ export function readPublicLog(signal?: AbortSignal): Promise<PublicLogRow[]> {
     () => fetchPublicLog(signal),
     async (fs, db) => {
       const snap = await fs.getDocsFromServer(fs.collection(db, "publicLog"));
+      return snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+    },
+    signal,
+  );
+}
+
+/** How many rows readNewestRows asks for: enough that a few deliveries still
+    waiting for review can't hide the newest verified one. */
+const NEWEST = 20;
+
+/** The newest publicLog rows by date, so the home page needn't load them all. */
+export function readNewestRows(signal?: AbortSignal): Promise<PublicLogRow[]> {
+  return orSdk(
+    async () => {
+      const r = await fetch(firestoreRestBase + ":runQuery", {
+        method: "POST",
+        cache: "no-store",
+        signal,
+        body: JSON.stringify({
+          structuredQuery: {
+            from: [{ collectionId: "publicLog" }],
+            orderBy: [{ field: { fieldPath: "date" }, direction: "DESCENDING" }],
+            limit: NEWEST,
+          },
+        }),
+      });
+      if (!r.ok) throw failed("publicLog query", r.status);
+      const found: { document?: FsDocument }[] = await r.json();
+      return found.flatMap((f) => (f.document ? [decodeRow(f.document)] : []));
+    },
+    async (fs, db) => {
+      const snap = await fs.getDocsFromServer(
+        fs.query(fs.collection(db, "publicLog"), fs.orderBy("date", "desc"), fs.limit(NEWEST)),
+      );
       return snap.docs.map((d) => ({ ...d.data(), id: d.id }));
     },
     signal,
@@ -261,39 +298,7 @@ async function fetchTotals(signal?: AbortSignal): Promise<PublicTotals | null> {
   return asTotals({ lbs: decodeValue(j.fields?.lbs), count: decodeValue(j.fields?.count) });
 }
 
-/** The totals, kept live. */
-export function watchPublicTotals({ onValue, onLost }: Watcher<PublicTotals>): () => void {
-  let stopLog: (() => void) | null = null;
-  const stopTotals = watchLive<PublicTotals | null>(
-    (fs, db, next, fail) =>
-      fs.onSnapshot(
-        fs.doc(db, "publicTotals", "log"),
-        { includeMetadataChanges: true }, // so "not there" is reported once the server says so
-        (snap) => {
-          if (snap.metadata.fromCache && !snap.exists()) return;
-          next(asTotals(snap.data()));
-        },
-        fail,
-      ),
-    fetchTotals,
-    {
-      onValue: (totals, live) => {
-        if (totals) onValue(totals, live);
-        else {
-          stopTotals();
-          stopLog = watchPublicLog({ onValue: (rows, l) => onValue(totalsOf(rows), l), onLost });
-        }
-      },
-      onLost,
-    },
-  );
-  return () => {
-    stopTotals();
-    stopLog?.();
-  };
-}
-
-/** The totals, once, for pages without a live listener. */
+/** The totals. Every page that shows them reads them here. */
 export async function readPublicTotals(signal?: AbortSignal): Promise<PublicTotals> {
   const totals = await orSdk(
     () => fetchTotals(signal),

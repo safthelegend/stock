@@ -17,14 +17,11 @@ export type NavKey =
   | "privacy"
   | "roles";
 
+/* Four links and Sign in. Every other page is linked from the footer. */
 const NAV_LINKS: { key: NavKey; href: string; label: string; className?: string }[] = [
   { key: "fridges", href: "/fridges", label: "Find a Fridge" },
-  { key: "tracking", href: "/tracking", label: "Tracking" },
-  { key: "why", href: "/why", label: "Our Why" },
   { key: "log", href: "/log", label: "Deliveries" },
-  { key: "team", href: "/team", label: "Team" },
-  { key: "partners", href: "/partners", label: "Partners" },
-  { key: "machine-learning", href: "/machine-learning", label: "Machine Learning" },
+  { key: "why", href: "/why", label: "About" },
   { key: "work-with-us", href: "/work-with-us", label: "Work With Us", className: "cta" },
 ];
 

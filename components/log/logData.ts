@@ -95,6 +95,20 @@ export function lastPassed(total: number): number | null {
   return p;
 }
 
+/** The latest verified delivery. The log holds dates, not times, so of
+    several on the same day the ones with a photo come first. */
+export function latestDelivery(rows: LogRow[]): LogRow | undefined {
+  return rows
+    .filter((r) => r.status === "accepted")
+    .sort(
+      (a, b) =>
+        b.date.localeCompare(a.date) ||
+        Number(!!b.photo) - Number(!!a.photo) ||
+        String(a.school || "~").localeCompare(String(b.school || "~")) ||
+        a.id.localeCompare(b.id),
+    )[0];
+}
+
 /** Total of verified pounds, to one decimal. */
 export function verifiedTotal(rows: LogRow[]): number {
   return (

@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { lastPassed, nextGoal, verifiedTotal, wellFormed } from "../components/log/logData";
+import {
+  lastPassed,
+  latestDelivery,
+  nextGoal,
+  verifiedTotal,
+  wellFormed,
+} from "../components/log/logData";
 import { model } from "../components/log/trendModel";
 import type { PaletteItem } from "../lib/data/palette";
 import { classOf, lerpCount, partners, TL } from "../lib/map/model";
@@ -159,4 +165,23 @@ test("public totals count accepted, well-formed deliveries and round to a tenth"
     },
   );
   assert.deepEqual(totalsOf([{ ...accepted }, { ...pending }, bad]), { lbs: 12.5, count: 1 });
+});
+
+test("the latest delivery is the newest verified one, with a photo if that day has one", () => {
+  const row = (id: string, date: string, extra = {}) => ({
+    id,
+    date,
+    weightLbs: 10,
+    foods: 1,
+    status: "accepted" as const,
+    ...extra,
+  });
+  const rows = [
+    row("old", "2026-12-20", { photo: true }),
+    row("plain", "2026-12-23", { school: "A" }),
+    row("photo", "2026-12-23", { school: "B", photo: true }),
+    row("waiting", "2026-12-24", { status: "pending" as const }),
+  ];
+  assert.equal(latestDelivery(rows)?.id, "photo");
+  assert.equal(latestDelivery([]), undefined);
 });

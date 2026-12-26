@@ -5,6 +5,7 @@ import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
 import Snips from "@/components/why/Snips";
 import WhyEffects from "@/components/why/WhyEffects";
+import WhyStats from "@/components/why/WhyStats";
 import { TORN_FILTERS, WHY_LIMITS, WHY_SOURCES } from "@/lib/data/why";
 import type { Metadata } from "next";
 
@@ -44,6 +45,7 @@ export default function WhyPage() {
       <PageSetup
         sheets={["site", "design", "cardboard"]}
         css="app/why/why.css"
+        lateCss="app/why/our-why.css"
         bodyClass="has-cover"
         bodyAttrs={{ "data-cover": "brown" }}
       />
@@ -225,6 +227,20 @@ export default function WhyPage() {
               few boxes on a food bank table. One does not replace the other, and we never claim it
               does.
             </p>
+          </div>
+        </section>
+
+        <section id="our-why" aria-labelledby="ourWhyHd">
+          <div className="wrap">
+            <h2 className="hd" id="ourWhyHd">
+              Our Why?
+            </h2>
+            <p className="our-why-lede">
+              Millions of pounds of edible school food go to waste each year while New Yorkers face
+              food insecurity. As SNAP cuts threaten food access, Stock The Block bridges this gap
+              by redirecting sealed, unopened surplus food to food pantries and community fridges.
+            </p>
+            <WhyStats />
           </div>
         </section>
 
