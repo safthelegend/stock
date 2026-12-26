@@ -591,7 +591,7 @@ export function boxSetFace(el: Element | null | undefined, name: BoxFaceName | s
 /* ---------- the process scenes, polished (used by lib/stb/scenes.ts) ---------- */
 export const FRIDGE =
   '<svg class="sc-fridge" x="172" y="46" width="58" height="89.6" viewBox="0 0 110 170" overflow="visible">' +
-  '<path d="M14 34 V168 M96 34 V168" fill="none" stroke="#2B170A" stroke-width="5"/> <path d="M3 36 L55 12 L107 36 Z" fill="#CB9152" stroke="#2B170A" stroke-width="4"/> <rect x="25" y="46" width="60" height="122" rx="8" fill="#EAF2DE" stroke="#2B170A" stroke-width="4"/> <path d="M25 90 H85" fill="none" stroke="#2B170A" stroke-width="3.5"/> <path d="M75 58 V78 M75 102 V128" fill="none" stroke="#2B170A" stroke-width="5"/> <path d="M49 148 C40 141 35 137 35 131 C35 126 39 123 43 123 C45.5 123 47.6 124.4 49 126.6 C50.4 124.4 52.5 123 55 123 C59 123 63 126 63 131 C63 137 58 141 49 148 Z" fill="#E8871E" stroke="#2B170A" stroke-width="3"/></svg>';
+  '<path d="M14 34 V168 M96 34 V168" fill="none" stroke="#22391A" stroke-width="5"/> <path d="M3 36 L55 12 L107 36 Z" fill="#CB9152" stroke="#22391A" stroke-width="4"/> <rect x="25" y="46" width="60" height="122" rx="8" fill="#EAF2DE" stroke="#22391A" stroke-width="4"/> <path d="M25 90 H85" fill="none" stroke="#22391A" stroke-width="3.5"/> <path d="M75 58 V78 M75 102 V128" fill="none" stroke="#22391A" stroke-width="5"/> <path d="M49 148 C40 141 35 137 35 131 C35 126 39 123 43 123 C45.5 123 47.6 124.4 49 126.6 C50.4 124.4 52.5 123 55 123 C59 123 63 126 63 131 C63 137 58 141 49 148 Z" fill="#E8871E" stroke="#22391A" stroke-width="3"/></svg>';
 
 /** Where the polished box goes in place of a flat scene mascot at (x, y, w). */
 export function sceneBoxPlacement(x: number, y: number, w: number) {

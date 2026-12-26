@@ -13,7 +13,7 @@
   --cb-front: #eed7b2;
   --cb-side: #cfa06b;
   --cb-top: #e2c08e;
-  --cb-ink: #3a2416;
+  --cb-ink: #22391a;
   --cb-tape: #f7e9c6;
   --cb-hole: #4a2c16;
   --cb-flap-l: #ddb884;
@@ -750,7 +750,7 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   position: relative;
   border-radius: 6px;
   background: #fff8ec;
-  --mascot-stroke: #2b170a;
+  --mascot-stroke: #22391a;
   --brand: #3d7a2c;
   --brand-line-mid: #cb9152;
   --accent: #e8871e;
@@ -773,42 +773,42 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   display: none;
 }
 .postcard .sc-table {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2;
 }
 .postcard .sc-leg {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 3.5;
 }
 .postcard .sc-ground {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2.4;
   stroke-dasharray: 7 5;
   opacity: 0.7;
 }
 .postcard .sc-spark {
   fill: #f2c14e;
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 1.6;
 }
 .postcard .sc-thermo .tube {
   fill: #fffdf7;
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2.2;
 }
 .postcard .sc-thermo .bulb {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2.2;
 }
 .postcard .sc-scale {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2;
 }
 .postcard .sc-readout {
   font-weight: 700;
 }
 .postcard .sc-ice rect {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2.2;
 }
 .postcard .sc-ice path {
@@ -828,21 +828,21 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 }
 .postcard .sc-shirt {
   fill: #3d7a2c;
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2;
   stroke-linejoin: round;
 }
 .postcard .sc-check circle {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2;
 }
 .postcard .sc-screen .win {
   fill: #fffdf7;
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2.2;
 }
 .postcard .sc-screen .bar {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2;
 }
 .postcard .sc-screen .dot {
@@ -850,7 +850,7 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 }
 .postcard .sc-screen .base {
   fill: #6b4a2e;
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 2;
 }
 .postcard .sc-rows rect {
@@ -858,7 +858,7 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 }
 .postcard .sc-row-new .hi {
   fill: #cfe6b5;
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 1.6;
 }
 .postcard .sc-row-new .ln {
@@ -869,22 +869,12 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   stroke-width: 2.4;
 }
 .postcard .sc-packet {
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 1.6;
 }
 
 /* ========================= sitewide small things ========================== */
 /* the heading underline is a small smile now */
-.sec-title::after {
-  width: 48px;
-  height: 15px;
-  border-radius: 0;
-  background: var(--accent);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 15'%3E%3Cpath d='M4 4 Q24 21 44 4' fill='none' stroke='%23000' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 15'%3E%3Cpath d='M4 4 Q24 21 44 4' fill='none' stroke='%23000' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
 
 /* the box peeking over the footer's top edge */
 .site-foot {

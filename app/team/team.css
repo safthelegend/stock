@@ -161,7 +161,7 @@
   border-radius: 8px;
   background: var(--cb-paper, #fffdf7);
   color: #211a12;
-  border: 2px solid var(--cb-ink, #3a2416);
+  border: 2px solid var(--cb-ink, #22391a);
   box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.65);
   font-size: 13.5px;
   line-height: 1.45;
@@ -493,18 +493,18 @@
   right: 0;
   top: calc(97.9cqw - 7px);
   height: 26px;
-  background: linear-gradient(180deg, #ddae72 0 8px, #3a2416 8px 10px, #bd854c 10px 100%);
-  border-block: 3px solid #3a2416;
+  background: linear-gradient(180deg, #ddae72 0 8px, #22391a 8px 10px, #bd854c 10px 100%);
+  border-block: 3px solid #22391a;
   box-shadow: 0 10px 0 0 rgba(58, 36, 22, 0.12);
 }
 .shelf li:first-child .crew-pick::before {
   left: -22px;
-  border-left: 3px solid #3a2416;
+  border-left: 3px solid #22391a;
   border-radius: 7px 0 0 7px;
 }
 .shelf li:last-child .crew-pick::before {
   right: -22px;
-  border-right: 3px solid #3a2416;
+  border-right: 3px solid #22391a;
   border-radius: 0 7px 7px 0;
 }
 /* the crew's name and count, under the plank */
@@ -517,7 +517,7 @@
   align-items: center;
   gap: 3px;
   width: max-content;
-  color: #3a2416;
+  color: #22391a;
   font: 800 20px/1.1 var(--cb-display);
   letter-spacing: -0.02em;
   transform: translateX(-50%);
@@ -561,12 +561,12 @@
   }
   .shelf li:nth-child(3n + 1) .crew-pick::before {
     left: -8px;
-    border-left: 3px solid #3a2416;
+    border-left: 3px solid #22391a;
     border-radius: 7px 0 0 7px;
   }
   .shelf li:nth-child(3n) .crew-pick::before {
     right: -8px;
-    border-right: 3px solid #3a2416;
+    border-right: 3px solid #22391a;
     border-radius: 0 7px 7px 0;
   }
   .crew-pick {

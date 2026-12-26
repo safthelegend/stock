@@ -57,7 +57,7 @@
   padding: 22px 24px;
   border-radius: 14px;
   background: #fffdf6;
-  border: 3px solid #3a2416;
+  border: 3px solid #22391a;
   box-shadow: 0 6px 0 -1px rgba(0, 0, 0, 0.3);
   rotate: -3deg;
   transition:
@@ -70,7 +70,7 @@
 .pt-sec .endorse-card:hover .endorse-logo {
   rotate: 0deg;
   transform: translateY(-4px);
-  border-color: #3a2416;
+  border-color: #22391a;
 }
 .pt-sec .endorse-logo:focus-visible {
   outline: 3px solid var(--brand);
@@ -88,7 +88,7 @@
 .pt-sec .endorse-camba,
 .pt-sec .endorse-cyn,
 .pt-sec .endorse-senate {
-  background: #3a2416;
+  background: #22391a;
 }
 .pt-sec .endorse-icna {
   background: #a0501a;
@@ -103,7 +103,7 @@
   background: #e8871e;
 }
 .pt-sec .endorse-onelove {
-  background: #2b170a;
+  background: #22391a;
 }
 .pt-sec .endorse-logo:has(.endorse-cafcu) {
   background: #2e5a22;
@@ -188,7 +188,7 @@
   place-items: center;
   border-radius: 50%;
   background: #fffdf6;
-  border: 2.5px solid #3a2416;
+  border: 2.5px solid #22391a;
   box-shadow: 0 4px 0 -1px rgba(0, 0, 0, 0.3);
   rotate: -6deg;
 }

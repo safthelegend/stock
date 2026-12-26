@@ -94,7 +94,7 @@
   background: var(--accent);
   border-color: var(--surface);
   box-shadow: 0 0 0 3px var(--accent);
-  color: #2b170a;
+  color: #22391a;
 }
 .pm-pin.leaflet-interactive:focus-visible {
   outline: 3px solid var(--accent);

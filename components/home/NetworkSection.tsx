@@ -1,4 +1,4 @@
-import FoodRow from "@/components/site/FoodRow";
+import { DROPOFFS } from "@/lib/data/dropoffs";
 import SiteLink from "@/components/site/SiteLink";
 import { SITES } from "@/lib/data/sites";
 import NetworkMap from "./NetworkMap";
@@ -20,6 +20,12 @@ function sitesSummaryText(): string {
   );
 }
 
+/* Fridges with a delivery on the log, for the pins the route passes. */
+const PINS = DROPOFFS.filter(
+  (d, i, all) =>
+    d.stocked && d.kind === "fridge" && all.findIndex((o) => o.stocked && o.area === d.area) === i,
+).slice(0, 6);
+
 export default function NetworkSection() {
   return (
     <section id="network" className="sec" aria-labelledby="mapHd">
@@ -29,11 +35,9 @@ export default function NetworkSection() {
             Where we deliver
           </h2>
           <p className="sec-lede">
-            Darker areas have more residents on SNAP. Pins show our partner schools, the community
-            fridges they deliver to, and the schools we’re talking to next. Press play to see how we
-            got here and where it could go.
+            Pins show our partner schools and the community fridges they fill. Darker areas have
+            more residents on SNAP. Press play to see how it grew.
           </p>
-          <FoodRow list={["milk", "apple", "carrot"]} />
         </header>
         <NetworkMap
           summary={
@@ -43,6 +47,13 @@ export default function NetworkSection() {
             </p>
           }
         />
+        <ul className="pins" aria-label="Some of the fridges we stock">
+          {PINS.map((d) => (
+            <li key={d.slug}>
+              <SiteLink href="/fridges#fridges">{d.area}</SiteLink>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

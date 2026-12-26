@@ -58,7 +58,7 @@
   top: calc(100% + 2.2cqw);
   padding: 0.7cqw 1.5cqw 0.8cqw;
   background: #f6e7b9;
-  color: #3a2416;
+  color: #22391a;
   white-space: nowrap;
   font: 700 max(10px, 2.5cqw)/1.1 var(--cb-display);
   letter-spacing: -0.01em;
@@ -101,13 +101,13 @@
 }
 .trk-legs .ln {
   fill: none;
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 13;
   stroke-linecap: round;
 }
 .trk-legs .shoe {
   fill: #2e5a22;
-  stroke: #2b170a;
+  stroke: #22391a;
   stroke-width: 5;
   stroke-linejoin: round;
 }
@@ -234,7 +234,7 @@
 .trk-step.is-current .trk-node {
   background: #2e5a22;
   border: 2px solid #2e5a22;
-  color: #2b170a;
+  color: #22391a;
 }
 .trk-step.is-current .trk-node {
   transform: rotate(-8deg) scale(1.1);

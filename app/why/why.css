@@ -338,7 +338,7 @@ html {
   box-sizing: border-box;
   transform: translateY(-50%);
   background: #f3ddae;
-  color: #2b170a;
+  color: #22391a;
   clip-path: polygon(0 50%, 5.5cqw 0, 100% 0, 100% 100%, 5.5cqw 100%);
   filter: drop-shadow(0 1cqw 0 rgba(0, 0, 0, 0.35));
 }
@@ -585,7 +585,7 @@ html {
   top: 0;
   bottom: 0;
   box-sizing: border-box;
-  border: 3px solid #3a2416;
+  border: 3px solid #22391a;
 }
 .cb-keep {
   left: 0;
@@ -640,7 +640,7 @@ html {
     "Segoe UI",
     sans-serif;
   letter-spacing: -0.02em;
-  color: #3a2416;
+  color: #22391a;
 }
 .cb-line {
   position: absolute;
@@ -648,7 +648,7 @@ html {
   bottom: 0;
   left: calc(100% - var(--end));
   margin-left: -1.5px;
-  border-left: 3px dashed #3a2416;
+  border-left: 3px dashed #22391a;
 }
 .cb-slit {
   position: absolute;
@@ -657,7 +657,7 @@ html {
   width: 3px;
   margin-left: -1.5px;
   height: calc(var(--cut, 0) * 100%);
-  background: #3a2416;
+  background: #22391a;
 }
 .bar-snips {
   position: absolute;

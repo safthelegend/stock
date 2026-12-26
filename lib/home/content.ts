@@ -5,39 +5,32 @@ import type { SceneKey } from "@/lib/stb/scenes";
 
 /* ---------- How it works ---------- */
 export interface Step {
-  label: string;
   title: string;
   body: string;
   scene: SceneKey;
 }
 export const STEPS: Step[] = [
   {
-    label: "Collect",
     title: "Collect sealed leftovers",
     body: "At the end of lunch, students go around and gather unopened, packaged food.",
     scene: "collect",
   },
   {
-    label: "Pack",
     title: "Pack it in a cold box",
     body: "The food is weighed and packed into an insulated box with an ice pack, and the box gets its own tracking ID.",
     scene: "pack",
   },
   {
-    label: "Deliver",
     title: "Walk it to a food bank/community fridge",
     body: "Students walk the box to a nearby food bank/community fridge, and the drop-off is confirmed on the spot.",
     scene: "walk",
   },
   {
-    label: "Post",
     title: "Post it online",
     body: "Every delivery goes on our public delivery log, so anyone can see how much food was saved.",
     scene: "post",
   },
 ];
-/** One full loop of a stage's scene. */
-export const STAGE_MS = 6000;
 
 /* ---------- Food safety: the sample trip ---------- */
 export interface ColdReading {

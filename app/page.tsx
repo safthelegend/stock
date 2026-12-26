@@ -1,14 +1,16 @@
 import LiveTracker from "@/components/home/LiveTracker";
 import LatestDelivery from "@/components/home/LatestDelivery";
 import NetworkSection from "@/components/home/NetworkSection";
-import ProcessStepper from "@/components/home/ProcessStepper";
-import FoodRow from "@/components/site/FoodRow";
 import FoodSticker, { type Food } from "@/components/site/FoodSticker";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
 import SiteLink from "@/components/site/SiteLink";
+import HowItWorks from "@/components/story/HowItWorks";
+import Route, { RouteStop } from "@/components/story/Route";
+import TheEnd from "@/components/story/TheEnd";
+import { STREET_LAMP, STREET_SCHOOL, STREET_TREE } from "@/lib/data/trackingArt";
 import { PARTNER_ORGS, PRESS } from "@/lib/data/partners";
 import { HOME_PALETTE } from "@/lib/home/content";
 import type { Metadata } from "next";
@@ -89,101 +91,89 @@ export default function Home() {
           </div>
         </header>
 
-        <section id="latest" className="sec" aria-labelledby="latestHd">
-          <div className="wrap">
-            <header className="sec-head">
-              <h2 className="sec-title" id="latestHd">
-                Latest delivery
-              </h2>
-              <FoodRow list={["apple", "milk", "carrot"]} />
-            </header>
-            <LatestDelivery />
-          </div>
-        </section>
+        <div className="trip">
+          <Route />
+          <section id="latest" className="sec" aria-labelledby="latestHd">
+            <div className="wrap">
+              <LatestDelivery />
+            </div>
+          </section>
 
-        <section id="how" className="sec" aria-labelledby="howHd">
-          <div className="wrap">
-            <header className="sec-head">
-              <h2 className="sec-title" id="howHd">
-                How it works
-              </h2>
-              <p className="sec-lede">
-                Four steps take food from a school to a community fridge the same afternoon.
-              </p>
-              <FoodRow list={["orange", "juice", "banana"]} />
-            </header>
-            <ProcessStepper />
-          </div>
-        </section>
+          <section id="how" aria-labelledby="howHd">
+            <div className="wrap">
+              <h2 id="howHd">How it works</h2>
+              <p>From a school to a community fridge, the same afternoon.</p>
+            </div>
+            <HowItWorks street={{ school: STREET_SCHOOL, tree: STREET_TREE, lamp: STREET_LAMP }} />
+          </section>
 
-        <NetworkSection />
+          <NetworkSection />
 
-        {/* Partners and press come from lib/data/partners.ts, like /partners. */}
-        <section id="partners" className="sec" aria-labelledby="partnersHd">
-          <div className="wrap">
-            <header className="sec-head">
-              <h2 className="sec-title" id="partnersHd">
-                Partners &amp; Press
-              </h2>
-              <FoodRow list={["milk", "orange", "apple"]} />
-            </header>
-            <ul className="logo-row">
-              {PARTNER_LOGOS.map((p) => (
-                <li key={p.name}>
-                  <a href={p.logoHref} target="_blank" rel="noopener" aria-label={p.logoLabel}>
-                    <span className={"endorse-mark " + p.mark} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {NEWS12 && (
-              <article className="press-story paper">
-                <span className={"endorse-mark " + NEWS12.mark} aria-hidden="true" />
-                <div>
-                  <h3>{NEWS12.name}</h3>
-                  <p>{NEWS12.text}</p>
-                  {NEWS12.link && (
-                    <a className="text-link" href={NEWS12.link.href} target="_blank" rel="noopener">
-                      {NEWS12.link.text}
+          {/* Partners and press come from lib/data/partners.ts, like /partners. */}
+          <section id="partners" className="sec" aria-labelledby="partnersHd">
+            <div className="wrap">
+              <RouteStop at={28} />
+              <header className="sec-head">
+                <h2 className="sec-title" id="partnersHd">
+                  Partners &amp; Press
+                </h2>
+              </header>
+              <ul className="logo-row">
+                {PARTNER_LOGOS.map((p) => (
+                  <li key={p.name}>
+                    <a href={p.logoHref} target="_blank" rel="noopener" aria-label={p.logoLabel}>
+                      <span className={"endorse-mark " + p.mark} aria-hidden="true" />
                     </a>
-                  )}
-                </div>
-              </article>
-            )}
-          </div>
-        </section>
+                  </li>
+                ))}
+              </ul>
+              {NEWS12 && (
+                <article className="press-story paper">
+                  <span className={"endorse-mark " + NEWS12.mark} aria-hidden="true" />
+                  <div>
+                    <h3>{NEWS12.name}</h3>
+                    <p>{NEWS12.text}</p>
+                    {NEWS12.link && (
+                      <a
+                        className="text-link"
+                        href={NEWS12.link.href}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        {NEWS12.link.text}
+                      </a>
+                    )}
+                  </div>
+                </article>
+              )}
+            </div>
+          </section>
 
-        {/* The form lives on /work-with-us. This band keeps the #join anchor
+          {/* The form lives on /work-with-us. This band keeps the #join anchor
             and sends each kind of visitor to the form with their role picked. */}
-        <section id="join" className="sec" aria-labelledby="joinHd">
-          <div className="wrap">
-            <header className="sec-head">
-              <h2 className="sec-title" id="joinHd">
-                Work With Us
-              </h2>
-              <p className="sec-lede">
-                Whether you’re a student who wants to join, a school, or a food bank/community
-                fridge, tell us who you are and we’ll get back to you with next steps.
+          <section id="join" aria-labelledby="joinHd">
+            <div className="wrap">
+              <TheEnd />
+              <h3>Help fill the next one</h3>
+              <ul className="join-cards">
+                {JOIN_WAYS.map((w) => (
+                  <li key={w.as}>
+                    <SiteLink className="ticket" href={"/work-with-us?as=" + w.as + "#join"}>
+                      <FoodSticker food={w.food} />
+                      <span className="jc-tear" aria-hidden="true" />
+                      <span className="jc-who">{w.who}</span>
+                      <span className="jc-what">{w.what}</span>
+                    </SiteLink>
+                  </li>
+                ))}
+              </ul>
+              <p className="join-email">
+                Rather email?{" "}
+                <a href="mailto:contact@stocktheblock.com">contact@stocktheblock.com</a>
               </p>
-              <FoodRow list={["carrot", "banana", "juice"]} />
-            </header>
-            <ul className="join-cards">
-              {JOIN_WAYS.map((w) => (
-                <li key={w.as}>
-                  <SiteLink className="ticket" href={"/work-with-us?as=" + w.as + "#join"}>
-                    <FoodSticker food={w.food} />
-                    <span className="jc-tear" aria-hidden="true" />
-                    <span className="jc-who">{w.who}</span>
-                    <span className="jc-what">{w.what}</span>
-                  </SiteLink>
-                </li>
-              ))}
-            </ul>
-            <p className="join-email">
-              Rather email? <a href="mailto:contact@stocktheblock.com">contact@stocktheblock.com</a>
-            </p>
-          </div>
-        </section>
+            </div>
+          </section>
+        </div>
       </main>
 
       <Footer />

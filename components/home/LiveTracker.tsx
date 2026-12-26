@@ -1,119 +1,108 @@
 "use client";
 
+import { lbs, nextGoal } from "@/components/log/logData";
 import CardboardBox from "@/components/site/CardboardBox";
 import SiteLink from "@/components/site/SiteLink";
-import { watchPublicTotals, type PublicTotals } from "@/lib/publicLog";
-import { useEffect, useRef, useState } from "react";
+import { useLiveTracker } from "@/lib/hooks/useLiveTracker";
 import Milestone from "./Milestone";
 
-/* The live tracker: a delivery ticket with the open box standing on it. Its number
-   rolls up to the public log's total and keeps up with it: when an admin
-   verifies a delivery it moves and the box hops (.is-bump). It only says
-   "Updating live" while the live connection is up. */
+/* The hero's delivery receipt, with the open box standing on it: the total,
+   the newest verified delivery, and a stub where the box walks from 0 to the
+   next milestone. Everything on it is read from the public log; a field an
+   entry doesn't have is left out. When a delivery is verified while the page
+   is open, the stamp presses down once and the numbers change. */
 
-type State = "loading" | "live" | "fresh" | "offline";
-const STATUS: Record<State, string> = {
-  loading: "Loading",
-  live: "Updating live",
-  fresh: "Up to date",
-  offline: "Live updates paused",
-};
-
-/** A number whose digits roll into place, like an odometer. */
-function Rolling({ value }: { value: string }) {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    // Start every wheel at 0, then let them roll on the next frame.
-    let r2 = 0;
-    const r1 = requestAnimationFrame(() => {
-      r2 = requestAnimationFrame(() => setOn(true));
-    });
-    return () => {
-      cancelAnimationFrame(r1);
-      cancelAnimationFrame(r2);
-    };
-  }, []);
-  const chars = value.split("");
-  return (
-    <span className="roll" aria-hidden="true">
-      {chars.map((c, i) => {
-        const place = chars.length - i; // from the right, so 9,999 can grow
-        if (!/\d/.test(c))
-          return (
-            <span key={place} className="roll-sep">
-              {c}
-            </span>
-          );
-        return (
-          <span key={place} className="roll-digit">
-            <span
-              style={{
-                transform: `translateY(${on ? -Number(c) * 10 : 0}%)`,
-                transitionDelay: i * 90 + "ms",
-              }}
-            >
-              {"0123456789".split("").map((d) => (
-                <i key={d}>{d}</i>
-              ))}
-            </span>
-          </span>
-        );
-      })}
-    </span>
-  );
+/** "2026-12-23" -> "December 23" */
+export function monthDay(iso: string): string {
+  return new Date(iso + "T12:00:00").toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+  });
 }
 
 export default function LiveTracker() {
-  const [totals, setTotals] = useState<PublicTotals | null>(null);
-  const [state, setState] = useState<State>("loading");
-  const el = useRef<HTMLDivElement>(null);
-  const seen = useRef<number | null>(null);
-
-  useEffect(
-    () =>
-      watchPublicTotals({
-        onValue: (t, live) => {
-          if (seen.current !== null && t.lbs > seen.current) {
-            const art = el.current?.closest(".hero-art");
-            art?.classList.remove("is-bump");
-            void el.current?.offsetWidth;
-            art?.classList.add("is-bump");
-          }
-          seen.current = t.lbs;
-          setTotals(t);
-          setState(live ? "live" : "fresh");
-        },
-        onLost: () => setState(seen.current === null ? "offline" : "fresh"),
-      }),
-    [],
-  );
-
-  const pounds = totals && Math.round(totals.lbs).toLocaleString("en-US");
+  const { totals, latest, failed, bumps } = useLiveTracker();
+  const goal = totals && nextGoal(totals.lbs);
+  const facts: [string, string | undefined][] = latest
+    ? [
+        ["From", latest.school],
+        ["To", latest.site],
+        ["Weight", latest.weightLbs ? lbs(latest.weightLbs) : undefined],
+      ]
+    : [];
   return (
-    <div className="track" ref={el} data-state={state}>
+    <div className="track">
       <Milestone lbs={totals && totals.lbs} />
-      <CardboardBox className="track-box" tone="green" open items="apple milk banana" aria-hidden />
-      <div className="track-card">
+      <CardboardBox
+        key={bumps}
+        className={"track-box" + (bumps ? " is-new" : "")}
+        tone="green"
+        open
+        items="apple milk banana"
+        aria-hidden
+      />
+      <div className="track-card" aria-live="polite">
         <div className="track-main">
-          <p className="track-status">
-            <i aria-hidden="true" />
-            {STATUS[state]}
-          </p>
-          <p className="track-number">
-            {pounds ? <Rolling value={pounds} /> : <span aria-hidden="true">–,–––</span>}
-            <small aria-hidden="true">lbs</small>
-            <span className="vh">{pounds ? pounds + " pounds" : "Loading the total"}</span>
-          </p>
-          <p className="track-label">of food waste eliminated</p>
+          {failed && !totals ? (
+            <p className="track-sorry">
+              The live numbers didn’t load. <SiteLink href="/log">Open the delivery log</SiteLink>
+            </p>
+          ) : (
+            <>
+              <p className="track-number">
+                {totals ? Math.round(totals.lbs).toLocaleString("en-US") : <>&nbsp;</>}
+                {totals && <small> lbs</small>}
+              </p>
+              <p className="track-label">of food waste eliminated</p>
+            </>
+          )}
+          {!(failed && !latest) && (
+            <div className="track-last">
+              <p className="track-date">
+                {latest ? "Last delivery: " + monthDay(latest.date) : "Reading the delivery log"}
+              </p>
+              {latest && (
+                <span key={bumps} className={"track-stamp" + (bumps ? " is-new" : "")}>
+                  Verified
+                </span>
+              )}
+              <dl>
+                {facts.map(
+                  ([k, v]) =>
+                    v && (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ),
+                )}
+              </dl>
+            </div>
+          )}
         </div>
         <div className="track-stub">
-          {totals && (
-            <p>
-              <b>{totals.count.toLocaleString("en-US")}</b> verified{" "}
-              {totals.count === 1 ? "delivery" : "deliveries"}
-            </p>
+          {totals && goal && (
+            <div
+              className="track-route"
+              role="img"
+              aria-label={`${Math.round(totals.lbs).toLocaleString("en-US")} of ${goal.toLocaleString("en-US")} pounds, the next milestone`}
+            >
+              <i style={{ "--at": totals.lbs / goal } as React.CSSProperties}>
+                <CardboardBox tone="green" />
+              </i>
+              <span>0</span>
+              <span>{goal.toLocaleString("en-US")} lbs</span>
+            </div>
           )}
-          <SiteLink href="/log">See every delivery</SiteLink>
+          <p className="track-foot">
+            {totals && (
+              <span>
+                <b>{totals.count.toLocaleString("en-US")}</b> verified{" "}
+                {totals.count === 1 ? "delivery" : "deliveries"}
+              </span>
+            )}
+            <SiteLink href="/log">See every delivery</SiteLink>
+          </p>
         </div>
       </div>
     </div>
