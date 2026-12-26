@@ -87,10 +87,26 @@ body.policy {
   border-radius: 50%;
   background: #1b2247;
 }
-.po-disc img {
-  width: 66%;
-  height: auto;
-  rotate: -4deg;
+/* The canvas is square, with the box in its middle band. */
+.act-box {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  translate: -50% -56%;
+  cursor: grab;
+  touch-action: pan-y;
+  outline-offset: -20px;
+  --mascot-fill: #ffffff;
+  --mascot-stroke: #1b2247;
+  --box-side: #c3cbe4;
+  --box-interior: #8f9bc4;
+  --smile: #d0444b;
+}
+.act-box:active {
+  cursor: grabbing;
 }
 .po-drop {
   --u: 0.155cqw;

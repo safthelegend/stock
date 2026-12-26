@@ -6,6 +6,7 @@ import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
 import { WallBox, WallBoxDefs } from "@/components/site/WallBox";
 import SiteLink from "@/components/site/SiteLink";
+import ActBox from "@/components/policy/ActBox";
 import {
   CANT_GO,
   CAN_GO,
@@ -81,10 +82,9 @@ export default function PolicyPage() {
                 of thrown out.
               </p>
             </div>
-            <div className="po-art" aria-hidden="true">
-              <span className="po-disc">
-                <img src="/assets/stocky-mark-policy.svg" width={828} height={675} alt="" />
-              </span>
+            <div className="po-art">
+              <span className="po-disc" />
+              <ActBox />
               {RAIN.map((s) => (
                 <span
                   key={s.food}

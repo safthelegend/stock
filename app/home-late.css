@@ -34,7 +34,7 @@
   container-type: inline-size;
 }
 .hero-drop {
-  --u: 0.148cqw;
+  --u: 0.15cqw;
   position: absolute;
   z-index: 1;
   translate: -50% -50%;
@@ -50,9 +50,10 @@
 }
 .scale {
   position: relative;
-  width: 82cqw;
+  --scale: #9cc4ec;
+  width: 88cqw;
   margin: 0 auto;
-  padding-top: 26cqw;
+  padding-top: 24.5cqw;
   color: #22391a;
   text-align: center;
 }
@@ -64,9 +65,11 @@
   width: 100%;
   overflow: visible;
 }
-.scale-needle {
-  transform-origin: 342px 664px;
-  transition: transform 1700ms cubic-bezier(0.2, 0.9, 0.25, 1);
+.scale-body {
+  fill: var(--scale);
+}
+.scale-fill {
+  transition: stroke-dasharray 1700ms cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 .hero-art.is-bump .scale-box {
   animation: heroHop 700ms cubic-bezier(0.3, 1.5, 0.5, 1);
@@ -76,18 +79,23 @@
     transform: translateY(-34px);
   }
 }
-/* The words sit over the drawing; bottoms are measured from its foot. */
+/* The words sit over the drawing, measured down from the box's lid. */
 .scale-dial {
   position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 29cqw;
+  left: 21.6%;
+  right: 21.6%;
+  top: calc(24.5cqw + 43.8cqw);
+  height: 27.6cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .scale-status {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
-  font: 600 max(12px, 2.7cqw) / 1.2 var(--cb-display);
+  font: 600 max(11.5px, 2.7cqw) / 1.2 var(--cb-display);
 }
 .scale-status i {
   width: 0.65em;
@@ -108,7 +116,7 @@
   display: flex;
   align-items: baseline;
   justify-content: center;
-  font: 800 13.4cqw/1.08 var(--cb-display);
+  font: 800 13.3cqw/1.02 var(--cb-display);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
@@ -122,7 +130,7 @@
 }
 .roll-digit {
   display: inline-block;
-  height: 1.08em;
+  height: 1.02em;
   overflow: hidden;
 }
 .roll-digit > span {
@@ -131,36 +139,31 @@
 }
 .roll-digit i {
   display: block;
-  height: 1.08em;
+  height: 1.02em;
   font-style: normal;
 }
 .scale-label {
-  font: 800 max(11.5px, 3.1cqw) / 1.25 var(--cb-display);
-  letter-spacing: -0.015em;
+  font: 800 max(11.5px, 3.45cqw) / 1.2 var(--cb-display);
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .scale-ends {
   position: absolute;
-  left: 14%;
-  right: 11%;
-  bottom: 22.4cqw;
+  left: 15.4%;
+  right: 15.4%;
+  top: calc(24.5cqw + 82.3cqw);
   display: flex;
   justify-content: space-between;
-  font: 600 max(12px, 2.6cqw) / 1 var(--cb-display);
+  font: 700 max(12px, 3cqw) / 1.2 var(--cb-display);
 }
 .scale-foot {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 4cqw;
-  height: 15cqw;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  align-content: center;
-  justify-content: space-between;
-  gap: 2px 12px;
-  font: 600 max(13px, 2.9cqw) / 1.35 var(--cb-display);
+  justify-content: center;
+  gap: 2px 18px;
+  padding-top: 16px;
+  font: 600 15px/1.4 var(--cb-display);
+  color: var(--cover-ink);
 }
 .scale-foot a {
   color: inherit;
@@ -412,10 +415,6 @@
     width: 100%;
     max-width: 420px;
     margin-top: 34px;
-  }
-  .scale-foot {
-    justify-content: center;
-    column-gap: 18px;
   }
   .hero-h1 {
     font-size: 36px;

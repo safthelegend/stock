@@ -6,12 +6,12 @@ import HeroScale from "./HeroScale";
    sticker's centre, in % of the picture's width. They stay clear of the scale
    and of each other at every size, since everything scales together. */
 const FOODS: { food: Food; x: number; y: number; r: number; falling?: boolean }[] = [
-  { food: "apple", x: 11, y: 14, r: -7, falling: true },
-  { food: "carrot", x: 33, y: 12.5, r: 9 },
-  { food: "banana", x: 59, y: 11.5, r: -4 },
-  { food: "orange", x: 88, y: 14, r: 6, falling: true },
-  { food: "milk", x: 17, y: 39.5, r: -6 },
-  { food: "juice", x: 83, y: 40, r: 7 },
+  { food: "apple", x: 13, y: 13.5, r: -7, falling: true },
+  { food: "banana", x: 40, y: 11, r: -4 },
+  { food: "juice", x: 62.5, y: 9.5, r: 7 },
+  { food: "orange", x: 87, y: 13.5, r: 6, falling: true },
+  { food: "milk", x: 13, y: 41, r: -6 },
+  { food: "carrot", x: 87.5, y: 41, r: 9 },
 ];
 
 export default function HeroArt() {

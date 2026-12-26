@@ -6,21 +6,13 @@ import { watchPublicTotals, type PublicTotals } from "@/lib/publicLog";
 import { useEffect, useRef, useState } from "react";
 import Milestone from "./Milestone";
 
-/* A market scale with the box on it, flat like the logo. The dial runs from 0
-   to the next milestone; its needle and number roll up to the public log's
+/* A market scale with the box on it, flat like the logo. The bar runs from 0
+   to the next milestone; it fills and its number rolls up to the public log's
    total and keep up with it: when an admin verifies a delivery they move and
    the box hops (.is-bump). It only says "Updating live" while the live
    connection is up. */
 
 const INK = "#22391a";
-/** Nine ticks around the dial. */
-const TICKS = Array.from({ length: 9 }, (_, i) => {
-  const a = Math.PI * (1 + i / 8);
-  const at = (r: number) =>
-    (342 + r * Math.cos(a)).toFixed(1) + " " + (664 + r * Math.sin(a)).toFixed(1);
-  return `M${at(229)} L${at(258)}`;
-}).join(" ");
-
 type State = "loading" | "live" | "fresh" | "offline";
 const STATUS: Record<State, string> = {
   loading: "Loading",
@@ -99,14 +91,14 @@ export default function HeroScale() {
   );
 
   const pounds = totals && Math.round(totals.lbs).toLocaleString("en-US");
-  const goal = nextGoal(totals ? totals.lbs : 0);
+  const goal = nextGoal(totals ? totals.lbs : 0); // where the bar ends
   const full = totals ? Math.min(1, totals.lbs / goal) : 0;
   return (
     <div className="scale" ref={el} data-state={state}>
       <Milestone lbs={totals && totals.lbs} />
       <svg
         className="scale-art"
-        viewBox="0 0 684 907"
+        viewBox="0 0 684 716"
         aria-hidden="true"
         stroke={INK}
         strokeWidth="12"
@@ -114,42 +106,33 @@ export default function HeroScale() {
         strokeLinejoin="round"
       >
         <g className="scale-box">
-          <rect x="217" y="50" width="250" height="164" fill="#cfe4b0" />
-          <rect x="202" y="7" width="280" height="48" rx="8" fill="#b0d08f" />
-          <path d="M319 13 H365 V49 H319Z" fill="#eedcb6" stroke="none" />
+          <rect x="200" y="56" width="284" height="180" fill="#cfe4b0" />
+          <rect x="182" y="7" width="320" height="56" rx="9" fill="#b0d08f" />
+          <path d="M315 13 H369 V57 H315Z" fill="#eedcb6" stroke="none" />
           <path
-            d="M261 135 L288 109 L315 135 M369 135 L396 109 L423 135"
+            d="M251 158 L283 127 L315 158 M369 158 L401 127 L433 158"
             fill="none"
-            strokeWidth="17"
+            strokeWidth="19"
           />
-          <path d="M306 158 Q342 183 378 158" fill="none" stroke="#e8871e" strokeWidth="15" />
+          <path d="M302 184 Q342 213 382 184" fill="none" stroke="#e8871e" strokeWidth="17" />
         </g>
-        <path d="M296 300 H388 L400 344 H284Z" fill="#c85243" />
-        <path d="M104 240 C120 290 190 309 262 309 H422 C494 309 564 290 580 240Z" fill="#dfe6ea" />
-        <rect x="70" y="213" width="544" height="34" rx="17" fill="#ffffff" />
-        <path d="M84 893 H160 M524 893 H600" strokeWidth="28" />
+        <path d="M252 262 H432 V310 H252Z" fill="#dfe6ea" />
+        <rect x="112" y="232" width="460" height="38" rx="19" fill="#ffffff" />
+        <path d="M106 700 H180 M504 700 H578" strokeWidth="28" />
         <path
-          d="M6 664 C6 474 150 332 342 332 C534 332 678 474 678 664 V842 Q678 882 638 882 H46 Q6 882 6 842Z"
-          fill="#f9d262"
+          className="scale-body"
+          d="M146 300 H538 Q568 300 576 330 L654 632 Q668 690 612 690 H72 Q16 690 30 632 L108 330 Q116 300 146 300Z"
         />
+        <rect x="142" y="334" width="400" height="226" rx="24" fill="#fffaf1" />
+        <rect x="96" y="587" width="492" height="38" rx="19" fill="#fffaf1" />
         <path
-          d="M58 664 C58 502 180 382 342 382 C504 382 626 502 626 664 V706 Q626 735 597 735 H87 Q58 735 58 706Z"
-          fill="#fffaf1"
-        />
-        <path
-          d="M98 664 A244 244 0 0 1 586 664"
+          className="scale-fill"
+          d="M115 606 H569"
           fill="none"
-          stroke="#b3d391"
-          strokeWidth="22"
-          strokeLinecap="butt"
-        />
-        <path d={TICKS} fill="none" strokeWidth="6" />
-        <path
-          className="scale-needle"
-          d="M112 664 L142 648 V680Z"
-          fill="#c85243"
-          strokeWidth="6"
-          style={{ transform: `rotate(${(full * 180).toFixed(1)}deg)` }}
+          stroke="#7dba57"
+          strokeWidth="26"
+          pathLength="100"
+          style={{ strokeDasharray: `${(full * 100).toFixed(1)} 200`, opacity: full ? 1 : 0 }}
         />
       </svg>
       <div className="scale-dial">
