@@ -293,3 +293,14 @@ form.join select.is-picked {
     padding: 20px 16px 62px;
   }
 }
+/* the address stays inside the label on a phone */
+@media (max-width: 480px) {
+  .join-paper .join-foot {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 14.5px;
+  }
+  .join-paper .join-box {
+    width: 58px;
+  }
+}

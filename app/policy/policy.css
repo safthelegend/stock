@@ -548,3 +548,9 @@ body.policy {
     font-size: 28px;
   }
 }
+@media (max-width: 480px) {
+  .po-board-foods {
+    --u: 0.38px;
+    gap: 8px;
+  }
+}
