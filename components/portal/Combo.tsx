@@ -32,6 +32,7 @@ export default function Combo({
   empty,
   detailIcon,
   onPick,
+  describedBy,
   ref,
 }: {
   id: string;
@@ -42,6 +43,8 @@ export default function Combo({
   detailIcon?: PortalIconName;
   /** told the pick's name whenever it changes ("" when cleared) */
   onPick?: (name: string) => void;
+  /** the id of a message about this field */
+  describedBy?: string;
   ref?: Ref<ComboHandle>;
 }) {
   const [picked, setPicked] = useState<ComboOption | null>(
@@ -185,6 +188,7 @@ export default function Combo({
             open && active >= 0 && shown[active] ? id + "-o" + active : undefined
           }
           aria-invalid={invalid ? "true" : undefined}
+          aria-describedby={describedBy}
           value={text}
           onChange={(e) => {
             setText(e.target.value);

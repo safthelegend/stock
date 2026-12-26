@@ -6,14 +6,18 @@ import {
   errMessage,
   MAX_PHOTOS,
   newBoxId,
+  photoCount,
   photoDocId,
   publicEntry,
+  type Delivery,
   type DeliveryData,
   type PortalContext,
 } from "@/lib/portal/deliveries";
 import { collection, doc, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
-import { useEffect, useRef, useState } from "react";
-import DeliveryFields, { type FieldsHandle } from "./DeliveryFields";
+import { describe, type TempReading } from "@/lib/stb/tempchart";
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+import DeliveryFields, { type FieldsHandle, type FieldValues } from "./DeliveryFields";
+import type { LoadPhotos } from "./DeliveryPhotos";
 import TempRecorder, { savedBoxId, type RecorderHandle } from "./TempRecorder";
 import { EMPTY_STATUS_MESSAGE, PortalIcon, type StatusMessage } from "./ui";
 
@@ -28,21 +32,39 @@ interface Photo {
 }
 let photoKey = 0;
 
+export interface LogHandle {
+  /** Fills the form from a rejected delivery, to fix and log again. */
+  redo(d: Delivery): void;
+}
+/** The rejected delivery being fixed. */
+interface Redo {
+  boxId: string;
+  note: string;
+  values: FieldValues;
+  temps: TempReading[];
+}
+
 export default function LogTab({
   context,
   hidden,
   onSeeMine,
   onDirections,
+  loadPhotos,
+  ref,
 }: {
   context: PortalContext;
   hidden: boolean;
   onSeeMine: () => void;
   onDirections: (trip: { from: string; to: string }) => void;
+  loadPhotos: LoadPhotos;
+  ref?: Ref<LogHandle>;
 }) {
   /* Each fresh form gets a new box ID straight away, so the member can write
      it on the box label before they save. If a temperature recording was
      left running (the page was closed mid-delivery), its box ID is kept. */
   const [boxId, setBoxId] = useState(() => savedBoxId() || newBoxId());
+  const [redo, setRedo] = useState<Redo | null>(null);
+  const [formKey, setFormKey] = useState(0); // a new one gives empty fields
   const fields = useRef<FieldsHandle>(null);
   const temp = useRef<RecorderHandle>(null);
   const photoInput = useRef<HTMLInputElement>(null);
@@ -68,11 +90,72 @@ export default function LogTab({
   const busy = photos.some((p) => !p.data);
 
   function resetForm() {
+    setRedo(null);
+    setFormKey((k) => k + 1);
     setBoxId(savedBoxId() || newBoxId());
     photoSeq.current++;
     setPhotos([]);
     if (photoInput.current) photoInput.current.value = "";
   }
+
+  /* The same box, so it keeps its ID (it's on the label), and what was logged
+     comes along, photos and temperatures included. Only the status starts over. */
+  async function startRedo(d: Delivery) {
+    setSaved(null);
+    if (savedBoxId()) {
+      say("Save or discard the temperature recording below first, then fix that delivery.", "err");
+      return;
+    }
+    if (
+      fields.current?.started() &&
+      !confirm("Replace what you've filled in with the rejected delivery?")
+    )
+      return;
+    resetForm();
+    say("");
+    const id = d.boxId || newBoxId();
+    setBoxId(id);
+    setRedo({
+      boxId: id,
+      note: d.reviewNote || "",
+      temps: d.temps || [],
+      values: {
+        date: d.date,
+        weightLbs: d.weightLbs,
+        notes: d.notes,
+        crew: d.crew,
+        fromSchool: d.fromSchool,
+        toSite: d.toSite,
+        items: d.items,
+      },
+    });
+    /* Empty slots hold the photos' places while they load, and Save waits for
+       them, so the delivery can't go out without its photos. */
+    const slots: Photo[] = Array.from({ length: photoCount(d) }, () => ({
+      key: ++photoKey,
+      data: null,
+    }));
+    if (!slots.length) return;
+    setPhotos(slots);
+    const ticket = photoSeq.current;
+    let got: string[] = [];
+    try {
+      got = await loadPhotos(d);
+    } catch (err) {
+      console.error(err);
+    }
+    if (ticket !== photoSeq.current) return;
+    setPhotos(
+      photosRef.current.flatMap((p) => {
+        const at = slots.findIndex((slot) => slot.key === p.key);
+        if (at < 0) return [p];
+        return got[at] ? [{ key: p.key, data: got[at] }] : [];
+      }),
+    );
+    if (got.length < slots.length)
+      say("Some photos from last time didn't load. Add them again if you have them.", "err");
+  }
+  useImperativeHandle(ref, () => ({ redo: startRedo }));
 
   // Shrinks each picked file in turn (one at a time keeps phones from running out of memory).
   async function takePhotos(list: FileList | null | undefined) {
@@ -123,12 +206,20 @@ export default function LogTab({
     if (saved) savedEl.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [saved]);
 
+  const redoEl = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (redo) {
+      redoEl.current?.focus({ preventScroll: true });
+      redoEl.current?.scrollIntoView({ block: "start" });
+    }
+  }, [redo]);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const c = ctxRef.current;
     if (!c) return;
     if (photosRef.current.some((p) => !p.data)) {
-      say("One moment, a photo is still shrinking.");
+      say("One moment, a photo isn't ready yet.");
       return;
     }
     let data: DeliveryData;
@@ -138,7 +229,7 @@ export default function LogTab({
       say(errMessage(err), "err");
       return;
     }
-    const temps = temp.current ? temp.current.readings() : []; // also stops a recording that's still running
+    const temps = redo?.temps.length ? redo.temps : temp.current ? temp.current.readings() : []; // also stops a recording that's still running
     const pics = photosRef.current.map((p) => p.data as string);
 
     const { db, user } = c;
@@ -207,7 +298,6 @@ export default function LogTab({
     }
   }
 
-  const ready = photos.filter((p) => p.data);
   const dropEvents = {
     onDragEnter: (e: React.DragEvent) => {
       e.preventDefault();
@@ -234,10 +324,9 @@ export default function LogTab({
             <div className="saved-text">
               <b>{"Saved box " + saved.boxId}</b>
               <span>
-                {(saved.held
-                  ? "It's on hold until an admin verifies your account, then it's reviewed like every delivery."
-                  : "It's waiting for review.") +
-                  " The form below has a new box ID for your next delivery."}
+                {saved.held
+                  ? "It's on hold until an admin verifies your account."
+                  : "It's waiting for review."}
               </span>
             </div>
             <button type="button" className="btn-sm" onClick={onSeeMine}>
@@ -246,14 +335,28 @@ export default function LogTab({
           </>
         ) : null}
       </div>
+      {redo ? (
+        <div className="saved redo" tabIndex={-1} ref={redoEl}>
+          <div className="saved-text">
+            <b>{"Fixing box " + redo.boxId}</b>
+            <span>
+              {(redo.note ? "The reviewer said: " + redo.note + " " : "") +
+                "Save to send it for review again."}
+            </span>
+          </div>
+          <button type="button" className="btn-sm" onClick={resetForm}>
+            Start a new one instead
+          </button>
+        </div>
+      ) : null}
       <div className="p-card p-formcard">
         <form id="deliveryForm" className="p-form d-form" noValidate onSubmit={submit}>
           {/* Sections 1 to 3 (box, trip, contents). */}
           <div id="deliveryFields">
             <DeliveryFields
-              key={boxId}
+              key={formKey + boxId}
               ref={fields}
-              values={{ boxId }}
+              values={{ ...redo?.values, boxId }}
               onDirections={onDirections}
             />
           </div>
@@ -265,14 +368,15 @@ export default function LogTab({
                 <h3>
                   Temperature <span className="p-opt">optional</span>
                 </h3>
-                <p>
-                  Record the box sensor from pickup to drop-off, so we can show the food stayed
-                  cold.
-                </p>
+                <p>Record the box sensor from pickup to drop-off.</p>
               </div>
             </header>
             <div className="f-body">
-              <TempRecorder ref={temp} db={context.db} boxId={boxId} />
+              {redo?.temps.length ? (
+                <p className="p-muted">{"Kept from last time: " + describe(redo.temps)}</p>
+              ) : (
+                <TempRecorder ref={temp} db={context.db} boxId={boxId} />
+              )}
             </div>
           </section>
 
@@ -284,8 +388,7 @@ export default function LogTab({
                   Photos <span className="p-opt">optional, up to 4</span>
                 </h3>
                 <p>
-                  A few quick photos of the food help the reviewer, and once the delivery is
-                  accepted they’re shown on the public delivery log. Food only, never people.
+                  Food only, never people. They go on the public log once the delivery is accepted.
                 </p>
               </div>
             </header>
@@ -323,14 +426,9 @@ export default function LogTab({
                 </span>
                 <span className="drop-text">
                   <b id="photoDropTitle">{photos.length ? "Add another photo" : "Add photos"}</b>
-                  <span id="photoDropHint">
-                    {photos.length
-                      ? MAX_PHOTOS -
-                        photos.length +
-                        " more allowed." +
-                        (ready.length === photos.length ? "" : " Still shrinking the last one.")
-                      : "Take one or choose several files. They're shrunk before they upload."}
-                  </span>
+                  {photos.length ? (
+                    <span id="photoDropHint">{MAX_PHOTOS - photos.length + " more allowed"}</span>
+                  ) : null}
                 </span>
               </label>
               <div id="photoPreview" className="p-previews" hidden={!photos.length}>
@@ -338,8 +436,7 @@ export default function LogTab({
                   !p.data ? (
                     <div key={p.key} className="p-preview">
                       <div className="p-preview-text">
-                        <b>Shrinking photo…</b>
-                        <span>One moment.</span>
+                        <b>{p.file ? "Shrinking photo…" : "Loading photo…"}</b>
                       </div>
                     </div>
                   ) : (
@@ -347,12 +444,7 @@ export default function LogTab({
                       {}
                       <img src={p.data} alt={"Photo " + (i + 1) + " you're about to attach"} />
                       <div className="p-preview-text">
-                        <b>{"Photo " + (i + 1) + " ready"}</b>
-                        <span>
-                          {"About " +
-                            Math.round((p.data.length * 0.75) / 1024) +
-                            " KB once it uploads."}
-                        </span>
+                        <b>{"Photo " + (i + 1)}</b>
                       </div>
                       <button
                         type="button"
@@ -370,9 +462,6 @@ export default function LogTab({
           </section>
 
           <div className="f-submit">
-            <p className="p-muted">
-              An admin checks every delivery before it counts toward the public numbers.
-            </p>
             <button
               type="submit"
               id="deliverySubmit"
@@ -406,8 +495,7 @@ export default function LogTab({
         <div className="aside-card aside-quiet">
           <h2>Made a mistake?</h2>
           <p>
-            You can&apos;t edit a delivery once it&apos;s saved. Ask an admin to fix it, or mention
-            it in the notes of your next one.
+            Ask an admin to change a saved delivery. If one is rejected, fix it from My deliveries.
           </p>
         </div>
       </aside>

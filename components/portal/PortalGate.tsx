@@ -70,13 +70,10 @@ export function SignIn({ getFb }: { getFb: () => LazyAuth | null }) {
       }
     }
   }
-  const point = (ic: "clock" | "tag" | "shield", title: string, text: string) => (
+  const point = (ic: "clock" | "tag" | "shield", title: string) => (
     <li>
       <PortalIcon name={ic} cls="auth-ico" />
-      <div>
-        <b>{title}</b>
-        <span>{text}</span>
-      </div>
+      <b>{title}</b>
     </li>
   );
   return (
@@ -90,26 +87,14 @@ export function SignIn({ getFb }: { getFb: () => LazyAuth | null }) {
             Where our volunteers log deliveries and follow every box from school to fridge.
           </p>
           <ul className="auth-points">
-            {point(
-              "clock",
-              "Log a delivery in a minute",
-              "Pick the school and the fridge from the list, then add what was in the box.",
-            )}
-            {point(
-              "tag",
-              "Every box gets a tracking ID",
-              "The portal assigns it, so every delivery can be traced.",
-            )}
-            {point(
-              "shield",
-              "Checked before it counts",
-              "An admin reviews each delivery before it's added to the public numbers.",
-            )}
+            {point("clock", "Log a delivery in a minute")}
+            {point("tag", "Every box gets a tracking ID")}
+            {point("shield", "Checked by an admin before it counts")}
           </ul>
         </div>
         <div className="auth-main">
           <h2 className="auth-h">Sign in</h2>
-          <p className="auth-p">Use your Google account to open the portal.</p>
+
           <button type="button" className="g-btn" disabled={busy} onClick={go}>
             <PortalIcon name="google" cls="g-logo" />
             <span>{busy ? "Opening Google…" : "Continue with Google"}</span>
@@ -119,8 +104,8 @@ export function SignIn({ getFb }: { getFb: () => LazyAuth | null }) {
           </p>
           <div className="auth-rule" />
           <p className="auth-fine">
-            <b>First time here? </b>You can log deliveries as soon as you sign in. An admin verifies
-            new accounts, and your deliveries are confirmed once you&apos;re verified.
+            <b>First time here? </b>Log deliveries right away. They&apos;re confirmed once an admin
+            verifies you.
           </p>
           <p className="auth-fine">
             <PortalIcon name="lock" cls="auth-lock" />
@@ -164,7 +149,7 @@ export function Denied({
   const uid = (
     <div className="uid">
       <div className="uid-text">
-        <span className="uid-l">Your member ID</span>
+        <span className="uid-l">Member ID</span>
         <code>{user.uid}</code>
       </div>
       <CopyButton text={user.uid} />

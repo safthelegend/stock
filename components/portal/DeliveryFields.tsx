@@ -35,7 +35,11 @@ import { CopyButton, PortalIcon } from "./ui";
 
 export interface FieldsHandle {
   read(): DeliveryData;
+  /** whether anything has been filled in that starting over would lose */
+  started(): boolean;
 }
+
+type FieldName = "date" | "from" | "to" | "items" | "weight";
 
 export interface FieldValues {
   boxId?: string;
@@ -119,6 +123,20 @@ export default function DeliveryFields({
     (v.items && v.items.length ? v.items : [{}]).map(newRow),
   );
 
+  /* What's wrong, shown right at its field: the form is longer than a phone's
+     screen, so a message under the Save button alone would go unseen. */
+  const [problem, setProblem] = useState<{ field: FieldName; text: string } | null>(null);
+  const fixed = (field: FieldName) => setProblem((p) => (p?.field === field ? null : p));
+  const problemId = (field: FieldName) =>
+    problem?.field === field ? uid + "-" + field + "-err" : undefined;
+  const problemText = (field: FieldName) =>
+    problem?.field === field ? (
+      <span id={uid + "-" + field + "-err"} className="p-msg is-err f-err">
+        {problem.text}
+      </span>
+    ) : null;
+
+  const dateEl = useRef<HTMLInputElement>(null);
   const weightEl = useRef<HTMLInputElement>(null);
   const itemsEl = useRef<HTMLDivElement>(null);
   const focusNew = useRef(false);
@@ -150,29 +168,32 @@ export default function DeliveryFields({
   useImperativeHandle(
     ref,
     () => ({
+      started: () =>
+        !!(weight || notes || crew || rows.some((r) => r.name)) ||
+        !!(from.current?.value() || to.current?.value()),
       read() {
+        const fail = (field: FieldName, text: string, focus?: { focus(): void } | null) => {
+          setProblem({ field, text });
+          focus?.focus();
+          return new Error(text);
+        };
+        setProblem(null);
         const items = rows
           .map((r) => ({ name: r.name.trim(), qty: r.qty.trim() }))
           .filter((it) => it.name);
         const w = parseFloat(weight);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Pick the delivery date.");
-        if (!from.current?.value()) {
-          from.current?.focus();
-          throw new Error("Pick the school the food came from.");
-        }
-        if (!to.current?.value()) {
-          to.current?.focus();
-          throw new Error("Pick where the food was delivered.");
-        }
-        if (!items.length) {
-          itemsEl.current?.querySelector("input")?.focus();
-          throw new Error("List at least one food.");
-        }
-        if (items.length > 50) throw new Error("That's more than 50 foods. Combine some lines.");
-        if (!(w > 0 && w <= 500)) {
-          weightEl.current?.focus();
-          throw new Error("Weight has to be between 0.1 and 500 lbs.");
-        }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date))
+          throw fail("date", "Pick the delivery date.", dateEl.current);
+        if (!from.current?.value())
+          throw fail("from", "Pick the school the food came from.", from.current);
+        if (!to.current?.value())
+          throw fail("to", "Pick where the food was delivered.", to.current);
+        const firstFood = itemsEl.current?.querySelector("input");
+        if (!items.length) throw fail("items", "List at least one food.", firstFood);
+        if (items.length > 50)
+          throw fail("items", "That's more than 50 foods. Combine some lines.", firstFood);
+        if (!(w > 0 && w <= 500))
+          throw fail("weight", "Weight has to be between 0.1 and 500 lbs.", weightEl.current);
         return {
           date,
           boxId,
@@ -199,19 +220,10 @@ export default function DeliveryFields({
 
   return (
     <>
-      <Sec
-        n={1}
-        title="Box"
-        text={
-          isNew
-            ? "This delivery's tracking ID. Write it on the box label."
-            : "The box ID can't be changed."
-        }
-      >
+      <Sec n={1} title="Box ID" text={isNew ? "Write this on the box label." : undefined}>
         {boxId ? (
           <div className="boxid">
             <div className="boxid-text">
-              <span className="boxid-l">Box ID</span>
               <code className="boxid-v">{boxId}</code>
             </div>
             <CopyButton text={boxId} />
@@ -219,19 +231,27 @@ export default function DeliveryFields({
         ) : (
           <div className="boxid is-none">
             <div className="boxid-text">
-              <span className="boxid-l">Box ID</span>
-              <span className="p-muted">
-                None. This was logged before box IDs were given out automatically.
-              </span>
+              <span className="p-muted">None: logged before boxes had IDs.</span>
             </div>
           </div>
         )}
       </Sec>
-      <Sec n={2} title="Trip" text="Where the food came from and where it went.">
+      <Sec n={2} title="Trip">
         <div className="p-grid p-grid-date">
           <label>
             <Cap text="Delivery date" />
-            <input type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
+            {problemText("date")}
+            <input
+              ref={dateEl}
+              type="date"
+              required
+              value={date}
+              aria-invalid={!!problemId("date")}
+              onChange={(e) => {
+                setDate(e.target.value);
+                fixed("date");
+              }}
+            />
           </label>
         </div>
         <div className="route">
@@ -239,12 +259,17 @@ export default function DeliveryFields({
             <label htmlFor={"cb" + uid + "a"}>
               <Cap text="Picked up from" />
             </label>
+            {problemText("from")}
             <Combo
+              describedBy={problemId("from")}
               ref={from}
               id={"cb" + uid + "a"}
               options={schoolList}
               value={v.fromSchool}
-              onPick={(name) => setTrip((t) => ({ ...t, from: name }))}
+              onPick={(name) => {
+                setTrip((t) => ({ ...t, from: name }));
+                if (name) fixed("from");
+              }}
               placeholder="Search our partner schools"
               empty="No partner school matches. Only schools we work with are listed."
               detailIcon="school"
@@ -254,12 +279,17 @@ export default function DeliveryFields({
             <label htmlFor={"cb" + uid + "b"}>
               <Cap text="Delivered to" />
             </label>
+            {problemText("to")}
             <Combo
+              describedBy={problemId("to")}
               ref={to}
               id={"cb" + uid + "b"}
               options={dropList}
               value={v.toSite}
-              onPick={(name) => setTrip((t) => ({ ...t, to: name }))}
+              onPick={(name) => {
+                setTrip((t) => ({ ...t, to: name }));
+                if (name) fixed("to");
+              }}
               placeholder="Search our partner fridges"
               empty="No partner site matches. Only confirmed drop-off sites are listed."
             />
@@ -272,7 +302,7 @@ export default function DeliveryFields({
           ) : null}
         </div>
         <label className="p-full">
-          <Cap text="Members who helped with this delivery" />
+          <Cap text="Who helped" />
           <textarea
             rows={2}
             maxLength={1000}
@@ -282,13 +312,10 @@ export default function DeliveryFields({
           />
         </label>
       </Sec>
-      <Sec
-        n={3}
-        title="What was in the box"
-        text="List each food in the box, then weigh the whole box. Counting how many of each is optional."
-      >
+      <Sec n={3} title="Food items" text="List each food, then weigh the whole box.">
         <fieldset className="p-fieldset">
-          <legend>Foods</legend>
+          <legend className="vh">Foods</legend>
+          {problemText("items")}
           <div className="p-item-head" aria-hidden="true">
             <span>Food</span>
             <span>
@@ -304,19 +331,23 @@ export default function DeliveryFields({
                   value={r.name}
                   placeholder="e.g. milk cartons"
                   aria-label="Food"
+                  aria-describedby={i ? undefined : problemId("items")}
                   ref={(el) => {
                     if (el && focusNew.current && i === rows.length - 1) {
                       focusNew.current = false;
                       el.focus();
                     }
                   }}
-                  onChange={(e) => setRow(r.key, { name: e.target.value })}
+                  onChange={(e) => {
+                    setRow(r.key, { name: e.target.value });
+                    fixed("items");
+                  }}
                 />
                 <input
                   type="text"
                   maxLength={40}
                   value={r.qty}
-                  placeholder="e.g. 24 (optional)"
+                  placeholder="e.g. 24"
                   aria-label="Amount (optional)"
                   onChange={(e) => setRow(r.key, { qty: e.target.value })}
                 />
@@ -347,6 +378,7 @@ export default function DeliveryFields({
         <div className="p-grid">
           <label>
             <Cap text="Total weight (lbs)" />
+            {problemText("weight")}
             <input
               ref={weightEl}
               type="number"
@@ -357,7 +389,11 @@ export default function DeliveryFields({
               inputMode="decimal"
               value={weight}
               placeholder="e.g. 12.5"
-              onChange={(e) => setWeight(e.target.value)}
+              aria-invalid={!!problemId("weight")}
+              onChange={(e) => {
+                setWeight(e.target.value);
+                fixed("weight");
+              }}
             />
           </label>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { STATUS_LABEL } from "@/lib/portal/deliveries";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /* Small pieces of the member portal UI (portal.js icon, copyButton,
    statusPill, say). */
@@ -106,4 +106,27 @@ export function CopyButton({ text, label }: { text: string; label?: string }) {
       )}
     </button>
   );
+}
+
+/* A part that folds open and shut (.fold in portal.css). What's inside is only
+   on the page while it's open or still closing. */
+const FOLD_MS = 220;
+export function Fold({ open, children }: { open: boolean; children: ReactNode }) {
+  const [shown, setShown] = useState(open);
+  if (open && !shown) setShown(true);
+  useEffect(() => {
+    if (open) return;
+    const t = setTimeout(() => setShown(false), FOLD_MS);
+    return () => clearTimeout(t);
+  }, [open]);
+  return (
+    <div className={"fold" + (open ? " is-open" : "")} inert={!open}>
+      <div>{open || shown ? children : null}</div>
+    </div>
+  );
+}
+
+/** Ends any folding under way, so what's inside is at its final size. */
+export function finishFolds(root: Element) {
+  for (const a of root.getAnimations({ subtree: true })) if (a instanceof CSSTransition) a.finish();
 }

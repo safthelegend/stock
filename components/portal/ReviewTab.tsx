@@ -2,6 +2,7 @@
 
 import {
   errCode,
+  errMessage,
   photoCount,
   photoDocId,
   type Delivery,
@@ -11,11 +12,17 @@ import {
 } from "@/lib/portal/deliveries";
 import { createPublicLogSync } from "@/lib/portal/publicLogSync";
 import type { PublicTotals } from "@/lib/publicLog";
-import { waitingMembers, type Person, type RolesState } from "@/lib/portal/review";
+import {
+  matchesSearch,
+  nextInQueue,
+  rejectedMembers,
+  waitingMembers,
+  type Person,
+  type RolesState,
+} from "@/lib/portal/review";
 import {
   collection,
   doc,
-  getDoc,
   onSnapshot,
   orderBy,
   query,
@@ -26,7 +33,10 @@ import {
   type DocumentData,
 } from "firebase/firestore";
 import { useEffect, useRef, useState } from "react";
-import { EditCard, PersonRow, ViewCard, type CardActions } from "./ReviewCards";
+import { summaryId } from "./DeliveryDetails";
+import { usePhotoLoader } from "./DeliveryPhotos";
+import { EditCard, AccountsBox, ViewCard, type CardActions } from "./ReviewCards";
+import { finishFolds, PortalIcon } from "./ui";
 
 type Filter = "pending" | "accepted" | "rejected" | "all";
 const TABS: { key: Filter; label: string }[] = [
@@ -35,6 +45,16 @@ const TABS: { key: Filter; label: string }[] = [
   { key: "rejected", label: "Rejected" },
   { key: "all", label: "All" },
 ];
+const STATUS_WORD = { pending: "waiting", accepted: "accepted", rejected: "rejected" };
+const NOTICE_MS = 10_000;
+const PAGE = 40; // rows shown at a time
+
+/** What just happened, in the bar at the bottom of the screen. */
+interface Notice {
+  text: string;
+  bad?: boolean;
+  undo?: () => void;
+}
 
 export default function ReviewTab({
   context,
@@ -52,11 +72,24 @@ export default function ReviewTab({
   const [filter, setFilter] = useState<Filter>("pending");
   const [search, setSearch] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({}); // reviewer notes being typed, by delivery id
-  const draftsRef = useRef(drafts);
+  const loadPhotos = usePhotoLoader(db);
+  /* The delivery that's open, one at a time. undefined: nobody has chosen
+     yet, so Waiting opens its first one. */
+  const [open, setOpen] = useState<string | null | undefined>(undefined);
+  const [limit, setLimit] = useState(PAGE);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const noticeEl = useRef<HTMLDivElement>(null);
+  /* Good news goes away by itself, unless someone is on it (about to press
+     Undo). Bad news stays until it's dismissed. */
   useEffect(() => {
-    draftsRef.current = drafts;
-  }, [drafts]);
-  const photos = useRef<Record<string, string[]>>({}); // loaded photos, by delivery id
+    if (!notice || notice.bad) return;
+    const timer = setInterval(() => {
+      if (!noticeEl.current?.matches(":hover, :focus-within")) setNotice(null);
+    }, NOTICE_MS);
+    return () => clearInterval(timer);
+  }, [notice]);
+  const [saving, setSaving] = useState<string[]>([]); // ids being written, deliveries or accounts
+  const queue = useRef<HTMLDivElement>(null);
   const [editing, setEditing] = useState<string | null>(null);
   /* Who's verified: every account with a role (roles/{uid}). "loading" until
      the list arrives; "off" if the database won't share it (older rules),
@@ -179,9 +212,9 @@ export default function ReviewTab({
      delivery is waiting without a profile (they signed up before profiles
      were saved). Rejected accounts aren't listed. Newest first. */
   const waiting = waitingMembers(all, people, verified, rejected, rolesState);
-  const count = (k: Filter) =>
-    k === "all" ? all.length : all.filter((d) => d.status === k).length;
-  const pendingTotal = loaded ? count("pending") + waiting.length : 0;
+  const pendingTotal = loaded
+    ? all.filter((d) => d.status === "pending").length + waiting.length
+    : 0;
   const onPendingRef = useRef(onPending);
   useEffect(() => {
     onPendingRef.current = onPending;
@@ -191,27 +224,105 @@ export default function ReviewTab({
   }, [loaded, pendingTotal]);
   useEffect(() => () => onPendingRef.current(0), []);
 
-  /* ---------- the writes ---------- */
-  function setStatus(d: Delivery, status: Delivery["status"]) {
-    const draft = draftsRef.current[d.id];
-    const note = (draft !== undefined ? draft : d.reviewNote || "").trim().slice(0, 1000);
-    return updateDoc(doc(db, "deliveries", d.id), {
+  /* ---------- the writes ----------
+     Firestore shows a write at once, before the server has answered, so the
+     card it came from may be gone by the time it lands. That's why results,
+     good or bad, are reported in the notice bar and not in the card. */
+  async function act(id: string, write: () => Promise<unknown>, done: Notice): Promise<boolean> {
+    setSaving((ids) => [...ids, id]);
+    try {
+      await write();
+      setNotice(done);
+      return true;
+    } catch (err) {
+      console.error(err);
+      setNotice({
+        bad: true,
+        text:
+          errCode(err) === "permission-denied"
+            ? "Not saved: the database refused it. Check that you're still an admin."
+            : "Couldn't save: " + errMessage(err),
+      });
+      return false;
+    } finally {
+      setSaving((ids) => ids.filter((x) => x !== id));
+    }
+  }
+  const boxName = (d: Delivery) => (d.boxId ? "box " + d.boxId : "the delivery");
+  const writeStatus = (d: Delivery, status: Delivery["status"], note: string) =>
+    updateDoc(doc(db, "deliveries", d.id), {
       status,
       reviewNote: note,
       reviewedBy: user.email,
       reviewedAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
-    }).then(() => {
+    });
+  /* Moves on to the next delivery straight away, so a queue can be worked
+     through without scrolling. Only where the decided one leaves the list. */
+  function moveOn(d: Delivery) {
+    const next = nextInQueue(
+      rows.map((r) => r.id),
+      d.id,
+    );
+    setOpen(next);
+    focusRow(next);
+  }
+  // A change was refused or undone, so the delivery is back where it was: open it again.
+  function comeBack(d: Delivery) {
+    setOpen(d.id);
+    focusRow(d.id);
+  }
+  async function decide(d: Delivery, status: Delivery["status"]) {
+    const note = actions.draftOf(d).trim().slice(0, 1000);
+    if (filter !== "all") moveOn(d);
+    const said = {
+      accepted: "Accepted ",
+      rejected: "Rejected ",
+      pending: "Moved back to waiting: ",
+    };
+    const ok = await act(d.id, () => writeStatus(d, status, note), {
+      text: said[status] + boxName(d) + ".",
+      undo: () => {
+        void act(d.id, () => writeStatus(d, d.status, d.reviewNote || ""), {
+          text: "Undone: " + boxName(d) + " is " + STATUS_WORD[d.status] + " again.",
+        }).then((undone) => {
+          if (undone) comeBack(d);
+        });
+      },
+    });
+    if (!ok) comeBack(d);
+    else
       setDrafts((ds) => {
         const n = { ...ds };
         delete n[d.id];
         return n;
       });
-    });
+  }
+  /* The button pressed goes away with the account's row, so the keyboard moves
+     to the open delivery if it's theirs, or else back to the accounts. */
+  async function decideAccount(uid: string, write: () => Promise<unknown>, text: string) {
+    if (!(await act(uid, write, { text })) || document.activeElement !== document.body) return;
+    const theirs = all.find((d) => d.id === open)?.memberUid === uid;
+    const el =
+      (theirs && open && document.getElementById(summaryId("review", open))) ||
+      document.getElementById("newMembersTitle") ||
+      queue.current;
+    el?.focus({ preventScroll: true });
   }
   // Verifies an account: gives it the member role. Admin rights are only
   // ever given by hand in the Firebase console.
-  function verify(uid: string) {
+  function verify(uid: string, name: string) {
+    if (
+      !confirm(
+        "Verify " +
+          name +
+          "?\n\nThey become a member. Their deliveries move into review and show on the public delivery log as waiting.",
+      )
+    )
+      return;
+    void decideAccount(uid, () => writeVerified(uid), "Verified " + name + ".");
+  }
+  function writeVerified(uid: string) {
     return setDoc(doc(db, "roles", uid), {
       role: "member",
       verifiedBy: user.email,
@@ -221,7 +332,7 @@ export default function ReviewTab({
   /* Rejects an account: role "rejected", so it can't log deliveries any more,
      and every delivery it still has waiting is rejected with a note. Not
      permanent: verifying the account later makes it a member. */
-  async function rejectAccount(uid: string) {
+  async function writeRejected(uid: string) {
     await setDoc(doc(db, "roles", uid), {
       role: "rejected",
       verifiedBy: user.email,
@@ -243,21 +354,36 @@ export default function ReviewTab({
       await b.commit();
     }
   }
-  function askReject(uid: string, email?: string) {
+  function rejectAccount(uid: string, name: string) {
     const n = all.filter((d) => d.memberUid === uid && d.status === "pending").length;
-    return confirm(
+    const sure = confirm(
       "Reject " +
-        (email || "this account") +
+        name +
         "?\n\nThey won't be able to log deliveries" +
         (n
           ? ", and their " +
             (n === 1 ? "waiting delivery is" : n + " waiting deliveries are") +
             " rejected"
           : "") +
-        ". If this is a mistake, you can still verify them later from one of their delivery cards.",
+        ". If this is a mistake, you can still verify them from Rejected accounts, at the bottom of this page.",
     );
+    if (sure) void decideAccount(uid, () => writeRejected(uid), "Rejected " + name + ".");
   }
   function remove(d: Delivery) {
+    if (
+      !confirm(
+        "Delete " +
+          boxName(d) +
+          " and its photos for good?\n\nThis can't be undone. To only take it off the public log, reject it instead.",
+      )
+    )
+      return;
+    moveOn(d);
+    void act(d.id, () => writeDelete(d), { text: "Deleted " + boxName(d) + "." }).then((ok) => {
+      if (!ok) comeBack(d);
+    });
+  }
+  function writeDelete(d: Delivery) {
     const b = writeBatch(db);
     b.delete(doc(db, "deliveries", d.id));
     for (let i = 0; i < photoCount(d); i++)
@@ -266,82 +392,77 @@ export default function ReviewTab({
   }
   const setFlag = (d: Delivery, field: "photoPublic" | "tempsPublic", on: boolean) =>
     updateDoc(doc(db, "deliveries", d.id), { [field]: on, updatedAt: serverTimestamp() });
-  const saveEdit = (d: Delivery, data: DeliveryData) =>
-    updateDoc(doc(db, "deliveries", d.id), { ...data, updatedAt: serverTimestamp() });
-  async function loadPhotos(d: Delivery): Promise<string[]> {
-    const n = photoCount(d);
-    const snaps = await Promise.all(
-      Array.from({ length: n }, (_, i) => getDoc(doc(db, "deliveryPhotos", photoDocId(d.id, i)))),
-    );
-    const urls = snaps.filter((snap) => snap.exists()).map((snap) => snap.data().dataUrl as string);
-    if (urls.length) photos.current[d.id] = urls;
-    return urls;
-  }
+  const saveEdit = async (d: Delivery, data: DeliveryData) => {
+    await updateDoc(doc(db, "deliveries", d.id), { ...data, updatedAt: serverTimestamp() });
+    setNotice({ text: "Saved the changes to " + boxName(d) + "." });
+  };
+  /* The row to put the keyboard on once it's on screen: the next delivery
+     after a decision, or the list itself when nothing is left. */
+  const focusOn = useRef<string | null | undefined>(undefined);
+  const focusRow = (id: string | null) => {
+    focusOn.current = id;
+  };
+  useEffect(() => {
+    const id = focusOn.current;
+    if (id === undefined) return;
+    focusOn.current = undefined;
+    const el = (id && document.getElementById(summaryId("review", id))) || queue.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    // Moving down the queue is instant: a list still folding would scroll to the wrong place.
+    if (queue.current) finishFolds(queue.current);
+    (el.closest("article") || el).scrollIntoView({ block: "start" });
+  });
 
   const actions: CardActions = {
-    setStatus,
+    decide,
     verify,
     rejectAccount,
-    askReject,
     remove,
     setFlag,
     saveEdit,
     loadPhotos,
-    photosOf: (id) => photos.current[id],
     draftOf: (d) => (drafts[d.id] !== undefined ? drafts[d.id] : d.reviewNote || ""),
     setDraft: (id, v) => setDrafts((ds) => ({ ...ds, [id]: v })),
     edit: setEditing,
+    closeEdit: (id) => {
+      setEditing(null);
+      focusRow(id);
+    },
+    toggle: (id) => setOpen(open === id ? null : id),
   };
 
   /* ---------- the list ----------
-     The search box narrows whichever status is showing, by box ID, school,
-     drop-off site or member email, so a box can be found from its label. */
-  const q = search.trim().toLowerCase();
-  const matches = (d: Delivery) =>
-    [d.boxId, d.fromSchool, d.toSite, d.memberEmail].join(" ").toLowerCase().includes(q);
-  const rows = (filter === "all" ? all : all.filter((d) => d.status === filter)).filter(
-    (d) => !q || matches(d),
-  );
+     The search box narrows every status, and the counts follow it, so a box
+     can be found from its label whichever list it's in. */
+  const nameOf = (d: Delivery) => people[d.memberUid]?.name || d.memberEmail;
+  const found = all.filter((d) => matchesSearch(d, nameOf(d), search));
+  const rows = filter === "all" ? found : found.filter((d) => d.status === filter);
+  const count = (k: Filter) =>
+    k === "all" ? found.length : found.filter((d) => d.status === k).length;
+  const openAt = rows.findIndex((d) => d.id === open);
+  const shown = rows.slice(0, Math.max(limit, openAt + 1));
+  const turnedAway = rolesState === "ok" ? rejectedMembers(all, people, rejected) : [];
+  if (!hidden && loaded && open === undefined && filter === "pending" && !search && rows.length)
+    setOpen(rows[0].id);
+  function show(next: Filter) {
+    setFilter(next);
+    setLimit(PAGE);
+    setOpen(next === "pending" && !search ? undefined : null);
+  }
 
   return (
     <section id="tab-review" role="tabpanel" aria-labelledby="t-review" hidden={hidden}>
-      <p className="p-muted p-tabintro">
-        Accept a delivery once the log matches what arrived. Reject it with a note so the member can
-        fix it and log it again.
-      </p>
-      {/* New accounts waiting to be verified. */}
-      <section
-        id="newMembers"
-        className="newm"
-        aria-label="New accounts to verify"
-        hidden={!loaded || !waiting.length}
-      >
-        {loaded && waiting.length ? (
-          <>
-            <header className="newm-head">
-              <h2>
-                New accounts to verify <span className="p-count">{waiting.length}</span>
-              </h2>
-              <p className="p-muted">
-                They&apos;ve signed in but aren&apos;t verified. They can log deliveries, which wait
-                here and stay off the public log until you verify them. Reject anyone who isn&apos;t
-                one of ours.
-              </p>
-            </header>
-            <ul className="newm-list">
-              {waiting.map((p) => (
-                <PersonRow
-                  key={p.uid}
-                  p={p}
-                  verify={verify}
-                  rejectAccount={rejectAccount}
-                  askReject={askReject}
-                />
-              ))}
-            </ul>
-          </>
-        ) : null}
-      </section>
+      {loaded && waiting.length ? (
+        <AccountsBox
+          id="newMembers"
+          title="New accounts"
+          people={waiting}
+          saving={saving}
+          a={actions}
+          alert
+        />
+      ) : null}
       <div className="p-reviewbar">
         <div
           id="reviewFilters"
@@ -356,7 +477,7 @@ export default function ReviewTab({
                 type="button"
                 className="p-tab"
                 aria-pressed={filter === t.key ? "true" : "false"}
-                onClick={() => setFilter(t.key)}
+                onClick={() => show(t.key)}
               >
                 {t.label + " "}
                 <span className="p-count">{count(t.key)}</span>
@@ -368,30 +489,58 @@ export default function ReviewTab({
           <input
             type="search"
             id="reviewSearch"
-            placeholder="Find by box ID, school, site or email"
+            placeholder="Box ID, school, fridge, person or food"
             autoComplete="off"
             spellCheck={false}
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setLimit(PAGE);
+            }}
           />
         </label>
       </div>
-      <div id="queue" className="d-list" aria-live="polite">
+      <div
+        id="queue"
+        className="d-list"
+        role="group"
+        aria-label="Deliveries"
+        tabIndex={-1}
+        ref={queue}
+      >
         {loadErr ? (
           <p className="p-msg is-err">{loadErr}</p>
-        ) : !loaded ? null : !rows.length ? (
-          <p className="p-muted p-empty">
-            {q
-              ? "No delivery here matches “" +
-                search.trim() +
-                "”." +
-                (filter === "all" ? "" : " Try the All filter.")
-              : filter === "pending"
-                ? "Nothing waiting. New deliveries show up here as soon as members log them."
-                : "No deliveries here."}
-          </p>
+        ) : !loaded ? (
+          <p className="p-muted p-empty">Loading deliveries…</p>
+        ) : !rows.length ? (
+          <div className="p-empty">
+            <p className="p-muted">
+              {search.trim()
+                ? "Nothing " +
+                  (filter === "all" ? "" : STATUS_WORD[filter] + " ") +
+                  "matches “" +
+                  search.trim() +
+                  "”."
+                : filter === "pending"
+                  ? "All caught up."
+                  : "No deliveries here."}
+            </p>
+            {search.trim() ? (
+              found.length ? (
+                <button type="button" className="p-link" onClick={() => show("all")}>
+                  {"Show " +
+                    (found.length === 1 ? "1 match" : found.length + " matches") +
+                    " in All"}
+                </button>
+              ) : (
+                <button type="button" className="p-link" onClick={() => setSearch("")}>
+                  Clear the search
+                </button>
+              )
+            ) : null}
+          </div>
         ) : (
-          rows.map((d) =>
+          shown.map((d) =>
             d.id === editing ? (
               <EditCard key={d.id + ":edit"} d={d} a={actions} />
             ) : (
@@ -399,12 +548,51 @@ export default function ReviewTab({
                 key={d.id}
                 d={d}
                 a={actions}
+                name={nameOf(d)}
+                open={d.id === open}
                 held={!isVerified(d.memberUid)}
                 gone={rejected.has(d.memberUid)}
+                showStatus={filter === "all"}
+                saving={saving.includes(d.id)}
               />
             ),
           )
         )}
+        {shown.length < rows.length ? (
+          <button type="button" className="btn-sm d-more" onClick={() => setLimit(limit + PAGE)}>
+            {"Show more (" + (rows.length - shown.length) + " left)"}
+          </button>
+        ) : null}
+      </div>
+      {turnedAway.length ? (
+        <AccountsBox
+          id="rejectedMembers"
+          title="Rejected accounts"
+          people={turnedAway}
+          saving={saving}
+          a={actions}
+        />
+      ) : null}
+      {/* Always on the page, so screen readers hear each new message. */}
+      <div className="p-notice-wrap" role="status">
+        {notice ? (
+          <div className={"p-notice" + (notice.bad ? " is-bad" : "")} ref={noticeEl}>
+            <span>{notice.text}</span>
+            {notice.undo ? (
+              <button type="button" className="btn-sm" onClick={notice.undo}>
+                Undo
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="p-notice-x"
+              aria-label="Dismiss"
+              onClick={() => setNotice(null)}
+            >
+              <PortalIcon name="x" />
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );
