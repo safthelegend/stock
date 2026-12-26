@@ -1,4 +1,3 @@
-import HeroPhoto from "@/components/home/HeroPhoto";
 import HeroTotals from "@/components/home/HeroTotals";
 import LatestDelivery from "@/components/home/LatestDelivery";
 import NetworkSection from "@/components/home/NetworkSection";
@@ -82,7 +81,6 @@ export default function Home() {
             </div>
             <HeroTotals />
           </div>
-          <HeroPhoto />
         </header>
 
         <section id="latest" className="sec" aria-labelledby="latestHd">

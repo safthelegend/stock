@@ -1,5 +1,5 @@
 /* ===== Home =====
-   A green hero with one photo under it, then flat sections: no gradients,
+   A green hero, then flat sections: no gradients,
    glows, shadows or scroll fades. The only cards are the three ways to work
    with us. */
 
@@ -10,7 +10,7 @@
 }
 .hero > .wrap {
   padding-top: 100px;
-  padding-bottom: 44px;
+  padding-bottom: 72px;
 }
 .hero-h1 {
   margin: 0;
@@ -35,13 +35,6 @@
   font-size: 18px;
   line-height: 1.5;
   color: var(--cover-soft);
-}
-.hero-photo {
-  display: block;
-  width: 100%;
-  height: clamp(300px, 52vh, 560px);
-  object-fit: cover;
-  object-position: 50% 62%;
 }
 
 /* ---------- section headings: big, tight and left-aligned ---------- */
@@ -246,7 +239,7 @@
 @media (max-width: 760px) {
   .hero > .wrap {
     padding-top: 80px;
-    padding-bottom: 28px;
+    padding-bottom: 44px;
   }
   .hero-h1 {
     font-size: 36px;
@@ -266,9 +259,6 @@
     margin-top: 18px;
     min-height: 3em;
     font-size: 16px;
-  }
-  .hero-photo {
-    height: 300px;
   }
   .home .sec-head {
     margin-bottom: 28px;
