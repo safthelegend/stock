@@ -36,6 +36,12 @@ Each line is one commit. `git revert <commit>` undoes just that one, newest firs
 - `4f0db58` Home: the box's trip down the page, the delivery receipt, one outline color everywhere.
 - `69b784c` Team cards drawn as boxes. Map: real names, fridge pins, new key.
 - `257a820` Map button, plain total on Tracking, bigger Team Roles title.
+- `fa682d4` Policy: donating is required. New footer, 404 page, Team Roles page, button press, blink.
+- `52d37b0` Link preview image, and a preview page with two more tracker ideas.
+- `d87ca2c` The box is drawn flat everywhere, with one outline. Mascot moods on the preview page.
+- `f1c66eb` One unneeded thing taken off each page.
+- `a0bcbc9` Policy: a section on how donating gets enforced.
+- The last commit: Team page on tablets, and these notes.
 
 ## Decisions
 
@@ -56,21 +62,22 @@ dark, at 375px and 1440px, with no sideways scroll or page errors. Scrolling the
 about 60 frames a second in a test browser. Checked the receipt with no connection, and with a new
 delivery arriving. Not tested: real phones, Safari, a screen reader, or the database rules (unchanged).
 
+## The preview page
+
+`/preview` isn't linked from anywhere, isn't in the sitemap and tells search engines to skip it. It
+has the three tracker ideas and the six mascot moods. Nothing on it is used elsewhere yet.
+
 ## Skipped
 
-`~/.claude/usage.json` doesn't exist here, so per the usage rule nothing new was started after the
-homepage, except the Team cards and map, which were asked for afterwards.
-
-- Two other tracker ideas on a preview page.
-- Box wall, mascot moods. (Orange, carrot, juice and the 4,000 lb celebration already existed.)
-- Lost-box 404 page, empty states, shipping-box footer, new link preview image and browser icon.
-- Button press and box blink on hover, smoother opening of delivery details.
-- The second and third art director rounds, and removing one thing from every page.
+- The box wall, which was taken out earlier on request.
+- The sign-in page and the privacy wording, which were off limits.
 - Outside links could not be opened from here, so only links inside the site were checked.
 
 ## Questions
 
-1. Should donating be required or voluntary? The policy page says required, the draft says voluntary.
+1. Do the enforcement steps match the bill? The policy page now says every building reports, the city
+   publishes it each year, and a school that isn't donating gets a deadline. The draft in Drive still
+   says taking part is voluntary.
 2. What are the real fridge hours?
 3. Is it 15 fridges, or 14 fridges and a pantry?
 4. Was the first delivery September 30 (the log) or October 1 (the News 12 blurb)?

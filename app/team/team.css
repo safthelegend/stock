@@ -467,6 +467,7 @@
   text-underline-offset: 3px;
 }
 .team-page {
+  overflow-x: clip;
   padding: 72px 0 40px;
 }
 .team-hint {
@@ -475,7 +476,7 @@
   font-size: 13.5px;
   color: var(--text-secondary);
 }
-@media (max-width: 640px) {
+@media (max-width: 960px) {
   .shelf ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 10px;
