@@ -1,4 +1,4 @@
-import HeroArt from "@/components/home/HeroArt";
+import LiveTracker from "@/components/home/LiveTracker";
 import LatestDelivery from "@/components/home/LatestDelivery";
 import NetworkSection from "@/components/home/NetworkSection";
 import ProcessStepper from "@/components/home/ProcessStepper";
@@ -69,7 +69,9 @@ export default function Home() {
       <main>
         <header id="top" className="hero" data-no-anchor="">
           <div className="wrap hero-grid">
-            <HeroArt />
+            <div className="hero-art">
+              <LiveTracker />
+            </div>
             <div>
               <h1 className="hero-h1">
                 Connecting schools’ leftover lunch food to local food banks/community fridges.{" "}

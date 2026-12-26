@@ -24,7 +24,7 @@ export default function Milestone({ lbs }: { lbs: number | null }) {
 
   useEffect(() => {
     if (on || lbs === null || lbs < PARTY_AT || lbs >= PARTY_UNTIL) return;
-    // Once the scale has rolled up to it.
+    // Once the tracker has rolled up to it.
     const t = setTimeout(() => {
       try {
         if (localStorage.getItem(SEEN)) return;

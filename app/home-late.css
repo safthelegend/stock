@@ -24,8 +24,7 @@
   line-height: 1.5;
   color: var(--cover-soft);
 }
-/* Everything in the picture is sized in its own width (cqw), so it scales as
-   one drawing. */
+/* The tracker is sized in its own width (cqw), so it scales as one drawing. */
 .hero-art {
   position: relative;
   order: 1;
@@ -33,103 +32,90 @@
   margin: 0 auto;
   container-type: inline-size;
 }
-.hero-drop {
-  --u: 0.15cqw;
-  position: absolute;
-  z-index: 1;
-  translate: -50% -50%;
-  rotate: var(--r);
-  animation: heroDrop 620ms cubic-bezier(0.3, 1.25, 0.5, 1) both;
-  animation-delay: calc(var(--i) * 70ms);
-}
-@keyframes heroDrop {
-  from {
-    opacity: 0;
-    transform: translateY(-120%);
-  }
-}
-.scale {
+.track {
   position: relative;
-  --scale: #9cc4ec;
-  width: 88cqw;
-  margin: 0 auto;
-  padding-top: 24.5cqw;
+
   color: #22391a;
   text-align: center;
 }
-.scale p {
+.track p {
   margin: 0;
 }
-.scale-art {
+.track-stocky {
+  position: relative;
+  z-index: 1;
   display: block;
-  width: 100%;
-  overflow: visible;
+  width: 50cqw;
+  margin: 0 auto -2.2cqw;
 }
-.scale-body {
-  fill: var(--scale);
-}
-.scale-fill {
-  transition: stroke-dasharray 1700ms cubic-bezier(0.2, 0.9, 0.25, 1);
-}
-.hero-art.is-bump .scale-box {
+.hero-art.is-bump .track-stocky {
   animation: heroHop 700ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 @keyframes heroHop {
   40% {
-    transform: translateY(-34px);
+    transform: translateY(-6%);
   }
 }
-/* The words sit over the drawing, measured down from the box's lid. */
-.scale-dial {
-  position: absolute;
-  left: 21.6%;
-  right: 21.6%;
-  top: calc(24.5cqw + 43.8cqw);
-  height: 27.6cqw;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+/* the ticket: two plain pieces with a bite out of each side where they meet */
+.track-card {
+  --bite: 3.4cqw;
+  width: 98cqw;
+  margin: 0 auto;
 }
-.scale-status {
+.track-main {
+  padding: 6cqw 4cqw 5.4cqw;
+  border-radius: 6cqw 6cqw 0 0;
+  background: #ecf3e1;
+  -webkit-mask:
+    radial-gradient(circle var(--bite) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--bite) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+.track-status {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
-  font: 600 max(11.5px, 2.7cqw) / 1.2 var(--cb-display);
+  font: 700 max(13px, 3cqw) / 1.2 var(--cb-display);
 }
-.scale-status i {
+.track-status i {
   width: 0.65em;
   height: 0.65em;
   border-radius: 50%;
   background: #8b9a80;
 }
-.scale[data-state="live"] .scale-status i {
+.track[data-state="live"] .track-status i {
   background: #1e9e50;
-  animation: scaleLive 1.8s ease-in-out infinite;
+  animation: trackLive 1.8s ease-in-out infinite;
 }
-@keyframes scaleLive {
+@keyframes trackLive {
   50% {
     opacity: 0.25;
   }
 }
-.scale-number {
+.track-number {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  font: 800 13.3cqw/1.02 var(--cb-display);
-  letter-spacing: -0.04em;
+  font: 800 23cqw/1.02 var(--cb-display);
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
+  color: #2e5a22;
 }
-.scale-number small {
-  margin-left: 0.14em;
-  font-size: 0.38em;
-  letter-spacing: -0.02em;
+.track-number small {
+  margin-left: 0.12em;
+  font-size: 0.36em;
+  letter-spacing: -0.03em;
 }
 .roll {
   display: inline-flex;
 }
+/* the side padding keeps the tight spacing from clipping a digit's edge */
 .roll-digit {
   display: inline-block;
+  margin: 0 -0.06em;
+  padding: 0 0.06em;
   height: 1.02em;
   overflow: hidden;
 }
@@ -142,30 +128,41 @@
   height: 1.02em;
   font-style: normal;
 }
-.scale-label {
-  font: 800 max(11.5px, 3.45cqw) / 1.2 var(--cb-display);
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+.track-label {
+  font: 800 max(17px, 5cqw) / 1.25 var(--cb-display);
+  letter-spacing: -0.03em;
 }
-.scale-ends {
-  position: absolute;
-  left: 15.4%;
-  right: 15.4%;
-  top: calc(24.5cqw + 82.3cqw);
-  display: flex;
-  justify-content: space-between;
-  font: 700 max(12px, 3cqw) / 1.2 var(--cb-display);
-}
-.scale-foot {
+.track-stub {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 2px 18px;
-  padding-top: 16px;
-  font: 600 15px/1.4 var(--cb-display);
-  color: var(--cover-ink);
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-top: -0.5px;
+  padding: 4.4cqw 8cqw 4.6cqw;
+  border-radius: 0 0 6cqw 6cqw;
+  background: #cfe4b0;
+  font: 600 max(14px, 3.2cqw) / 1.4 var(--cb-display);
+  -webkit-mask:
+    radial-gradient(circle var(--bite) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--bite) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
 }
-.scale-foot a {
+.track-stub::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6cqw;
+  right: 6cqw;
+  border-top: 0.7cqw dashed #3b592a;
+}
+.track-stub b {
+  font-weight: 800;
+}
+.track-stub a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -403,6 +400,10 @@
 }
 
 @media (max-width: 760px) {
+  .track-stub {
+    justify-content: center;
+    column-gap: 22px;
+  }
   .hero > .wrap {
     padding-top: 80px;
     padding-bottom: 44px;
