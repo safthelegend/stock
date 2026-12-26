@@ -1,13 +1,14 @@
 "use client";
 
+import CardboardBox from "@/components/site/CardboardBox";
 import SiteLink from "@/components/site/SiteLink";
 import { watchPublicTotals, type PublicTotals } from "@/lib/publicLog";
 import { useEffect, useRef, useState } from "react";
 import Milestone from "./Milestone";
 
-/* The live tracker: a delivery ticket with Stocky sitting on it. Its number
+/* The live tracker: a delivery ticket with the open box standing on it. Its number
    rolls up to the public log's total and keeps up with it: when an admin
-   verifies a delivery it moves and he hops (.is-bump). It only says
+   verifies a delivery it moves and the box hops (.is-bump). It only says
    "Updating live" while the live connection is up. */
 
 type State = "loading" | "live" | "fresh" | "offline";
@@ -91,23 +92,7 @@ export default function LiveTracker() {
   return (
     <div className="track" ref={el} data-state={state}>
       <Milestone lbs={totals && totals.lbs} />
-      {/* Stocky, exactly as in the logo, with a cream edge so his outline
-          shows on the green. */}
-      <svg
-        className="track-stocky"
-        viewBox="96 172 888 735"
-        aria-hidden="true"
-        fill="none"
-        stroke="#3b592a"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="96" y="172" width="888" height="735" rx="136" fill="#ecf3e1" stroke="none" />
-        <rect x="150.5" y="226" width="779" height="627" rx="84" strokeWidth="41" />
-        <path d="M150.5 431.5 H929.5" strokeWidth="40" />
-        <path d="M301 636 L375.5 562 L450 636 M630 636 L704.5 562 L779 636" strokeWidth="50" />
-        <path d="M421 702 Q539.5 785 658 702" stroke="#db8d3c" strokeWidth="36" />
-      </svg>
+      <CardboardBox className="track-box" tone="green" open items="apple milk banana" aria-hidden />
       <div className="track-card">
         <div className="track-main">
           <p className="track-status">

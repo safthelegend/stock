@@ -34,21 +34,29 @@
 }
 .track {
   position: relative;
-
   color: #22391a;
   text-align: center;
 }
 .track p {
   margin: 0;
 }
-.track-stocky {
+/* The open box from Work With Us, half as wide as the ticket, with its floor
+   on the ticket's top edge. It's drawn flat here, and its outline and the
+   ticket's are the same (--ow). */
+.track-box {
   position: relative;
   z-index: 1;
   display: block;
-  width: 50cqw;
-  margin: 0 auto -2.2cqw;
+  width: 74cqw;
+  margin: -6cqw auto -6.8cqw;
 }
-.hero-art.is-bump .track-stocky {
+.track-box .bx {
+  --bx-ow: 5.4;
+}
+.track-box :is(.bx-ground, .bx-shade) {
+  display: none;
+}
+.hero-art.is-bump .track-box {
   animation: heroHop 700ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 @keyframes heroHop {
@@ -56,22 +64,64 @@
     transform: translateY(-6%);
   }
 }
-/* the ticket: two plain pieces with a bite out of each side where they meet */
+/* The ticket: two pieces with a bite out of each side where they meet. Each
+   is a slab of outline colour with its own colour set in from the edge. */
 .track-card {
+  --ow: 0.8cqw;
   --bite: 3.4cqw;
+  --r: 5cqw;
   width: 98cqw;
   margin: 0 auto;
 }
+.track-main,
+.track-stub {
+  position: relative;
+  isolation: isolate;
+  background: #22391a;
+}
+.track-main::before,
+.track-stub::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+.track-main,
+.track-main::before {
+  --b: var(--bite);
+  -webkit-mask:
+    radial-gradient(circle var(--b) at var(--e, 0px) 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--b) at calc(100% - var(--e, 0px)) 100%, #0000 98%, #000) 100% 0 /
+      51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--b) at var(--e, 0px) 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--b) at calc(100% - var(--e, 0px)) 100%, #0000 98%, #000) 100% 0 /
+      51% 100% no-repeat;
+}
+.track-stub,
+.track-stub::before {
+  --b: var(--bite);
+  -webkit-mask:
+    radial-gradient(circle var(--b) at var(--e, 0px) 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--b) at calc(100% - var(--e, 0px)) 0, #0000 98%, #000) 100% 0 / 51%
+      100% no-repeat;
+  mask:
+    radial-gradient(circle var(--b) at var(--e, 0px) 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--b) at calc(100% - var(--e, 0px)) 0, #0000 98%, #000) 100% 0 / 51%
+      100% no-repeat;
+}
+.track-main::before,
+.track-stub::before {
+  --b: calc(var(--bite) + var(--ow));
+  --e: calc(0px - var(--ow));
+}
 .track-main {
   padding: 6cqw 4cqw 5.4cqw;
-  border-radius: 6cqw 6cqw 0 0;
+  border-radius: var(--r) var(--r) 0 0;
+}
+.track-main::before {
+  inset: var(--ow) var(--ow) 0;
+  border-radius: calc(var(--r) - var(--ow)) calc(var(--r) - var(--ow)) 0 0;
   background: #ecf3e1;
-  -webkit-mask:
-    radial-gradient(circle var(--bite) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
-    radial-gradient(circle var(--bite) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle var(--bite) at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
-    radial-gradient(circle var(--bite) at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
 }
 .track-status {
   display: inline-flex;
@@ -133,31 +183,29 @@
   letter-spacing: -0.03em;
 }
 .track-stub {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 2px 16px;
   margin-top: -0.5px;
-  padding: 4.4cqw 8cqw 4.6cqw;
-  border-radius: 0 0 6cqw 6cqw;
-  background: #cfe4b0;
+  padding: 4.4cqw 8cqw 4.8cqw;
+  border-radius: 0 0 var(--r) var(--r);
   font: 600 max(14px, 3.2cqw) / 1.4 var(--cb-display);
-  -webkit-mask:
-    radial-gradient(circle var(--bite) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
-    radial-gradient(circle var(--bite) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle var(--bite) at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
-    radial-gradient(circle var(--bite) at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
 }
 .track-stub::before {
+  inset: 0 var(--ow) var(--ow);
+  border-radius: 0 0 calc(var(--r) - var(--ow)) calc(var(--r) - var(--ow));
+  background: #cfe4b0;
+}
+/* the line to tear along */
+.track-stub::after {
   content: "";
   position: absolute;
   top: 0;
-  left: 6cqw;
-  right: 6cqw;
-  border-top: 0.7cqw dashed #3b592a;
+  left: 6.4cqw;
+  right: 6.4cqw;
+  border-top: 0.7cqw dashed #22391a;
 }
 .track-stub b {
   font-weight: 800;

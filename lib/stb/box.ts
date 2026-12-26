@@ -264,9 +264,9 @@ const ACC: Record<BoxAccessory, string> = {
 const item = (delay: number, use: string) =>
   '<g class="bx-item" style="--d:' + delay + 'ms">' + use + "</g>";
 const ITEMS: Record<BoxItem, string> = {
-  apple: item(0, foodUse("apple", 204, 226, 0.88, -7)),
-  milk: item(110, foodUse("milk", 293, 222, 0.88, 3)),
-  banana: item(220, foodUse("banana", 386, 232, 0.88, 7)),
+  apple: item(0, foodUse("apple", 200, 228, 0.82, -6)),
+  milk: item(110, foodUse("milk", 291, 227, 0.82, 2)),
+  banana: item(220, foodUse("banana", 390, 236, 0.82, 5)),
 };
 /** "a b, c" or ["a","b"] -> ["a","b"] */
 function list(v: string | readonly string[] | null | undefined): string[] {
