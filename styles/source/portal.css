@@ -13,14 +13,6 @@
 .portal-wide {
   max-width: 1000px;
 }
-.portal-head {
-  margin: 0 0 28px;
-}
-.portal-head h1 {
-  font-size: clamp(30px, 4.4vw, 42px);
-  margin: 0;
-  color: var(--text);
-}
 .p-lede {
   font-size: 17px;
   line-height: 1.6;
@@ -28,33 +20,11 @@
   margin: 10px 0 0;
   max-width: 60ch;
 }
-.p-h2 {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 700;
-  font-size: 21px;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  margin: 0 0 16px;
-}
 .p-muted {
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.55;
   margin: 0;
-}
-.p-who {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin: 0 0 20px;
-}
-.p-who b {
-  color: var(--text);
-  font-weight: 600;
 }
 
 .p-card {
@@ -63,9 +33,6 @@
   border-radius: 12px;
   padding: 24px;
   margin: 0 0 40px;
-}
-.p-narrow {
-  max-width: 440px;
 }
 
 /* --- forms --------------------------------------------------------------- */
@@ -576,30 +543,6 @@
 }
 
 /* --- portal: greeting, tabs, badges -------------------------------------- */
-.p-hello {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 16px;
-  margin: 0 0 16px;
-}
-.p-hello h2 {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 700;
-  font-size: 24px;
-  letter-spacing: -0.02em;
-  color: var(--brand);
-  margin: 0;
-}
-.p-hello .p-who {
-  margin: 0;
-}
 /* Scrolls sideways only. The baseline is an inset shadow the active tab's
    underline sits on top of; it used to be a border plus a -1px margin on the
    tabs, which made the bar a pixel too tall, so it scrolled up and down too. */
