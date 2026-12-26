@@ -1,3 +1,4 @@
+import { foodUse } from "./foods";
 import { box, FRIDGE, sceneBoxPlacement } from "./box";
 import { sceneMascot } from "./mascot";
 
@@ -18,8 +19,11 @@ const PARTS: Record<Exclude<SceneKey, "walk">, Parts> = {
       '<rect class="sc-table" x="14" y="128" width="212" height="7" rx="3"/>' +
       '<path class="sc-leg" d="M32 135 V148 M208 135 V148"/>',
     food:
-      '<g class="sc-apple"><path class="stem" d="M36 108 V102"/><path class="leaf" d="M37 104 Q42 96 49 99 Q45 106 37 104 Z"/><circle cx="36" cy="118" r="10"/></g>' +
-      '<g class="sc-banana"><path class="fruit" d="M188 112 Q200 130 222 118 Q219 115 217 112 Q203 120 194 108 Z"/><path class="tip" d="M188 112 L185 108"/></g>',
+      '<g class="sc-apple">' +
+      foodUse("apple", 35, 105.5, 0.36, -5) +
+      '</g><g class="sc-banana">' +
+      foodUse("banana", 197, 110.5, 0.36, 5) +
+      "</g>",
     mascot: ["collect", 65, 47, 110],
     after:
       '<rect class="sc-tape" x="109" y="77" width="22" height="8" rx="2"/>' +

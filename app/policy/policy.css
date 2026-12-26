@@ -109,7 +109,7 @@ body.policy {
   cursor: grabbing;
 }
 .po-drop {
-  --u: 0.155cqw;
+  --u: 0.142cqw;
   position: absolute;
   translate: -50% -50%;
 }

@@ -1,3 +1,4 @@
+import { FOOD_SYMBOLS } from "@/lib/stb/foods";
 import { THEME_BOOT_SCRIPT } from "@/lib/stb/theme";
 import type { Metadata, Viewport } from "next";
 
@@ -34,7 +35,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <svg
+          style={{ display: "none" }}
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: FOOD_SYMBOLS }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
