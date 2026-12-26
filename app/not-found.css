@@ -6,7 +6,7 @@
 }
 .lost-art {
   position: relative;
-  width: min(100%, 520px);
+  width: min(116%, 620px);
   margin-inline: auto;
 }
 .lost-art > svg {
