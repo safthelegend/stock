@@ -322,10 +322,6 @@ main:has(.pt-cta) + .site-foot {
   line-height: 0.98;
   max-width: 12.5ch;
 }
-.pt-cover .cover-title em {
-  font-style: normal;
-  color: inherit;
-}
 
 /* A packing list: what's in this box, with dot leaders to the count.
      Each line jumps to its section. */

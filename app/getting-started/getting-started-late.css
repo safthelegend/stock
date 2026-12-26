@@ -4,9 +4,6 @@
   line-height: 0.98;
   max-width: 11.5ch;
 }
-.gs-cover .cover-title em {
-  font-style: normal;
-}
 .gs-cover .cover-art {
   width: min(118%, 580px);
 }

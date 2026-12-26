@@ -7,9 +7,6 @@
   line-height: 0.97;
   max-width: 10.5ch;
 }
-.trk-cover .cover-title em {
-  font-style: normal;
-}
 .trk-cover .cover-art {
   width: min(120%, 620px);
   aspect-ratio: 100 / 82;

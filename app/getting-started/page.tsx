@@ -81,7 +81,7 @@ export default function GettingStartedPage() {
           <div className="cover-grid">
             <div className="cover-copy">
               <h1 className="cover-title" id="gsHd">
-                Starting this at your school is <em>a route</em>, not a signup.
+                Starting this at your school is a route, not a signup.
               </h1>
               <p className="cover-line">
                 This is an operational commitment: a walkable route to a receiving partner, a

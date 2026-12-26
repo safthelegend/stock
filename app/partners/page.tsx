@@ -86,7 +86,8 @@ function Card({ c }: { c: EndorseCard }) {
         <div className="endorse-logo">{mark}</div>
       )}
       <div className="endorse-body">
-        <p className="endorse-kicker">{c.kicker}</p>
+        {/* The section heading already says Partner or Press. */}
+        {c.kicker === "Endorsement" && <p className="endorse-kicker">{c.kicker}</p>}
         <h3 className="endorse-name">{c.name}</h3>
         <p className="endorse-text">{c.text}</p>
         {c.link && (
@@ -149,7 +150,7 @@ export default function PartnersPage() {
             <div className="cover-grid">
               <div className="cover-copy">
                 <h1 className="cover-title" id="ptHd">
-                  Stock The Block only works because other people <em>say yes.</em>
+                  Stock The Block only works because other people say yes.
                 </h1>
                 <ul className="packing" aria-label="On this page">
                   {PACKING.map((p) => (

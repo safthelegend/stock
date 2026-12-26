@@ -303,10 +303,6 @@
 }
 
 .fr .sec-title::after,
-.fr-about .sec-title::after {
-  margin-left: 0;
-}
-
 .fr-card .fr-facts {
   margin-top: 14px;
   padding-top: 14px;

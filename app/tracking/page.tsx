@@ -93,7 +93,7 @@ export default function TrackingPage() {
           <div className="cover-grid">
             <div className="cover-copy">
               <h1 className="cover-title" id="trkHd">
-                Every box takes the same <em>four steps</em>.
+                Every box takes the same four steps.
               </h1>
               <p className="cover-line">
                 From a school to a community fridge. Here’s each one, and how it ends up on the

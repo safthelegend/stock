@@ -494,15 +494,6 @@ nav.bar .links a.login:focus-visible {
   color: var(--brand);
   text-wrap: balance;
 }
-.sec-title::after {
-  content: "";
-  display: block;
-  width: 44px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--accent);
-  margin: 20px auto 0;
-}
 /* Shrink-wrapped, so the copy-link button hangs just right of the words
    rather than at the far edge of the page. */
 .sec-title {

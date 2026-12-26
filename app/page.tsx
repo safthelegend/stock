@@ -74,8 +74,7 @@ export default function Home() {
             </div>
             <div>
               <h1 className="hero-h1">
-                Connecting schools’ leftover lunch food to local food banks/community fridges.{" "}
-                <em>Every meal tracked.</em>
+                We bring schools’ leftover lunches to community fridges and food banks.
               </h1>
               <p className="hero-where">Run by students across NYC, California, and Long Island.</p>
               <div className="cover-actions">

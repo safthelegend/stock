@@ -1525,14 +1525,6 @@ nav.bar:focus-within {
   max-width: 28ch;
   text-wrap: balance;
 }
-.hero-h1 em {
-  display: block;
-  margin-top: 0.35em;
-}
-.hero-h1 em {
-  font-style: normal;
-  color: var(--brand);
-}
 
 #sites .cite {
   max-width: 62ch;
