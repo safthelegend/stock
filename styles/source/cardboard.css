@@ -30,7 +30,7 @@
    renderer: the outline is 0.6% of the 600px drawing (--bx-ow, which a tiny
    box can thicken) and the face is 26/512 of the front panel. */
 .bx {
-  --bx-ow: 3.6;
+  --bx-ow: 5.4;
   display: block;
   width: 100%;
   height: auto;
@@ -48,7 +48,6 @@
 }
 .bx-g1 {
   stop-color: var(--bx-ground, rgba(0, 0, 0, 0.22));
-  stop-opacity: 0;
 }
 .bx-ground {
   opacity: 0.9;
@@ -74,17 +73,9 @@
   stroke: var(--cb-ink);
   stroke-width: calc(var(--bx-ow) * 1.5);
 }
+/* drawn flat: no shading on the front */
 .bx-shade {
-  stroke: none;
-  pointer-events: none;
-}
-.bx-shade-0 {
-  stop-color: var(--bx-shade, #9c6a36);
-  stop-opacity: 0;
-}
-.bx-shade-1 {
-  stop-color: var(--bx-shade, #9c6a36);
-  stop-opacity: 0.16;
+  display: none;
 }
 .bx-tape {
   fill: var(--cb-tape);
@@ -633,7 +624,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   transform: rotate(-6deg);
   transform-origin: 60% 50%;
   font: 500 11.5px/1.45 var(--cb-display);
-  box-shadow: 0 14px 26px -12px rgba(0, 0, 0, 0.55);
 }
 .ship-hd {
   display: flex;
@@ -723,7 +713,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   font: 600 12.5px/1 var(--cb-display);
   letter-spacing: -0.005em;
   transform: rotate(-8deg);
-  box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.5);
   white-space: nowrap;
 }
 .temp-pill svg {

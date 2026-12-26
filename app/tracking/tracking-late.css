@@ -88,7 +88,7 @@
   top: 70.4cqw;
   height: 3.2cqw;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(15, 42, 61, 0.4), rgba(15, 42, 61, 0));
+  background: rgba(15, 42, 61, 0.22);
 }
 .trk-legs {
   position: absolute;

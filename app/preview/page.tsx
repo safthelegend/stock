@@ -2,6 +2,7 @@ import LiveTracker from "@/components/home/LiveTracker";
 import FridgeDoor from "@/components/preview/FridgeDoor";
 import PantryShelf from "@/components/preview/PantryShelf";
 import PageSetup from "@/components/site/PageSetup";
+import { MOODS, moodBox } from "@/lib/stb/moods";
 import type { Metadata } from "next";
 
 /* Three ideas for the home page's live tracker, side by side, to choose
@@ -41,6 +42,18 @@ export default function PreviewPage() {
           ))}
         </ul>
       </main>
+      <section className="moods" aria-labelledby="moodsHd">
+        <h2 id="moodsHd">Six moods for the box</h2>
+        <ul>
+          {Object.entries(MOODS).map(([name, m]) => (
+            <li key={name}>
+              <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: moodBox(name) }} />
+              <h3>{name}</h3>
+              <p>{m.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

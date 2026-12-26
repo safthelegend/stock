@@ -38,7 +38,6 @@
   border: 1px solid var(--brand-line);
   border-radius: 14px;
   padding: 28px;
-  box-shadow: 0 3px 14px var(--paper-shadow);
 }
 .cards-grid .card .kicker {
   display: flex;

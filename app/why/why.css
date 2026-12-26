@@ -178,7 +178,6 @@ html {
   border-radius: 12px;
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 18px 50px var(--paper-shadow);
   overflow: hidden;
 }
 .sources-dialog[open] {
@@ -573,7 +572,6 @@ html {
 }
 .cb-keep,
 .cb-end {
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
 }
 #whynow .hd .mask-l {
   text-wrap: balance;

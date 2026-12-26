@@ -260,3 +260,43 @@
   color: inherit;
   text-decoration: underline;
 }
+
+/* --- the moods --- */
+.moods {
+  padding: 72px 32px 96px;
+  background: #faf5e9;
+  color: #1e3815;
+  text-align: center;
+}
+.moods h2 {
+  margin: 0;
+  font: 800 clamp(40px, 5vw, 68px) / 1 var(--cb-display);
+  letter-spacing: -0.05em;
+}
+.moods ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+  max-width: 1040px;
+  margin: 24px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.moods h3 {
+  margin: 0;
+  font: 800 26px/1.1 var(--cb-display);
+  letter-spacing: -0.04em;
+}
+.moods p {
+  margin: 6px 0 0;
+  font-size: 16px;
+}
+@media (max-width: 700px) {
+  .moods {
+    padding: 56px 20px 72px;
+  }
+  .moods ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+}

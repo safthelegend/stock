@@ -53,7 +53,7 @@
 .track-box .bx {
   --bx-ow: 5.4;
 }
-.track-box :is(.bx-ground, .bx-shade) {
+.track-box .bx-ground {
   display: none;
 }
 .track-box.is-new {
