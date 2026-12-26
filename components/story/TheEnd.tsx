@@ -36,7 +36,7 @@ export default function TheEnd() {
       </div>
       <div className="end-copy">
         <h2 id="joinHd">Then it’s free for anyone.</h2>
-        <p>No sign-up, no ID. Open the door and take what you need.</p>
+        <p>You don’t need to sign up or show ID. Open the door and take what you need.</p>
         <div className="cover-actions">
           <SiteLink href="/fridges" className="cover-btn">
             Find a fridge

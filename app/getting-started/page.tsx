@@ -5,7 +5,6 @@ import KitArt from "@/components/getting-started/KitArt";
 import StepList from "@/components/getting-started/StepList";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
-import Icon from "@/components/site/Icon";
 import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
@@ -48,19 +47,6 @@ const TIERS = [
   { label: "Planned", sites: SITES.filter((s) => s.status === "target") },
 ];
 
-function TwoLines({ a, b }: { a: string; b: string }) {
-  return (
-    <>
-      <span className="mask-l">
-        <span data-line="">{a}</span>
-      </span>{" "}
-      <span className="mask-l">
-        <span data-line="">{b}</span>
-      </span>
-    </>
-  );
-}
-
 export default function GettingStartedPage() {
   return (
     <>
@@ -76,24 +62,23 @@ export default function GettingStartedPage() {
       </a>
       <Nav current="getting-started" />
 
-      <header id="top" className="cover gs-cover" aria-labelledby="gsHd" data-no-anchor="">
+      <header id="top" className="cover gs-cover" aria-labelledby="gsHd">
         <div className="wrap">
           <div className="cover-grid">
             <div className="cover-copy">
               <h1 className="cover-title" id="gsHd">
-                Starting this at your school is a route, not a signup.
+                Start this at your school.
               </h1>
               <p className="cover-line">
-                This is an operational commitment: a walkable route to a receiving partner, a
-                student team that shows up on schedule, and a log someone checks. Nothing happens
-                automatically once you submit a form.
+                You need a pantry close enough to walk to, two or three students who show up every
+                week, and someone to log each box. Here’s how to set it up.
               </p>
               <div className="cover-actions">
                 <a className="cover-btn" href="#join-cta">
                   Get in touch
                 </a>{" "}
                 <a className="cover-btn ghost" href="#documents">
-                  See the source documents
+                  See our documents
                 </a>
               </div>
             </div>
@@ -135,38 +120,37 @@ export default function GettingStartedPage() {
         className="wrap gs-sec"
         style={{ paddingTop: "88px", paddingBottom: "72px" }}
       >
-        <h2 className="hd" data-mask="" style={{ marginBottom: "40px", maxWidth: "640px" }}>
-          <TwoLines a="Five things, roughly" b="in this order." />
+        <h2 className="hd" style={{ marginBottom: "40px", maxWidth: "640px" }}>
+          Five steps
         </h2>
         <StepList steps={GS_STEPS} />
       </section>
 
-      <section id="cadence" className="gs-sec">
-        <div className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <h2 className="hd" data-mask="" style={{ marginBottom: "24px", maxWidth: "640px" }}>
-            <TwoLines a="Start at whatever cadence" b="you can actually keep." />
-          </h2>
-          <div className="gs-cad-body">
-            <p className="body-p" style={{ margin: "0 0 16px", maxWidth: "64ch" }}>
-              Daily pickups are the mature end-state, not the entry requirement. Start at whatever
-              cadence you can sustain; once or twice a week is a legitimate starting point.
+      <section id="cadence" className="gs-week">
+        <div className="wrap">
+          <div>
+            <h2>Start with once a week</h2>
+            <p>
+              Once or twice a week is plenty to begin with. Pick days your team can really make. A
+              pantry would rather see you every Tuesday than every day for three weeks.
             </p>
-            <p className="body-p" style={{ margin: "0 0 16px", maxWidth: "64ch" }}>
-              Consistency is what a receiving partner is evaluating in those first weeks. A route
-              that shows up every Tuesday earns the trust that makes daily pickups possible later; a
-              daily commitment that collapses in three weeks costs more than it earns.
-            </p>
-            <p className="body-p" style={{ margin: 0, maxWidth: "64ch" }}>
-              Scale the schedule up after the first ten or so pickups have gone cleanly, not before.
-            </p>
+            <p>Once your first ten pickups have gone well, add another day.</p>
           </div>
+          <ol aria-hidden="true">
+            {["Mon", "Tue", "Wed", "Thu", "Fri"].map((d) => (
+              <li key={d} className={d === "Tue" ? "is-on" : undefined}>
+                <b>{d}</b>
+                {d === "Tue" && <CardboardBox tone="green" open items="apple milk banana" />}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section id="needs" className="gs-sec">
         <div className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <h2 className="hd" data-mask="" style={{ marginBottom: "32px", maxWidth: "640px" }}>
-            <TwoLines a="Four things, before" b="the first pickup." />
+          <h2 className="hd" style={{ marginBottom: "32px", maxWidth: "640px" }}>
+            What you’ll need
           </h2>
           <ul className="gs-needs">
             {GS_KIT.map((k) => (
@@ -186,20 +170,16 @@ export default function GettingStartedPage() {
 
       <section id="documents" className="gs-sec">
         <div className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <h2 className="hd" data-mask="" style={{ marginBottom: "32px", maxWidth: "640px" }}>
-            <TwoLines a="Everything we use" b="is yours to copy." />
+          <h2 className="hd" style={{ marginBottom: "32px", maxWidth: "640px" }}>
+            Copy our paperwork
           </h2>
           <div className="cards-grid docs-grid">
             <div className="card" id="doc-build">
-              <p className="kicker">
-                <Icon name="ruler" />
-                Logger firmware
-              </p>
+              <h3 className="doc-name">Logger firmware</h3>
               <p className="body">
-                The logger sketch overview, probe calibration and wiring for the unit under
-                &quot;the instruments.&quot;
+                How the logger’s code works, how to calibrate the probe, and how it’s wired.
               </p>
-              <p className="meta">The student build team.</p>
+              <p className="meta">For students building one.</p>
               <div className="doc-actions" style={{ marginTop: "14px" }}>
                 <a
                   className="doc-download"
@@ -216,14 +196,9 @@ export default function GettingStartedPage() {
               label="Read the checklist"
               head={
                 <>
-                  <p className="kicker">
-                    <Icon name="clipboard-list" />
-                    Intake workflow
-                  </p>
-                  <p className="body">
-                    How a receiving site confirms a delivery and closes out the manifest line.
-                  </p>
-                  <p className="meta">Pantry staff and volunteers.</p>
+                  <h3 className="doc-name">Intake workflow</h3>
+                  <p className="body">What pantry staff check before they sign for a box.</p>
+                  <p className="meta">For pantry staff and volunteers.</p>
                 </>
               }
             >
@@ -243,12 +218,12 @@ export default function GettingStartedPage() {
 
       <section id="tech-spec" className="gs-sec">
         <div className="wrap" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
-          <h2 className="hd" data-mask="" style={{ marginBottom: "16px", maxWidth: "640px" }}>
-            <TwoLines a="The hardware, for anyone" b="who wants to build one." />
+          <h2 className="hd" style={{ marginBottom: "16px", maxWidth: "640px" }}>
+            Build your own logger
           </h2>
-          <p className="body-p" data-reveal="" style={{ margin: "0 0 28px" }}>
-            You do not need to read this to partner with us — it is here so a build team can copy
-            the logger without asking us for anything.
+          <p className="body-p" style={{ margin: "0 0 28px" }}>
+            Partners can skip this part. It’s for anyone who wants to build the temperature logger
+            themselves.
           </p>
           <DocDisclosure
             id="techSpec"
@@ -269,16 +244,11 @@ export default function GettingStartedPage() {
       <section id="join-cta" className="gs-cta" aria-labelledby="ctaHd">
         <div className="wrap">
           <div>
-            <h2 id="ctaHd">Ready to bring this to your building?</h2>
-            <p>
-              Tell us who you are on the sign-up form and we&apos;ll follow up with the playbook for
-              your role.
-            </p>
+            <h2 id="ctaHd">Bring it to your school</h2>
+            <p>Fill out the sign-up form and we’ll send you what you need for your role.</p>
             <p className="gs-cta-note">
               <CardboardBox className="gs-cta-mini" faceOnly tone="green" aria-hidden="true" />
               <span>
-                Student-run. Publicly logged.
-                <br />
                 Delivering now from {numberWord(DELIVERING_COUNT)} partner schools in NYC and Long
                 Island.
               </span>
@@ -292,9 +262,10 @@ export default function GettingStartedPage() {
 
       <section aria-label="School sites" id="sites" className="gs-sec gs-sites">
         <div className="wrap" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
-          <p className="eyebrow">School sites</p>
+          <h2 className="hd" style={{ marginBottom: "14px" }}>
+            Which schools are in
+          </h2>
           <p className="body-p" style={{ margin: "0 0 32px", maxWidth: "62ch", fontSize: "17px" }}>
-            Every school below carries an explicit status.{" "}
             {capitalize(numberWord(TIERS[0].sites.length))}{" "}
             {TIERS[0].sites.length === 1 ? "is" : "are"} delivering now, and{" "}
             {numberWord(TIERS[1].sites.length)} more {TIERS[1].sites.length === 1 ? "is" : "are"}{" "}
@@ -327,24 +298,14 @@ export default function GettingStartedPage() {
               maxWidth: "62ch",
             }}
           >
-            Planned schools have not agreed to anything, and listing one here is not a claim that
-            they have.
+            Planned schools haven’t agreed to anything yet.
           </p>
         </div>
       </section>
 
       <Footer current="getting-started" />
       <GettingStartedEffects />
-      <SiteEffects
-        reveals
-        progress
-        anchors
-        sectionHighlight
-        units
-        offline
-        palette
-        extra={GS_PALETTE}
-      />
+      <SiteEffects units offline palette extra={GS_PALETTE} />
     </>
   );
 }

@@ -55,21 +55,15 @@ body.policy {
 }
 
 .po-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 22px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #1b2247;
-  font: 700 15px/1.2 var(--cb-display);
-}
-.po-status i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #b9333a;
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 5px 13px 7px;
+  border: 3px solid #ffffff;
+  border-radius: 9px;
+  color: #ffffff;
+  font: 800 19px/1.1 var(--cb-display);
+  letter-spacing: -0.02em;
+  rotate: -3deg;
 }
 .po-cover .cover-title {
   max-width: 9ch;
@@ -121,7 +115,7 @@ body.policy {
   margin: 0;
   max-width: 18ch;
   font: 800 clamp(36px, 4.6vw, 60px) / 1.02 var(--cb-display);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   color: var(--text);
   text-wrap: balance;
 }
@@ -356,7 +350,7 @@ body.policy {
   width: max-content;
   margin-top: 10px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 7px;
   background: #ffffff;
   color: #1b2247;
   font-size: 14px;
@@ -507,7 +501,7 @@ body.policy {
 .po-rule h3 {
   margin: 24px 0 8px;
   font: 800 34px/1.05 var(--cb-display);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   color: #ffffff;
 }
 .po-rule p {

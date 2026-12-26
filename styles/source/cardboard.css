@@ -408,7 +408,7 @@ body[data-cover="sky"] {
   font-weight: 800;
   font-size: clamp(46px, 5.5vw, 82px);
   line-height: 0.95;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.038em;
   color: var(--cover-ink);
   text-wrap: balance;
 }
@@ -1139,7 +1139,7 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 .site-foot .foot-name {
   font-size: 30px;
   font-weight: 800;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 }
 .site-foot .foot-tag {
   max-width: 30ch;

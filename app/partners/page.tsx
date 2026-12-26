@@ -145,7 +145,7 @@ export default function PartnersPage() {
       <Nav current="partners" />
 
       <main>
-        <header id="top" className="cover pt-cover" aria-labelledby="ptHd" data-no-anchor="">
+        <header id="top" className="cover pt-cover" aria-labelledby="ptHd">
           <div className="wrap">
             <div className="cover-grid">
               <div className="cover-copy">
@@ -239,7 +239,7 @@ export default function PartnersPage() {
         <section className="pt-cta" aria-labelledby="ctaHd">
           <div className="wrap">
             <div>
-              <h2 id="ctaHd">Want to work with us?</h2>
+              <h2 id="ctaHd">Work with us</h2>
               <p>
                 We’re looking for more schools, food banks and community fridges, and we’re glad to
                 talk to press. Tell us who you are and we’ll get back to you.

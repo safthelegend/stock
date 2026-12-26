@@ -18,54 +18,47 @@ export interface GsStep {
 
 export const GS_STEPS: GsStep[] = [
   {
-    num: "01",
-    title: "See what's left after lunch",
-    body: "Sealed items only, nothing served or opened: the same standard as every other Stock The Block box.",
+    num: "1",
+    title: "See what’s left after lunch",
+    body: "Only sealed food and whole fruit counts. If it’s been opened or served, leave it.",
     detail: [
-      "Go around at the end of a lunch period and see what's left: unopened milk, sealed snack packs, whole fruit nobody picked up. If nothing is left in usable form, there is nothing yet to build a route around.",
+      "Go around at the end of a lunch period and look for unopened milk, sealed snack packs and whole fruit nobody picked up. If there’s almost nothing, wait before you set up a route.",
     ],
     icon: "package",
   },
   {
-    num: "02",
-    title: "Find a receiving partner",
-    body: "A food pantry or food bank in your borough, within walking distance.",
+    num: "2",
+    title: "Find a pantry or fridge",
+    body: "It should be close enough to walk to.",
     detail: [
-      "Same-afternoon delivery only works on foot, inside one borough, so look for a pantry a student team can walk to and still make their bus. There is no cross-borough transport.",
+      "Students carry the boxes on foot the same afternoon, so pick a place your team can reach and still make their bus.",
     ],
     icon: "handshake",
   },
   {
-    num: "03",
-    title: "Get a temperature logger",
-    body: "Most schools won't build this themselves. The intent is that they coordinate with a shared fleet and an existing route.",
+    num: "3",
+    title: "Borrow a temperature logger",
+    body: "Most schools don’t need to build one.",
     detail: [
-      {
-        unverified:
-          "The fleet is designed around roughly three shared logger units rotating across routes, not one per box, with runs that go out without a unit checked against a thermal model built from logged runs on that route.",
-      },
-      " ",
-      { unverified: "That model does not exist yet; there are no logged runs to build it from." },
-      " If you are joining an existing route, ask about borrowing fleet time before building your own.",
+      "If you’re joining a route that already exists, ask us about borrowing a logger before you build your own.",
     ],
     icon: "cpu",
   },
   {
-    num: "04",
-    title: "Recruit a small student team",
-    body: "Two or three students who can commit to walking the route on a fixed day, every time it's scheduled.",
+    num: "4",
+    title: "Find two or three students",
+    body: "They need to be free on the same day every week.",
     detail: [
-      "Routes are walked in pairs and take under thirty minutes. The team needs to be reliable, not large. One missed pickup teaches a partner site not to count on you.",
+      "Walk in pairs. A route should take under thirty minutes. One missed pickup teaches a pantry not to count on you, so pick people who show up.",
     ],
     icon: "users",
   },
   {
-    num: "05",
-    title: "Start logging on Track the Box",
-    body: "Every delivery posts in real time: date, origin, destination, pounds. That log is what makes the rest of this checkable.",
+    num: "5",
+    title: "Log every box",
+    body: "Write down the date, the school, where it went and how much it weighed.",
     detail: [
-      "Entries post within minutes of drop-off and are never edited; corrections append as new lines. There is no separate reporting step: logging the delivery is the delivery. ",
-      { unverified: "Track the Box, the public log, is planned and not yet published." },
+      "Log it in the member portal after the drop-off. An admin checks it, and then it shows up on our public delivery log.",
     ],
     icon: "clipboard-check",
   },
@@ -85,25 +78,25 @@ export const GS_KIT: KitItem[] = [
   {
     key: "people",
     name: "People",
-    need: "Two or three students on the same slot every week, not whoever is free that day.",
+    need: "Two or three students with the same slot every week.",
     pos: { x: 13, y: 46, w: 21, r: "-8deg" },
   },
   {
     key: "route",
     name: "A route",
-    need: "Under thirty minutes out and back, inside your own borough, so the team still makes their bus.",
+    need: "Under thirty minutes out and back, so the team still makes their bus.",
     pos: { x: 21, y: 11, w: 22, r: "-6deg" },
   },
   {
     key: "site",
-    name: "A partner site",
-    need: "A food pantry or food bank within that walk, with capacity for same-day perishable food.",
+    name: "A drop-off",
+    need: "A pantry or fridge on that route with room for cold food the same day.",
     pos: { x: 80, y: 9, w: 21, r: "4deg" },
   },
   {
     key: "logger",
     name: "The logger",
-    need: "Borrowed time on an existing fleet, or the firmware repo if you're building your own.",
+    need: "Ask us about borrowing one, or build your own from our notes.",
     pos: { x: 87, y: 46, w: 21, r: "7deg" },
   },
 ];

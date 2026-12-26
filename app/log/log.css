@@ -249,14 +249,6 @@
   gap: 7px;
   font-weight: 500;
 }
-.st::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  flex: none;
-}
 .st.s-accepted {
   color: var(--brand);
 }
@@ -472,7 +464,7 @@
   font:
     800 30px/1.1 "Plus Jakarta Sans",
     sans-serif;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 }
 .empty-sub {
   max-width: 44ch;
@@ -960,4 +952,9 @@
   body[data-cover="green"] .cover-art:has(.ship) {
     margin-bottom: 36px;
   }
+}
+
+.log-sorry {
+  margin: 0 0 18px;
+  font: 700 17px/1.4 var(--cb-display);
 }

@@ -4,7 +4,6 @@ import CardboardBox, { type CardboardBoxHandle } from "@/components/site/Cardboa
 import { SAFE_MAX_F, summary } from "@/lib/stb/tempchart";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { latestDelivery, lbs, nextGoal, shortDay, verifiedTotal, type LogRow } from "./logData";
-import { useCounter } from "./useCounter";
 
 /* The cover. The figures, the milestone and the label on the box are all
    filled in from the same public log the rest of the page reads; nothing in
@@ -35,12 +34,10 @@ function barcode(seed: string): { x: number; w: number }[] {
 
 export default function LogCover({
   rows,
-  live,
   failed,
   trackingLink,
 }: {
   rows: LogRow[] | null;
-  live: boolean | null;
   failed: boolean;
   trackingLink: ReactNode;
 }) {
@@ -48,9 +45,14 @@ export default function LogCover({
   const ok = useMemo(() => (rows || []).filter((r) => r.status === "accepted"), [rows]);
   const total = rows ? verifiedTotal(rows) : null;
 
-  const statLbs = useCounter(total, { onDone: () => hero.current?.burst() });
-  const statCount = useCounter(rows ? ok.length : null);
-  const statPending = useCounter(rows ? rows.length - ok.length : null);
+  const show = (n: number | null) => (n === null ? "–" : Math.round(n).toLocaleString("en-US"));
+  const statLbs = show(total);
+  const statCount = show(rows ? ok.length : null);
+  const statPending = show(rows ? rows.length - ok.length : null);
+  const loaded = total !== null;
+  useEffect(() => {
+    if (loaded) hero.current?.burst();
+  }, [loaded]);
 
   const goal = total === null ? null : nextGoal(total);
   const p = total === null || goal === null ? 0 : Math.min(1, total / goal);
@@ -80,22 +82,6 @@ export default function LogCover({
     <header id="top" className="cover" aria-labelledby="coverHd">
       <div className="wrap cover-grid">
         <div className="cover-copy">
-          <p
-            className="cover-kicker"
-            id="liveKicker"
-            data-live={live === null ? undefined : live ? "on" : "off"}
-          >
-            <i aria-hidden="true"></i>
-            <span id="liveText">
-              {live
-                ? "Updating live"
-                : live === null
-                  ? "Loading"
-                  : rows
-                    ? "Up to date"
-                    : "The numbers didn’t load. Try reloading."}
-            </span>
-          </p>
           <h1 className="cover-title" id="coverHd">
             <span>Every box,</span> <span>on the record.</span>
           </h1>
@@ -103,6 +89,9 @@ export default function LogCover({
             Every delivery from every school is weighed, checked by an admin and posted here with
             its date, weight and status. Nothing gets counted until it’s verified.
           </p>
+          {failed && !rows && (
+            <p className="log-sorry">The numbers didn’t load. Try reloading the page.</p>
+          )}
           <ul className="stubs" aria-live="polite">
             <li className="stub">
               <p className="stub-n">

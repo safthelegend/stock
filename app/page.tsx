@@ -69,7 +69,7 @@ export default function Home() {
       <Nav current="home" />
 
       <main>
-        <header id="top" className="hero" data-no-anchor="">
+        <header id="top" className="hero">
           <div className="wrap hero-grid">
             <div className="hero-art">
               <LiveTracker />
@@ -177,7 +177,7 @@ export default function Home() {
       </main>
 
       <Footer />
-      <SiteEffects progress anchors offline palette extra={HOME_PALETTE} />
+      <SiteEffects offline palette extra={HOME_PALETTE} />
     </>
   );
 }

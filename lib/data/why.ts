@@ -45,30 +45,37 @@ export const WHY_SOURCES: WhySource[] = [
 ];
 
 export interface WhyLimit {
+  /** can / cannot are the two big panels; note is a plain column under them */
+  kind: "can" | "cannot" | "note";
   label: string;
   body: string;
 }
 
 export const WHY_LIMITS: WhyLimit[] = [
   {
-    label: "What we actually do",
-    body: "Schools throw away good food while people nearby go hungry. We walk sealed, unopened food from a school to a food bank in the same borough, the same afternoon. We stay inside one borough on purpose; we do not cross the city.",
+    kind: "can",
+    label: "We can move food",
+    body: "We walk sealed, unopened food from a school to a food bank or community fridge the same afternoon.",
   },
   {
+    kind: "cannot",
+    label: "We can’t fix the cut",
+    body: "A box of food doesn’t give anyone their SNAP benefits back, raise their pay or cover their rent.",
+  },
+  {
+    kind: "note",
     label: "What it changes",
     body: "Less food in the school’s trash, more food at the food bank that week, and a public record a school can point to when someone asks where its leftovers went.",
   },
   {
-    label: "What it can’t fix",
-    body: "Income, SNAP benefits, rent, wages, or any of the reasons people go hungry in the first place. A pound of rescued food is not a benefit given back, and pretending it is makes a real cut sound smaller than it is.",
-  },
-  {
+    kind: "note",
     label: "What has to go right",
-    body: `Many more schools than the ${numberWord(DELIVERING_COUNT)} delivering now. Routes that keep running after students graduate. Food banks that can take fresh food the same day.`,
+    body: `We need more schools than the ${numberWord(DELIVERING_COUNT)} delivering now, students to take over when we graduate, and food banks that can take fresh food the same day.`,
   },
   {
+    kind: "note",
     label: "How you’d know it isn’t working",
-    body: "Pounds going up while food banks say nothing has changed. Boxes arriving too warm. Gaps in the log, or more corrections than clean entries. A borough that never finds a food bank partner but stays on the map anyway. We publish the log so anyone, not just us, can check.",
+    body: "The pounds go up but food banks say nothing has changed. Boxes show up warm. The log has gaps. It’s public so you can check.",
   },
 ];
 

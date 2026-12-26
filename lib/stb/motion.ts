@@ -1,10 +1,6 @@
 const LITE_KEY = "stb-lite";
 const LITE_DAYS = 7;
 
-/** Easing used by reveals: expressive and productive. */
-export const EXP = "cubic-bezier(0.4, 0.14, 0.3, 1)";
-export const PRO = "cubic-bezier(0.2, 0, 0.38, 0.9)";
-
 const isBrowser = () => typeof window !== "undefined";
 
 interface NavigatorExtras {
@@ -54,11 +50,6 @@ export function isReduced(): boolean {
 /** Phone-sized viewport at the time of the call (innerWidth < 768). */
 export function isMobile(): boolean {
   return isBrowser() && innerWidth < 768;
-}
-
-/** Distance factor for motion: 0.5 on phones, 1 elsewhere (site.js `f`). */
-export function motionFactor(): number {
-  return isMobile() ? 0.5 : 1;
 }
 
 /* ---------- lite stylesheet switch ---------- */
@@ -128,9 +119,6 @@ export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /** Scroll budgets of the home page's scroll-scrubbed boxes (site.js). */
 export const SCRUB_LENGTH_VH = 150;
-
-/** Reveal-on-scroll is off site-wide (site.js REVEAL_ON_SCROLL). */
-export const REVEAL_ON_SCROLL = false;
 
 /** Reads a CSS custom property from <html> (or from `el`). "" on the server. */
 export function getVar(name: string, el?: Element): string {

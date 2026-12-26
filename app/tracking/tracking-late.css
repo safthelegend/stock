@@ -255,7 +255,7 @@
 .trk-copy h2 {
   margin: 10px 0 0;
   font: 800 clamp(32px, 3.8vw, 52px)/1 var(--cb-display);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   color: var(--text);
   text-wrap: balance;
 }

@@ -47,11 +47,7 @@ export default function TeamPage() {
         <header id="top" className="cover team-cover" aria-labelledby="teamHd">
           <div className="wrap">
             <h1 className="cover-title" id="teamHd">
-              <span className="t-row">
-                <span data-hd="people">{n + (n === 1 ? " student." : " students.")}</span>{" "}
-                <span data-hd="schools">{k + (k === 1 ? " school." : " schools.")}</span>
-              </span>{" "}
-              <span className="t-row t-accent">One box.</span>
+              {n} {n === 1 ? "student" : "students"} from {k} {k === 1 ? "school" : "schools"}
             </h1>
             <p className="cover-line">
               Built by students, for the public, with {numberWord(mentors.length)}{" "}
@@ -107,7 +103,7 @@ export default function TeamPage() {
       </main>
 
       <Footer current="team" />
-      <SiteEffects all palette />
+      <SiteEffects units offline palette />
     </>
   );
 }

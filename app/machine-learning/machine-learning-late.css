@@ -54,18 +54,6 @@
   align-items: center;
 }
 
-.ml-kicker {
-  margin: 0 0 10px;
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  color: #ffd04a;
-}
 .ml-title {
   margin: 0;
   font-family:
@@ -88,23 +76,17 @@
   color: #d3e2c2;
 }
 .ml-soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 28px 0 0;
-  padding: 9px 16px 8px;
-  border-radius: 999px;
-  background: #ffd04a;
-  color: #22391a;
-  border: 2.5px solid #22391a;
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
+  display: inline-block;
+  margin: 30px 0 0;
+  padding: 5px 13px 7px;
+  border: 3px solid #ffd04a;
+  border-radius: 9px;
+  color: #ffd04a;
+  font:
+    800 20px/1.1 "Plus Jakarta Sans",
     sans-serif;
-  font-weight: 700;
-  font-size: 16px;
+  letter-spacing: -0.02em;
+  rotate: -3deg;
 }
 
 /* The box's own palette, read by createMascotBox through varsFrom. */
@@ -238,7 +220,7 @@
   background: #f4f7ec;
   color: #22391a;
   font:
-    600 12px/1.3 "Inter",
+    600 12px/1.3 "Plus Jakarta Sans",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",

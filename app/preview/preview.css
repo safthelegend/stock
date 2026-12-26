@@ -8,7 +8,7 @@
 .ideas h1 {
   margin: 0;
   font: 800 clamp(40px, 5vw, 68px) / 1 var(--cb-display);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.038em;
 }
 .ideas > p,
 .ideas li > p {
@@ -271,7 +271,7 @@
 .moods h2 {
   margin: 0;
   font: 800 clamp(40px, 5vw, 68px) / 1 var(--cb-display);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.038em;
 }
 .moods ul {
   display: grid;

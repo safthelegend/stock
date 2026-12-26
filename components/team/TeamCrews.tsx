@@ -123,7 +123,6 @@ export default function TeamCrews() {
           className={"crew " + c.className + (inView[c.key] ? " is-in" : "")}
           data-crew={c.key}
           aria-labelledby={c.headingId}
-          data-no-anchor=""
         >
           <span className="tier-anchor" id={c.anchor} />
           <div className="crew-head">

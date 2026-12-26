@@ -45,15 +45,15 @@ export default function FridgesPage() {
       </a>
       <Nav current="fridges" />
 
-      <header id="top" className="cover fr-cover" aria-labelledby="frTitle" data-no-anchor="">
+      <header id="top" className="cover fr-cover" aria-labelledby="frTitle">
         <div className="wrap cover-grid">
           <div className="cover-copy">
             <h1 className="cover-title" id="frTitle">
               <span>Find a fridge</span> <span>near you.</span>
             </h1>
             <p className="cover-line">
-              Community fridges are free for anyone. No sign-up, no ID. These are the ones our
-              students stock, and when we last filled each one.
+              Community fridges are free for anyone, and you don’t need ID. These are the ones our
+              students stock, with the last time we filled each one.
             </p>
             <div className="cover-actions">
               <a className="cover-btn" href="#fridges">
@@ -97,7 +97,7 @@ export default function FridgesPage() {
       </main>
 
       <Footer current="fridges" />
-      <SiteEffects progress offline palette />
+      <SiteEffects offline palette />
     </>
   );
 }

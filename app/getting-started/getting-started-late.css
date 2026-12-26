@@ -88,7 +88,7 @@
   font-weight: 800;
   font-size: clamp(34px, 4.4vw, 58px);
   line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   color: var(--text);
   max-width: none !important;
 }
@@ -115,7 +115,7 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.038em;
   color: var(--brand);
 }
 #steps .prow .ttl {
@@ -161,24 +161,6 @@
   font-size: 15.5px;
 }
 /* cadence: the heading on the left, the reasoning on the right */
-#cadence > .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 0 64px;
-  align-items: start;
-}
-#cadence > .wrap > .eyebrow {
-  grid-column: 1;
-}
-#cadence > .wrap > .hd {
-  grid-column: 1;
-  font-size: clamp(30px, 3.4vw, 46px);
-}
-#cadence .gs-cad-body {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  padding-top: 4px;
-}
 /* what you'll need: a packing list, drawn like the cover */
 .gs-needs {
   list-style: none;
@@ -253,7 +235,7 @@
 .gs-sec .docs-grid .card > * {
   grid-column: 2;
 }
-.gs-sec .docs-grid .card > .kicker {
+.gs-sec .docs-grid .card > .doc-name {
   grid-column: 1;
   grid-row: 1 / span 8;
   margin: 0;
@@ -267,9 +249,6 @@
   letter-spacing: -0.035em;
   color: var(--text);
 }
-.gs-sec .docs-grid .card > .kicker svg {
-  display: none;
-}
 .gs-sec .docs-grid .card .body {
   margin: 0;
   font-size: 17px;
@@ -280,7 +259,6 @@
   color: #22391a;
   border: 2.5px solid #22391a;
   border-radius: 6px;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22);
 }
 .gs-sec .cards-grid .card .doc-copy,
 .gs-sec .cards-grid .card .doc-download {
@@ -386,7 +364,7 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.038em;
   color: #22391a;
   text-wrap: balance;
   max-width: 14ch;
@@ -450,13 +428,10 @@
   border-top: 0;
 }
 @media (max-width: 860px) {
-  #cadence > .wrap {
-    display: block;
-  }
   .gs-sec .docs-grid .card {
     display: block;
   }
-  .gs-sec .docs-grid .card > .kicker {
+  .gs-sec .docs-grid .card > .doc-name {
     margin-bottom: 10px;
   }
   .gs-sites .sites {
@@ -497,5 +472,86 @@
   }
   .gs-art .bx-main {
     margin: 15% 0 -4% 17%;
+  }
+}
+
+/* a school week, with the one day you start on */
+.gs-week {
+  padding: 88px 0 96px;
+  background: #86c2e4;
+  color: #0f2a3d;
+}
+.gs-week .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px 64px;
+  align-items: center;
+}
+.gs-week h2 {
+  margin: 0;
+  max-width: 9ch;
+  font: 800 clamp(44px, 5.6vw, 76px) / 0.96 var(--cb-display);
+  letter-spacing: -0.04em;
+}
+.gs-week p {
+  margin: 20px 0 0;
+  max-width: 42ch;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.gs-week ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 3px solid #22391a;
+  border-radius: 14px;
+  background: #fffdf7;
+  color: #22391a;
+}
+.gs-week li {
+  position: relative;
+  height: 210px;
+  border-left: 2.5px dashed #22391a;
+}
+.gs-week li:first-child {
+  border-left: 0;
+}
+.gs-week li b {
+  display: block;
+  padding: 13px 0 11px;
+  border-bottom: 3px solid #22391a;
+  text-align: center;
+  font: 800 19px/1 var(--cb-display);
+  letter-spacing: -0.02em;
+}
+.gs-week li.is-on {
+  background: #ffd04a;
+}
+.gs-week li > span {
+  position: absolute;
+  left: -14%;
+  bottom: -4%;
+  width: 128%;
+}
+.gs-week .bx {
+  --bx-ow: 9;
+}
+.gs-week .bx-ground {
+  display: none;
+}
+@media (max-width: 860px) {
+  .gs-week {
+    padding: 60px 0 68px;
+  }
+  .gs-week .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gs-week li {
+    height: 150px;
+  }
+  .gs-week li b {
+    font-size: 16px;
   }
 }

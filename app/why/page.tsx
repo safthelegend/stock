@@ -56,7 +56,7 @@ export default function WhyPage() {
       <Nav current="why" />
 
       <main>
-        <header id="top" className="cover why-cover" aria-labelledby="whyHd" data-no-anchor="">
+        <header id="top" className="cover why-cover" aria-labelledby="whyHd">
           <div className="wrap">
             <div className="cover-grid">
               <div className="cover-copy">
@@ -151,21 +151,13 @@ export default function WhyPage() {
             </svg>
             <div className="whynow-layout">
               <div className="whynow-col-left">
-                <p className="eyebrow" data-reveal="">
-                  The numbers
-                </p>
-                <h2 className="hd" data-mask="" style={{ marginBottom: 0, maxWidth: "520px" }}>
-                  <span className="mask-l">
-                    <span data-line="">SNAP is being cut.</span>
-                  </span>{" "}
-                  <span className="mask-l">
-                    <span data-line="">This is how big the cut is.</span>
-                  </span>
+                <h2 className="hd" style={{ marginBottom: 0, maxWidth: "520px" }}>
+                  How big the SNAP cut is
                 </h2>
               </div>
 
               <div className="whynow-col-right">
-                <div className="whynow-stats" data-reveal="">
+                <div className="whynow-stats">
                   <div className="whynow-stat ticket">
                     <p className="strip-term-fig">$187 billion</p>
                     <p className="strip-term-cap">cut from SNAP over ten years</p>
@@ -217,16 +209,15 @@ export default function WhyPage() {
               </div>
             </div>
 
-            <p className="body-p" data-reveal="" style={{ margin: 0, maxWidth: "62ch" }}>
+            <p className="body-p" style={{ margin: 0, maxWidth: "62ch" }}>
               Starting October 1, 2026, the federal government will pay only 25 percent of the cost
               of running SNAP in each state, down from 50 percent.
               <Src n={10} />
             </p>
 
-            <p className="body-p strip-close" data-reveal="" style={{ margin: 0 }}>
-              To be clear: a benefit cut takes away money people use to buy food. Rescued food is a
-              few boxes on a food bank table. One does not replace the other, and we never claim it
-              does.
+            <p className="body-p strip-close" style={{ margin: 0 }}>
+              SNAP is grocery money. What we bring is a few boxes on a food bank table, and it
+              doesn’t make up for the cut.
             </p>
           </div>
         </section>
@@ -237,9 +228,9 @@ export default function WhyPage() {
               Our Why?
             </h2>
             <p className="our-why-lede">
-              Millions of pounds of edible school food go to waste each year while New Yorkers face
-              food insecurity. As SNAP cuts threaten food access, Stock The Block bridges this gap
-              by redirecting sealed, unopened surplus food to food pantries and community fridges.
+              Schools throw out millions of pounds of good food a year while people nearby can’t
+              afford enough to eat. We take the sealed food that would be tossed and bring it to
+              food pantries and community fridges.
             </p>
             <WhyStats />
           </div>
@@ -250,22 +241,14 @@ export default function WhyPage() {
           style={{ background: "var(--surface)", borderTop: "1px solid var(--line)" }}
         >
           <div className="wrap" style={{ paddingTop: "72px", paddingBottom: "72px" }}>
-            <p className="eyebrow" data-reveal="">
-              The limits
-            </p>
-            <h2 className="hd" data-mask="" style={{ marginBottom: "40px", maxWidth: "640px" }}>
-              <span className="mask-l">
-                <span data-line="">What this does not do,</span>
-              </span>{" "}
-              <span className="mask-l">
-                <span data-line="">in plain words.</span>
-              </span>
+            <h2 className="hd" style={{ marginBottom: "40px", maxWidth: "640px" }}>
+              What we can fix, and what we can’t
             </h2>
-            <div className="limits-grid">
+            <div className="fix">
               {WHY_LIMITS.map((l) => (
-                <div data-reveal="" key={l.label}>
-                  <p className="lbl">{l.label}</p>
-                  <p className="body">{l.body}</p>
+                <div className={"fix-" + l.kind} key={l.label}>
+                  <h3>{l.label}</h3>
+                  <p>{l.body}</p>
                 </div>
               ))}
             </div>
@@ -332,7 +315,7 @@ export default function WhyPage() {
 
       <Footer current="why" />
       <WhyEffects />
-      <SiteEffects all palette />
+      <SiteEffects units offline palette />
     </>
   );
 }

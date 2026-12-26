@@ -26,7 +26,7 @@ function Runs({ runs }: { runs: Run[] }) {
 function StepRow({ step }: { step: GsStep }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className={"prow" + (open ? " open" : "")} data-prow="">
+    <div className={"prow" + (open ? " open" : "")}>
       <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <span className="num" data-pnum="">
           {step.num}

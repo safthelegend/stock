@@ -43,7 +43,7 @@ export default function WorkWithUsPage() {
       <Nav current="work-with-us" />
 
       <main>
-        <header id="top" className="cover wwu-cover" aria-labelledby="wwuHd" data-no-anchor="">
+        <header id="top" className="cover wwu-cover" aria-labelledby="wwuHd">
           <div className="wrap">
             <div className="cover-grid">
               <div className="cover-copy">
@@ -70,7 +70,7 @@ export default function WorkWithUsPage() {
               <li className="path">
                 <div className="path-name">
                   <p className="path-for">For students</p>
-                  <h2 className="path-title">Join a crew.</h2>
+                  <h2 className="path-title">Join a crew</h2>
                 </div>
                 <p className="path-text">
                   Two or three students on the same slot every week. Go around collecting sealed
@@ -148,8 +148,6 @@ export default function WorkWithUsPage() {
       <Footer current="work-with-us" />
       <WorkWithUsEffects />
       <SiteEffects
-        progress
-        anchors
         offline
         palette
         extra={[

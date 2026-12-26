@@ -87,7 +87,7 @@ html {
 }
 .src-link {
   font-family:
-    "Inter",
+    "Plus Jakarta Sans",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -104,7 +104,7 @@ html {
 }
 .sources-list {
   font-family:
-    "Inter",
+    "Plus Jakarta Sans",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -237,32 +237,6 @@ html {
 .sd-body {
   overflow: auto;
   padding: 14px 20px 20px;
-}
-.limits-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 40px 56px;
-  max-width: 980px;
-}
-.limits-grid .lbl {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin: 0 0 8px;
-}
-.limits-grid p.body {
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--text);
-  margin: 0;
-  max-width: 46ch;
-  text-wrap: pretty;
 }
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -483,7 +457,7 @@ html {
   font-weight: 800;
   font-size: clamp(34px, 4.2vw, 56px);
   line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   color: var(--text);
 }
 .whynow-stats {
@@ -504,7 +478,7 @@ html {
 .strip-term-fig {
   font-weight: 800;
   font-size: clamp(40px, 4.6vw, 62px);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   line-height: 0.95;
 }
 .strip-term-cap {
@@ -526,37 +500,6 @@ html {
   max-width: 40ch;
 }
 /* the limits: a row each, the question in big type on the left */
-.limits-grid {
-  display: block;
-  max-width: none;
-  border-top: 2px dashed var(--brand-line-mid);
-}
-.limits-grid > div {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 10px 56px;
-  align-items: baseline;
-  padding: 30px 0;
-  border-bottom: 2px dashed var(--brand-line-mid);
-}
-.limits-grid .lbl {
-  margin: 0;
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 800;
-  font-size: clamp(24px, 2.5vw, 32px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  color: var(--text);
-}
-.limits-grid p.body {
-  font-size: 17.5px;
-  max-width: 58ch;
-}
 /* the bar: kraft for everyone, orange for the 4.5 million, a dashed line
      between; the end share is 18/168 of the length, as in the old chart */
 .cutbar {
@@ -572,9 +515,6 @@ html {
 }
 .cb-keep,
 .cb-end {
-}
-#whynow .hd .mask-l {
-  text-wrap: balance;
 }
 .cb-keep,
 .cb-end,
@@ -764,10 +704,6 @@ html {
   text-underline-offset: 5px;
 }
 @media (max-width: 760px) {
-  .limits-grid > div {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 24px 0;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tag-pin {
@@ -783,4 +719,68 @@ html {
 #limits,
 #our-why {
   background: var(--bg) !important;
+}
+
+/* what we can fix and what we can't, side by side */
+.fix {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 44px 20px;
+}
+.fix h3 {
+  margin: 0;
+  font: 800 25px/1.12 var(--cb-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.fix p {
+  margin: 12px 0 0;
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.fix-can,
+.fix-cannot {
+  padding: 34px 34px 40px;
+  border: 3px solid #22391a;
+  border-radius: 14px;
+  color: #1e3815;
+}
+.fix-can {
+  grid-column: span 3;
+  background: #c8e2a8;
+}
+.fix-cannot {
+  grid-column: span 3;
+  border-style: dashed;
+  background: #f9d9d3;
+}
+.fix :is(.fix-can, .fix-cannot) h3 {
+  font-size: clamp(34px, 3.6vw, 48px);
+  line-height: 1;
+}
+.fix :is(.fix-can, .fix-cannot) p {
+  font-size: 19px;
+}
+.fix-note {
+  grid-column: span 2;
+}
+.fix-note p {
+  color: var(--text-secondary);
+}
+@media (max-width: 760px) {
+  .fix {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .fix > div {
+    grid-column: 1;
+  }
+  .fix-can,
+  .fix-cannot {
+    padding: 24px 22px 28px;
+  }
+  .fix-note {
+    padding-top: 18px;
+  }
 }

@@ -198,7 +198,7 @@ export default function FridgeFinder({ stations }: { stations: NearbyStations })
   }
 
   return (
-    <section className="wrap fr" id="fridges" aria-labelledby="frHd" data-no-anchor="">
+    <section className="wrap fr" id="fridges" aria-labelledby="frHd">
       <header className="fr-head">
         <div>
           <h2 className="sec-title" id="frHd">

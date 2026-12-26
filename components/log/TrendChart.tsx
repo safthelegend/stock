@@ -15,7 +15,6 @@ import {
   type TrendModel,
 } from "./trendModel";
 import TrendSvg, { chartLabel } from "./TrendSvg";
-import { useCounter } from "./useCounter";
 
 /* Progress: the running total of pounds from verified deliveries, drawn as
    one smooth line (then, with SHOW_PACE, a dotted projection at our recent
@@ -154,7 +153,7 @@ export default function TrendChart({ rows }: { rows: LogRow[] | null }) {
   const drawn = Boolean(req && (empty || (canDraw && !req.animate) || drawnRequest === req.n));
 
   // The header: what the whole log (or the picked range) adds up to.
-  const total = useCounter(rows ? (data ? data.total : 0) : null, { empty: "0" });
+  const total = (data ? Math.round(data.total) : 0).toLocaleString("en-US");
   const yr = (n: number | null) => (n === null ? false : otherYear(n));
   let spanLine: React.ReactNode = "";
   if (data) {

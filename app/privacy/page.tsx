@@ -520,7 +520,7 @@ export default function PrivacyPage() {
       </main>
 
       <Footer current="privacy" />
-      <SiteEffects progress offline />
+      <SiteEffects offline />
     </>
   );
 }

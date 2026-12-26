@@ -87,7 +87,7 @@ export default function TrackingPage() {
       </a>
       <Nav current="tracking" />
 
-      <header id="top" className="cover trk-cover" aria-labelledby="trkHd" data-no-anchor="">
+      <header id="top" className="cover trk-cover" aria-labelledby="trkHd">
         <div className="wrap">
           <div className="cover-grid">
             <div className="cover-copy">
@@ -95,8 +95,7 @@ export default function TrackingPage() {
                 Every box takes the same four steps.
               </h1>
               <p className="cover-line">
-                From a school to a community fridge. Here’s each one, and how it ends up on the
-                public record.
+                Follow one from a school, to a community fridge, to our public log.
               </p>
               <div className="cover-actions">
                 <a className="cover-btn" href="#step-1">
@@ -154,7 +153,7 @@ export default function TrackingPage() {
             <ColdChain />
           </div>
         </section>
-        <section className="trk-end" aria-label="Every box, so far" data-no-anchor="">
+        <section className="trk-end" aria-label="Every box, so far">
           <div className="wrap trk-end-in">
             <TrackTotal
               button={
@@ -174,7 +173,7 @@ export default function TrackingPage() {
 
       <Footer current="tracking" />
       <TrackingCover />
-      <SiteEffects progress anchors sectionHighlight units offline palette />
+      <SiteEffects units offline palette />
     </>
   );
 }

@@ -14,19 +14,7 @@ h2,
 h3 {
   position: relative;
 }
-h2 > .anchor-link,
-h3 > .anchor-link {
-  position: absolute;
-  top: 0.12em;
-  left: -1.75em;
-  margin: 0;
-}
 @media (max-width: 1180px) {
-  h2 > .anchor-link,
-  h3 > .anchor-link {
-    left: auto;
-    right: 0;
-  }
   h2.hd {
     padding-right: 1.4em;
   }
@@ -290,7 +278,7 @@ nav.bar {
 nav.bar .links a.login {
   padding: 6px 14px;
   border: 1.5px solid var(--brand-line-mid);
-  border-radius: 999px;
+  border-radius: 10px;
   background-image: none;
   font-weight: 600;
   color: var(--brand);
@@ -355,10 +343,6 @@ nav.bar .links a.login:focus-visible {
   /* Headings are written as two fixed lines for desktop; on a phone the first
      line can't fit, which left one word stranded on a line of its own. Here
      they flow as one sentence and balance, so no line ends up a lone word. */
-  h2.hd .mask-l,
-  h2.hd .mask-l > span {
-    display: inline;
-  }
 
   .emblems {
     padding: 8px 0 24px;
@@ -498,11 +482,6 @@ nav.bar .links a.login:focus-visible {
   display: table;
   margin-left: auto;
   margin-right: auto;
-}
-h2.sec-title > .anchor-link {
-  left: auto;
-  right: -1.6em;
-  top: 0.2em;
 }
 .sec-lede {
   margin: 20px auto 0;

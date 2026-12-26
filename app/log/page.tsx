@@ -47,7 +47,7 @@ export default function LogPage() {
         />
       </main>
       <Footer current="log" />
-      <SiteEffects progress offline palette />
+      <SiteEffects offline palette />
     </>
   );
 }

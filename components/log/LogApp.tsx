@@ -16,18 +16,15 @@ import TrendChart from "./TrendChart";
 
 export default function LogApp({ trackingLink }: { trackingLink: ReactNode }) {
   const [rows, setRows] = useState<LogRow[] | null>(null); // null until the first load
-  const [live, setLive] = useState<boolean | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(
     () =>
       watchPublicLog({
-        onValue: (r, isLive) => {
+        onValue: (r) => {
           setRows(wellFormed(r));
-          setLive(isLive);
         },
         onLost: () => {
-          setLive(false);
           setFailed(true); // only shown while there are no rows
         },
       }),
@@ -36,7 +33,7 @@ export default function LogApp({ trackingLink }: { trackingLink: ReactNode }) {
 
   return (
     <>
-      <LogCover rows={rows} live={live} failed={failed} trackingLink={trackingLink} />
+      <LogCover rows={rows} failed={failed} trackingLink={trackingLink} />
       <section id="log" className="wrap" aria-label="Delivery log">
         <DeliveryLog rows={rows} failed={failed} />
         {/* Progress: cumulative pounds from verified deliveries. */}

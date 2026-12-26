@@ -37,7 +37,7 @@ export default function RolesPage() {
         <header id="top" className="cover roles-cover" aria-labelledby="rolesHd">
           <div className="wrap">
             <h1 className="cover-title" id="rolesHd">
-              Many hands, one box.
+              Who does what
             </h1>
             <p className="cover-line">What each role on the team is responsible for.</p>
             <div className="cover-actions">

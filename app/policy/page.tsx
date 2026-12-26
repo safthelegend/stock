@@ -69,12 +69,10 @@ export default function PolicyPage() {
       <Nav current="policy" />
 
       <main>
-        <header id="top" className="cover po-cover" aria-labelledby="poHd" data-no-anchor="">
+        <header id="top" className="cover po-cover" aria-labelledby="poHd">
           <div className="wrap cover-grid">
             <div className="cover-copy">
-              <p className="po-status">
-                <i aria-hidden="true"></i>In progress
-              </p>
+              <p className="po-status">In progress</p>
               <h1 className="cover-title" id="poHd">
                 School Food Recovery Act
               </h1>
@@ -108,7 +106,7 @@ export default function PolicyPage() {
         <section className="po-sec" aria-labelledby="gapHd">
           <div className="wrap po-gap">
             <div>
-              <h2 id="gapHd">The tables are there. The food still gets tossed.</h2>
+              <h2 id="gapHd">Most schools have a share table. Few donate from it.</h2>
               <p>
                 {fmt(GAP.tables)} of the {fmt(GAP.buildings)} buildings serving school food in New
                 York City have a share table. Only {GAP.donating} donated any of it to an outside
@@ -178,7 +176,7 @@ export default function PolicyPage() {
 
         <section className="po-sec po-rule" aria-labelledby="ruleHd">
           <div className="wrap">
-            <h2 id="ruleHd">Throwing it out stops being an option.</h2>
+            <h2 id="ruleHd">What happens if a school doesn’t donate</h2>
             <ol>
               {ENFORCE.map((e, i) => (
                 <li key={e.title}>
@@ -264,7 +262,7 @@ export default function PolicyPage() {
       </main>
 
       <Footer current="policy" />
-      <SiteEffects progress offline palette />
+      <SiteEffects offline palette />
     </>
   );
 }

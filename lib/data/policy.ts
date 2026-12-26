@@ -15,32 +15,32 @@ export const STATE_BILL = "https://www.nysenate.gov/legislation/bills/2025/A8508
 export const TENETS: { food: Food; title: string; body: string }[] = [
   {
     food: "apple",
-    title: "Donating is required.",
-    body: "Every school has to send the sealed food nobody takes to a food pantry, food bank or community fridge. It’s the rule, not a favor.",
+    title: "Donating is required",
+    body: "Every school has to send the sealed food nobody takes to a food pantry, food bank or community fridge.",
   },
   {
     food: "orange",
-    title: "The city enforces it.",
-    body: "Every building has to report what it donated, every year. No report, or no donations, and the city steps in.",
+    title: "The city enforces it",
+    body: "Every building has to report what it donated, every year. If a school skips the report or donates nothing, the city steps in.",
   },
   {
     food: "banana",
-    title: "Every school has a partner.",
+    title: "Every school has a partner",
     body: "Each school must sign up a pantry, food bank or community fridge nearby, plus a backup for days when one is full.",
   },
   {
     food: "carrot",
-    title: "Every student learns how.",
+    title: "Every student learns how",
     body: "A short lesson in every school, every year, on what a share table is and what can go on it.",
   },
   {
     food: "milk",
-    title: "Student teams get backed.",
+    title: "Student teams get backed",
     body: "Bags, ice packs and training from the city, with service hours and paid captains for the students doing the work.",
   },
   {
     food: "juice",
-    title: "It stays safe.",
+    title: "It stays safe",
     body: "Sealed food and whole fruit only. Anything cold travels on ice and goes straight into a fridge.",
   },
 ];
@@ -48,15 +48,15 @@ export const TENETS: { food: Food; title: string; body: string }[] = [
 /** How the rule gets enforced, in order. */
 export const ENFORCE: { title: string; body: string }[] = [
   {
-    title: "Report it.",
+    title: "Every school reports",
     body: "Every school building weighs what it donates and sends the city the total.",
   },
   {
-    title: "Publish it.",
+    title: "The city publishes it",
     body: "The city puts every building’s total online each year, so anyone can check their school.",
   },
   {
-    title: "Fix it.",
+    title: "Schools catch up",
     body: "A school that isn’t donating gets a deadline to start, and help from the city to meet it.",
   },
 ];

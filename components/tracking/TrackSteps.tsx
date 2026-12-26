@@ -112,7 +112,7 @@ export default function TrackSteps({ steps }: { steps: TrackStepView[] }) {
   }, []);
 
   return (
-    <ol className="trk" id="trk" data-no-anchor="" ref={listRef}>
+    <ol className="trk" id="trk" ref={listRef}>
       <div className="trk-rail" aria-hidden="true" ref={railRef}>
         <span className="trk-fill"></span>
         <span className="trk-runner">
