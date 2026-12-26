@@ -1121,16 +1121,15 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 :has(> .food-row) > .food-row {
   float: right;
 }
-.sec-head:has(> .food-row),
-.food-head {
+.sec-head:has(> .food-row) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
 }
-:is(.sec-head, .food-head) > :not(.food-row) {
+.sec-head > :not(.food-row) {
   grid-column: 1;
 }
-:is(.sec-head, .food-head) > .food-row {
+.sec-head > .food-row {
   grid-column: 2;
   grid-row: 1 / span 2;
   float: none;
@@ -1140,13 +1139,13 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
     --u: 0.34px;
   }
   .food-row .sticker:nth-child(n + 2),
-  :not(.sec-head, .food-head) > .food-row {
+  :not(.sec-head) > .food-row {
     display: none;
   }
-  :is(.sec-head, .food-head) > .food-row {
+  .sec-head > .food-row {
     grid-row: 1;
   }
-  :is(.sec-head, .food-head) > :not(.food-row):not(h2) {
+  .sec-head > :not(.food-row):not(h2) {
     grid-column: 1 / -1;
   }
 }

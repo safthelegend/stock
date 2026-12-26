@@ -2,7 +2,6 @@
 
 import { watchPublicLog } from "@/lib/publicLog";
 import { useEffect, useState, type ReactNode } from "react";
-import BoxWall from "./BoxWall";
 import DeliveryLog from "./DeliveryLog";
 import LogCover from "./LogCover";
 import { wellFormed, type LogRow } from "./logData";
@@ -42,7 +41,6 @@ export default function LogApp({ trackingLink }: { trackingLink: ReactNode }) {
         <DeliveryLog rows={rows} failed={failed} />
         {/* Progress: cumulative pounds from verified deliveries. */}
         <TrendChart rows={rows} />
-        <BoxWall rows={rows} />
       </section>
     </>
   );
