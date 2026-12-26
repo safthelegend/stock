@@ -206,7 +206,7 @@
   width: max-content;
   margin: 6px 0 0;
   padding: 2px 8px;
-  border: 1px dashed var(--accent);
+  border: 1px dashed var(--accent-text);
   border-radius: 999px;
   font-family:
     "Plus Jakarta Sans",
@@ -282,7 +282,7 @@
   right: -8px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--pop);
   color: #1d1d1f;
   font-size: 11px;
   font-weight: 700;
@@ -338,7 +338,7 @@
 }
 
 .cs-zone {
-  fill: var(--accent);
+  fill: var(--accent-text);
   opacity: 0.08;
   transition: opacity 800ms ease;
 }
@@ -352,7 +352,7 @@
 }
 
 .cs-threshold {
-  stroke: var(--accent);
+  stroke: var(--accent-text);
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
 }
@@ -378,7 +378,7 @@
 
 .cs-ghost {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--accent-text);
   stroke-width: 1.5;
   stroke-dasharray: 3 5;
   opacity: 0;
@@ -398,7 +398,7 @@
 }
 
 .cs-dot.danger {
-  fill: var(--accent);
+  fill: var(--accent-text);
 }
 
 .cs-xlabel {
@@ -455,7 +455,7 @@
 }
 
 .cs-pt:focus-visible .cs-hit {
-  stroke: var(--accent);
+  stroke: var(--accent-text);
   stroke-width: 2;
   fill: none;
 }

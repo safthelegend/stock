@@ -1,0 +1,431 @@
+/* ===== Policy: the logo's red, navy and white edition ===== */
+body.policy {
+  --po-red: #b9333a;
+  --po-navy: #1b2247;
+  --cover-bg: var(--po-red);
+  --cover-ink: #ffffff;
+  --cover-soft: #ffe4e0;
+  --cover-line: rgba(255, 255, 255, 0.6);
+  --cover-btn-bg: #ffffff;
+  --cover-btn-ink: #1b2247;
+  --sticker-ink: #1b2247;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1b2247;
+  --text-secondary: #525975;
+  --brand: #1b2247;
+  --accent: #b9333a;
+  --accent-text: #b9333a;
+  --po-rule: rgba(27, 34, 71, 0.18);
+  --po-empty: #dcdde5;
+  --po-tint: #f7e6e3;
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme="dark"] body.policy,
+:root[data-theme="stock"] body.policy {
+  --bg: #11152c;
+  --surface: #1b2247;
+  --text: #f6f3ee;
+  --text-secondary: #b9bfd6;
+  --brand: #f6f3ee;
+  --accent: #ff8f8a;
+  --accent-text: #ff8f8a;
+  --po-rule: rgba(246, 243, 238, 0.2);
+  --po-empty: #333b63;
+  --po-tint: #1b2247;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body.policy {
+    --bg: #11152c;
+    --surface: #1b2247;
+    --text: #f6f3ee;
+    --text-secondary: #b9bfd6;
+    --brand: #f6f3ee;
+    --accent: #ff8f8a;
+    --accent-text: #ff8f8a;
+    --po-rule: rgba(246, 243, 238, 0.2);
+    --po-empty: #333b63;
+    --po-tint: #1b2247;
+  }
+}
+/* the logo, in this page's colours */
+.policy nav.bar a.brand img,
+.policy .foot-brand img {
+  content: url("/assets/stocky-mark-policy.svg");
+}
+.policy .foot-brand img {
+  border-radius: 7px;
+}
+
+.po-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 22px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1b2247;
+  font: 700 15px/1.2 var(--cb-display);
+}
+.po-status i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b9333a;
+}
+.po-cover .cover-title {
+  max-width: 9ch;
+}
+.po-art {
+  position: relative;
+  aspect-ratio: 1 / 0.94;
+}
+.po-disc {
+  position: absolute;
+  inset: 16% 18%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1b2247;
+}
+.po-disc img {
+  width: 66%;
+  height: auto;
+  rotate: -4deg;
+}
+.po-drop {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.po-sec {
+  padding: 96px 0;
+}
+.po-sec h2 {
+  margin: 0;
+  max-width: 18ch;
+  font: 800 clamp(36px, 4.6vw, 60px) / 1.02 var(--cb-display);
+  letter-spacing: -0.045em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.po-sec h3 {
+  margin: 0;
+  font: 800 25px/1.15 var(--cb-display);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.po-sec p {
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.po-sec p a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.po-lede {
+  margin: 18px 0 0;
+  max-width: 58ch;
+}
+
+/* 100 buildings, each a little box */
+.po-gap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px 72px;
+  align-items: center;
+}
+.po-gap p {
+  margin: 18px 0 0;
+  max-width: 46ch;
+}
+.po-sec p.po-src {
+  font-size: 14px;
+}
+.po-gap figure {
+  margin: 0;
+}
+.po-hundred {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(5px, 0.8vw, 10px);
+}
+.po-hundred i {
+  aspect-ratio: 1.2;
+  border-radius: 22%;
+  background: var(--po-empty);
+}
+.po-hundred .is-table {
+  background: var(--brand);
+}
+.po-hundred .is-give {
+  background: var(--accent);
+}
+.po-gap figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 20px;
+  font-size: 15.5px;
+  color: var(--text);
+}
+.po-gap figcaption b {
+  flex-basis: 100%;
+}
+.po-gap figcaption span::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: var(--brand);
+}
+.po-gap figcaption .is-give::before {
+  background: var(--accent);
+}
+
+/* what it would do */
+.po-tenets {
+  background: var(--po-tint);
+}
+.po-tenets ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 56px;
+  margin: 52px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.po-tenets li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.po-tenets p {
+  margin: 8px 0 0;
+}
+
+/* the curriculum */
+.po-curr {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 48px 72px;
+  align-items: start;
+  margin-top: 44px;
+}
+.po-curr ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lesson;
+}
+.po-curr ol li {
+  position: relative;
+  padding: 24px 0 24px 64px;
+  border-top: 2px solid var(--po-rule);
+  counter-increment: lesson;
+}
+.po-curr ol li::before {
+  content: counter(lesson);
+  position: absolute;
+  left: 0;
+  top: 18px;
+  font: 800 40px/1 var(--cb-display);
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+.po-curr ol p {
+  margin: 6px 0 0;
+}
+.po-board {
+  padding: 34px 32px 30px;
+  border-radius: 20px;
+  background: #1b2247;
+}
+.po-sec .po-board-hd {
+  margin: 0;
+  font: 800 28px/1.1 var(--cb-display);
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+.po-board-foods {
+  display: flex;
+  gap: 18px;
+  margin: 26px 0 8px;
+}
+.po-board-foods .sticker {
+  width: 58px;
+}
+.po-board h4 {
+  margin: 22px 0 6px;
+  font: 700 16px/1.3 var(--cb-display);
+  color: #ffb4ae;
+}
+.po-board ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.po-board li {
+  position: relative;
+  padding: 5px 0 5px 30px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #ffffff;
+}
+.po-board li::before,
+.po-board .is-no li::after {
+  content: "";
+  position: absolute;
+}
+.po-board .is-yes li::before {
+  left: 5px;
+  top: 10px;
+  width: 6px;
+  height: 11px;
+  border: solid #ffffff;
+  border-width: 0 3px 3px 0;
+  rotate: 42deg;
+}
+.po-board .is-no li::before,
+.po-board .is-no li::after {
+  left: 1px;
+  top: 16px;
+  width: 15px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ff8f8a;
+  rotate: 45deg;
+}
+.po-board .is-no li::after {
+  rotate: -45deg;
+}
+
+/* where it stands */
+.po-where {
+  background: var(--po-red);
+}
+.po-where h2 {
+  color: #ffffff;
+}
+.po-where ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.po-where li {
+  position: relative;
+  padding: 36px 18px 0 0;
+  border-top: 4px solid rgba(255, 255, 255, 0.35);
+  font: 700 18px/1.3 var(--cb-display);
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+.po-where li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -14px;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 4px solid #e9b5b4;
+  border-radius: 50%;
+  background: var(--po-red);
+}
+.po-where li[aria-current]::before {
+  border-color: #ffffff;
+  background: #ffffff;
+}
+.po-where li b {
+  display: block;
+  width: max-content;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1b2247;
+  font-size: 14px;
+}
+.po-help {
+  margin-top: 64px;
+}
+.po-sec .po-help p {
+  margin: 0;
+  max-width: 24ch;
+  font: 800 clamp(26px, 3vw, 36px) / 1.15 var(--cb-display);
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+.po-help .cover-actions {
+  margin-top: 24px;
+}
+.policy .site-foot {
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
+  .po-art {
+    width: min(100%, 330px);
+    margin: 0 auto;
+  }
+  .po-gap,
+  .po-curr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .po-tenets ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    margin-top: 36px;
+  }
+}
+@media (max-width: 640px) {
+  .po-sec {
+    padding: 68px 0;
+  }
+  .po-sec h3 {
+    font-size: 22px;
+  }
+  .po-sec p {
+    font-size: 16.5px;
+  }
+  .po-tenets li {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .po-curr ol li {
+    padding-left: 48px;
+  }
+  .po-board {
+    padding: 28px 24px 24px;
+  }
+  .po-where ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .po-where li {
+    min-height: 62px;
+    padding: 0 0 22px 32px;
+    border-top: 0;
+    border-left: 4px solid rgba(255, 255, 255, 0.35);
+  }
+  .po-where li:last-child {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .po-where li::before {
+    left: -14px;
+    top: 0;
+  }
+  .po-help {
+    margin-top: 48px;
+  }
+}

@@ -3,6 +3,7 @@ import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
+import SiteLink from "@/components/site/SiteLink";
 import Snips from "@/components/why/Snips";
 import WhyEffects from "@/components/why/WhyEffects";
 import WhyStats from "@/components/why/WhyStats";
@@ -268,6 +269,19 @@ export default function WhyPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="why-act" aria-labelledby="whyActHd">
+          <div className="wrap">
+            <h2 id="whyActHd">So we’re writing a law.</h2>
+            <p>
+              The School Food Recovery Act would have New York City schools donate good food instead
+              of throwing it out.
+            </p>
+            <SiteLink className="cover-btn" href="/policy">
+              See the plan
+            </SiteLink>
           </div>
         </section>
 

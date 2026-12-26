@@ -18,16 +18,16 @@
   --text-secondary: #6c6c70;
   --rule: #dddddd;
   --brand: #2e5a22;
-  --accent: #e8871e;
+  --accent: #f4b81e;
+  /* the bright yellow, for dark and green grounds */
+  --pop: #ffd04a;
+  /* the logo's own smile */
+  --smile: #e8871e;
   --mascot-fill: #eaf2de;
   --mascot-stroke: #2e5a22;
-  /* --accent is the brand orange and stays exactly as it was — it paints the
-     mascot's mouth and the chart marks. But at 2.31:1 on --tint it cannot
-     legally carry text, so accent-coloured TEXT uses --accent-text instead:
-     the same hue darkened to the minimum that clears AA on all three light
-     grounds. In dark and stock the accent already passes, so there the two
-     tokens are the same colour. */
-  --accent-text: #9f5d15;
+  /* --accent is the banana yellow: rules, marks and fills, never text on a
+     light ground. --accent-text is for warnings and errors. */
+  --accent-text: #b0382c;
   /* Placeholder text. Measured to clear 4.5:1 on --surface in each theme. */
   --placeholder: #5a5a5e;
   --on-brand: #ffffff;
@@ -71,8 +71,8 @@
     --text-secondary: #9ba093;
     --rule: #333a28;
     --brand: #8fbf6f;
-    --accent: #f0a040;
-    --accent-text: #f0a040;
+    --accent: #ffd04a;
+    --accent-text: #ff9f8f;
     --mascot-fill: #252b1d;
     --mascot-stroke: #8fbf6f;
     --on-brand: #14170f;
@@ -106,8 +106,8 @@
   --text-secondary: #9ba093;
   --rule: #333a28;
   --brand: #8fbf6f;
-  --accent: #f0a040;
-  --accent-text: #f0a040;
+  --accent: #ffd04a;
+  --accent-text: #ff9f8f;
   --mascot-fill: #252b1d;
   --mascot-stroke: #8fbf6f;
   --on-brand: #14170f;
@@ -136,11 +136,8 @@
    The hues are the site's own two brand colours; nothing new is introduced.
 
    The exact --brand green (#2E5A22) cannot serve as the text-bearing ground:
-   against it the palette's oranges reach only 3.04:1 (#E8871E) and 3.77:1
-   (#F0A040), short of the 4.5:1 this mode has to clear. So the ground is the
-   palette's own darker forest, --brand-press #234618, over one darker shade of
-   the same hue for the page behind it — and the accent is #F0A040, the orange
-   the dark theme already uses. Every pair below clears WCAG AA. */
+   against it a warm accent falls short of 4.5:1. So the ground is the palette's own darker
+   forest, --brand-press #234618, over one darker shade of the same hue. Every pair below clears WCAG AA. */
 :root[data-theme="stock"] {
   --bg: #1b3511;
   --surface: #234618;
@@ -149,8 +146,8 @@
   --text-secondary: #c4c9bc;
   --rule: #3d6b2e;
   --brand: #8fbf6f;
-  --accent: #f0a040;
-  --accent-text: #f0a040;
+  --accent: #ffd04a;
+  --accent-text: #ff9f8f;
   --mascot-fill: #234618;
   --mascot-stroke: #8fbf6f;
   --on-brand: #1b3511;
@@ -527,6 +524,9 @@ h2.hd {
 .mask-l {
   display: block;
   overflow: hidden;
+  /* room for g, p and y, which hang below the tight line height */
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 .mask-l > span {
   display: block;

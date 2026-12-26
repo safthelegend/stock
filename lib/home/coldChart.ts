@@ -164,8 +164,8 @@ export function mountColdChart(panel: HTMLDivElement) {
       y2: H,
     });
     const f = (yr / H).toFixed(4);
-    grad.appendChild(svgEl("stop", { offset: 0, style: "stop-color:var(--accent)" }));
-    grad.appendChild(svgEl("stop", { offset: f, style: "stop-color:var(--accent)" }));
+    grad.appendChild(svgEl("stop", { offset: 0, style: "stop-color:var(--accent-text)" }));
+    grad.appendChild(svgEl("stop", { offset: f, style: "stop-color:var(--accent-text)" }));
     grad.appendChild(svgEl("stop", { offset: f, style: "stop-color:var(--brand)" }));
     grad.appendChild(svgEl("stop", { offset: 1, style: "stop-color:var(--brand)" }));
     defs.appendChild(grad);

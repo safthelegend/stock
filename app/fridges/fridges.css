@@ -301,3 +301,8 @@
     display: none;
   }
 }
+
+.fr .sec-title::after,
+.fr-about .sec-title::after {
+  margin-left: 0;
+}

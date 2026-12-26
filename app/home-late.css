@@ -12,29 +12,205 @@
   padding-top: 100px;
   padding-bottom: 72px;
 }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.hero-where {
+  margin: 20px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--cover-soft);
+}
+.hero-art {
+  order: 1;
+  width: min(100%, 500px);
+  margin: 0 auto;
+}
+.hero-rain {
+  position: relative;
+  aspect-ratio: 100 / 66;
+}
+/* The canvas is square with the box in its middle band: it hangs below the
+   rain so the box's floor meets the scale's plate. */
+.hero-box {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -12%;
+  width: 72%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  cursor: grab;
+  touch-action: pan-y;
+  outline-offset: -20px;
+  --mascot-fill: #c8e2a8;
+  --mascot-stroke: #1a3013;
+  --box-side: #8dbb68;
+  --box-interior: #3f6b2e;
+}
+.hero-box:active {
+  cursor: grabbing;
+}
+.hero-box:focus-visible {
+  outline-color: #ffffff;
+}
+.hero-art.is-bump .hero-box {
+  animation: heroHop 700ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes heroHop {
+  40% {
+    transform: translateY(-5%);
+  }
+}
+/* The scale, drawn like the logo: cream, thick green lines, a cream edge. */
+.scale {
+  --ink: #3b592a;
+  --cream: #ecf3e1;
+  position: relative;
+  text-align: center;
+  color: #1e3815;
+}
+.scale-plate {
+  position: relative;
+  z-index: 1;
+  width: 70%;
+  height: 22px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border: 6px solid var(--ink);
+  border-radius: 999px;
+  background: #86b255;
+  outline: 6px solid var(--cream);
+}
+.scale-plate::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 26%;
+  height: 26px;
+  translate: -50% 0;
+  background: var(--ink);
+  border-inline: 6px solid var(--cream);
+}
+.scale-body {
+  position: relative;
+  margin-top: 20px;
+  padding: 16px 22px 18px;
+  border: 7px solid var(--ink);
+  border-radius: 34px;
+  background: var(--cream);
+  outline: 7px solid var(--cream);
+}
+.scale-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font: 700 14px/1.2 var(--cb-display);
+  color: #2e5a22;
+}
+.scale-status i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8b9a80;
+}
+.scale[data-state="live"] .scale-status i {
+  background: #1e9e50;
+  animation: scaleLive 1.8s ease-in-out infinite;
+}
+@keyframes scaleLive {
+  50% {
+    opacity: 0.25;
+  }
+}
+.scale-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0;
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  background: #1f3f16;
+  color: var(--pop);
+  font: 800 clamp(58px, 6.6vw, 88px) / 1 var(--cb-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.scale-display small {
+  margin-left: 0.14em;
+  font-size: 0.36em;
+  letter-spacing: -0.02em;
+}
+.roll {
+  display: inline-flex;
+}
+.roll-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+.roll-digit > span {
+  display: block;
+  transition: transform 1500ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.roll-digit i {
+  display: block;
+  height: 1em;
+  font-style: normal;
+}
+.scale-label {
+  margin: 14px 0 0;
+  font: 800 21px/1.2 var(--cb-display);
+  letter-spacing: -0.025em;
+}
+.scale-meta {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #4a5f3d;
+}
+.scale-meta b {
+  color: #1e3815;
+}
+.scale-meta a {
+  color: #2e5a22;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-drop {
+  position: absolute;
+  translate: -50% -50%;
+  rotate: var(--r);
+  animation: heroDrop 620ms cubic-bezier(0.3, 1.25, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes heroDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-160%);
+  }
+}
 .hero-h1 {
   margin: 0;
-  max-width: 21ch;
   font-family: var(--cb-display);
   font-weight: 800;
-  font-size: clamp(40px, 4.6vw, 68px);
-  line-height: 0.98;
+  font-size: clamp(40px, 4.1vw, 54px);
+  line-height: 1;
   letter-spacing: -0.045em;
   color: var(--cover-ink);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .hero-h1 em {
   display: table;
   margin-top: 0.16em;
   font-style: normal;
-  color: #f0a040;
-}
-.hero-totals {
-  margin: 22px 0 0;
-  min-height: 1.5em;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--cover-soft);
+  color: var(--pop);
 }
 
 /* ---------- section headings: big, tight and left-aligned ---------- */
@@ -57,6 +233,33 @@
 .home .sec-lede {
   margin: 16px 0 0;
   max-width: 62ch;
+}
+/* A few foods at the end of a heading's row. */
+.home .sec-head:has(.sec-foods) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.home .sec-head .sec-lede {
+  grid-column: 1;
+}
+.sec-foods {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  gap: 14px;
+}
+.sec-foods .sticker {
+  width: 60px;
+}
+.sec-foods .sticker:nth-child(1) {
+  rotate: -8deg;
+}
+.sec-foods .sticker:nth-child(2) {
+  translate: 0 -8px;
+}
+.sec-foods .sticker:nth-child(3) {
+  rotate: 9deg;
 }
 .text-link {
   color: var(--brand);
@@ -115,9 +318,6 @@
   border-radius: 0;
   box-shadow: none;
   transform: none;
-}
-.home .proc-scene.postcard::before {
-  display: none;
 }
 
 /* ---------- map ---------- */
@@ -212,6 +412,10 @@
 .join-cards a:hover {
   border-color: var(--brand);
 }
+.join-cards .sticker {
+  width: 64px;
+  margin: 0 0 10px -4px;
+}
 .jc-who {
   font-size: 15px;
   font-weight: 600;
@@ -241,6 +445,35 @@
     padding-top: 80px;
     padding-bottom: 44px;
   }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .hero-art {
+    width: min(100%, 360px);
+    margin-top: 14px;
+  }
+  .scale-display {
+    font-size: 60px;
+  }
+  .scale-body {
+    padding: 14px 14px 16px;
+  }
+  .sec-foods {
+    gap: 8px;
+  }
+  .sec-foods .sticker {
+    width: 40px;
+  }
+  .sec-foods .sticker:nth-child(n + 2) {
+    display: none;
+  }
+  .home .sec-head .sec-lede {
+    grid-column: 1 / -1;
+  }
+  .sec-foods {
+    grid-row: 1;
+  }
   .hero-h1 {
     font-size: 36px;
     max-width: none;
@@ -254,11 +487,6 @@
     min-width: 0;
     padding: 0 12px;
     white-space: nowrap;
-  }
-  .hero-totals {
-    margin-top: 18px;
-    min-height: 3em;
-    font-size: 16px;
   }
   .home .sec-head {
     margin-bottom: 28px;

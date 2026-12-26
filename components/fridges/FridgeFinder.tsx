@@ -78,7 +78,7 @@ function Card({
         </div>
         <div>
           <dt>Hours</dt>
-          <dd>{place.kind === "fridge" ? "Open 24/7" : "Check before you go"}</dd>
+          <dd>{place.hours || "Check before you go"}</dd>
         </div>
         {close.length > 0 && (
           <div>

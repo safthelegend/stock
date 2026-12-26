@@ -219,7 +219,7 @@ function mascotSolidSVG(stateIn: string, opts: MascotOptions = {}): string {
     fw +
     '"' +
     line +
-    ' style="stroke:var(--accent);"></path></g>';
+    ' style="stroke:var(--smile);"></path></g>';
   const cy = Y + C.top * BH,
     r = 14;
   const coatD =
@@ -432,13 +432,13 @@ export function mascotSVG(stateIn: string, opts: MascotOptions = {}): string {
       '"></path>' +
       '<path data-mouth-stroke d="' +
       smile +
-      '" fill="none" stroke-width="14" stroke-linecap="round" style="stroke:var(--accent); opacity:' +
+      '" fill="none" stroke-width="14" stroke-linecap="round" style="stroke:var(--smile); opacity:' +
       (isRecord || isConfirmed ? 0 : 1) +
       '; transition:d 260ms cubic-bezier(0.16,1,0.3,1), opacity 220ms ease;"></path>' +
-      '<path data-mouth-o d="M151 170 Q127 170 127 192 Q127 214 151 214 Q175 214 175 192 Q175 170 151 170 Z" style="fill:var(--accent); opacity:' +
+      '<path data-mouth-o d="M151 170 Q127 170 127 192 Q127 214 151 214 Q175 214 175 192 Q175 170 151 170 Z" style="fill:var(--smile); opacity:' +
       (isRecord ? 1 : 0) +
       '; transition:opacity 220ms ease;"></path>' +
-      '<path data-mouth-grin d="M112 176 Q151 224 190 176 Q151 198 112 176 Z" style="fill:var(--accent); opacity:' +
+      '<path data-mouth-grin d="M112 176 Q151 224 190 176 Q151 198 112 176 Z" style="fill:var(--smile); opacity:' +
       (isConfirmed ? 1 : 0) +
       '; transition:opacity 220ms ease;"></path>';
   return (

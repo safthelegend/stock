@@ -1,36 +1,36 @@
 /* ---------- Count the Box palette ----------
-     This page wears the Count the Box colors (the burnt orange ground and the
+     This page wears the Count the Box colors (a deep green ground and the
      kraft box of its logo) in every theme, so these selectors are written to
      outrank the theme rules in site.css. The switch still works elsewhere. */
 :root[data-page="ml"],
 :root[data-page="ml"][data-theme] {
-  --bg: #a0501a;
-  --surface: #b05e22;
-  --tint: #b05e22;
-  --text: #fbf4ea;
-  --text-secondary: #f3dcc0;
-  --rule: rgba(251, 244, 234, 0.28);
-  --brand: #fbf4ea;
+  --bg: #1c3814;
+  --surface: #294b1f;
+  --tint: #294b1f;
+  --text: #f4f7ec;
+  --text-secondary: #d3e2c2;
+  --rule: rgba(244, 247, 236, 0.28);
+  --brand: #f4f7ec;
   --brand-press: #ffffff;
   --on-brand: #4a2c16;
-  --accent: #ffe8cc;
-  --accent-text: #ffe8cc;
-  --line: rgba(251, 244, 234, 0.22);
-  --line-soft: rgba(251, 244, 234, 0.12);
-  --brand-line: rgba(251, 244, 234, 0.35);
-  --brand-line-soft: rgba(251, 244, 234, 0.18);
-  --brand-line-mid: rgba(251, 244, 234, 0.5);
-  --nav-bg: rgba(160, 80, 26, 0.8);
+  --accent: #ffd04a;
+  --accent-text: #ffd04a;
+  --line: rgba(244, 247, 236, 0.22);
+  --line-soft: rgba(244, 247, 236, 0.12);
+  --brand-line: rgba(244, 247, 236, 0.35);
+  --brand-line-soft: rgba(244, 247, 236, 0.18);
+  --brand-line-mid: rgba(244, 247, 236, 0.5);
+  --nav-bg: rgba(28, 56, 20, 0.8);
   --mascot-fill: #edd5b3;
   --mascot-stroke: #4a2c16;
   /* read from the root by the box renderer */
-  --paper-shadow: rgba(70, 30, 6, 0.42);
+  --paper-shadow: rgba(8, 20, 4, 0.42);
   --box-shine: rgba(255, 246, 232, 0.55);
   color-scheme: dark;
 }
 :root[data-page="ml"] body {
-  background: #a0501a;
-  color: #fbf4ea;
+  background: #1c3814;
+  color: #f4f7ec;
 }
 :root[data-page="ml"] #themeToggle {
   display: none;
@@ -64,7 +64,7 @@
     sans-serif;
   font-weight: 700;
   font-size: 18px;
-  color: #ffe8cc;
+  color: #ffd04a;
 }
 .ml-title {
   margin: 0;
@@ -78,14 +78,14 @@
   font-size: clamp(46px, 7.4vw, 84px);
   line-height: 0.98;
   letter-spacing: -0.035em;
-  color: #fbf4ea;
+  color: #f4f7ec;
 }
 .ml-line {
   margin: 20px 0 0;
   max-width: 26ch;
   font-size: 19px;
   line-height: 1.45;
-  color: #f3dcc0;
+  color: #d3e2c2;
 }
 .ml-soon {
   display: inline-flex;
@@ -147,7 +147,7 @@
   position: absolute;
   width: 16%;
   height: 16%;
-  border: 0 solid #fbf4ea;
+  border: 0 solid #f4f7ec;
   opacity: calc(0.15 + var(--k) * 0.85);
   transition: opacity 120ms linear;
 }
@@ -181,8 +181,8 @@
   right: 18%;
   height: 3px;
   border-radius: 2px;
-  background: #fbf4ea;
-  box-shadow: 0 0 16px 5px rgba(251, 244, 234, 0.5);
+  background: #f4f7ec;
+  box-shadow: 0 0 16px 5px rgba(244, 247, 236, 0.5);
   top: var(--scan, 30%);
   opacity: var(--scanOn, 0);
 }
@@ -229,7 +229,7 @@
 .ml-det {
   position: absolute;
   box-sizing: border-box;
-  border: 2.5px solid #fbf4ea;
+  border: 2.5px solid #f4f7ec;
   border-radius: 7px;
   opacity: 0;
   transform: scale(1.25);
@@ -248,7 +248,7 @@
   margin-bottom: 3px;
   padding: 2px 6px 1px;
   border-radius: 4px;
-  background: #fbf4ea;
+  background: #f4f7ec;
   color: #4a2c16;
   font:
     600 12px/1.3 "Inter",
@@ -273,7 +273,7 @@
     sans-serif;
   font-weight: 500;
   font-size: 14px;
-  color: #f3dcc0;
+  color: #d3e2c2;
   transition: opacity 300ms ease;
 }
 .ml-cue.gone {

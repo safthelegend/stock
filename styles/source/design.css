@@ -67,7 +67,7 @@ nav.bar .links a[aria-current="page"],
 nav.bar .links a[aria-current="page"]:hover {
   color: var(--brand);
   box-shadow: none;
-  background-image: linear-gradient(var(--accent), var(--accent));
+  background-image: linear-gradient(currentColor, currentColor);
   background-size: 100% 2px;
 }
 @media (max-width: 880px) {
@@ -672,7 +672,7 @@ h2.sec-title > .anchor-link {
   grid-column: var(--col);
   padding: 22px 14px 0;
   text-align: center;
-  opacity: 0.5;
+  opacity: 0.75;
   transition: opacity 450ms ease;
 }
 .proc-text.is-current {

@@ -3,7 +3,8 @@
   --text: #1d1d1f;
   --text-secondary: #6c6c70;
   --brand: #2e5a22;
-  --accent: #e8871e;
+  --accent: #ffd04a;
+  --smile: #e8871e;
   --mascot-fill: #eaf2de;
   --mascot-stroke: #2e5a22;
   --on-brand: #ffffff;
@@ -15,7 +16,8 @@
     --text: #f0f2ec;
     --text-secondary: #9ba093;
     --brand: #8fbf6f;
-    --accent: #f0a040;
+    --accent: #ffd04a;
+    --smile: #e8871e;
     --mascot-fill: #252b1d;
     --mascot-stroke: #8fbf6f;
     --on-brand: #14170f;
@@ -27,7 +29,8 @@
   --text: #f0f2ec;
   --text-secondary: #9ba093;
   --brand: #8fbf6f;
-  --accent: #f0a040;
+  --accent: #ffd04a;
+  --smile: #e8871e;
   --mascot-fill: #252b1d;
   --mascot-stroke: #8fbf6f;
   --on-brand: #14170f;
@@ -38,7 +41,8 @@
   --text: #eaf2de;
   --text-secondary: #c4c9bc;
   --brand: #8fbf6f;
-  --accent: #f0a040;
+  --accent: #ffd04a;
+  --smile: #e8871e;
   --mascot-fill: #234618;
   --mascot-stroke: #8fbf6f;
   --on-brand: #1b3511;

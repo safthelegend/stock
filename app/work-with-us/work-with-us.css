@@ -33,7 +33,7 @@
   padding: 28px 22px 28px 18px;
   margin: 0 -18px;
   border-radius: 10px;
-  color: #2b170a;
+  color: #1e3815;
   transition:
     background-color 180ms ease,
     color 180ms ease;
@@ -59,7 +59,7 @@
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.005em;
-  color: #3a2416;
+  color: #3d4f1c;
 }
 .path-title {
   margin: 0;
@@ -79,7 +79,7 @@
   max-width: 46ch;
   font-size: 16px;
   line-height: 1.55;
-  color: #3a2416;
+  color: #3d4f1c;
 }
 .path-go {
   justify-self: end;
@@ -91,7 +91,7 @@
   font-family: var(--cb-display);
   font-weight: 700;
   font-size: 16px;
-  color: #2b170a;
+  color: #1e3815;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
@@ -104,8 +104,8 @@
 }
 .path:hover,
 .path:focus-within {
-  background: #2b170a;
-  color: #fff1d9;
+  background: #1e3815;
+  color: #fff8de;
 }
 .path:hover .path-for,
 .path:hover .path-text,
@@ -113,14 +113,14 @@
 .path:focus-within .path-for,
 .path:focus-within .path-text,
 .path:focus-within .path-go {
-  color: #fff1d9;
+  color: #fff8de;
 }
 .path:hover .path-go span,
 .path:focus-within .path-go span {
   transform: translateX(5px);
 }
 .path a:focus-visible {
-  outline: 3px solid #fff1d9;
+  outline: 3px solid #fff8de;
   outline-offset: 4px;
   border-radius: 4px;
 }

@@ -298,7 +298,39 @@ async function fetchTotals(signal?: AbortSignal): Promise<PublicTotals | null> {
   return asTotals({ lbs: decodeValue(j.fields?.lbs), count: decodeValue(j.fields?.count) });
 }
 
-/** The totals. Every page that shows them reads them here. */
+/** The totals, kept live. */
+export function watchPublicTotals({ onValue, onLost }: Watcher<PublicTotals>): () => void {
+  let stopLog: (() => void) | null = null;
+  const stopTotals = watchLive<PublicTotals | null>(
+    (fs, db, next, fail) =>
+      fs.onSnapshot(
+        fs.doc(db, "publicTotals", "log"),
+        { includeMetadataChanges: true }, // so "not there" is reported once the server says so
+        (snap) => {
+          if (snap.metadata.fromCache && !snap.exists()) return;
+          next(asTotals(snap.data()));
+        },
+        fail,
+      ),
+    fetchTotals,
+    {
+      onValue: (totals, live) => {
+        if (totals) onValue(totals, live);
+        else {
+          stopTotals();
+          stopLog = watchPublicLog({ onValue: (rows, l) => onValue(totalsOf(rows), l), onLost });
+        }
+      },
+      onLost,
+    },
+  );
+  return () => {
+    stopTotals();
+    stopLog?.();
+  };
+}
+
+/** The totals, once, for pages without a live listener. */
 export async function readPublicTotals(signal?: AbortSignal): Promise<PublicTotals> {
   const totals = await orSdk(
     () => fetchTotals(signal),

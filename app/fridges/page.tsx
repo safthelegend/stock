@@ -47,7 +47,7 @@ export default function FridgesPage() {
       <header id="top" className="cover fr-cover" aria-labelledby="frTitle" data-no-anchor="">
         <div className="wrap cover-grid">
           <div className="cover-copy">
-            <p className="cover-kicker">Free food, open 24/7</p>
+            <p className="cover-kicker">Free food</p>
             <h1 className="cover-title" id="frTitle">
               <span>Find a fridge</span> <span>near you.</span>
             </h1>

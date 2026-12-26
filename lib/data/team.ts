@@ -12,8 +12,9 @@ export interface Person {
   /** shown under the name */
   role: string;
   school: string;
-  /** "What they do", on the label under the card */
-  about: string;
+  /** "What they do", on the label under the card. Leave it out rather than
+      repeat someone else's: the card is then just a name and school. */
+  about?: string;
   /** an optional line of their own, under the role (old data-line) */
   line?: string;
 }
@@ -271,6 +272,11 @@ export const CREWS: Crew[] = [
         school: "Stuyvesant High School",
         about: "Keeps pickup logs, manifests, and temperature records organized and auditable.",
       },
+      {
+        name: "Takla Tsering",
+        role: "Site Operator",
+        school: "Midwood High School",
+      },
     ],
   },
   {
@@ -286,187 +292,151 @@ export const CREWS: Crew[] = [
         name: "Arefin Dhrubo",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Norayz Sohail",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Ahmet Sarisein",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Hamza Sattar",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Mohamed Arnob",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Josh Twae",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Muhammad Haad",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Mohammad Nuban",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Mohamed Tariq",
         role: "Volunteer",
         school: "Midwood High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Mohamad Riaz",
         role: "Volunteer",
         school: "Brooklyn Technical High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Taseen Khan",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "David Arroliga",
         role: "Volunteer",
         school: "Rachel Carson High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Rayan Hoque",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Dipam Das",
         role: "Volunteer",
         school: "James Madison High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Richard Yevdev",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "August Paris",
         role: "Volunteer",
         school: "Brooklyn Technical High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Zabir Choudhury",
         role: "Volunteer",
         school: "Benjamin N. Cardozo High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Shafeen Basher",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
-      },
-      {
-        name: "Takla Tsering",
-        role: "Volunteer",
-        school: "Midwood High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Jeremiah Rosario",
         role: "Volunteer",
         school: "Midwood High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Barack Hossain",
         role: "Volunteer",
         school: "Bronx High School of Science",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Arham Chaudhry",
         role: "Volunteer",
         school: "The Brooklyn Latin School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Jaami Patwary",
         role: "Volunteer",
         school: "Rachel Carson High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Abiyan Alam",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Mahadi Alam",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Nith Yamasinghe",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Andy Liu",
         role: "Volunteer",
         school: "Stuyvesant High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Jarif Saad",
         role: "Volunteer",
         school: "Academy of Hospitality and Tourism at Erasmus",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Liqi Chen",
         role: "Volunteer",
         school: "Midwood High School",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Ansel Lu",
         role: "Volunteer",
         school: "Queens High School for the Sciences at York College",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
       {
         name: "Jayson Rakowicz",
         role: "Volunteer",
         school: "Scholars’ Academy",
-        about: "Helps with food collection, packing, and pickup runs at their school.",
       },
     ],
   },

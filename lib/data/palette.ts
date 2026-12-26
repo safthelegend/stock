@@ -35,6 +35,12 @@ export const DEFAULT_PALETTE: PaletteItem[] = [
   },
   {
     kind: "page",
+    label: "School Food Recovery Act",
+    href: "/policy",
+    keywords: "policy law bill legislation city council curriculum lessons share table donate",
+  },
+  {
+    kind: "page",
     label: "Privacy Policy",
     href: "/privacy",
     keywords: "privacy data personal information cookies policy legal",

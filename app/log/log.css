@@ -937,3 +937,10 @@
     transition: none !important;
   }
 }
+
+/* On a phone the shipping label hangs below the box: keep the words clear. */
+@media (max-width: 860px) {
+  body[data-cover="green"] .cover-art:has(.ship) {
+    margin-bottom: 36px;
+  }
+}

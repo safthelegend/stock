@@ -787,7 +787,7 @@ export function createMascotBox(canvas: HTMLCanvasElement, opts: MascotBoxOption
     const edge = gv("--mascot-stroke") || "#2E5A22";
     const side = gv("--box-side") || fill;
     const inner = gv("--box-interior") || fill;
-    const accent = gv("--accent") || "#E8871E";
+    const accent = gv("--smile") || "#E8871E";
     const shineCol = getVar("--box-shine") || "rgba(255,255,255,0.7)";
     const hasShine = typeof state.shine === "number" && state.shine > 0 && state.shine < 1;
 

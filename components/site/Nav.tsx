@@ -15,6 +15,7 @@ export type NavKey =
   | "members"
   | "getting-started"
   | "privacy"
+  | "policy"
   | "roles";
 
 /* Four links and Sign in. Every other page is linked from the footer. */

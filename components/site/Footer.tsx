@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import CardboardBox from "./CardboardBox";
+import FoodSticker from "./FoodSticker";
 import type { NavKey } from "./Nav";
 import SiteLink from "./SiteLink";
 
@@ -10,6 +11,7 @@ const FOOT_LINKS: { key: NavKey; href: string; label: string }[] = [
   { key: "why", href: "/why", label: "About" },
   { key: "team", href: "/team", label: "Team" },
   { key: "partners", href: "/partners", label: "Partners & Press" },
+  { key: "policy", href: "/policy", label: "Policy" },
   { key: "getting-started", href: "/getting-started", label: "Getting Started" },
   { key: "machine-learning", href: "/machine-learning", label: "Machine Learning" },
 ];
@@ -36,7 +38,17 @@ export default function Footer({
   const cur = (k: NavKey) => (current === k ? "page" : undefined);
   return (
     <footer className="site-foot">
-      {peek && <CardboardBox as="span" className="foot-peek" tone="green" aria-hidden="true" />}
+      {peek && (
+        <>
+          <span className="foot-foods" aria-hidden="true">
+            <FoodSticker food="banana" />
+            <FoodSticker food="apple" />
+            <FoodSticker food="milk" />
+            <FoodSticker food="orange" />
+          </span>
+          <CardboardBox as="span" className="foot-peek" tone="green" aria-hidden="true" />
+        </>
+      )}
       <div className="wrap">
         <div className="foot-main">
           <SiteLink className="foot-brand" href="/">
@@ -44,7 +56,7 @@ export default function Footer({
             <span>
               <span className="foot-name">Stock The Block</span>{" "}
               <span className="foot-tag">
-                Student-run food recovery across NYC &amp; Long Island.
+                Student-run food recovery across NYC, California, and Long Island.
               </span>
             </span>
           </SiteLink>

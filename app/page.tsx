@@ -1,7 +1,8 @@
-import HeroTotals from "@/components/home/HeroTotals";
+import HeroArt from "@/components/home/HeroArt";
 import LatestDelivery from "@/components/home/LatestDelivery";
 import NetworkSection from "@/components/home/NetworkSection";
 import ProcessStepper from "@/components/home/ProcessStepper";
+import FoodSticker, { type Food } from "@/components/site/FoodSticker";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
@@ -17,7 +18,7 @@ import type { Metadata } from "next";
 const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
 
 export const metadata: Metadata = {
-  title: { absolute: "Stock The Block" },
+  title: { absolute: "Stock The Block: NYC school food rescue" },
   alternates: { canonical: "/" },
   description:
     "A student-run program moving sealed surplus cafeteria food from NYC schools to nearby food banks/community fridges, with every delivery on a public log.",
@@ -40,14 +41,24 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Stock The Block", images: OG_IMAGE },
 };
 
-const JOIN_WAYS = [
-  { as: "student", who: "For students", what: "Join a crew." },
-  { as: "school", who: "For schools", what: "Start it at your school." },
-  { as: "dropoff", who: "For food banks & fridges", what: "Become a drop-off." },
+const JOIN_WAYS: { as: string; food: Food; who: string; what: string }[] = [
+  { as: "student", food: "apple", who: "For students", what: "Join a crew." },
+  { as: "school", food: "milk", who: "For schools", what: "Start it at your school." },
+  { as: "dropoff", food: "orange", who: "For food banks & fridges", what: "Become a drop-off." },
 ];
 
 /* The logo row: every partner with somewhere to link to. */
 const PARTNER_LOGOS = PARTNER_ORGS.filter((p) => p.kicker === "Partner" && p.logoHref);
+/** A few stickers at the end of a section's heading. */
+function Foods({ list }: { list: Food[] }) {
+  return (
+    <span className="sec-foods" aria-hidden="true">
+      {list.map((f) => (
+        <FoodSticker key={f} food={f} />
+      ))}
+    </span>
+  );
+}
 const NEWS12 = PRESS.find((p) => p.mark === "endorse-news12");
 
 export default function Home() {
@@ -66,20 +77,23 @@ export default function Home() {
 
       <main>
         <header id="top" className="hero" data-no-anchor="">
-          <div className="wrap">
-            <h1 className="hero-h1">
-              Connecting schools’ leftover lunch food to local food banks/community fridges.{" "}
-              <em>Every meal tracked.</em>
-            </h1>
-            <div className="cover-actions">
-              <SiteLink href="/work-with-us" className="cover-btn">
-                Work with us
-              </SiteLink>
-              <SiteLink href="/fridges" className="cover-btn ghost">
-                Find a fridge
-              </SiteLink>
+          <div className="wrap hero-grid">
+            <HeroArt />
+            <div>
+              <h1 className="hero-h1">
+                Connecting schools’ leftover lunch food to local food banks/community fridges.{" "}
+                <em>Every meal tracked.</em>
+              </h1>
+              <p className="hero-where">Run by students across NYC, California, and Long Island.</p>
+              <div className="cover-actions">
+                <SiteLink href="/work-with-us" className="cover-btn">
+                  Work with us
+                </SiteLink>
+                <SiteLink href="/fridges" className="cover-btn ghost">
+                  Find a fridge
+                </SiteLink>
+              </div>
             </div>
-            <HeroTotals />
           </div>
         </header>
 
@@ -89,6 +103,7 @@ export default function Home() {
               <h2 className="sec-title" id="latestHd">
                 Latest delivery
               </h2>
+              <Foods list={["apple", "milk", "carrot"]} />
             </header>
             <LatestDelivery />
           </div>
@@ -103,6 +118,7 @@ export default function Home() {
               <p className="sec-lede">
                 Four steps take food from a school to a community fridge the same afternoon.
               </p>
+              <Foods list={["orange", "juice", "banana"]} />
             </header>
             <ProcessStepper />
           </div>
@@ -117,6 +133,7 @@ export default function Home() {
               <h2 className="sec-title" id="partnersHd">
                 Partners &amp; Press
               </h2>
+              <Foods list={["milk", "orange", "apple"]} />
             </header>
             <ul className="logo-row">
               {PARTNER_LOGOS.map((p) => (
@@ -161,6 +178,7 @@ export default function Home() {
               {JOIN_WAYS.map((w) => (
                 <li key={w.as}>
                   <SiteLink href={"/work-with-us?as=" + w.as + "#join"}>
+                    <FoodSticker food={w.food} />
                     <span className="jc-who">{w.who}</span>
                     <span className="jc-what">{w.what}</span>
                   </SiteLink>
