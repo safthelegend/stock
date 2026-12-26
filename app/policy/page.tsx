@@ -21,7 +21,7 @@ import { CONTACT_EMAIL } from "@/lib/data/workWithUs";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 
-const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
+const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "School Food Recovery Act: Stock The Block" },
@@ -78,8 +78,8 @@ export default function PolicyPage() {
                 School Food Recovery Act
               </h1>
               <p className="cover-line">
-                We’re students writing a New York City law, so good school food gets donated instead
-                of thrown out.
+                We’re students writing a New York City law that would require every school to donate
+                its good leftover food instead of throwing it out.
               </p>
             </div>
             <div className="po-art">
@@ -155,7 +155,12 @@ export default function PolicyPage() {
 
         <section className="po-sec po-tenets" aria-labelledby="tenetsHd">
           <div className="wrap">
-            <h2 id="tenetsHd">What the law would do</h2>
+            <div className="po-hd">
+              <h2 id="tenetsHd">What the law would do</h2>
+              <span className="po-stamp" aria-hidden="true">
+                Required
+              </span>
+            </div>
             <ul>
               {TENETS.map((t) => (
                 <li key={t.title}>
@@ -242,7 +247,7 @@ export default function PolicyPage() {
         </section>
       </main>
 
-      <Footer current="policy" peek={false} />
+      <Footer current="policy" />
       <SiteEffects progress offline palette />
     </>
   );

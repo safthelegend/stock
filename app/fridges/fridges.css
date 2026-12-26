@@ -1,3 +1,9 @@
+:root {
+  --fr-ink: #22391a;
+}
+:root[data-theme="dark"] {
+  --fr-ink: #55703f;
+}
 /* ---- the cover: a fridge, and the box that fills it ---- */
 .fr-art {
   width: min(100%, 420px);
@@ -38,7 +44,6 @@
   gap: 18px 24px;
   margin-bottom: 28px;
 }
-/* Headings sit at the left here, over the list, with their smile under them. */
 .fr .sec-title,
 .fr-about .sec-title {
   width: fit-content;
@@ -80,7 +85,7 @@
 }
 .fr-card {
   padding: 20px 22px 22px;
-  border: 2.5px solid var(--brand);
+  border: 2.5px solid var(--fr-ink);
   border-radius: 14px;
   background: var(--surface);
   scroll-margin: 90px;
@@ -88,7 +93,7 @@
 }
 .fr-card.is-on {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 .fr-top {
   display: flex;
@@ -100,10 +105,10 @@
 .fr-card h3 {
   margin: 0;
   font:
-    700 18px/1.3 "Plus Jakarta Sans",
+    800 23px/1.15 "Plus Jakarta Sans",
     system-ui,
     sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
 }
 .fr-ago,
 .fr-key span {
@@ -234,6 +239,7 @@
 
 .fr-about {
   padding-top: 84px;
+  padding-bottom: 88px;
 }
 .fr-about ul {
   display: grid;
@@ -302,9 +308,48 @@
   }
 }
 
-.fr .sec-title::after,
 .fr-card .fr-facts {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 2px dashed var(--brand-line-mid);
+}
+
+/* the map, in the home page map's colours */
+.fr-map .pm-shell {
+  border: 3px solid var(--fr-ink);
+  border-radius: 14px;
+  background: #b9dcf0;
+}
+.fr-map .pm-canvas {
+  background: #b9dcf0;
+}
+.fr-map .pm-land {
+  fill: #f1f4dc;
+  stroke: #cfe0ae;
+}
+:root[data-theme="dark"] .fr-map :is(.pm-shell, .pm-canvas) {
+  background: #16303f;
+}
+:root[data-theme="dark"] .fr-map .pm-land {
+  fill: #2b3a22;
+  stroke: #3a5130;
+}
+.fr-map .pm-pin {
+  border-width: 2.5px;
+}
+.fr-map .pm-gate {
+  border: 2.5px solid #22391a;
+  border-radius: 9px;
+  background: #fffdf7;
+  color: #22391a;
+  font-weight: 700;
+}
+.fr .sec-title {
+  font-size: clamp(42px, 5.2vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.fr-about .sec-title {
+  font-size: clamp(36px, 4.4vw, 56px);
+  letter-spacing: -0.05em;
 }

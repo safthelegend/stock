@@ -21,7 +21,7 @@ import { LOGGER_DIAGRAM } from "@/lib/data/kitArt";
 import { DELIVERING_COUNT, numberWord, SITES } from "@/lib/data/sites";
 import type { Metadata } from "next";
 
-const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
+const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "Getting started: Stock The Block" },

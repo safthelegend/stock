@@ -272,10 +272,6 @@ function TrendSvg({
         onPointerLeave={leave}
       >
         <defs>
-          <linearGradient id={id + "g"} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" style={{ stopColor: "var(--brand)", stopOpacity: 0.26 }} />
-            <stop offset="1" style={{ stopColor: "var(--brand)", stopOpacity: 0 }} />
-          </linearGradient>
           <clipPath id={id + "a"}>
             <rect ref={rectARef} x="0" y="0" width={animate ? 0 : W} height={H} />
           </clipPath>
@@ -312,7 +308,7 @@ function TrendSvg({
           {projLine && <path className="tr-proj" d={projLine} />}
         </g>
         <g clipPath={"url(#" + id + "a)"}>
-          <path className="tr-area" fill={"url(#" + id + "g)"} d={area} />
+          <path className="tr-area" fill="var(--tint)" d={area} />
           <path className="tr-line" d={line} />
         </g>
         {hitX !== null && (

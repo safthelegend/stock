@@ -186,7 +186,7 @@ export default function MLScene({ children }: { children: ReactNode }) {
               width={520}
               height={520}
               role="img"
-              aria-label="A kraft cardboard Stock The Block box with a smiling face. As you scroll, its lid opens, apples and bananas lift out, camera corners close in around it and a tally counts each item."
+              aria-label="A cardboard Stock The Block box with a smiling face. As you scroll, its lid opens, apples and bananas lift out, camera corners close in around it and a tally counts each item."
             />
             <div className="ml-frame" id="mlFrame" aria-hidden="true" ref={frameRef}>
               <span className="ml-corner tl" />

@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 
 const OG_ALT =
   "Stock The Block: reducing in-school food waste, one meal at a time. Built by students, for the people.";
-const OG = "https://stocktheblock.com/og-image.png?v=2";
+const OG = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "Team Roles: Stock The Block" },
@@ -22,21 +22,32 @@ export const metadata: Metadata = {
 export default function RolesPage() {
   return (
     <>
-      <PageSetup sheets={["site"]} css="app/roles/roles.css" />
+      <PageSetup
+        sheets={["site", "design", "cardboard"]}
+        lateCss="app/roles/roles.css"
+        bodyClass="has-cover"
+        bodyAttrs={{ "data-cover": "cream" }}
+      />
       <a className="skip-link" href="#top">
         Skip to content
       </a>
       <Nav current="roles" />
 
       <main>
-        <header id="top" className="wrap roles-head">
-          <SiteLink className="roles-back" href="/team">
-            Back to the team
-          </SiteLink>
-          <h1>Team Roles</h1>
-          <p className="body-p">What each role on the team is responsible for.</p>
+        <header id="top" className="cover roles-cover" aria-labelledby="rolesHd">
+          <div className="wrap">
+            <h1 className="cover-title" id="rolesHd">
+              Many hands, one box.
+            </h1>
+            <p className="cover-line">What each role on the team is responsible for.</p>
+            <div className="cover-actions">
+              <SiteLink className="cover-btn" href="/team">
+                Meet the team
+              </SiteLink>
+            </div>
+          </div>
         </header>
-        <ul className="roles-list">
+        <ul className="wrap roles-list">
           {ROLES.map((r) => (
             <li className="role" key={r.name}>
               <h2 className="role-name">{r.name}</h2>
@@ -46,7 +57,7 @@ export default function RolesPage() {
         </ul>
       </main>
 
-      <Footer current="roles" peek={false} />
+      <Footer current="roles" />
       <SiteEffects />
     </>
   );

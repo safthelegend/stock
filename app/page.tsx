@@ -18,7 +18,7 @@ import type { Metadata } from "next";
 /* The home page: hero, latest delivery, how it works, map, partners and
    press, work with us. */
 
-const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
+const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "Stock The Block: NYC school food rescue" },

@@ -10,7 +10,7 @@ import { TRK_FRIDGE_SVG } from "@/lib/data/trackingArt";
 import stations from "@/lib/data/transit/stations.json";
 import type { Metadata } from "next";
 
-const OG = "https://stocktheblock.com/og-image.png?v=2";
+const OG = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "Find a fridge: Stock The Block" },

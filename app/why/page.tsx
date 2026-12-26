@@ -11,7 +11,7 @@ import WhyStats from "@/components/why/WhyStats";
 import { TORN_FILTERS, WHY_LIMITS, WHY_SOURCES } from "@/lib/data/why";
 import type { Metadata } from "next";
 
-const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
+const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "Why now: Stock The Block" },
@@ -278,8 +278,8 @@ export default function WhyPage() {
           <div className="wrap">
             <h2 id="whyActHd">So we’re writing a law.</h2>
             <p>
-              The School Food Recovery Act would have New York City schools donate good food instead
-              of throwing it out.
+              The School Food Recovery Act would require New York City schools to donate good food
+              instead of throwing it out.
             </p>
             <SiteLink className="cover-btn" href="/policy">
               See the plan

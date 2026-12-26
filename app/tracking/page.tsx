@@ -13,7 +13,7 @@ import { TRK_STEPS, type TrkRun } from "@/lib/data/tracking";
 import { TRK_FRIDGE_SVG, TRK_STREET_HTML } from "@/lib/data/trackingArt";
 import type { Metadata } from "next";
 
-const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
+const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "How we track every box: Stock The Block" },

@@ -1,3 +1,9 @@
+:root {
+  --log-ink: #22391a;
+}
+:root[data-theme="dark"] {
+  --log-ink: #55703f;
+}
 /* The page opens with its green cover (assets/cardboard.css); the log
      itself sits underneath, on the theme's own ground. */
 #log {
@@ -19,12 +25,12 @@
     "Segoe UI",
     sans-serif;
   font-weight: 600;
-  font-size: 13px;
-  padding: 8px 14px;
-  border-radius: 999px;
+  font-size: 15px;
+  padding: 9px 17px;
+  border-radius: 10px;
   cursor: pointer;
-  border: 1px solid var(--brand-line-mid);
-  color: var(--brand);
+  border: 2.5px solid var(--log-ink);
+  color: var(--text);
   background: var(--surface);
   transition:
     background-color 160ms ease,
@@ -39,8 +45,8 @@
 .manifest {
   margin-top: 20px;
   background: var(--surface);
-  border: 1px solid var(--brand-line);
-  border-radius: 12px;
+  border: 3px solid var(--log-ink);
+  border-radius: 14px;
   overflow: hidden;
 }
 .mhead {
@@ -68,7 +74,6 @@
   margin: 0;
   font: inherit;
   font-weight: 500;
-  letter-spacing: 0.12em;
   color: var(--text);
 }
 /* each day in the log is bulleted with the box's face */
@@ -82,7 +87,7 @@
   flex: none;
   width: 22px;
   height: 22px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='5' width='42' height='40' rx='7' fill='%23EED7B2' stroke='%233A2416' stroke-width='3.6'/%3E%3Cpath d='M3 16H45' stroke='%233A2416' stroke-width='3.2'/%3E%3Cpath d='M10.5 30L15.5 24.5L20.5 30M27.5 30L32.5 24.5L37.5 30' fill='none' stroke='%233A2416' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 35.5Q24 39.5 29 35.5' fill='none' stroke='%23E8871E' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='5' width='42' height='40' rx='7' fill='%23C8E2A8' stroke='%2322391A' stroke-width='3.6'/%3E%3Cpath d='M3 16H45' stroke='%2322391A' stroke-width='3.2'/%3E%3Cpath d='M10.5 30L15.5 24.5L20.5 30M27.5 30L32.5 24.5L37.5 30' fill='none' stroke='%2322391A' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 35.5Q24 39.5 29 35.5' fill='none' stroke='%23E8871E' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
 .day.is-open > .day-head .day-date::before {
@@ -124,7 +129,7 @@
   display: block;
 }
 .day {
-  border-bottom: 1px solid var(--brand-line-soft);
+  border-bottom: 2px dashed var(--brand-line-mid);
 }
 .day:last-child {
   border-bottom: none;
@@ -160,9 +165,9 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.03em;
 }
 .day-sum {
   font-size: 14px;
@@ -522,8 +527,8 @@
 .trend {
   margin-top: 28px;
   background: var(--surface);
-  border: 1px solid var(--brand-line);
-  border-radius: 12px;
+  border: 3px solid var(--log-ink);
+  border-radius: 14px;
   padding: 24px 24px 18px;
 }
 .trend[hidden] {

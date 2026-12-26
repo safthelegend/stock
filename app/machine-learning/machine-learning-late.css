@@ -12,7 +12,7 @@
   --rule: rgba(244, 247, 236, 0.28);
   --brand: #f4f7ec;
   --brand-press: #ffffff;
-  --on-brand: #4a2c16;
+  --on-brand: #22391a;
   --accent: #ffd04a;
   --accent-text: #ffd04a;
   --line: rgba(244, 247, 236, 0.22);
@@ -21,8 +21,8 @@
   --brand-line-soft: rgba(244, 247, 236, 0.18);
   --brand-line-mid: rgba(244, 247, 236, 0.5);
   --nav-bg: rgba(28, 56, 20, 0.8);
-  --mascot-fill: #edd5b3;
-  --mascot-stroke: #4a2c16;
+  --mascot-fill: #c8e2a8;
+  --mascot-stroke: #22391a;
   /* read from the root by the box renderer */
   --paper-shadow: rgba(8, 20, 4, 0.42);
   --box-shine: rgba(255, 246, 232, 0.55);
@@ -94,9 +94,9 @@
   margin: 28px 0 0;
   padding: 9px 16px 8px;
   border-radius: 999px;
-  background: #edd5b3;
-  color: #4a2c16;
-  border: 2.5px solid #4a2c16;
+  background: #ffd04a;
+  color: #22391a;
+  border: 2.5px solid #22391a;
   font-family:
     "Plus Jakarta Sans",
     -apple-system,
@@ -111,12 +111,6 @@
   height: 8px;
   border-radius: 50%;
   background: #e08a2e;
-  animation: mlBlink 1.2s ease-in-out infinite;
-}
-@keyframes mlBlink {
-  50% {
-    opacity: 0.25;
-  }
 }
 
 /* The box's own palette, read by createMascotBox through varsFrom. */
@@ -124,11 +118,11 @@
   position: relative;
   justify-self: center;
   width: min(520px, 100%);
-  --mascot-fill: #edd5b3;
-  --mascot-stroke: #4a2c16;
-  --box-side: #c99a66;
-  --box-interior: #7a4724;
-  --accent: #e08a2e;
+  --mascot-fill: #c8e2a8;
+  --mascot-stroke: #22391a;
+  --box-side: #8dbb68;
+  --box-interior: #2e5a22;
+  --smile: #e8871e;
 }
 .ml-boxwrap canvas {
   display: block;
@@ -182,7 +176,6 @@
   height: 3px;
   border-radius: 2px;
   background: #f4f7ec;
-  box-shadow: 0 0 16px 5px rgba(244, 247, 236, 0.5);
   top: var(--scan, 30%);
   opacity: var(--scanOn, 0);
 }
@@ -198,12 +191,12 @@
   opacity: calc(var(--k) * 1);
 }
 .ml-tally circle {
-  fill: #edd5b3;
-  stroke: #4a2c16;
+  fill: #c8e2a8;
+  stroke: #22391a;
   stroke-width: 5;
 }
 .ml-tally line {
-  stroke: #4a2c16;
+  stroke: #22391a;
   stroke-width: 6;
   stroke-linecap: round;
   opacity: 0;
@@ -249,7 +242,7 @@
   padding: 2px 6px 1px;
   border-radius: 4px;
   background: #f4f7ec;
-  color: #4a2c16;
+  color: #22391a;
   font:
     600 12px/1.3 "Inter",
     -apple-system,
@@ -289,10 +282,5 @@
   }
   .ml-boxwrap {
     width: min(320px, 82%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ml-soon i {
-    animation: none;
   }
 }

@@ -437,9 +437,6 @@
   top: -7.2cqw;
   width: 80cqw;
 }
-.trk-page + .site-foot {
-  margin-top: 0;
-}
 
 @media (max-width: 860px) {
   .trk-cover .cover-art {

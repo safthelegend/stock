@@ -877,41 +877,12 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 /* the heading underline is a small smile now */
 
 /* the box peeking over the footer's top edge */
-.site-foot {
-  position: relative;
-  margin-top: 72px;
-  border-top: 2px dashed var(--line);
-}
-.foot-peek {
-  position: absolute;
-  right: 7%;
-  bottom: 100%;
-  width: 124px;
-  height: 52px;
-  overflow: hidden;
-  display: block;
-}
-/* just the lid and the eyes, over the footer's edge */
-.foot-peek .bx {
-  --bx-ow: 9;
-  position: absolute;
-  left: 0;
-  top: -42px;
-  width: 124px;
-}
-.foot-peek .bx-ground {
-  display: none;
-}
-.site-foot:has(.foot-brand:hover) .foot-peek .bx-body {
-  animation: bxHop 640ms cubic-bezier(0.3, 1.4, 0.5, 1);
-}
 
 /* --- reduced motion: everything lands on its finished frame -------------- */
 @media (prefers-reduced-motion: reduce) {
   .bx-eyes,
   .bx.is-hop .bx-body,
   .cover:has(.cover-btn:hover, .cover-btn:focus-visible) .bx-main .bx-body,
-  .site-foot:has(.foot-brand:hover) .foot-peek .bx-body,
   .mile-rider .bx-mini {
     animation: none !important;
   }
@@ -988,9 +959,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
     top: -26px;
     font-size: 9.5px;
   }
-  .foot-peek {
-    right: 20px;
-  }
 }
 @media print {
   .cover {
@@ -1001,8 +969,7 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   .cover::after,
   .cover::before,
   .cover-art,
-  .mile-rider,
-  .foot-peek {
+  .mile-rider {
     display: none !important;
   }
 }
@@ -1013,22 +980,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   flex: none;
   width: calc(var(--fw) * var(--u, 0.5px));
   overflow: visible;
-}
-/* a row of them standing on the footer's line, beside the box */
-.foot-foods {
-  position: absolute;
-  right: calc(7% + 134px);
-  bottom: 100%;
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-}
-.foot-foods .sticker {
-  --u: 0.34px;
-  margin-bottom: -2px;
-}
-.foot-foods .sticker:nth-child(1) {
-  rotate: -8deg;
 }
 
 /* a few of them at the end of a heading's row */
@@ -1070,16 +1021,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   .food-row {
     --u: 0.4px;
     margin: -8px -6px -8px 0;
-  }
-  /* three of them, big enough to see their faces */
-  .foot-foods {
-    gap: 0;
-  }
-  .foot-foods .sticker {
-    --u: 0.4px;
-  }
-  .foot-foods .sticker:nth-child(1) {
-    display: none;
   }
   .food-row .sticker:nth-child(n + 2),
   :not(.sec-head) > .food-row {
@@ -1172,4 +1113,122 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   display: block;
   width: 100%;
   overflow: visible;
+}
+
+/* --- the footer: the bottom of the box, in every theme ------------------- */
+.site-foot {
+  --text: #1e3815;
+  --text-secondary: #33502a;
+  --brand: #1e3815;
+  --line-soft: rgba(34, 57, 26, 0.35);
+  position: relative;
+  border-top: 3.5px solid #22391a;
+  background: #c8e2a8;
+  color: #1e3815;
+}
+.foot-flaps {
+  display: block;
+  height: 34px;
+  border-bottom: 3.5px solid #22391a;
+  background: #b2d48d;
+}
+.foot-flaps::after {
+  content: "";
+  display: block;
+  width: 3.5px;
+  height: 100%;
+  margin: 0 auto;
+  background: #22391a;
+}
+.site-foot .foot-main {
+  align-items: flex-start;
+  padding: 52px 0 36px;
+}
+.site-foot .foot-brand img {
+  width: 66px;
+}
+.site-foot .foot-name {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.site-foot .foot-tag {
+  max-width: 30ch;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.site-foot .foot-links {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 13px 44px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.site-foot .foot-links a,
+.site-foot .foot-legal a {
+  color: #1e3815;
+}
+.site-foot :is(.foot-links, .foot-legal) a:is(:hover, [aria-current="page"]) {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 5px;
+}
+/* handling marks, printed on the cardboard */
+.foot-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  margin: 0;
+  padding: 0 0 30px;
+  font: 700 15px/1 var(--cb-display);
+}
+.foot-marks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.foot-marks svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: #22391a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site-foot .foot-base {
+  border-top: 2.5px dashed #22391a;
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .site-foot .foot-main {
+    padding: 38px 0 30px;
+  }
+  .site-foot .foot-links {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 14px 36px;
+  }
+  .foot-marks {
+    gap: 14px 26px;
+    font-size: 14px;
+  }
+  .foot-marks svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* --- small touches: buttons press, the box blinks when you reach for it --- */
+:is(.cover-btn, .fr-btn, .pb-play, .map-gate, .pm-gate, .trk-end-btn, .join button):active {
+  transform: translateY(2px) scale(0.98);
+  transition-duration: 60ms;
+}
+.bx:is(:hover, :active) .bx-eyes {
+  animation: bxBlinkNow 340ms ease-in-out 1;
+}
+@keyframes bxBlinkNow {
+  45% {
+    transform: scaleY(0.1);
+  }
 }

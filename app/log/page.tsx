@@ -14,14 +14,14 @@ export const metadata: Metadata = {
   openGraph: {
     images: [
       {
-        url: "https://stocktheblock.com/og-image.png?v=2",
+        url: "https://stocktheblock.com/og-image.png?v=3",
         width: 1200,
         height: 630,
         alt: "Stock The Block: reducing in-school food waste, one meal at a time. Built by students, for the people.",
       },
     ],
   },
-  twitter: { card: "summary_large_image", images: "https://stocktheblock.com/og-image.png?v=2" },
+  twitter: { card: "summary_large_image", images: "https://stocktheblock.com/og-image.png?v=3" },
 };
 
 export default function LogPage() {

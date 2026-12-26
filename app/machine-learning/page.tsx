@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 
 /* Machine Learning: Count the Box (was machine-learning.html). */
 
-const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
+const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "Machine Learning: Stock The Block" },
@@ -31,7 +31,7 @@ export default function MachineLearningPage() {
   return (
     <>
       <PageSetup
-        sheets={["site", "scenes", "design"]}
+        sheets={["site", "scenes", "design", "cardboard"]}
         lateCss="app/machine-learning/machine-learning-late.css"
         htmlAttrs={{ "data-page": "ml" }}
       />
@@ -49,7 +49,7 @@ export default function MachineLearningPage() {
           </p>
         </div>
       </MLScene>
-      <Footer current="machine-learning" peek={false} />
+      <Footer current="machine-learning" />
       <SiteEffects />
     </>
   );

@@ -15,13 +15,18 @@ export const STATE_BILL = "https://www.nysenate.gov/legislation/bills/2025/A8508
 export const TENETS: { food: Food; title: string; body: string }[] = [
   {
     food: "apple",
-    title: "Schools donate what’s left.",
-    body: "Sealed food nobody takes from the share table goes to a pantry or community fridge. That should be the rule, not a favor.",
+    title: "Donating is required.",
+    body: "Every school has to send the sealed food nobody takes to a food pantry, food bank or community fridge. It’s the rule, not a favor.",
+  },
+  {
+    food: "orange",
+    title: "The city enforces it.",
+    body: "Every building reports what it donated, and the city publishes it each year. A school that isn’t donating gets a deadline to start.",
   },
   {
     food: "banana",
-    title: "Schools team up with neighbors.",
-    body: "Each school partners with a food pantry, food bank or community fridge nearby, and has a backup for days when one is full.",
+    title: "Every school has a partner.",
+    body: "Each school must sign up a pantry, food bank or community fridge nearby, plus a backup for days when one is full.",
   },
   {
     food: "carrot",
@@ -37,11 +42,6 @@ export const TENETS: { food: Food; title: string; body: string }[] = [
     food: "juice",
     title: "It stays safe.",
     body: "Sealed food and whole fruit only. Anything cold travels on ice and goes straight into a fridge.",
-  },
-  {
-    food: "orange",
-    title: "The city counts it.",
-    body: "A public report each year on what every school building donated. Today the city doesn’t track how much food its schools waste.",
   },
 ];
 

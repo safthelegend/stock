@@ -9,7 +9,7 @@ import JoinForm from "@/components/work-with-us/JoinForm";
 import WorkWithUsEffects from "@/components/work-with-us/WorkWithUsEffects";
 import type { Metadata } from "next";
 
-const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=2";
+const OG_IMAGE = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "Work With Us: Stock The Block" },

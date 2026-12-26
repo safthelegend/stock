@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 
 const OG_ALT =
   "Stock The Block: reducing in-school food waste, one meal at a time. Built by students, for the people.";
-const OG = "https://stocktheblock.com/og-image.png?v=2";
+const OG = "https://stocktheblock.com/og-image.png?v=3";
 
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy: Stock The Block" },
@@ -519,7 +519,7 @@ export default function PrivacyPage() {
         </article>
       </main>
 
-      <Footer current="privacy" peek={false} />
+      <Footer current="privacy" />
       <SiteEffects progress offline />
     </>
   );
