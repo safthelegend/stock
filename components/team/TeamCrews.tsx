@@ -1,6 +1,5 @@
 "use client";
 
-import BoxFace from "@/components/site/BoxFace";
 import CardboardBox from "@/components/site/CardboardBox";
 import { logoVar } from "@/lib/data/emblems";
 import { CREWS, schoolStamp, schoolTint, type CrewKey, type Person } from "@/lib/data/team";
@@ -41,21 +40,21 @@ function PersonCard({
   open: boolean;
   onToggle: () => void;
 }) {
-  const t = schoolTint(p.school);
+  const { tint } = schoolTint(p.school);
   const line = (p.line || "").trim();
   const face = (
     <>
-      <span className="p-head">
-        <BoxFace className="p-ava" tint={t.tint} ink={t.ink} />
+      <span className="p-lid" style={{ background: tint }} aria-hidden="true" />
+      <span className="p-body">
         <span className="p-id">
           <span className="p-name">{p.name}</span>
           {p.role !== "Volunteer" && <span className="p-role">{p.role}</span>}
           {line && <span className="p-line">{line}</span>}
         </span>
-        <Stamp school={p.school} />
-      </span>
-      <span className="p-foot">
-        <span className="p-school">{p.school}</span>
+        <span className="p-foot">
+          <Stamp school={p.school} />
+          <span className="p-school">{p.school}</span>
+        </span>
         {p.about && (
           <span className="p-more" id={id}>
             {p.about}

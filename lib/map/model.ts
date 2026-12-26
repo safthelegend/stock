@@ -13,7 +13,8 @@ export const TILE_ATTR =
 /* Same five-class ramp and breakpoints the legend prints, so the map reads
    without colour. */
 export const BREAKS = [10, 20, 30, 40];
-export const RAMP_OPACITY = [0.22, 0.38, 0.55, 0.73, 0.9];
+/** The ramp's colours are --ramp-0 to --ramp-4 (home-late.css). */
+export const RAMP_N = BREAKS.length + 1;
 
 export function classOf(v: number | null | undefined): number {
   if (v === null || v === undefined) return -1;
@@ -55,7 +56,6 @@ export interface Controller {
   start(): void;
   togglePlay(): void;
   scrub(t: number): void;
-  setSpeed(x: number): void;
   setReduced(r: boolean): void;
 }
 
@@ -94,7 +94,6 @@ export const TL = {
   END: TODAY_MS + 15100,
 };
 export const SEED_STOPS = [14, 27]; /* how far the bloom has got by 3B and 3C */
-export const SPEEDS = [1, 2, 5];
 
 export function fmtTime(ms: number): string {
   const s = Math.round(ms / 1000);

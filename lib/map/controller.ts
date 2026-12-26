@@ -5,7 +5,6 @@ import type * as Leaflet from "leaflet";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import {
   GEO_URL,
-  RAMP_OPACITY,
   SEED_STOPS,
   SITES_URL,
   TILES,
@@ -45,6 +44,17 @@ interface MapOptions {
   setPlaying: Dispatch<SetStateAction<boolean>>;
 }
 
+/** "Midwood High School" -> "Midwood": what fits on a map. */
+function shortName(name: string): string {
+  return name
+    .replace(/ High School of Science$/, " Science")
+    .replace(/ (Memorial )?High School.*$/, "")
+    .replace(/ Community (Fridge|Center).*$/, "")
+    .replace(/^Benjamin N\. /, "")
+    .replace(/^William Cullen /, "")
+    .replace(/ Schools$/, "");
+}
+
 export function mountNetworkMap({
   host,
   hud,
@@ -74,6 +84,7 @@ export function mountNetworkMap({
            and the zoom control needs the range before that. */
       minZoom: 9,
       maxZoom: 17,
+      zoomSnap: 0.1,
       /* Touch and wheel both start disabled so the map never steals a
            scroll. They are handed back once the visitor deliberately engages. */
       scrollWheelZoom: false,
@@ -143,11 +154,11 @@ export function mountNetworkMap({
       const c = classOf(feature?.properties.snap);
       return {
         pane: "choro",
-        color: cssVar("--line") || "#888",
-        weight: 1,
+        color: cssVar("--map-edge") || "#888",
+        weight: 1.5,
         dashArray: c < 0 ? "4 3" : undefined,
-        fillColor: c < 0 ? cssVar("--bg") : cssVar("--brand"),
-        fillOpacity: c < 0 ? 0.35 : RAMP_OPACITY[c],
+        fillColor: cssVar(c < 0 ? "--map-none" : "--ramp-" + c),
+        fillOpacity: 1,
       };
     }
     function drawChoropleth() {
@@ -170,7 +181,6 @@ export function mountNetworkMap({
             path.setStyle({
               weight: 2.5,
               color: cssVar("--accent"),
-              fillOpacity: Math.min(0.95, (styleFor(path.feature).fillOpacity || 0.3) + 0.16),
             });
             path.bringToFront();
           });
@@ -221,11 +231,11 @@ export function mountNetworkMap({
           (fridge ? "pin-fridge" : "pin-" + place.status) +
           '"></span>' +
           '<span class="pin-text">' +
-          label +
+          shortName(place.name) +
           "</span>" +
           "</span>",
-        iconSize: [14, 14],
-        iconAnchor: [7, 7],
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
       });
       const mk = L.marker([coords.lat, coords.lon], {
         pane: "pins",
@@ -269,24 +279,46 @@ export function mountNetworkMap({
       return state.sites!.sites.find((s) => s.name === name) || null;
     }
 
-    /* Declutter: the status label is what gets hidden, per pair, measured
-         in screen pixels at the current zoom and re-run whenever the view
-         moves. The pin, its shape and its popup always stay. */
-    const LABEL_PAD = 92,
-      LABEL_H = 20;
+    /* Declutter: a name that would run into one already placed, or over a
+         pin, is hidden, measured in screen pixels at the current zoom and
+         re-run whenever the view moves. The pin and its popup always stay. */
+    const LABEL_H = 22;
     function declutterLabels() {
       const boxes: { x: number; y: number; w: number; h: number }[] = [];
+      const pins = state.markers.map(({ m: mk }) => m.latLngToContainerPoint(mk.getLatLng()));
       state.markers.forEach(({ m: mk }) => {
         const el = mk.getElement();
         if (!el) return;
-        if (!el.querySelector(".pin-text")) return;
+        const text = el.querySelector<HTMLElement>(".pin-text");
+        if (!text) return;
         const pt = m.latLngToContainerPoint(mk.getLatLng());
-        const box = { x: pt.x, y: pt.y, w: LABEL_PAD, h: LABEL_H };
-        const clash = boxes.some(
-          (b) => Math.abs(b.x - box.x) < (b.w + box.w) / 2 && Math.abs(b.y - box.y) < b.h,
-        );
+        const w = text.offsetWidth || 90;
+        const box = { x: pt.x + 14 + w / 2, y: pt.y, w: w + 8, h: LABEL_H };
+        const clash =
+          box.x + w / 2 > m.getSize().x - 6 ||
+          boxes.some(
+            (b) => Math.abs(b.x - box.x) < (b.w + box.w) / 2 && Math.abs(b.y - box.y) < b.h,
+          ) ||
+          pins.some(
+            (p) =>
+              p !== pt &&
+              Math.abs(p.x - box.x) < w / 2 + 10 &&
+              Math.abs(p.y - box.y) < 19 &&
+              Math.hypot(p.x - pt.x, p.y - pt.y) > 1,
+          );
         el.classList.toggle("pin-muted", clash);
         if (!clash) boxes.push(box);
+      });
+      /* A borough's name gives way to anything on top of it. */
+      host!.querySelectorAll<HTMLElement>(".boro-label").forEach((b) => {
+        const r = b.getBoundingClientRect(),
+          h = host!.getBoundingClientRect(),
+          x = r.left - h.left + r.width / 2,
+          y = r.top - h.top + r.height / 2;
+        const hit =
+          pins.some((p) => Math.abs(p.x - x) < r.width / 2 + 10 && Math.abs(p.y - y) < 20) ||
+          boxes.some((o) => Math.abs(o.x - x) < (o.w + r.width) / 2 && Math.abs(o.y - y) < 21);
+        b.style.visibility = hit ? "hidden" : "";
       });
     }
 
@@ -326,7 +358,6 @@ export function mountNetworkMap({
          ms. renderAt(t) rebuilds the whole projection state for any t, which
          is what makes pause, speed and scrubbing possible. */
     let clock = 0,
-      speedX = 1,
       isPlaying = false,
       rafId = 0,
       lastFrame = 0;
@@ -386,7 +417,7 @@ export function mountNetworkMap({
       }
       state.spotlit = want;
       if (want) {
-        want.setStyle({ weight: 3, color: cssVar("--accent"), fillOpacity: 0.95 });
+        want.setStyle({ weight: 3, color: cssVar("--accent"), fillOpacity: 1 });
         want.bringToFront();
       }
     }
@@ -628,7 +659,7 @@ export function mountNetworkMap({
       }
       const frame = (now: number) => {
         if (!isPlaying) return;
-        clock += (now - lastFrame) * speedX;
+        clock += now - lastFrame;
         lastFrame = now;
         if (clock >= TL.END) {
           seek(TL.END);
@@ -698,9 +729,6 @@ export function mountNetworkMap({
         pause();
         seek(t);
       },
-      setSpeed(x) {
-        speedX = x;
-      },
       setReduced(r) {
         reduced = r;
         if (!r) return;
@@ -725,7 +753,8 @@ export function mountNetworkMap({
       state.sites = sites;
 
       const v = sites.boroughView.all;
-      m.setView([v.lat, v.lon], v.zoom);
+      /* A wide map has room to stand closer to the city. */
+      m.setView([v.lat, v.lon], v.zoom + (host.clientWidth > 700 ? 0.45 : 0));
 
       drawChoropleth();
       drawBoroughLabels();

@@ -1,8 +1,8 @@
 "use client";
 
-import { SITE_STATUS } from "@/lib/data/sites";
+import { SITES, SITE_STATUS } from "@/lib/data/sites";
 import { mountNetworkMap } from "@/lib/map/controller";
-import { BREAKS, RAMP_OPACITY, SPEEDS, TL, type Controller, type GeoMeta } from "@/lib/map/model";
+import { BREAKS, RAMP_N, TL, type Controller, type GeoMeta } from "@/lib/map/model";
 import { useMotion } from "@/lib/stb/useMotion";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -44,7 +44,6 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
   const [gateHidden, setGateHidden] = useState(false);
   const [meta, setMeta] = useState<GeoMeta | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState(1);
   const { reduced: motionReduced } = useMotion();
 
   useEffect(() => {
@@ -68,49 +67,27 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
     ctrlRef.current?.setReduced(motionReduced);
   }, [motionReduced]);
 
-  const legendItems: ReactNode[] = [];
-  for (let i = 0; i <= BREAKS.length; i++) {
-    const lo = i === 0 ? 0 : BREAKS[i - 1],
-      hi = BREAKS[i];
-    legendItems.push(
-      <span className="lg-item" key={"r" + i}>
-        <span
-          className="lg-sw"
-          style={{ background: "var(--brand)", opacity: RAMP_OPACITY[i] }}
-        ></span>
-        {hi === undefined ? lo + "% and over" : lo + "–" + hi + "%"}
-      </span>,
-    );
-  }
-  /* The legend belongs over the data it explains: once the data is in, it
-     moves onto the map as a floating card. */
   const legend = meta ? (
-    <div
-      id="networkMapLegend"
-      className="map-legend map-legend-card"
-      aria-label={"Legend: " + meta.indicator}
-    >
-      <span className="lg-title">% on SNAP</span>
-      {legendItems}
-      <span className="lg-item">
-        <span className="lg-sw lg-nodata"></span>no data
-      </span>
-      <span className="lg-sep" aria-hidden="true"></span>
-      <span className="lg-title">Sites</span>
-      {/* Status key: the same pin marks the map draws, from SITE_STATUS. */}
-      {SITE_STATUS.map((st) => (
-        <span className="lg-item" key={st.key}>
-          <span className="lg-pin">
-            <span className={"pin-dot pin-" + st.key}></span>
-          </span>
-          {st.label}
+    <div id="networkMapLegend" className="map-key" aria-label={"Legend: " + meta.indicator}>
+      {/* Only the kinds of school that are on the map, from SITE_STATUS. */}
+      {SITE_STATUS.filter((st) => SITES.some((s) => s.status === st.key)).map((st) => (
+        <span className="mk-item" key={st.key}>
+          <span className={"pin-dot pin-" + st.key} />
+          {st.key === "active" ? "Partner school" : st.label + " school"}
         </span>
       ))}
-      <span className="lg-item">
-        <span className="lg-pin">
-          <span className="pin-dot pin-fridge"></span>
-        </span>
+      <span className="mk-item">
+        <span className="pin-dot pin-fridge" />
         Community fridge
+      </span>
+      <span className="mk-ramp">
+        Residents on SNAP: under {BREAKS[0]}%
+        <span aria-hidden="true">
+          {Array.from({ length: RAMP_N }, (_, i) => (
+            <i key={i} style={{ background: `var(--ramp-${i})` }} />
+          ))}
+        </span>
+        {BREAKS[BREAKS.length - 1]}% and over
       </span>
     </div>
   ) : null;
@@ -118,27 +95,36 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
   return (
     <>
       <div className="map-shell">
-        <div
-          id="networkMap"
-          ref={hostRef}
-          className="map-canvas"
-          role="region"
-          aria-label="Interactive map of New York City community districts, Stock The Block schools in NYC and Nassau County, and the community fridges they deliver to"
-          tabIndex={0}
-        ></div>
-        <button
-          type="button"
-          className="map-gate"
-          aria-label="Enable map panning and zooming"
-          hidden={gateHidden}
-          onClick={() => {
-            if (ctrlRef.current) ctrlRef.current.engage();
-            else pendingEngage.current = true;
-          }}
-        >
-          <span>Tap to explore the map and show streets</span>
-        </button>
-        {legend}
+        <div className="map-view">
+          <div
+            id="networkMap"
+            ref={hostRef}
+            className="map-canvas"
+            role="region"
+            aria-label="Interactive map of New York City community districts, Stock The Block schools in NYC and Nassau County, and the community fridges they deliver to"
+            tabIndex={0}
+          ></div>
+          <button
+            type="button"
+            className="map-gate"
+            aria-label="Enable map panning and zooming"
+            hidden={gateHidden}
+            onClick={() => {
+              if (ctrlRef.current) ctrlRef.current.engage();
+              else pendingEngage.current = true;
+            }}
+          >
+            <span>Tap to explore the map and show streets</span>
+          </button>
+          {meta && (
+            /* Kept on the map itself, so it can't be scrolled away from the
+             thing it qualifies. */
+            <p className="map-watermark" id="projWatermark" hidden ref={markRef}>
+              <strong>What if:</strong> an illustration, not a forecast. No pale dot is a real
+              school.
+            </p>
+          )}
+        </div>
         {meta && (
           <>
             <div className="map-hud">
@@ -162,12 +148,6 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
               </div>
               <p className="hud-caption" id="hudCaption" role="status" ref={captionRef}></p>
             </div>
-            {/* The disambiguation watermark lives inside the map frame, so it
-                cannot be scrolled away from the thing it qualifies. */}
-            <p className="map-watermark" id="projWatermark" hidden ref={markRef}>
-              <strong>PROJECTION</strong> illustrative scenario — not a forecast, and no dot is a
-              real school
-            </p>
             <div className="map-playbar">
               <button
                 type="button"
@@ -194,29 +174,11 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
               <span className="pb-time" id="pbTime" ref={timeRef}>
                 0:00
               </span>
-              <span className="pb-speeds" role="group" aria-label="Playback speed">
-                {SPEEDS.map((x) => (
-                  <button
-                    type="button"
-                    className="pb-rate"
-                    data-speed={x}
-                    key={x}
-                    aria-pressed={x === speed}
-                    onClick={() => {
-                      setSpeed(x);
-                      ctrlRef.current?.setSpeed(x);
-                    }}
-                  >
-                    {x}×
-                  </button>
-                ))}
-              </span>
             </div>
+            {legend}
           </>
         )}
       </div>
-
-      {!meta && <div id="networkMapLegend" className="map-legend"></div>}
 
       {summary}
 
