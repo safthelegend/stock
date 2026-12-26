@@ -80,8 +80,8 @@
 }
 .fr-card {
   padding: 20px 22px 22px;
-  border: 1px solid var(--brand-line);
-  border-radius: 12px;
+  border: 2.5px solid var(--brand);
+  border-radius: 14px;
   background: var(--surface);
   scroll-margin: 90px;
   transition: border-color 160ms ease;
@@ -305,4 +305,10 @@
 .fr .sec-title::after,
 .fr-about .sec-title::after {
   margin-left: 0;
+}
+
+.fr-card .fr-facts {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--brand-line-mid);
 }

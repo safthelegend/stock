@@ -298,19 +298,11 @@
   }
 }
 
-/* Six tiers, each on its own soft panel, told apart without reading the
-     headings. The tints alternate warm and green; the executive board keeps
-     the strongest green and the orange accent along its cards. The founder
-     stands alone in one larger card on a narrower, warmer panel. Site
-     operators and volunteers are the most compact: smaller cards, four to a
-     row, and a plain top edge. */
+/* Six groups, each under its own heading and a dashed line. The founder
+   stands alone in one larger card. */
 .crew {
   position: relative;
   isolation: isolate;
-  padding: 40px 32px;
-  border-radius: 24px;
-  border: 1px solid var(--brand-line);
-  background: var(--tier-bg);
 }
 /* Jump-link targets sit above the panel, so a tier scrolled to from the
      links at the top lands with its mascot in full view below the nav. */
@@ -324,37 +316,15 @@
   margin-top: 96px;
 }
 .crew-founder {
-  --tier-bg: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--accent) 17%, var(--surface)),
-    color-mix(in srgb, var(--accent) 6%, var(--surface))
-  );
   max-width: 620px;
   margin-inline: auto;
-  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
 }
-.crew-exec {
-  --tier-bg: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--brand) 10%, var(--tint)),
-    color-mix(in srgb, var(--tint) 45%, var(--surface))
-  );
-}
-.crew-rep,
-.crew-vol {
-  --tier-bg: color-mix(in srgb, var(--accent) 9%, var(--surface));
-  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
-}
-.crew-ops:not(.crew-vol),
-.crew-mentor {
-  --tier-bg: color-mix(in srgb, var(--tint) 70%, var(--surface));
-}
-
 /* Each tier's heading sits top left, with a line on what the tier does. */
 .crew-head {
   position: relative;
-  margin: 0 0 22px;
-  padding-right: calc(var(--mw) * 0.8);
+  margin: 0 0 26px;
+  padding: 0 calc(var(--mw) * 0.8) 18px 0;
+  border-bottom: 2px dashed var(--brand-line-mid);
 }
 .crew-head .crew-title {
   justify-content: flex-start;
@@ -429,7 +399,7 @@
   position: absolute;
   z-index: -1;
   right: -14px;
-  bottom: -44px;
+  bottom: -26px;
   width: var(--mw);
   pointer-events: none;
   transform: rotate(8deg);
@@ -467,7 +437,6 @@
   white-space: nowrap;
 }
 .team-cover .t-accent {
-  color: var(--cb-ml);
 }
 .team-cover .cover-line {
   margin-inline: auto;
@@ -492,7 +461,7 @@
   position: relative;
   display: block;
   container-type: inline-size;
-  padding-bottom: 62px;
+  padding-bottom: 100px;
   color: var(--cb-ink);
   text-decoration: none;
   border-radius: 14px;
@@ -556,21 +525,20 @@
   position: absolute;
   left: 50%;
   top: calc(97.9cqw + 40px);
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 2px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
   width: max-content;
-  max-width: 96%;
   color: #3a2416;
-  font: 600 13px/1.2 var(--cb-display);
+  font: 700 16.5px/1.2 var(--cb-display);
+  letter-spacing: -0.02em;
   transform: translateX(-50%);
 }
 .tape-n {
   font-family: var(--cb-display);
   font-weight: 800;
-  font-size: 15px;
+  font-size: 20px;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
@@ -615,19 +583,18 @@
     border-radius: 0 7px 7px 0;
   }
   .crew-pick {
-    padding-bottom: 70px;
+    padding-bottom: 96px;
   }
   .tape {
     flex-direction: column;
     align-items: center;
-    font-size: 8.5px;
-    letter-spacing: 0.03em;
-    padding: 5px 8px 6px;
-    max-width: 108%;
+    font-size: 14px;
+    text-align: center;
+    max-width: 112%;
     gap: 2px;
   }
   .tape-n {
-    font-size: 13px;
+    font-size: 18px;
   }
   .crew-pick::before {
     box-shadow: none;
@@ -655,8 +622,6 @@
 }
 @media (max-width: 640px) {
   .crew {
-    padding: 22px 14px 24px;
-    border-radius: 18px;
     --mw: 124px;
   }
   .tier-anchor {

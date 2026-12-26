@@ -9,7 +9,7 @@ body.policy {
   --cover-btn-bg: #ffffff;
   --cover-btn-ink: #1b2247;
   --sticker-ink: #1b2247;
-  --bg: #fbfaf7;
+  --bg: #fbf6ec;
   --surface: #ffffff;
   --text: #1b2247;
   --text-secondary: #525975;
@@ -17,7 +17,6 @@ body.policy {
   --accent: #b9333a;
   --accent-text: #b9333a;
   --po-rule: rgba(27, 34, 71, 0.18);
-  --po-empty: #dcdde5;
   --po-tint: #f7e6e3;
   background: var(--bg);
   color: var(--text);
@@ -32,7 +31,6 @@ body.policy {
   --accent: #ff8f8a;
   --accent-text: #ff8f8a;
   --po-rule: rgba(246, 243, 238, 0.2);
-  --po-empty: #333b63;
   --po-tint: #1b2247;
 }
 @media (prefers-color-scheme: dark) {
@@ -45,7 +43,6 @@ body.policy {
     --accent: #ff8f8a;
     --accent-text: #ff8f8a;
     --po-rule: rgba(246, 243, 238, 0.2);
-    --po-empty: #333b63;
     --po-tint: #1b2247;
   }
 }
@@ -155,17 +152,6 @@ body.policy {
   grid-template-columns: repeat(10, 1fr);
   gap: clamp(5px, 0.8vw, 10px);
 }
-.po-hundred i {
-  aspect-ratio: 1.2;
-  border-radius: 22%;
-  background: var(--po-empty);
-}
-.po-hundred .is-table {
-  background: var(--brand);
-}
-.po-hundred .is-give {
-  background: var(--accent);
-}
 .po-gap figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -184,10 +170,10 @@ body.policy {
   height: 12px;
   margin-right: 8px;
   border-radius: 3px;
-  background: var(--brand);
+  background: #c9d3f0;
 }
 .po-gap figcaption .is-give::before {
-  background: var(--accent);
+  background: #e0555b;
 }
 
 /* what it would do */
@@ -229,7 +215,7 @@ body.policy {
 .po-curr ol li {
   position: relative;
   padding: 24px 0 24px 64px;
-  border-top: 2px solid var(--po-rule);
+  border-top: 2px dashed var(--po-rule);
   counter-increment: lesson;
 }
 .po-curr ol li::before {

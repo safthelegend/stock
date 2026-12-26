@@ -1,3 +1,4 @@
+import FoodRow from "@/components/site/FoodRow";
 import SiteLink from "@/components/site/SiteLink";
 import { SITES } from "@/lib/data/sites";
 import NetworkMap from "./NetworkMap";
@@ -32,6 +33,7 @@ export default function NetworkSection() {
             fridges they deliver to, and the schools we’re talking to next. Press play to see how we
             got here and where it could go.
           </p>
+          <FoodRow list={["milk", "apple", "carrot"]} />
         </header>
         <NetworkMap
           summary={

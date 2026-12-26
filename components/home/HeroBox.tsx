@@ -5,6 +5,7 @@ import { clamp01 } from "@/lib/stb/motion";
 import { onThemeChange } from "@/lib/stb/theme";
 import { useMotion } from "@/lib/stb/useMotion";
 import { useEffect, useRef } from "react";
+import { POP_EVENT } from "./Milestone";
 
 /* The 3D box on the hero's scale. It sways a little by itself; drag it (or
    use the arrow keys) to turn it, and tap it (or press Enter) to pop the lid
@@ -136,6 +137,7 @@ export default function HeroBox() {
     canvas.addEventListener("pointerup", onUp);
     canvas.addEventListener("pointercancel", onUp);
     canvas.addEventListener("keydown", onKey);
+    addEventListener(POP_EVENT, pop);
     return () => {
       play(false);
       clearTimeout(first);
@@ -145,6 +147,7 @@ export default function HeroBox() {
       canvas.removeEventListener("pointerup", onUp);
       canvas.removeEventListener("pointercancel", onUp);
       canvas.removeEventListener("keydown", onKey);
+      removeEventListener(POP_EVENT, pop);
       box.destroy();
     };
   }, [reduced]);

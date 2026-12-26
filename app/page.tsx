@@ -2,6 +2,7 @@ import HeroArt from "@/components/home/HeroArt";
 import LatestDelivery from "@/components/home/LatestDelivery";
 import NetworkSection from "@/components/home/NetworkSection";
 import ProcessStepper from "@/components/home/ProcessStepper";
+import FoodRow from "@/components/site/FoodRow";
 import FoodSticker, { type Food } from "@/components/site/FoodSticker";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
@@ -49,16 +50,6 @@ const JOIN_WAYS: { as: string; food: Food; who: string; what: string }[] = [
 
 /* The logo row: every partner with somewhere to link to. */
 const PARTNER_LOGOS = PARTNER_ORGS.filter((p) => p.kicker === "Partner" && p.logoHref);
-/** A few stickers at the end of a section's heading. */
-function Foods({ list }: { list: Food[] }) {
-  return (
-    <span className="sec-foods" aria-hidden="true">
-      {list.map((f) => (
-        <FoodSticker key={f} food={f} />
-      ))}
-    </span>
-  );
-}
 const NEWS12 = PRESS.find((p) => p.mark === "endorse-news12");
 
 export default function Home() {
@@ -103,7 +94,7 @@ export default function Home() {
               <h2 className="sec-title" id="latestHd">
                 Latest delivery
               </h2>
-              <Foods list={["apple", "milk", "carrot"]} />
+              <FoodRow list={["apple", "milk", "carrot"]} />
             </header>
             <LatestDelivery />
           </div>
@@ -118,7 +109,7 @@ export default function Home() {
               <p className="sec-lede">
                 Four steps take food from a school to a community fridge the same afternoon.
               </p>
-              <Foods list={["orange", "juice", "banana"]} />
+              <FoodRow list={["orange", "juice", "banana"]} />
             </header>
             <ProcessStepper />
           </div>
@@ -133,7 +124,7 @@ export default function Home() {
               <h2 className="sec-title" id="partnersHd">
                 Partners &amp; Press
               </h2>
-              <Foods list={["milk", "orange", "apple"]} />
+              <FoodRow list={["milk", "orange", "apple"]} />
             </header>
             <ul className="logo-row">
               {PARTNER_LOGOS.map((p) => (
@@ -145,7 +136,7 @@ export default function Home() {
               ))}
             </ul>
             {NEWS12 && (
-              <article className="press-story">
+              <article className="press-story paper">
                 <span className={"endorse-mark " + NEWS12.mark} aria-hidden="true" />
                 <div>
                   <h3>{NEWS12.name}</h3>
@@ -173,12 +164,14 @@ export default function Home() {
                 Whether you’re a student who wants to join, a school, or a food bank/community
                 fridge, tell us who you are and we’ll get back to you with next steps.
               </p>
+              <FoodRow list={["carrot", "banana", "juice"]} />
             </header>
             <ul className="join-cards">
               {JOIN_WAYS.map((w) => (
                 <li key={w.as}>
-                  <SiteLink href={"/work-with-us?as=" + w.as + "#join"}>
+                  <SiteLink className="ticket" href={"/work-with-us?as=" + w.as + "#join"}>
                     <FoodSticker food={w.food} />
+                    <span className="jc-tear" aria-hidden="true" />
                     <span className="jc-who">{w.who}</span>
                     <span className="jc-what">{w.what}</span>
                   </SiteLink>

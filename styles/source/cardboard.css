@@ -1097,3 +1097,137 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 .foot-foods .sticker:nth-child(3) {
   width: 48px;
 }
+
+/* a few of them at the end of a heading's row */
+.food-row {
+  display: flex;
+  gap: 14px;
+}
+.food-row .sticker {
+  width: 58px;
+}
+.food-row .sticker:nth-child(1) {
+  rotate: -8deg;
+}
+.food-row .sticker:nth-child(2) {
+  translate: 0 -8px;
+}
+.food-row .sticker:nth-child(3) {
+  rotate: 9deg;
+}
+:has(> .food-row) {
+  position: relative;
+}
+:has(> .food-row) > .food-row {
+  float: right;
+}
+.sec-head:has(> .food-row),
+.food-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+:is(.sec-head, .food-head) > :not(.food-row) {
+  grid-column: 1;
+}
+:is(.sec-head, .food-head) > .food-row {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  float: none;
+}
+@media (max-width: 640px) {
+  .food-row .sticker {
+    width: 40px;
+  }
+  .food-row .sticker:nth-child(n + 2),
+  :not(.sec-head, .food-head) > .food-row {
+    display: none;
+  }
+  :is(.sec-head, .food-head) > .food-row {
+    grid-row: 1;
+  }
+  :is(.sec-head, .food-head) > :not(.food-row):not(h2) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --- tickets: a coloured stub with a bite out of each side --------------- */
+.ticket {
+  --bite: 11px;
+  background: var(--tk, #ffd04a);
+  border-radius: 12px;
+  -webkit-mask:
+    radial-gradient(circle var(--bite) at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--bite) at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat;
+}
+
+/* --- paper: a shipping label. Always light, like a sticker ---------------- */
+.paper {
+  --surface: #fffdf7;
+  --tint: #eaf2de;
+  --text: #1d1d1f;
+  --text-secondary: #5c594f;
+  --brand: #2e5a22;
+  --brand-press: #234618;
+  --on-brand: #ffffff;
+  --line: rgba(29, 29, 31, 0.16);
+  --brand-line: rgba(46, 90, 34, 0.3);
+  --brand-line-mid: rgba(46, 90, 34, 0.42);
+  --accent-text: #b0382c;
+  --placeholder: #5f5c52;
+  position: relative;
+  border: 3px solid #1e3815;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+/* its barcode */
+.paper::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: 16px;
+  width: 132px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1e3815 0 3px,
+    #0000 3px 5px,
+    #1e3815 5px 6px,
+    #0000 6px 10px,
+    #1e3815 10px 14px,
+    #0000 14px 16px,
+    #1e3815 16px 18px,
+    #0000 18px 23px
+  );
+}
+.paper-to {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px dashed #1e3815;
+}
+.paper-to p {
+  margin: 0;
+  padding: 16px 24px 18px;
+  font: 800 22px/1.2 var(--cb-display);
+  letter-spacing: -0.03em;
+}
+.paper-to p + p {
+  border-left: 2px dashed #1e3815;
+}
+.paper-to small {
+  display: block;
+  font: 600 13px/1.4 var(--cb-display);
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+/* --- the wall of mascots -------------------------------------------------- */
+.wall-box {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}

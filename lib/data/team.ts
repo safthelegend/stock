@@ -475,7 +475,7 @@ export const CREWS: Crew[] = [
 export const PEOPLE: Person[] = CREWS.flatMap((c) => c.people);
 
 /** The distinct schools, in the order they first appear on the page. */
-export const SCHOOLS: string[] = Array.from(new Set(PEOPLE.map((p) => p.school)));
+const SCHOOLS: string[] = Array.from(new Set(PEOPLE.map((p) => p.school)));
 
 /* Card avatars: one box tint per school, in the order the schools first
    appear. Not every box is kraft: the logo's green leads (the first school

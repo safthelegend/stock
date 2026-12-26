@@ -558,7 +558,6 @@ h2.sec-title > .anchor-link {
   background: var(--surface);
   border: 1px solid var(--brand-line);
   border-radius: 18px;
-  opacity: 0.45;
   transform: scale(0.95);
   transition:
     opacity 450ms ease,
@@ -672,7 +671,6 @@ h2.sec-title > .anchor-link {
   grid-column: var(--col);
   padding: 22px 14px 0;
   text-align: center;
-  opacity: 0.75;
   transition: opacity 450ms ease;
 }
 .proc-text.is-current {

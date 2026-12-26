@@ -1,3 +1,4 @@
+import FoodRow from "@/components/site/FoodRow";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
@@ -60,7 +61,6 @@ export default function WhyPage() {
           <div className="wrap">
             <div className="cover-grid">
               <div className="cover-copy">
-                <p className="cover-kicker">Why this matters now</p>
                 <h1 className="cover-title" id="whyHd">
                   <span>Food help is being cut.</span>{" "}
                   <span className="hard">Here’s what we can and can’t do about it.</span>
@@ -77,8 +77,9 @@ export default function WhyPage() {
                     as="div"
                     id="cutBox"
                     tone="green"
+                    face="lost"
                     boxClassName="bx-main"
-                    label="The Stock The Block mascot, a cardboard box with a tag hanging off it. As you scroll, scissors snip the tag's string, the tag drops and the box looks worried."
+                    label="The Stock The Block mascot, a cardboard box with a tag hanging off it. As you scroll, scissors snip the tag's string, the tag drops. The box looks worried."
                   />
                   <svg
                     className="why-string"
@@ -166,7 +167,7 @@ export default function WhyPage() {
 
               <div className="whynow-col-right">
                 <div className="whynow-stats" data-reveal="">
-                  <div className="whynow-stat">
+                  <div className="whynow-stat ticket">
                     <p className="strip-term-fig">$187 billion</p>
                     <p className="strip-term-cap">cut from SNAP over ten years</p>
                     <p className="whynow-stat-source">
@@ -174,7 +175,7 @@ export default function WhyPage() {
                       <Src n={1} />
                     </p>
                   </div>
-                  <div className="whynow-stat">
+                  <div className="whynow-stat ticket">
                     <p className="strip-term-fig">$9 billion</p>
                     <p className="strip-term-cap">
                       in new costs pushed onto states, for the first time ever
@@ -236,6 +237,7 @@ export default function WhyPage() {
             <h2 className="hd" id="ourWhyHd">
               Our Why?
             </h2>
+            <FoodRow list={["apple", "juice", "banana"]} />
             <p className="our-why-lede">
               Millions of pounds of edible school food go to waste each year while New Yorkers face
               food insecurity. As SNAP cuts threaten food access, Stock The Block bridges this gap

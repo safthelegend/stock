@@ -11,11 +11,11 @@
    ============================================================================ */
 
 :root {
-  --bg: #f5f5f7;
+  --bg: #faf5e9;
   --surface: #ffffff;
   --tint: #eaf2de;
   --text: #1d1d1f;
-  --text-secondary: #6c6c70;
+  --text-secondary: #67645a;
   --rule: #dddddd;
   --brand: #2e5a22;
   --accent: #f4b81e;
@@ -37,7 +37,7 @@
   --brand-line: rgba(46, 90, 34, 0.25);
   --brand-line-soft: rgba(46, 90, 34, 0.12);
   --brand-line-mid: rgba(46, 90, 34, 0.35);
-  --nav-bg: rgba(245, 245, 247, 0.72);
+  --nav-bg: rgba(250, 245, 233, 0.8);
   --sensor-shell: #6b4c9a;
   --sensor-board: #513a75;
   --sensor-deep: #3d2b5c;

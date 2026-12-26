@@ -84,7 +84,9 @@ export default function LogCover({
             data-live={live === null ? undefined : live ? "on" : "off"}
           >
             <i aria-hidden="true"></i>
-            <span id="liveText">{live ? "Delivery log · updating live" : "Delivery log"}</span>
+            <span id="liveText">
+              {live ? "Updating live" : live === null ? "Loading" : "Up to date"}
+            </span>
           </p>
           <h1 className="cover-title" id="coverHd">
             <span>Every box,</span> <span>on the record.</span>

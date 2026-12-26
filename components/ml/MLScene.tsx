@@ -63,7 +63,6 @@ export default function MLScene({ children }: { children: ReactNode }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const cueRef = useRef<HTMLParagraphElement>(null);
   const detRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tickRefs = useRef<(SVGLineElement | null)[]>([]);
 
@@ -72,8 +71,7 @@ export default function MLScene({ children }: { children: ReactNode }) {
       wrap = wrapRef.current,
       frame = frameRef.current;
     const pin = pinRef.current,
-      stage = stageRef.current,
-      cue = cueRef.current;
+      stage = stageRef.current;
     if (!canvas || !wrap || !frame || !pin || !stage) return;
     let box: ReturnType<typeof createMascotBox>;
     try {
@@ -161,7 +159,6 @@ export default function MLScene({ children }: { children: ReactNode }) {
       scrollLength: 240,
       onProgress(p) {
         paint(p, false);
-        cue?.classList.toggle("gone", p > 0.03);
       },
     });
     return () => {
@@ -231,9 +228,6 @@ export default function MLScene({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
-        <p className="ml-cue" id="mlCue" aria-hidden="true" ref={cueRef}>
-          Scroll
-        </p>
       </main>
     </div>
   );

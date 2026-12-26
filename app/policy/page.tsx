@@ -1,8 +1,10 @@
+import FoodRow from "@/components/site/FoodRow";
 import FoodSticker, { type Food } from "@/components/site/FoodSticker";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
+import { WallBox, WallBoxDefs } from "@/components/site/WallBox";
 import SiteLink from "@/components/site/SiteLink";
 import {
   CANT_GO,
@@ -132,14 +134,16 @@ export default function PolicyPage() {
                 role="img"
                 aria-label={`Out of every 100 school buildings, ${pct(GAP.tables)} have a share table and ${pct(GAP.donating)} donate.`}
               >
-                {Array.from({ length: 100 }, (_, i) => (
-                  <i
-                    key={i}
-                    className={
-                      i < pct(GAP.donating) ? "is-give" : i < pct(GAP.tables) ? "is-table" : ""
-                    }
-                  />
-                ))}
+                <WallBoxDefs />
+                {Array.from({ length: 100 }, (_, i) => {
+                  const [tint, ink] =
+                    i < pct(GAP.donating)
+                      ? ["#e0555b", "#1b2247"]
+                      : i < pct(GAP.tables)
+                        ? ["#c9d3f0", "#1b2247"]
+                        : ["transparent", "#a9adbf"];
+                  return <WallBox key={i} tint={tint} ink={ink} />;
+                })}
               </div>
               <figcaption>
                 <b>Out of every 100 school buildings</b>
@@ -170,6 +174,7 @@ export default function PolicyPage() {
         <section className="po-sec" id="curriculum" aria-labelledby="currHd">
           <div className="wrap">
             <h2 id="currHd">The share table curriculum</h2>
+            <FoodRow list={["apple", "milk", "carrot"]} />
             <p className="po-lede">
               A law can put a table in every cafeteria. Students still have to use it. So we’re
               building a short set of lessons any school could teach, with versions for each grade

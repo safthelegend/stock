@@ -1,3 +1,4 @@
+import FoodRow from "@/components/site/FoodRow";
 import FridgeFinder, { type NearbyStations } from "@/components/fridges/FridgeFinder";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
@@ -74,6 +75,7 @@ export default function FridgesPage() {
           <h2 className="sec-title" id="frAboutHd">
             Before you go
           </h2>
+          <FoodRow list={["apple", "carrot", "milk"]} />
           <ul>
             <li>
               <b>The dates only cover our deliveries.</b> Neighbors and other groups fill these

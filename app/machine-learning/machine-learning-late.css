@@ -259,27 +259,6 @@
   white-space: nowrap;
 }
 
-.ml-cue {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
-  margin: 0;
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  color: #d3e2c2;
-  transition: opacity 300ms ease;
-}
-.ml-cue.gone {
-  opacity: 0;
-}
-
 @media (max-width: 860px) {
   .ml-stage {
     padding-top: 64px;
@@ -315,8 +294,5 @@
 @media (prefers-reduced-motion: reduce) {
   .ml-soon i {
     animation: none;
-  }
-  .ml-cue {
-    display: none;
   }
 }

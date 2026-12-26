@@ -271,3 +271,25 @@ form.join select.is-picked {
     animation: none;
   }
 }
+
+/* the form, on a shipping label */
+.join-paper {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.join-paper .join-wrap {
+  max-width: none;
+  padding: 26px 24px 64px;
+}
+.join-paper .join-foot {
+  justify-content: flex-start;
+}
+@media (max-width: 640px) {
+  .paper-to p {
+    padding: 12px 16px 14px;
+    font-size: 19px;
+  }
+  .join-paper .join-wrap {
+    padding: 20px 16px 62px;
+  }
+}

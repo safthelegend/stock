@@ -1,3 +1,4 @@
+import FoodRow from "@/components/site/FoodRow";
 import CardboardBox from "@/components/site/CardboardBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
@@ -47,7 +48,6 @@ export default function WorkWithUsPage() {
           <div className="wrap">
             <div className="cover-grid">
               <div className="cover-copy">
-                <p className="cover-kicker">Work with us</p>
                 <h1 className="cover-title" id="wwuHd">
                   <span>Welcome to</span> <span>the block.</span>
                 </h1>
@@ -124,14 +124,25 @@ export default function WorkWithUsPage() {
               <h2 className="join-title" id="joinHd">
                 Tell us who you are.
               </h2>
+              <FoodRow list={["apple", "banana", "milk"]} />
               <p className="sec-lede">
                 Whether you’re a student who wants to join, a school, or a food bank/community
                 fridge, tell us who you are and we’ll get back to you with next steps.
               </p>
             </header>
-            <JoinForm
-              privacyLink={<SiteLink href="/privacy#collect-contact">Privacy Policy</SiteLink>}
-            />
+            <div className="paper join-paper">
+              <div className="paper-to">
+                <p>
+                  <small>To</small>Stock The Block
+                </p>
+                <p>
+                  <small>From</small>You
+                </p>
+              </div>
+              <JoinForm
+                privacyLink={<SiteLink href="/privacy#collect-contact">Privacy Policy</SiteLink>}
+              />
+            </div>
           </div>
         </section>
       </main>

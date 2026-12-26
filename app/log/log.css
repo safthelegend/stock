@@ -944,3 +944,60 @@
     margin-bottom: 36px;
   }
 }
+
+/* ---- the box wall ---- */
+.wall {
+  margin: 72px 0 0;
+  padding-top: 56px;
+  border-top: 2px dashed var(--brand-line-mid);
+}
+.wall h2 {
+  margin: 0;
+  font: 800 clamp(36px, 4.6vw, 60px) / 1.02 var(--cb-display);
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+.wall header p {
+  margin: 12px 0 0;
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+/* stacked from the ground up, the first delivery at the bottom left */
+.wall-boxes {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  margin: 34px 0 0;
+  border-bottom: 4px solid #22391a;
+}
+.wall-boxes .wall-box {
+  flex: none;
+  width: 5%;
+}
+.wall-boxes .wall-box:hover {
+  translate: 0 -4px;
+}
+.wall-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--text);
+}
+.wall-key i {
+  display: inline-block;
+  width: 15px;
+  height: 13px;
+  margin-right: 8px;
+  border: 2px solid #22391a;
+  border-radius: 4px;
+  vertical-align: -1px;
+}
+@media (max-width: 640px) {
+  .wall-boxes .wall-box {
+    width: 10%;
+  }
+}

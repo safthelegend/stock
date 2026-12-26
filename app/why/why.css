@@ -74,10 +74,9 @@ html {
      it, so a source reads as backup material, not a fourth line of body
      copy competing with the stat itself. */
 .whynow-stat-source {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
   color: var(--text-secondary);
-  opacity: 0.65;
   margin: 4px 0 0;
 }
 @media (max-width: 860px) {
@@ -286,7 +285,6 @@ html {
   white-space: normal;
 }
 .why-cover .cover-title .hard {
-  color: #ffd04a;
 }
 .why-cover .cover-line {
   max-width: 48ch;
@@ -492,13 +490,19 @@ html {
   color: var(--text);
 }
 .whynow-stats {
-  gap: 0;
+  gap: 14px;
   margin-top: 0;
-  border-top: 2px dashed var(--brand-line-mid);
 }
 .whynow-stat {
-  padding: 22px 0 20px;
-  border-bottom: 2px dashed var(--brand-line-mid);
+  --tk: #f9d9d3;
+  --text: #1e3815;
+  --text-secondary: #4b4436;
+  --brand: #a8322a;
+  padding: 24px 30px 22px;
+}
+.whynow-stat + .whynow-stat {
+  --tk: #ffe08a;
+  --brand: #1e3815;
 }
 .strip-term-fig {
   font-weight: 800;
@@ -776,4 +780,11 @@ html {
   .snips {
     display: none;
   }
+}
+
+/* the page's own ground, not a white slab */
+#whynow,
+#limits,
+#our-why {
+  background: var(--bg) !important;
 }

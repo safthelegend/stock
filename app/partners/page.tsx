@@ -1,3 +1,4 @@
+import FoodRow from "@/components/site/FoodRow";
 import StickerBox from "@/components/partners/StickerBox";
 import Footer from "@/components/site/Footer";
 import Nav from "@/components/site/Nav";
@@ -147,7 +148,6 @@ export default function PartnersPage() {
           <div className="wrap">
             <div className="cover-grid">
               <div className="cover-copy">
-                <p className="cover-kicker">Partners &amp; Press</p>
                 <h1 className="cover-title" id="ptHd">
                   Stock The Block only works because other people <em>say yes.</em>
                 </h1>
@@ -173,6 +173,7 @@ export default function PartnersPage() {
         <section id="organizations" className="pt-sec" aria-labelledby="orgsHd">
           <div className="wrap">
             <h2 id="orgsHd">Partner organizations</h2>
+            <FoodRow list={["orange", "milk", "apple"]} />
             <p className="pt-lede">Nonprofits that back our work.</p>
             <div className="endorse-grid">
               {PARTNER_ORGS.map((c) => (
@@ -185,6 +186,7 @@ export default function PartnersPage() {
         <section id="schools" className="pt-sec" aria-labelledby="schoolsHd">
           <div className="wrap">
             <h2 id="schoolsHd">Partner schools</h2>
+            <FoodRow list={["juice", "carrot", "banana"]} />
             <p className="pt-lede">
               Schools where students are collecting and delivering food now, in the order they
               joined.
@@ -200,6 +202,7 @@ export default function PartnersPage() {
         <section id="fridges" className="pt-sec" aria-labelledby="fridgesHd">
           <div className="wrap">
             <h2 id="fridgesHd">Where the food goes</h2>
+            <FoodRow list={["milk", "apple", "orange"]} />
             <p className="pt-lede">
               The community fridges and food pantries our schools deliver to.
             </p>
@@ -225,6 +228,7 @@ export default function PartnersPage() {
         <section id="press" className="pt-sec" aria-labelledby="pressHd">
           <div className="wrap">
             <h2 id="pressHd">Press</h2>
+            <FoodRow list={["banana", "juice", "carrot"]} />
             <p className="pt-lede">Where we’ve been published or covered.</p>
             <div className="endorse-grid">
               {PRESS.map((c) => (

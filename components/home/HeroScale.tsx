@@ -3,6 +3,7 @@
 import SiteLink from "@/components/site/SiteLink";
 import { watchPublicTotals, type PublicTotals } from "@/lib/publicLog";
 import { useEffect, useRef, useState } from "react";
+import Milestone from "./Milestone";
 
 /* The scale the logo sits on. Its display rolls up to the public log's total
    pounds and keeps up with it: when an admin verifies a delivery, the digits
@@ -89,6 +90,7 @@ export default function HeroScale() {
   const pounds = totals && Math.round(totals.lbs).toLocaleString("en-US");
   return (
     <div className="scale" ref={el} data-state={state}>
+      <Milestone lbs={totals && totals.lbs} />
       <div className="scale-plate" aria-hidden="true" />
       <div className="scale-body">
         <p className="scale-status">

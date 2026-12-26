@@ -324,7 +324,7 @@ main:has(.pt-cta) + .site-foot {
 }
 .pt-cover .cover-title em {
   font-style: normal;
-  color: #3d7a2c;
+  color: inherit;
 }
 
 /* A packing list: what's in this box, with dot leaders to the count.

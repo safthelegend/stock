@@ -80,7 +80,6 @@ export default function GettingStartedPage() {
         <div className="wrap">
           <div className="cover-grid">
             <div className="cover-copy">
-              <p className="cover-kicker">Getting started</p>
               <h1 className="cover-title" id="gsHd">
                 Starting this at your school is <em>a route</em>, not a signup.
               </h1>
@@ -104,10 +103,11 @@ export default function GettingStartedPage() {
                   as="div"
                   id="kitBox"
                   tone="green"
+                  items="apple milk banana"
                   boxClassName="bx-main"
-                  label="The Stock The Block mascot, a cardboard box, opening up to show what you need before the first pickup: people, a route, a partner site and the logger"
+                  label="The Stock The Block mascot, a cardboard box, open and full of food, with a route map, a partner site and the logger around it"
                 />
-                {GS_KIT.map((k) => (
+                {GS_KIT.filter((k) => k.key !== "people").map((k) => (
                   <span
                     className="gs-item"
                     key={k.key}
