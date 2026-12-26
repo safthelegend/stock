@@ -177,8 +177,9 @@
   color: var(--cover-ink);
   text-wrap: pretty;
 }
+/* as deep a red as still reads on the green (3.2:1) */
 .hero-h1 em {
-  color: inherit;
+  color: #ff7a69;
   display: table;
   font-style: normal;
 }
