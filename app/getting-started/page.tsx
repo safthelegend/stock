@@ -1,5 +1,3 @@
-import DocActions from "@/components/getting-started/DocActions";
-import DocDisclosure from "@/components/getting-started/DocDisclosure";
 import GettingStartedEffects from "@/components/getting-started/GettingStartedEffects";
 import KitArt from "@/components/getting-started/KitArt";
 import StepList from "@/components/getting-started/StepList";
@@ -9,13 +7,7 @@ import Nav from "@/components/site/Nav";
 import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
 import SiteLink from "@/components/site/SiteLink";
-import {
-  GS_KIT,
-  GS_PALETTE,
-  GS_STEPS,
-  INTAKE_CHECKLIST,
-  INTAKE_SHORT,
-} from "@/lib/data/gettingStarted";
+import { GS_KIT, GS_PALETTE, GS_STEPS } from "@/lib/data/gettingStarted";
 import { DELIVERING_COUNT, numberWord, SITES } from "@/lib/data/sites";
 import type { Metadata } from "next";
 
@@ -46,19 +38,6 @@ const TIERS = [
   { label: "Planned", sites: SITES.filter((s) => s.status === "target") },
 ];
 
-/** The checklist is a text file with fixed line lengths. On the page its lines
-    run on, so they wrap to fit the card. */
-function unwrap(text: string): string {
-  return text
-    .split("\n\n")
-    .map((para, i) => {
-      const lines = para.split("\n").map((l) => l.trim());
-      if (i === 0) return lines.join("\n");
-      return /^\d\./.test(lines[0]) ? lines[0] + "\n" + lines.slice(1).join(" ") : lines.join(" ");
-    })
-    .join("\n\n");
-}
-
 export default function GettingStartedPage() {
   return (
     <>
@@ -82,15 +61,15 @@ export default function GettingStartedPage() {
                 Start this at your school.
               </h1>
               <p className="cover-line">
-                You need a pantry close enough to walk to, two or three students who show up every
-                week, and someone to log each box. We give you the temperature sensor.
+                You need a community fridge close enough to walk to, two or three students who show
+                up every week, and someone to log each box. We give you the temperature sensor.
               </p>
               <div className="cover-actions">
                 <a className="cover-btn" href="#join-cta">
                   Get in touch
                 </a>{" "}
-                <a className="cover-btn ghost" href="#documents">
-                  See the pantry checklist
+                <a className="cover-btn ghost" href="#sequence">
+                  See the five steps
                 </a>
               </div>
             </div>
@@ -102,7 +81,7 @@ export default function GettingStartedPage() {
                   tone="green"
                   items="apple milk banana"
                   boxClassName="bx-main"
-                  label="The Stock The Block mascot, a cardboard box, open and full of food, with a route map, a drop-off and a temperature sensor around it"
+                  label="The Stock The Block mascot, a cardboard box, open and full of food, with a route map, a community fridge and a temperature sensor around it"
                 />
                 {GS_KIT.filter((k) => k.key !== "people").map((k) => (
                   <span
@@ -143,8 +122,8 @@ export default function GettingStartedPage() {
           <div>
             <h2>Start with once a week</h2>
             <p>
-              Once or twice a week is plenty to begin with. Pick days your team can really make. A
-              pantry would rather see you every Tuesday than every day for three weeks.
+              Once or twice a week is plenty to begin with. Pick days your team can really make.
+              Going every Tuesday all year beats going every day for three weeks.
             </p>
             <p>Once your first ten pickups have gone well, add another day.</p>
           </div>
@@ -177,37 +156,6 @@ export default function GettingStartedPage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section id="documents" className="gs-check">
-        <div className="wrap">
-          <div>
-            <h2>What the pantry checks</h2>
-            <p>Share this with whoever takes the box at the other end. It’s four quick things.</p>
-          </div>
-          <div className="gs-check-card paper">
-            <ul>
-              {INTAKE_SHORT.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <DocDisclosure
-              id="doc-intake"
-              className="gs-check-full"
-              label="Read the full checklist"
-            >
-              <div className="doc-inner">
-                <pre className="doc-text mono" id="docIntake">
-                  {unwrap(INTAKE_CHECKLIST)}
-                </pre>
-                <DocActions
-                  text={INTAKE_CHECKLIST}
-                  filename="stock-the-block-intake-checklist.txt"
-                />
-              </div>
-            </DocDisclosure>
-          </div>
         </div>
       </section>
 

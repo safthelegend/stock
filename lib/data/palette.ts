@@ -109,12 +109,6 @@ export const DEFAULT_PALETTE: PaletteItem[] = [
     keywords: "contact signup form join volunteer school food bank fridge",
   },
   {
-    kind: "template",
-    label: "Intake workflow",
-    href: "/getting-started#doc-intake",
-    keywords: "pantry receive confirm close out manifest line",
-  },
-  {
     kind: "tool",
     label: "Sources",
     href: "/why#sources",

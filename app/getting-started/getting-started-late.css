@@ -217,35 +217,6 @@
   color: var(--text-secondary);
 }
 /* the documents: rows, the name big on the left; the text itself on paper */
-.gs-check-card .doc-text {
-  background: #fffdf6;
-  color: #22391a;
-  border: 2.5px solid #22391a;
-  border-radius: 6px;
-}
-.gs-check-card .doc-copy,
-.gs-check-card .doc-download {
-  background: transparent;
-  color: var(--text);
-  border: 2px solid var(--brand-line-mid);
-  font-weight: 700;
-  font-size: 14px;
-  padding: 8px 14px;
-  border-radius: 9px;
-}
-.gs-check-card .doc-copy:hover,
-.gs-check-card .doc-download:hover {
-  color: var(--text);
-  border-color: var(--text);
-}
-.gs-check-card .doc-toggle {
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--text);
-}
-.gs-check-card .doc-toggle:hover {
-  color: var(--brand);
-}
 /* school sites: two packing lists */
 .gs-sites .sites {
   display: grid;
@@ -510,82 +481,5 @@
   }
   .gs-week li b {
     font-size: 16px;
-  }
-}
-
-/* the pantry's checklist, on a label */
-.gs-check {
-  padding: 88px 0 96px;
-}
-.gs-check .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 32px 64px;
-  align-items: start;
-}
-.gs-check h2 {
-  margin: 0;
-  font: 800 clamp(38px, 4.4vw, 58px) / 1 var(--cb-display);
-  letter-spacing: -0.038em;
-  color: var(--text);
-}
-.gs-check p {
-  margin: 18px 0 0;
-  max-width: 36ch;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-.gs-check-card {
-  padding: 12px 32px 62px;
-}
-.gs-check-card > ul {
-  margin: 0 0 22px;
-  padding: 0;
-  list-style: none;
-}
-.gs-check-card > ul li {
-  position: relative;
-  padding: 22px 0 22px 52px;
-  border-bottom: 2.5px dashed rgba(34, 57, 26, 0.4);
-  font: 800 23px/1.2 var(--cb-display);
-  letter-spacing: -0.03em;
-  color: #22391a;
-}
-.gs-check-card > ul li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 20px;
-  width: 27px;
-  height: 27px;
-  border: 3px solid #22391a;
-  border-radius: 6px;
-}
-@media (max-width: 860px) {
-  .gs-check {
-    padding: 60px 0 68px;
-  }
-  .gs-check .wrap {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .gs-check-card {
-    padding: 6px 22px 58px;
-  }
-  .gs-check-card > ul li {
-    font-size: 19px;
-  }
-}
-.gs-check-card .doc-text {
-  padding: 22px 22px 24px;
-  max-height: none;
-  margin: 0 0 14px;
-  overflow: visible;
-  white-space: pre-wrap;
-  font: 500 15px/1.55 var(--cb-display);
-}
-@media (max-width: 860px) {
-  .gs-check-card .doc-text {
-    padding: 16px;
   }
 }

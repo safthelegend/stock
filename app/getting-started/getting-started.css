@@ -28,97 +28,6 @@
   padding: 0 24px 24px 56px;
   max-width: 60ch;
 }
-.gs-check-card .doc-inner {
-  padding-top: 14px;
-}
-.doc-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.gs-check-card .doc-text {
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 16px;
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--text);
-  white-space: pre-wrap;
-  overflow-x: auto;
-  max-height: 300px;
-  overflow-y: auto;
-  margin: 0 0 12px;
-}
-.gs-check-card .doc-copy,
-.gs-check-card .doc-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0;
-  color: var(--brand);
-  background: var(--surface);
-  border: 1px solid var(--brand-line-mid);
-  border-radius: 8px;
-  padding: 7px 12px;
-  cursor: pointer;
-  text-decoration: none;
-  transition:
-    border-color 160ms ease,
-    color 160ms ease;
-}
-.gs-check-card .doc-copy:hover,
-.gs-check-card .doc-download:hover {
-  border-color: var(--brand);
-  color: var(--brand);
-}
-.doc-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  background: none;
-  border: none;
-  padding: 0;
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--brand);
-  cursor: pointer;
-}
-.doc-toggle:hover {
-  color: var(--brand);
-}
-.doc-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 300ms ease;
-}
-.doc-open > .doc-panel {
-  grid-template-rows: 1fr;
-}
-.doc-panel > div {
-  overflow: hidden;
-}
 @media (max-width: 760px) {
   .prow > button {
     grid-template-columns: 32px 1fr 24px;
@@ -132,7 +41,4 @@
     animation: none !important;
     transition: none !important;
   }
-}
-.disclosure > .doc-toggle {
-  margin-top: 0;
 }

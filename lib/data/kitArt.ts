@@ -1,8 +1,8 @@
-/* The four drawings on the Getting Started page (people, a route, a partner
-   site, the sensor): they pop out of the cover box, and sit again beside
+/* The four drawings on the Getting Started page (people, a route, a community
+   fridge, the sensor): they pop out of the cover box, and sit again beside
    "What you'll need". Decorative SVG, verbatim from the old page; "__PAT__"
    is the awning pattern's id, unique per copy. */
-export type KitArtKey = "people" | "route" | "site" | "sensor";
+export type KitArtKey = "people" | "route" | "fridge" | "sensor";
 
 export const KIT_ART: Record<KitArtKey, { viewBox: string; inner: string }> = {
   people: {
@@ -15,10 +15,10 @@ export const KIT_ART: Record<KitArtKey, { viewBox: string; inner: string }> = {
     inner:
       '<g stroke="#22391A" stroke-width="4" stroke-linejoin="round">\n              <path d="M8 18 L44 10 L44 84 L8 92 Z" fill="#CFE6B5"/><path d="M44 10 L80 18 L80 92 L44 84 Z" fill="#B5D398"/><path d="M80 18 L114 10 L114 84 L80 92 Z" fill="#CFE6B5"/></g>\n              <path d="M18 76 C32 66 36 46 56 52 S84 66 96 40" fill="none" stroke="#E8871E" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="7 7"/>\n              <path d="M96 44 L88 30 A10 10 0 1 1 104 30 Z" fill="#E8871E" stroke="#22391A" stroke-width="4" stroke-linejoin="round"/><circle cx="96" cy="23" r="3.6" fill="#FFF1D9"/>',
   },
-  site: {
-    viewBox: "0 0 112 100",
+  fridge: {
+    viewBox: "-30 6 170 166",
     inner:
-      '<defs><pattern id="__PAT__" width="22" height="20" patternUnits="userSpaceOnUse"><rect width="11" height="20" fill="#E8871E"/><rect x="11" width="11" height="20" fill="#FFF1D9"/></pattern></defs>\n              <g stroke="#22391A" stroke-width="4" stroke-linejoin="round"><rect x="12" y="38" width="88" height="56" fill="#FFF1D9"/>\n              <rect x="6" y="14" width="100" height="22" rx="3" fill="#2E5A22"/>\n              <path d="M8 36 H104 V48 Q98 56 92 48 Q86 56 80 48 Q74 56 68 48 Q62 56 56 48 Q50 56 44 48 Q38 56 32 48 Q26 56 20 48 Q14 56 8 48 Z" fill="url(#__PAT__)"/>\n              <rect x="46" y="62" width="20" height="32" fill="#CB9152"/><rect x="20" y="62" width="18" height="16" fill="#CFE6B5"/><rect x="74" y="62" width="18" height="16" fill="#CFE6B5"/></g>\n              <path d="M44 25 H68" stroke="#EAF2DE" stroke-width="4" stroke-linecap="round"/>',
+      '\n          <path d="M14 34 V168 M96 34 V168" fill="none" stroke="#22391A" stroke-width="5"/>\n          <path d="M3 36 L55 12 L107 36 Z" fill="#CB9152" stroke="#22391A" stroke-width="4"/>\n          <rect x="25" y="46" width="60" height="122" rx="8" fill="#FFFDF7" stroke="#22391A" stroke-width="4"/>\n          <path d="M25 90 H85" fill="none" stroke="#22391A" stroke-width="3.5"/>\n          <path d="M75 58 V78 M75 102 V128" fill="none" stroke="#22391A" stroke-width="5"/>\n          <path d="M49 148 C40 141 35 137 35 131 C35 126 39 123 43 123 C45.5 123 47.6 124.4 49 126.6 C50.4 124.4 52.5 123 55 123 C59 123 63 126 63 131 C63 137 58 141 49 148 Z" fill="#E8871E" stroke="#22391A" stroke-width="3"/>\n        ',
   },
   sensor: {
     viewBox: "0 0 122 92",
