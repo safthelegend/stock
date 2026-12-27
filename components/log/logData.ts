@@ -1,3 +1,4 @@
+import { addedPhoto } from "@/lib/data/addedPhotos";
 import type { PublicLogRow } from "@/lib/publicLog";
 
 /* The delivery log's rows and the small helpers the page shares (the old
@@ -33,9 +34,10 @@ export const FILTERS: { key: LogStatus; label: string; title: string }[] = [
   { key: "pending", label: "Awaiting review", title: "Awaiting review" },
 ];
 
-/** Only well-formed rows are shown, so a bad entry can't break the table. */
+/** Only well-formed rows are shown, so a bad entry can't break the table. A photo
+    added after the delivery was saved counts as its photo. */
 export function wellFormed(rows: PublicLogRow[]): LogRow[] {
-  return rows.filter(
+  const good = rows.filter(
     (r): r is LogRow =>
       typeof r.date === "string" &&
       /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
@@ -49,6 +51,7 @@ export function wellFormed(rows: PublicLogRow[]): LogRow[] {
       new Date(r.date + "T00:00:00Z").toISOString().slice(0, 10) === r.date &&
       (r.status === "accepted" || r.status === "pending"),
   );
+  return good.map((r) => (!r.photo && addedPhoto(r.id) ? { ...r, photo: true } : r));
 }
 
 function localDate(iso: string): Date {

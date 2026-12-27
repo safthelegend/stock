@@ -185,3 +185,13 @@ test("the latest delivery is the newest verified one, with a photo if that day h
   assert.equal(latestDelivery(rows)?.id, "photo");
   assert.equal(latestDelivery([]), undefined);
 });
+
+test("a photo added after a delivery was saved counts as its photo", () => {
+  const row = { date: "2026-12-23", weightLbs: 23, foods: 3, status: "accepted" };
+  const [added, plain] = wellFormed([
+    { ...row, id: "3gXghp7hfnAARnvt07EI" },
+    { ...row, id: "constructor" },
+  ]);
+  assert.equal(added.photo, true);
+  assert.equal(plain.photo, undefined);
+});

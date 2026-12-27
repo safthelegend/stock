@@ -44,7 +44,7 @@ export default function LatestDelivery() {
   return (
     <div className={"latest" + (noPhoto || failed ? " no-photo" : "")} aria-busy={!row && !failed}>
       <div className="latest-photo">
-        {photo && <img src={photo} alt="The food from this delivery, on the fridge shelf" />}
+        {photo && <img src={photo} alt="The food from this delivery" />}
       </div>
       <div className="latest-tag">
         <h2 id="latestHd">Latest delivery</h2>

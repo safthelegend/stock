@@ -1,4 +1,5 @@
 import type * as Firestore from "firebase/firestore";
+import { addedPhoto } from "./data/addedPhotos";
 import { firestoreRestBase } from "./firebase-config";
 
 const PUBLIC_LOG_URL = firestoreRestBase + "/publicLog";
@@ -350,8 +351,11 @@ async function plainPhoto(id: string, signal?: AbortSignal): Promise<string | nu
   return (j.fields && j.fields.dataUrl && j.fields.dataUrl.stringValue) || null;
 }
 
-/** A delivery's public photo (publicPhotos/{id}) as a data URL, or null. */
+/** A delivery's public photo: publicPhotos/{id} as a data URL, the address of
+    one added later (lib/data/addedPhotos.ts), or null. */
 export function fetchPublicPhoto(id: string, signal?: AbortSignal): Promise<string | null> {
+  const added = addedPhoto(id);
+  if (added) return Promise.resolve(added);
   return orSdk(
     () => plainPhoto(id, signal),
     async (fs, db) => {
