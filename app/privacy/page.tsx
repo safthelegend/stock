@@ -39,7 +39,7 @@ export default function PrivacyPage() {
 
         <article className="wrap policy">
           <p className="meta">
-            <b>Effective date:</b> September 29, 2026 · <b>Last updated:</b> December 19, 2026
+            <b>Effective date:</b> September 29, 2026 · <b>Last updated:</b> December 26, 2026
           </p>
 
           <nav className="toc" aria-label="On this page">
@@ -235,6 +235,12 @@ export default function PrivacyPage() {
               who reviewed it.
             </li>
             <li>
+              <b>Schools and hauls.</b> For each school we keep the names and contact details of its
+              student leads, school staff and the fridges and pantries it works with. When a member
+              signs up for a haul or as a backup, we store their name with it. Verified members can
+              see all of this, except school staff details, which only administrators can see.
+            </li>
+            <li>
               <b>Photos.</b> A member may attach a photo of the food. Before uploading, the photo is
               resized and re-saved in the browser, which removes embedded information such as the
               photo&apos;s GPS location and camera details. Photos should show food only, never
@@ -254,6 +260,7 @@ export default function PrivacyPage() {
               reply to messages and follow up with schools, partners and students who contact us;
             </li>
             <li>let members sign in and control who can log and review deliveries;</li>
+            <li>plan hauls, and email members reminders about the ones they signed up for;</li>
             <li>
               record, review and correct deliveries, and keep food-safety records for the food we
               move;

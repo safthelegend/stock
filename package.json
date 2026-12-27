@@ -20,6 +20,7 @@
     "preview": "node tools/preview.mjs",
     "test:export": "node tools/check-export.mjs",
     "seed:emulators": "node --import tsx tools/seed-emulators.ts",
+    "remind": "node --import tsx tools/reminders.ts",
     "transit": "node --import tsx tools/transit.ts"
   },
   "dependencies": {
@@ -33,11 +34,14 @@
     "@firebase/rules-unit-testing": "^5.0.2",
     "@types/leaflet": "^1.9.23",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
+    "firebase-admin": "^14.7.0",
     "knip": "^6.53.0",
+    "nodemailer": "^11.4.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^5"

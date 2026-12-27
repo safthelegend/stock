@@ -3282,93 +3282,44 @@ div.p-empty {
   }
 }
 
-/* --- schools tab (SchoolsTab.tsx) ---------------------------------------- */
+/* --- schools tab (SchoolsTab, SchoolPage, HaulCard, HaulToday) ------------ */
 /* Clear of the fixed bar when a school is opened. */
 .sch {
-  scroll-margin-top: 88px;
-}
-.sch h2 {
-  font-size: 22px;
-  margin: 0 0 16px;
-}
-.sch h2:focus {
-  outline: none;
-}
-.sch h3 {
-  font-size: 17px;
-  margin: 0 0 12px;
-}
-.sch > section {
-  margin: 0 0 36px;
+  scroll-margin-top: 80px;
 }
 .sch ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.sch-logo {
-  border-radius: 12px;
-  flex: none;
-  display: block;
-}
-.sch-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
-  gap: 12px;
-}
-.sch-grid button {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-content: start;
-  gap: 10px;
-  padding: 18px 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--text);
-  font: inherit;
-  font-size: 15px;
-  cursor: pointer;
-}
-.sch-grid .sch-tag {
-  white-space: normal;
-}
-.sch-grid button:hover {
-  border-color: var(--brand);
-}
-.sch-grid button:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-.sch-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 14px 0 24px;
-}
-.sch-head h2 {
-  font-size: 26px;
-  margin: 0 0 2px;
-}
-.sch-head .btn-sm {
-  margin-left: auto;
-}
-.sch-note {
-  margin: 0 0 28px;
+.sch h3,
+.sch h4 {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
-.sch-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 12px;
+.sch h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 14px;
 }
-.sch-bar h3 {
+.sch h4 {
+  font-size: 16px;
+  font-weight: 700;
   margin: 0;
+}
+.sch h2:focus,
+.sch h3:focus {
+  outline: none;
+}
+.sch a {
+  color: var(--brand);
+  overflow-wrap: anywhere;
 }
 .sch-tag {
   display: inline-block;
@@ -3381,109 +3332,373 @@ div.p-empty {
   white-space: nowrap;
 }
 .sch-tag.is-ask {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
-.sch-days {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  overflow: hidden;
-}
-.sch-day {
+
+/* Every school: the logos are the page. */
+.sch-grid {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr) auto auto;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 26px 20px;
+}
+.sch-grid button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+.sch-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 8px;
+  border-radius: 20px;
+}
+.sch-grid button:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sch-grid button:focus-visible,
+.haul-line:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 5px;
+  border-radius: 16px;
+}
+.sch-next {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 28px 32px;
+  margin: 0 0 40px;
+}
+.haul-lines {
+  display: grid;
+  gap: 12px;
+}
+.haul-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 6px 16px;
-  padding: 12px 16px;
+  gap: 14px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
 }
-.sch-day + .sch-day {
-  border-top: 1px solid var(--line-soft);
-}
-.sch-day.is-mine {
-  background: var(--tint);
-}
-.sch-day.is-mine .sch-tag {
-  background: var(--surface);
-}
-.sch-when,
-.sch-trip {
+.haul-line > span:nth-child(2) {
   display: grid;
   gap: 2px;
+}
+.haul-line:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A torn-off calendar page. */
+.haul-date {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 58px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--brand-line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding-bottom: 6px;
+}
+.haul-date > span:nth-child(2) {
+  width: 100%;
+  padding: 3px 0;
+  margin-bottom: 3px;
+  background: var(--brand);
+  color: var(--on-brand);
+  text-align: center;
+}
+.haul-date b {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text);
+}
+.haul-date.is-today > span:nth-child(2) {
+  background: var(--accent);
+  color: #1d1d1f;
+}
+
+/* One school. Its logo's background carries on across the header. */
+.sch-head,
+.haul-now {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.sch-head {
+  position: relative;
+  gap: 20px;
+  margin: 0 0 32px;
+}
+.sch-head img {
+  display: block;
+  flex: none;
+}
+.sch-head > div {
+  padding: 18px 90px 18px 0;
+}
+.sch-head h2 {
+  margin: 4px 0;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: inherit;
+}
+.sch-head p {
+  margin: 0;
   font-size: 15px;
 }
-.sch-when span {
+.sch-back,
+.sch-edit,
+.haul-now button {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sch-back {
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sch-edit {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+.sch-edit,
+.haul-now button {
+  padding: 8px 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+}
+.sch-head button:focus-visible,
+.haul-now button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.sch-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+.sch-side {
+  display: grid;
+  gap: 32px;
+}
+.sch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  margin: 0 0 14px;
+}
+.sch-bar h3 {
+  margin: 0;
+}
+.sch-note {
+  margin: 0 0 18px;
+}
+.sch-none {
+  margin: 0;
+  padding: 26px 24px;
+  border: 1.5px dashed var(--brand-line-mid);
+  border-radius: 14px;
+  color: var(--text-secondary);
+}
+
+/* A haul, with a seat for each person it needs. */
+.hauls {
+  display: grid;
+  gap: 14px;
+}
+.haul {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.haul.is-mine {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+.spots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.haul .spots {
+  margin: 12px 0 0;
+}
+.spot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 12px 3px 3px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: var(--tint);
+  font-size: 14px;
+  font-weight: 600;
+}
+.spot-face {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 700;
+}
+.spot.is-me {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.spot.is-open {
+  border: 1.5px dashed var(--brand-line-mid);
+  background: none;
+  color: var(--text-secondary);
+}
+.spot.is-open .spot-face {
+  background: none;
+  font-size: 17px;
+}
+.haul-backups {
+  margin: 10px 0 0;
   font-size: 14px;
   color: var(--text-secondary);
 }
-.sch-day-do {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
+.haul-backups b {
+  margin-right: 4px;
+  color: var(--text);
 }
-.sch-places {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 14px;
-}
-.sch-place {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px 18px;
-}
-.sch-place-head {
+.haul-do {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
-  margin: 0 0 10px;
+  gap: 8px;
+  margin: 14px 0 0;
 }
-.sch-place h4 {
-  margin: 0;
-  font-size: 16px;
+.haul-do .haul-remove {
+  margin-left: auto;
 }
-.sch-place dl {
+.haul-left {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  font-size: 14px;
+}
+
+/* Where it goes, and who to talk to. */
+.places {
+  display: grid;
+  gap: 18px;
+}
+.place {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.place + .place {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.place p {
   margin: 0;
+}
+.place .place-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 15px;
+}
+.place-who,
+.sch-people li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.sch-people {
   display: grid;
   gap: 8px;
   font-size: 14px;
   line-height: 1.5;
 }
-.sch-place dl > div {
-  display: grid;
-  grid-template-columns: 68px minmax(0, 1fr);
-  gap: 10px;
+.sch-people + .p-muted {
+  margin-top: 10px;
+  font-size: 13px;
 }
-.sch-place dt {
-  color: var(--text-secondary);
+
+/* The day of your haul, over every tab. */
+.haul-now {
+  gap: 16px;
+  margin: 0 0 20px;
+  padding-right: 20px;
 }
-.sch-place dd {
+.haul-now img {
+  flex: none;
+  display: block;
+}
+.haul-now > div {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+}
+.haul-now h2 {
+  margin: 0 0 2px;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+.haul-now p {
   margin: 0;
-  overflow-wrap: anywhere;
-}
-.sch a {
-  color: var(--brand);
-}
-.sch-reach {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  overflow-wrap: anywhere;
-}
-.sch-people {
-  display: grid;
-  gap: 8px;
   font-size: 15px;
-}
-.sch-people li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 12px;
-}
-.sch .sch-mine {
-  display: grid;
-  gap: 8px;
 }
 .portal .sch select,
 .portal .sch input[type="time"] {
@@ -3524,24 +3739,57 @@ div.p-empty {
 .sch-row .p-link {
   margin-top: 12px;
 }
-@media (max-width: 640px) {
-  .sch-day {
-    grid-template-columns: minmax(0, 1fr) auto;
+@media (max-width: 780px) {
+  .sch-cols {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .sch-when {
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-  }
-  .sch-trip {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-  .sch-day-do {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-  }
+}
+@media (max-width: 560px) {
   .sch-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+  .sch-grid button {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .sch-grid .p-muted {
+    font-size: 12px;
+  }
+  .sch-head {
+    gap: 12px;
+  }
+  .sch-head img {
+    width: 116px;
+    height: 116px;
+  }
+  .sch-head > div {
+    padding-right: 16px;
+  }
+  .sch-head:has(.sch-edit) > div {
+    padding-right: 76px;
+  }
+  .haul {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+  .haul-do {
+    gap: 8px 4px;
+  }
+  .haul-do .btn-sm {
+    padding-inline: 10px;
+  }
+  .haul-now {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 12px;
+    padding: 0 0 14px;
+  }
+  .haul-now > div {
+    padding-right: 14px;
+  }
+  .haul-now button {
+    grid-column: 1 / -1;
+    margin: 0 14px;
   }
 }

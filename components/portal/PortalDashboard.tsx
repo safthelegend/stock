@@ -16,6 +16,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DeliveryDetails, { DeliverySummary, detailsId } from "./DeliveryDetails";
 import DeliveryPhotos, { usePhotoLoader } from "./DeliveryPhotos";
 import DirectionsTab, { type Trip } from "./DirectionsTab";
+import HaulToday from "./HaulToday";
 import LogTab, { type LogHandle } from "./LogTab";
 import ReviewTab from "./ReviewTab";
 import SchoolsTab from "./SchoolsTab";
@@ -52,6 +53,7 @@ export default function PortalDashboard({
      last trip, since most people make the same one again. */
   const [asked, setAsked] = useState<Trip | null>(null);
   const [pending, setPending] = useState(0);
+  const [school, setSchool] = useState<string | null>(null);
   const [openMine, setOpenMine] = useState<string | null>(null);
   const logTab = useRef<LogHandle>(null);
   const loadPhotos = usePhotoLoader(context.db);
@@ -199,6 +201,14 @@ export default function PortalDashboard({
         ) : null}
       </div>
 
+      <HaulToday
+        context={live}
+        onOpen={(id) => {
+          setSchool(id);
+          showTab("schools");
+        }}
+      />
+
       <div className="p-tabbar" role="tablist" aria-label="Member portal" onKeyDown={onTabKey}>
         {tabs.map((t) => {
           const count = t.id === "mine" ? rows.length : t.id === "review" ? pending : 0;
@@ -238,7 +248,7 @@ export default function PortalDashboard({
         }}
       />
 
-      <SchoolsTab context={live} hidden={tab !== "schools"} />
+      <SchoolsTab context={live} hidden={tab !== "schools"} picked={school} onPick={setSchool} />
 
       <DirectionsTab
         hidden={tab !== "directions"}

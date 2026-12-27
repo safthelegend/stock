@@ -9,7 +9,7 @@ import { ReviewMessage, useReviewAction } from "./useReviewAction";
 const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
 /** One trip, or the same trip on chosen weekdays between two dates. */
-export default function AddDays({
+export default function AddHauls({
   context,
   school,
   onDone,
@@ -36,13 +36,14 @@ export default function AddDays({
     const ok = await run(async () => {
       const batch = writeBatch(db);
       for (const date of dates)
-        batch.set(doc(collection(db, "dropDays")), {
+        batch.set(doc(collection(db, "hauls")), {
           school: school.id,
           date,
           time,
           place,
           need,
           people: {},
+          backups: {},
           notes: notes.trim(),
           createdBy: user.uid,
           createdAt: serverTimestamp(),
@@ -140,7 +141,7 @@ export default function AddDays({
         >
           {tooMany
             ? "Pick " + MAX_DAYS + " days or fewer"
-            : "Add " + dates.length + (dates.length === 1 ? " day" : " days")}
+            : "Add " + dates.length + (dates.length === 1 ? " haul" : " hauls")}
         </button>
         <button type="button" className="btn-sm" disabled={busy} onClick={onDone}>
           Cancel

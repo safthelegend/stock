@@ -1,6 +1,6 @@
-/* The portal's Schools tab: what each school's page holds, and the drop-off
-   days people sign up for. All of it lives in Firestore (schools, schoolStaff
-   and dropDays in firestore.rules) and none of it in this repo, which is
+/* The portal's Schools tab: what each school's page holds, and the hauls
+   people sign up for. All of it lives in Firestore (schools, schoolStaff
+   and hauls in firestore.rules) and none of it in this repo, which is
    public: it has people's names, emails and phone numbers. */
 
 export const CONFIRMED = ["They told us", "Listed online", "Need to ask"] as const;
@@ -37,8 +37,8 @@ export interface School {
   leads: Person[];
   places: Place[];
 }
-/** dropDays/{id}: one trip, and who's going. `people` is uid -> name. */
-export interface DropDay {
+/** hauls/{id}: one trip to a fridge or pantry, and who's going. `people` is uid -> name. */
+export interface Haul {
   id: string;
   school: string;
   date: string;
@@ -46,12 +46,15 @@ export interface DropDay {
   place: string;
   need: number;
   people: Record<string, string>;
+  /** who steps in if someone can't go: uid -> name */
+  backups: Record<string, string>;
   notes: string;
   createdBy: string;
 }
 
 export const MAX_ROWS = 12;
 export const MAX_DAYS = 60;
+export const MAX_BACKUPS = 2;
 
 const text = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const list = (v: unknown) =>
@@ -144,6 +147,40 @@ export function clock(time: string): string {
   const h = Number(m[1]);
   return (h % 12 || 12) + ":" + m[2] + (h < 12 ? " AM" : " PM");
 }
-export const byDay = (a: DropDay, b: DropDay) =>
+export const byDay = (a: Haul, b: Haul) =>
   a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || a.id.localeCompare(b.id);
-export const spotsLeft = (d: DropDay) => Math.max(0, d.need - Object.keys(d.people).length);
+export const spotsLeft = (d: Haul) => Math.max(0, d.need - Object.keys(d.people).length);
+
+const calText = (s: string) => s.replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
+/** A calendar file for one haul, with alerts the evening before and at 7 that
+    morning, before phones go away for the school day. The times have no zone
+    on purpose: a haul is at that hour wherever the school is. */
+export function calendarFile(h: Haul, schoolName: string, address: string, stamp: Date): string {
+  const [hour, minute] = h.time.split(":").map(Number);
+  const start = h.date.replaceAll("-", "") + "T" + h.time.replace(":", "") + "00";
+  const sinceSeven = hour * 60 + minute - 7 * 60;
+  const alerts = [sinceSeven + 12 * 60, sinceSeven].filter((m) => m > 0);
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Stock The Block//Portal//EN",
+    "BEGIN:VEVENT",
+    "UID:" + h.id + "@stocktheblock.com",
+    "DTSTAMP:" + stamp.toISOString().replace(/[-:]|\.\d+/g, ""),
+    "DTSTART:" + start,
+    "DURATION:PT1H",
+    "SUMMARY:" + calText(schoolName + " haul to " + h.place),
+    ...(address ? ["LOCATION:" + calText(address)] : []),
+    ...(h.notes ? ["DESCRIPTION:" + calText(h.notes)] : []),
+    ...alerts.flatMap((m) => [
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:" + calText(schoolName + " haul"),
+      "TRIGGER:-PT" + m + "M",
+      "END:VALARM",
+    ]),
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+}

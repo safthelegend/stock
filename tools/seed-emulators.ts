@@ -199,13 +199,14 @@ async function main() {
         people: [someone("Principal", "Principal")],
         updatedAt: Timestamp.now(),
       });
-      await setDoc(doc(store, "dropDays", id), {
+      await setDoc(doc(store, "hauls", id), {
         school: id,
         date: new Date(Date.now() + (order + 1) * DAY).toISOString().slice(0, 10),
         time: "15:30",
         place: "Example Fridge",
         need: 2,
         people: order ? {} : { priya: "Priya K" },
+        backups: {},
         notes: "",
         createdBy: "member",
         createdAt: Timestamp.now(),

@@ -1,0 +1,34 @@
+# Emails people about their hauls: about 6:20 AM New York time on the day, and
+# about 7:20 PM the evening before if a haul is still short of people.
+# Runs only from main, and does nothing until both secrets are set.
+name: Haul reminders
+
+on:
+  schedule:
+    # GitHub's clock is UTC. Each round is listed twice, for summer and winter
+    # time; the script checks the hour in New York and never emails twice.
+    - cron: "20 10,11 * * 1-5"
+    - cron: "20 23 * * 0-4"
+    - cron: "20 0 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: haul-reminders
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run remind
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

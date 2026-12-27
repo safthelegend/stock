@@ -111,6 +111,18 @@ npx firebase-tools deploy --only firestore:rules --project stock-the-block
 
 Pushing a rules change to GitHub does not change production on its own.
 
+## Schools and hauls
+
+The portal's Schools tab reads `schools`, `schoolStaff` and `hauls` from
+Firestore. People's contacts live only there, never in this repo. When there
+are no schools yet, an admin sees a button to load them from a file.
+
+`.github/workflows/reminders.yml` emails people the morning of their haul, and
+backups the evening before if it's short. It stays off until two repository
+secrets exist: `FIREBASE_SERVICE_ACCOUNT` (a service account key's JSON) and
+`GMAIL_APP_PASSWORD` (an app password for stockingtheblock@gmail.com). Its logs
+are public, so it prints only counts.
+
 ## Good to know
 
 - `/team` and the old `/team.html` both work, so older links keep working.

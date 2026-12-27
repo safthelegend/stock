@@ -503,13 +503,14 @@ test("refused totals are not retried until they change", async () => {
   }
 });
 
-const dropDay = (uid: string, people: Record<string, string> = {}) => ({
+const haul = (uid: string, people: Record<string, string> = {}) => ({
   school: "stuy",
   date: "2027-01-06",
   time: "15:30",
   place: "Fridge",
   need: 1,
   people,
+  backups: {},
   notes: "",
   createdBy: uid,
   createdAt: serverTimestamp(),
@@ -535,22 +536,37 @@ test("school pages are for members, staff contacts for admins", async () => {
   await assertSucceeds(getDocs(collection(db("admin"), "schoolStaff")));
   const out = environment.unauthenticatedContext().firestore();
   for (const who of [out, db("waiting"), db("rejected"), db("sensor")])
-    for (const name of ["schools", "schoolStaff", "dropDays"])
+    for (const name of ["schools", "schoolStaff", "hauls"])
       await assertFails(getDocs(collection(who, name)));
 });
 
 test("members sign only themselves up for a drop-off, while there's room", async () => {
-  const at = (uid: string) => doc(db(uid), "dropDays", "one");
-  await assertFails(setDoc(at("waiting"), dropDay("waiting")));
-  await assertFails(setDoc(at("member"), dropDay("member", { other: "Someone" })));
-  await assertFails(setDoc(at("member"), { ...dropDay("member"), school: "nowhere" }));
-  await assertSucceeds(setDoc(at("member"), dropDay("member")));
+  const at = (uid: string) => doc(db(uid), "hauls", "one");
+  await assertFails(setDoc(at("waiting"), haul("waiting")));
+  await assertFails(setDoc(at("member"), haul("member", { other: "Someone" })));
+  await assertFails(setDoc(at("member"), { ...haul("member"), school: "nowhere" }));
+  await assertSucceeds(setDoc(at("member"), haul("member")));
   await assertFails(updateDoc(at("member"), new FieldPath("people", "admin"), "Not me"));
   await assertFails(updateDoc(at("member"), { place: "Elsewhere" }));
   await assertSucceeds(updateDoc(at("member"), new FieldPath("people", "member"), "Member"));
   await assertFails(updateDoc(at("admin"), new FieldPath("people", "admin"), "One too many"));
   await assertFails(updateDoc(at("admin"), new FieldPath("people", "member"), deleteField()));
+  // Full: be a backup, step in when a spot opens, and never be both.
+  await assertFails(updateDoc(at("admin"), new FieldPath("backups", "member"), "Not me"));
+  await assertSucceeds(updateDoc(at("admin"), new FieldPath("backups", "admin"), "Admin"));
+  await assertFails(updateDoc(at("member"), new FieldPath("backups", "member"), "Both"));
   await assertSucceeds(updateDoc(at("member"), new FieldPath("people", "member"), deleteField()));
+  await assertFails(updateDoc(at("admin"), new FieldPath("people", "admin"), "Both"));
+  await assertSucceeds(
+    updateDoc(
+      at("admin"),
+      new FieldPath("people", "admin"),
+      "Admin",
+      new FieldPath("backups", "admin"),
+      deleteField(),
+    ),
+  );
+  await assertSucceeds(updateDoc(at("admin"), new FieldPath("people", "admin"), deleteField()));
   await assertSucceeds(updateDoc(at("admin"), new FieldPath("people", "admin"), "Admin"));
   await assertFails(deleteDoc(at("rejected")));
   await assertSucceeds(deleteDoc(at("member")));
