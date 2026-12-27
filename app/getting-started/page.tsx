@@ -10,13 +10,12 @@ import PageSetup from "@/components/site/PageSetup";
 import SiteEffects from "@/components/site/SiteEffects";
 import SiteLink from "@/components/site/SiteLink";
 import {
-  FIRMWARE_README_URL,
   GS_KIT,
   GS_PALETTE,
   GS_STEPS,
   INTAKE_CHECKLIST,
+  INTAKE_SHORT,
 } from "@/lib/data/gettingStarted";
-import { LOGGER_DIAGRAM } from "@/lib/data/kitArt";
 import { DELIVERING_COUNT, numberWord, SITES } from "@/lib/data/sites";
 import type { Metadata } from "next";
 
@@ -71,14 +70,14 @@ export default function GettingStartedPage() {
               </h1>
               <p className="cover-line">
                 You need a pantry close enough to walk to, two or three students who show up every
-                week, and someone to log each box. Here’s how to set it up.
+                week, and someone to log each box. We give you the temperature sensor.
               </p>
               <div className="cover-actions">
                 <a className="cover-btn" href="#join-cta">
                   Get in touch
                 </a>{" "}
                 <a className="cover-btn ghost" href="#documents">
-                  See our documents
+                  See the pantry checklist
                 </a>
               </div>
             </div>
@@ -90,7 +89,7 @@ export default function GettingStartedPage() {
                   tone="green"
                   items="apple milk banana"
                   boxClassName="bx-main"
-                  label="The Stock The Block mascot, a cardboard box, open and full of food, with a route map, a partner site and the logger around it"
+                  label="The Stock The Block mascot, a cardboard box, open and full of food, with a route map, a drop-off and a temperature sensor around it"
                 />
                 {GS_KIT.filter((k) => k.key !== "people").map((k) => (
                   <span
@@ -168,39 +167,22 @@ export default function GettingStartedPage() {
         </div>
       </section>
 
-      <section id="documents" className="gs-sec">
-        <div className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <h2 className="hd" style={{ marginBottom: "32px", maxWidth: "640px" }}>
-            Copy our paperwork
-          </h2>
-          <div className="cards-grid docs-grid">
-            <div className="card" id="doc-build">
-              <h3 className="doc-name">Logger firmware</h3>
-              <p className="body">
-                How the logger’s code works, how to calibrate the probe, and how it’s wired.
-              </p>
-              <p className="meta">For students building one.</p>
-              <div className="doc-actions" style={{ marginTop: "14px" }}>
-                <a
-                  className="doc-download"
-                  href={FIRMWARE_README_URL}
-                  download="stock-the-block-firmware-readme.md"
-                >
-                  Download firmware-readme.md
-                </a>
-              </div>
-            </div>
+      <section id="documents" className="gs-check">
+        <div className="wrap">
+          <div>
+            <h2>What the pantry checks</h2>
+            <p>Share this with whoever takes the box at the other end. It’s four quick things.</p>
+          </div>
+          <div className="gs-check-card paper">
+            <ul>
+              {INTAKE_SHORT.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
             <DocDisclosure
               id="doc-intake"
-              className="card"
-              label="Read the checklist"
-              head={
-                <>
-                  <h3 className="doc-name">Intake workflow</h3>
-                  <p className="body">What pantry staff check before they sign for a box.</p>
-                  <p className="meta">For pantry staff and volunteers.</p>
-                </>
-              }
+              className="gs-check-full"
+              label="Read the full checklist"
             >
               <div className="doc-inner">
                 <pre className="doc-text mono" id="docIntake">
@@ -208,36 +190,11 @@ export default function GettingStartedPage() {
                 </pre>
                 <DocActions
                   text={INTAKE_CHECKLIST}
-                  filename="stock-the-block-intake-workflow.txt"
+                  filename="stock-the-block-intake-checklist.txt"
                 />
               </div>
             </DocDisclosure>
           </div>
-        </div>
-      </section>
-
-      <section id="tech-spec" className="gs-sec">
-        <div className="wrap" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
-          <h2 className="hd" style={{ marginBottom: "16px", maxWidth: "640px" }}>
-            Build your own logger
-          </h2>
-          <p className="body-p" style={{ margin: "0 0 28px" }}>
-            Partners can skip this part. It’s for anyone who wants to build the temperature logger
-            themselves.
-          </p>
-          <DocDisclosure
-            id="techSpec"
-            className="disclosure"
-            attrs={{ "data-disclosure": "" }}
-            label="Show the logger diagram"
-            panelId="techSpecPanel"
-          >
-            <div>
-              <div style={{ paddingTop: "18px", maxWidth: "760px" }}>
-                <div dangerouslySetInnerHTML={{ __html: LOGGER_DIAGRAM }} />
-              </div>
-            </div>
-          </DocDisclosure>
         </div>
       </section>
 

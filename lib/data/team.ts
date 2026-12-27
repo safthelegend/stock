@@ -94,7 +94,7 @@ export const CREWS: Crew[] = [
         role: "Executive Board Member, Engineering",
         school: "Stuyvesant High School",
         about:
-          "Builds the box temperature loggers and the tech behind the website and delivery log.",
+          "Builds the box temperature sensors and the tech behind the website and delivery log.",
       },
       {
         name: "Cesar Julian",
@@ -107,7 +107,7 @@ export const CREWS: Crew[] = [
         role: "Executive Board Member, Engineering",
         school: "Midwood High School",
         about:
-          "Builds the box temperature loggers and the tech behind the website and delivery log.",
+          "Builds the box temperature sensors and the tech behind the website and delivery log.",
       },
       {
         name: "Bilal Baig",
@@ -251,7 +251,7 @@ export const CREWS: Crew[] = [
         name: "Aditya Roy",
         role: "Tech Operator",
         school: "Stuyvesant High School",
-        about: "Maintains the temperature loggers and keeps Track the Box running on the ground.",
+        about: "Maintains the temperature sensors and keeps Track the Box running on the ground.",
       },
       {
         name: "Tanvir Hoque",

@@ -34,7 +34,7 @@ export const ROLES: Role[] = [
   {
     name: "Engineering Co-Lead",
     description:
-      "Builds and maintains the cold-chain temperature loggers and the Track the Box logging platform.",
+      "Builds and maintains the temperature sensors and the Track the Box logging platform.",
   },
   {
     name: "Health & Safety Lead",

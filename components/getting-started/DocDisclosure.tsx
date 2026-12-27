@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 
-/* A card or block whose panel opens with a "+ / −" button (.doc-toggle):
+/* A block whose panel opens with a "+ / −" button (.doc-toggle):
    the "doc-open" class goes on the wrapper, as before. A wrapper whose id
    starts with "doc-" also opens when the page's URL arrives at (or changes
    to) "#<id>". */
@@ -10,25 +10,11 @@ import { useEffect, useState, type ReactNode } from "react";
 export interface DocDisclosureProps {
   id: string;
   className: string;
-  /** e.g. data-disclosure="" */
-  attrs?: Record<string, string>;
-  /** content before the button (kicker, text…) */
-  head?: ReactNode;
   label: string;
-  /** the panel's id, for aria-controls */
-  panelId?: string;
   children: ReactNode;
 }
 
-export default function DocDisclosure({
-  id,
-  className,
-  attrs,
-  head,
-  label,
-  panelId,
-  children,
-}: DocDisclosureProps) {
+export default function DocDisclosure({ id, className, label, children }: DocDisclosureProps) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!/^doc-/.test(id)) return;
@@ -48,13 +34,12 @@ export default function DocDisclosure({
     };
   }, [id]);
   return (
-    <div className={className + (open ? " doc-open" : "")} id={id} {...attrs}>
-      {head}
+    <div className={className + (open ? " doc-open" : "")} id={id}>
       <button
         type="button"
         className="doc-toggle"
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={id + "-panel"}
         onClick={() => setOpen((o) => !o)}
       >
         {label}{" "}
@@ -62,7 +47,7 @@ export default function DocDisclosure({
           {open ? "−" : "+"}
         </span>
       </button>
-      <div className="doc-panel" id={panelId}>
+      <div className="doc-panel" id={id + "-panel"}>
         {children}
       </div>
     </div>

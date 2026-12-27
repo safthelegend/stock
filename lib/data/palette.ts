@@ -88,7 +88,7 @@ export const DEFAULT_PALETTE: PaletteItem[] = [
     kind: "section",
     label: "Food safety: the ice pack",
     href: "/tracking#food-safety",
-    keywords: "temperature cold chain ice pack logger",
+    keywords: "temperature cold chain ice pack sensor",
   },
   {
     kind: "section",
@@ -107,12 +107,6 @@ export const DEFAULT_PALETTE: PaletteItem[] = [
     label: "Work with us",
     href: "/work-with-us",
     keywords: "contact signup form join volunteer school food bank fridge",
-  },
-  {
-    kind: "template",
-    label: "Logger firmware",
-    href: "/getting-started#doc-build",
-    keywords: "logger firmware probe calibration wiring",
   },
   {
     kind: "template",
