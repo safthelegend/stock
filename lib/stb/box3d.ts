@@ -1,3 +1,4 @@
+import { FOOD_ART, FOOD_FACE, FOOD_INK } from "./foods";
 import { CM_COAT, CM_FACE, cmFaceUV } from "./mascot";
 import { SCRUB_LENGTH_VH, clamp01, getVar } from "./motion";
 
@@ -20,7 +21,7 @@ const BOX = {
 
 type FaceKey = "inrange" | "danger";
 interface BoxItem {
-  kind: "apple" | "banana";
+  kind: "apple" | "banana" | "milk";
   p: P3;
   size: number;
   rot?: number;
@@ -687,64 +688,29 @@ export function createMascotBox(canvas: HTMLCanvasElement, opts: MascotBoxOption
       });
     }
   }
-  function drawItem(
-    c: CanvasRenderingContext2D,
-    pl: Extract<Poly, { kind: "item" }>,
-    edge: string,
-    strokeW: number,
-  ) {
-    const R = pl.s / 2;
+  /** the shared food drawing (lib/stb/foods), no white border */
+  function drawItem(c: CanvasRenderingContext2D, pl: Extract<Poly, { kind: "item" }>) {
+    const { parts, face } = FOOD_ART[pl.item];
+    const k = pl.s / 125;
     c.save();
     c.translate(pl.x, pl.y);
     c.rotate(pl.rot);
-    c.lineWidth = strokeW * 0.85;
-    c.strokeStyle = edge;
-    if (pl.item === "banana") {
-      c.beginPath();
-      c.moveTo(-R * 0.95, -R * 0.3);
-      c.quadraticCurveTo(0, R * 1.62, R * 0.95, -R * 0.45);
-      c.quadraticCurveTo(0, R * 0.78, -R * 0.95, -R * 0.3);
-      c.closePath();
-      c.fillStyle = "#F2C14E";
-      c.fill();
-      c.stroke();
-      c.beginPath();
-      c.moveTo(R * 0.93, -R * 0.44);
-      c.lineTo(R * 1.1, -R * 0.66);
-      c.lineWidth = strokeW * 1.4;
-      c.stroke();
-    } else {
-      c.beginPath();
-      c.moveTo(0, -R * 0.62);
-      c.bezierCurveTo(R * 0.55, -R * 1.05, R * 1.15, -R * 0.45, R * 0.92, R * 0.25);
-      c.bezierCurveTo(R * 0.75, R * 0.85, R * 0.3, R * 1.0, 0, R * 0.82);
-      c.bezierCurveTo(-R * 0.3, R * 1.0, -R * 0.75, R * 0.85, -R * 0.92, R * 0.25);
-      c.bezierCurveTo(-R * 1.15, -R * 0.45, -R * 0.55, -R * 1.05, 0, -R * 0.62);
-      c.closePath();
-      c.fillStyle = "#D9534F";
-      c.fill();
-      c.stroke();
-      c.beginPath();
-      c.arc(-R * 0.38, -R * 0.1, R * 0.26, Math.PI * 1.05, Math.PI * 1.55);
-      c.strokeStyle = "rgba(255,255,255,0.55)";
-      c.lineWidth = strokeW * 0.9;
-      c.stroke();
-      c.strokeStyle = edge;
-      c.beginPath();
-      c.moveTo(0, -R * 0.6);
-      c.quadraticCurveTo(R * 0.04, -R * 0.95, R * 0.18, -R * 1.12);
-      c.lineWidth = strokeW;
-      c.stroke();
-      c.beginPath();
-      c.moveTo(R * 0.1, -R * 0.86);
-      c.quadraticCurveTo(R * 0.55, -R * 1.36, R * 0.9, -R * 0.98);
-      c.quadraticCurveTo(R * 0.46, -R * 0.66, R * 0.1, -R * 0.86);
-      c.closePath();
-      c.fillStyle = gv("--brand") || "#2E5A22";
-      c.fill();
-      c.lineWidth = strokeW * 0.6;
-      c.stroke();
+    c.scale(k, k);
+    c.lineCap = c.lineJoin = "round";
+    for (const p of parts) {
+      const path = new Path2D(p.d);
+      if (p.fill) {
+        c.fillStyle = p.fill;
+        c.fill(path);
+      }
+      c.strokeStyle = p.stroke || FOOD_INK;
+      c.lineWidth = p.w || 6;
+      c.stroke(path);
     }
+    c.translate(0, face);
+    c.strokeStyle = FOOD_INK;
+    c.lineWidth = 5.5;
+    for (const d of FOOD_FACE) c.stroke(new Path2D(d));
     c.restore();
   }
 
@@ -839,7 +805,7 @@ export function createMascotBox(canvas: HTMLCanvasElement, opts: MascotBoxOption
     for (const pl of polys) {
       switch (pl.kind) {
         case "item":
-          drawItem(c, pl, edge, strokeW);
+          drawItem(c, pl);
           continue;
         case "hinge":
           c.beginPath();

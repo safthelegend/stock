@@ -30,31 +30,6 @@
   fill: none;
 }
 
-.sc-apple circle {
-  fill: #d9534f;
-  stroke: var(--mascot-stroke);
-  stroke-width: 2;
-}
-
-.sc-apple .leaf {
-  fill: var(--brand);
-}
-
-.sc-apple .stem,
-.sc-banana .tip {
-  stroke: var(--mascot-stroke);
-  stroke-width: 2;
-  stroke-linecap: round;
-  fill: none;
-}
-
-.sc-banana path.fruit {
-  fill: #f2c14e;
-  stroke: var(--mascot-stroke);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
 .sc-tape,
 .sc-spark,
 .sc-packet {
@@ -275,7 +250,7 @@
   }
 
   21% {
-    transform: translate(42px, -96px);
+    transform: translate(42px, -80px);
   }
 
   29% {
@@ -313,7 +288,7 @@
   }
 
   39% {
-    transform: translate(-42px, -96px);
+    transform: translate(-42px, -84px);
   }
 
   47% {

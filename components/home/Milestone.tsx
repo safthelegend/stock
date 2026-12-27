@@ -58,7 +58,7 @@ export default function Milestone({ lbs }: { lbs: number | null }) {
                   background: i % 3 ? COLORS[i % COLORS.length] : undefined,
                   "--t": 2600 + ((i * 397) % 1500) + "ms",
                   "--w": ((i * 211) % 1500) + "ms",
-                  "--spin": (i % 2 ? 1 : -1) * (180 + ((i * 53) % 360)) + "deg",
+                  "--spin": (i % 2 ? 1 : -1) * (i % 3 ? 180 + ((i * 53) % 360) : 10) + "deg",
                 } as CSSProperties
               }
             >

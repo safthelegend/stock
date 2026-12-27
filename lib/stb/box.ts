@@ -1,3 +1,4 @@
+import { foodUse } from "./foods";
 import { isReduced } from "./motion";
 
 type Pt = [number, number];
@@ -260,30 +261,13 @@ const ACC: Record<BoxAccessory, string> = {
     '<circle class="bx-band" cx="510" cy="146" r="7"/>' +
     "</g>",
 };
+const item = (delay: number, use: string) =>
+  '<g class="bx-item" style="--d:' + delay + 'ms">' + use + "</g>";
 const ITEMS: Record<BoxItem, string> = {
-  apple:
-    '<g class="bx-item" style="--d:0ms">' +
-    '<path class="bx-stem" d="M232 184 Q234 168 240 160"/>' +
-    '<path class="bx-leaf" d="M238 170 Q256 152 272 164 Q256 180 238 170 Z"/>' +
-    '<path class="bx-apple" d="M232 184 C208 166 182 186 186 214 C190 242 214 254 232 244 C250 254 274 242 278 214 C282 186 256 166 232 184 Z"/>' +
-    '<path class="bx-shine" d="M206 202 Q200 214 204 226"/>' +
-    "</g>",
-  milk:
-    '<g class="bx-item" style="--d:110ms">' +
-    '<path class="bx-milk" d="M274 166 L288 146 H312 L326 166 V266 H274 Z"/>' +
-    '<path class="bx-line" d="M274 166 H326 M288 146 L300 166 L312 146"/>' +
-    '<rect class="bx-milk-band" x="274" y="196" width="52" height="22"/>' +
-    "</g>",
-  banana:
-    '<g class="bx-item" style="--d:220ms">' +
-    '<path class="bx-banana" d="M340 252 C380 244 404 210 400 166 Q412 162 416 170 C424 218 392 264 344 266 Q330 260 340 252 Z"/>' +
-    '<path class="bx-stem" d="M400 166 L398 154"/>' +
-    "</g>",
+  apple: item(0, foodUse("apple", 204, 226, 0.88, -7)),
+  milk: item(110, foodUse("milk", 293, 222, 0.88, 3)),
+  banana: item(220, foodUse("banana", 386, 232, 0.88, 7)),
 };
-const POP_LINES =
-  '<g class="bx-pops"><path d="M176 172 Q164 188 168 206"/><path d="M188 146 L178 136"/>' +
-  '<path d="M430 162 Q444 178 440 198"/><path d="M414 140 L424 130"/></g>';
-
 /** "a b, c" or ["a","b"] -> ["a","b"] */
 function list(v: string | readonly string[] | null | undefined): string[] {
   return Array.isArray(v)
@@ -407,10 +391,7 @@ export function box(opts: BoxOptions = {}): string {
     '"/>' +
     lidMarkup(opts.open ? OPEN : 0) +
     (items.length
-      ? '<g class="bx-items">' +
-        items.map((k) => ITEMS[k as BoxItem] || "").join("") +
-        POP_LINES +
-        "</g>"
+      ? '<g class="bx-items">' + items.map((k) => ITEMS[k as BoxItem] || "").join("") + "</g>"
       : "") +
     '<path class="bx-front" d="' +
     poly(FRONT) +

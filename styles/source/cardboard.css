@@ -122,47 +122,6 @@
 .bx[data-open="true"] .bx-item {
   transform: none;
 }
-.bx-pops path {
-  fill: none;
-  stroke: var(--bx-pop, var(--cb-ink));
-  stroke-width: 8;
-}
-.bx-pops {
-  opacity: 0;
-  transition: opacity 240ms ease;
-}
-.bx[data-open="true"] .bx-pops {
-  opacity: 1;
-  transition-delay: 520ms;
-}
-.bx-apple {
-  fill: #d9534f;
-  stroke: var(--cb-ink);
-  stroke-width: var(--bx-ow);
-}
-.bx-leaf {
-  fill: #4e8a35;
-  stroke: var(--cb-ink);
-  stroke-width: var(--bx-ow);
-}
-.bx-stem {
-  fill: none;
-  stroke: var(--cb-ink);
-  stroke-width: 6;
-}
-.bx-milk {
-  fill: #fbf8f1;
-  stroke: var(--cb-ink);
-  stroke-width: var(--bx-ow);
-}
-.bx-milk-band {
-  fill: #2f6fa8;
-}
-.bx-banana {
-  fill: #f2c14e;
-  stroke: var(--cb-ink);
-  stroke-width: var(--bx-ow);
-}
 
 /* accessories */
 .bx-ink-fill {
@@ -827,15 +786,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   stroke-dasharray: 7 5;
   opacity: 0.7;
 }
-.postcard .sc-apple circle,
-.trk-scene .sc-banana path.fruit {
-  stroke-width: 2.2;
-}
-.postcard .sc-apple .leaf {
-  fill: #4e8a35;
-  stroke: #2b170a;
-  stroke-width: 1.6;
-}
 .postcard .sc-spark {
   fill: #f2c14e;
   stroke: #2b170a;
@@ -976,7 +926,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
     animation: none !important;
   }
   .bx-item,
-  .bx-pops,
   .mile-fill,
   .mile-rider,
   .cover-btn {
@@ -1075,13 +1024,6 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   width: calc(var(--fw) * var(--u, 0.5px));
   overflow: visible;
 }
-.sticker-cut path {
-  fill: #fff;
-  stroke: #fff;
-}
-.sticker-cut path + path {
-  fill: none;
-}
 /* a row of them standing on the footer's line, beside the box */
 .foot-foods {
   position: absolute;
@@ -1096,7 +1038,7 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
   margin-bottom: -2px;
 }
 .foot-foods .sticker:nth-child(1) {
-  rotate: -10deg;
+  rotate: -8deg;
 }
 
 /* a few of them at the end of a heading's row */
@@ -1136,7 +1078,18 @@ body.has-cover nav.bar:not(.on):not(.menu-open) .links a.cta {
 }
 @media (max-width: 640px) {
   .food-row {
-    --u: 0.34px;
+    --u: 0.4px;
+    margin: -8px -6px -8px 0;
+  }
+  /* three of them, big enough to see their faces */
+  .foot-foods {
+    gap: 0;
+  }
+  .foot-foods .sticker {
+    --u: 0.4px;
+  }
+  .foot-foods .sticker:nth-child(1) {
+    display: none;
   }
   .food-row .sticker:nth-child(n + 2),
   :not(.sec-head) > .food-row {
