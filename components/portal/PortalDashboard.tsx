@@ -18,11 +18,13 @@ import DeliveryPhotos, { usePhotoLoader } from "./DeliveryPhotos";
 import DirectionsTab, { type Trip } from "./DirectionsTab";
 import LogTab, { type LogHandle } from "./LogTab";
 import ReviewTab from "./ReviewTab";
+import SchoolsTab from "./SchoolsTab";
 import { Fold, PortalIcon, StatusPill } from "./ui";
 
-type Tab = "log" | "directions" | "mine" | "review";
+type Tab = "log" | "schools" | "directions" | "mine" | "review";
 const TABS: { id: Tab; label: string; short: string }[] = [
   { id: "log", label: "Log a delivery", short: "Log" },
+  { id: "schools", label: "Schools", short: "Schools" },
   { id: "directions", label: "Directions", short: "Directions" },
   { id: "mine", label: "My deliveries", short: "Deliveries" },
   { id: "review", label: "Review", short: "Review" },
@@ -103,13 +105,12 @@ export default function PortalDashboard({
   );
 
   /* ---------- tabs ----------
-     The tab lives in the URL (#log, #directions, #mine, #review), so the back button
+     The tab lives in the URL (#log, #schools, #directions, #mine, #review), so the back button
      works and a link like /members#review opens straight to that tab. */
   const showTab = useCallback(
     (want: string) => {
       let id = want as Tab;
-      if (!["log", "directions", "mine", "review"].includes(id) || (id === "review" && !isAdmin))
-        id = "log";
+      if (!TABS.some((t) => t.id === id) || (id === "review" && !isAdmin)) id = "log";
       setTab(id);
       if (location.hash !== "#" + id) history.replaceState(history.state, "", "#" + id);
     },
@@ -236,6 +237,8 @@ export default function PortalDashboard({
           showTab("directions");
         }}
       />
+
+      <SchoolsTab context={live} hidden={tab !== "schools"} />
 
       <DirectionsTab
         hidden={tab !== "directions"}

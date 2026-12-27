@@ -162,6 +162,55 @@ async function main() {
       region: "Manhattan",
       site: delivery.toSite,
     });
+    // Made-up contacts: real ones never go in this repo.
+    const someone = (name: string, role: string) => ({
+      name,
+      role,
+      email: name.toLowerCase() + "@example.test",
+      phone: "(555) 010-0100",
+    });
+    for (const [order, [id, name]] of [
+      ["stuy", "Stuy"],
+      ["aviation", "Aviation"],
+      ["bryant", "Bryant"],
+    ].entries()) {
+      await setDoc(doc(store, "schools", id), {
+        name,
+        order,
+        address: "1 Example St, New York, NY",
+        notes: "",
+        leads: [someone("Alex", "Lead")],
+        places: [
+          {
+            ...someone("Sam", ""),
+            name: "Example Fridge",
+            contact: "Sam",
+            backup: false,
+            kind: "Fridge",
+            address: "2 Example St, New York, NY",
+            when: "24/7",
+            confirmed: "They told us",
+            notes: "",
+          },
+        ],
+        updatedAt: Timestamp.now(),
+      });
+      await setDoc(doc(store, "schoolStaff", id), {
+        people: [someone("Principal", "Principal")],
+        updatedAt: Timestamp.now(),
+      });
+      await setDoc(doc(store, "dropDays", id), {
+        school: id,
+        date: new Date(Date.now() + (order + 1) * DAY).toISOString().slice(0, 10),
+        time: "15:30",
+        place: "Example Fridge",
+        need: 2,
+        people: order ? {} : { priya: "Priya K" },
+        notes: "",
+        createdBy: "member",
+        createdAt: Timestamp.now(),
+      });
+    }
     const files = ["fridgeday1.jpeg", "stbfridgeimage.jpg"];
     const pictures = files.map(
       (file) => "data:image/jpeg;base64," + readFileSync("public/assets/gallery/" + file, "base64"),

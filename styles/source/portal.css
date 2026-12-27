@@ -3281,3 +3281,267 @@ div.p-empty {
     font-size: 13px;
   }
 }
+
+/* --- schools tab (SchoolsTab.tsx) ---------------------------------------- */
+/* Clear of the fixed bar when a school is opened. */
+.sch {
+  scroll-margin-top: 88px;
+}
+.sch h2 {
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+.sch h2:focus {
+  outline: none;
+}
+.sch h3 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+.sch > section {
+  margin: 0 0 36px;
+}
+.sch ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sch-logo {
+  border-radius: 12px;
+  flex: none;
+  display: block;
+}
+.sch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 12px;
+}
+.sch-grid button {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+  padding: 18px 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.sch-grid .sch-tag {
+  white-space: normal;
+}
+.sch-grid button:hover {
+  border-color: var(--brand);
+}
+.sch-grid button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.sch-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+.sch-head h2 {
+  font-size: 26px;
+  margin: 0 0 2px;
+}
+.sch-head .btn-sm {
+  margin-left: auto;
+}
+.sch-note {
+  margin: 0 0 28px;
+  color: var(--text);
+}
+.sch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.sch-bar h3 {
+  margin: 0;
+}
+.sch-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sch-tag.is-ask {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.sch-days {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.sch-day {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 12px 16px;
+}
+.sch-day + .sch-day {
+  border-top: 1px solid var(--line-soft);
+}
+.sch-day.is-mine {
+  background: var(--tint);
+}
+.sch-day.is-mine .sch-tag {
+  background: var(--surface);
+}
+.sch-when,
+.sch-trip {
+  display: grid;
+  gap: 2px;
+  font-size: 15px;
+}
+.sch-when span {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.sch-day-do {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.sch-places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+}
+.sch-place {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.sch-place-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0 0 10px;
+}
+.sch-place h4 {
+  margin: 0;
+  font-size: 16px;
+}
+.sch-place dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.sch-place dl > div {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 10px;
+}
+.sch-place dt {
+  color: var(--text-secondary);
+}
+.sch-place dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sch a {
+  color: var(--brand);
+}
+.sch-reach {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  overflow-wrap: anywhere;
+}
+.sch-people {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.sch-people li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.sch .sch-mine {
+  display: grid;
+  gap: 8px;
+}
+.portal .sch select,
+.portal .sch input[type="time"] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.sch-week {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.p-form .sch-week label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 400;
+}
+.sch-rows {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.sch-row {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+.sch-row .p-link {
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .sch-day {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .sch-when {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .sch-trip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .sch-day-do {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .sch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

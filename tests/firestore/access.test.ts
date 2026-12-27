@@ -6,7 +6,10 @@ import {
 } from "@firebase/rules-unit-testing";
 import {
   collection,
+  deleteDoc,
+  deleteField,
   doc,
+  FieldPath,
   getDoc,
   getDocs,
   onSnapshot,
@@ -498,4 +501,57 @@ test("refused totals are not retried until they change", async () => {
     tab.stop();
     await useRules(rules);
   }
+});
+
+const dropDay = (uid: string, people: Record<string, string> = {}) => ({
+  school: "stuy",
+  date: "2027-01-06",
+  time: "15:30",
+  place: "Fridge",
+  need: 1,
+  people,
+  notes: "",
+  createdBy: uid,
+  createdAt: serverTimestamp(),
+});
+const schoolPage = {
+  name: "Stuy",
+  order: 0,
+  address: "",
+  notes: "",
+  leads: [],
+  places: [],
+  updatedAt: serverTimestamp(),
+};
+
+test("school pages are for members, staff contacts for admins", async () => {
+  await assertSucceeds(setDoc(doc(db("admin"), "schools", "stuy"), schoolPage));
+  await assertSucceeds(
+    setDoc(doc(db("admin"), "schoolStaff", "stuy"), { people: [], updatedAt: serverTimestamp() }),
+  );
+  await assertFails(setDoc(doc(db("member"), "schools", "stuy"), schoolPage));
+  await assertSucceeds(getDocs(collection(db("member"), "schools")));
+  await assertFails(getDocs(collection(db("member"), "schoolStaff")));
+  await assertSucceeds(getDocs(collection(db("admin"), "schoolStaff")));
+  const out = environment.unauthenticatedContext().firestore();
+  for (const who of [out, db("waiting"), db("rejected"), db("sensor")])
+    for (const name of ["schools", "schoolStaff", "dropDays"])
+      await assertFails(getDocs(collection(who, name)));
+});
+
+test("members sign only themselves up for a drop-off, while there's room", async () => {
+  const at = (uid: string) => doc(db(uid), "dropDays", "one");
+  await assertFails(setDoc(at("waiting"), dropDay("waiting")));
+  await assertFails(setDoc(at("member"), dropDay("member", { other: "Someone" })));
+  await assertFails(setDoc(at("member"), { ...dropDay("member"), school: "nowhere" }));
+  await assertSucceeds(setDoc(at("member"), dropDay("member")));
+  await assertFails(updateDoc(at("member"), new FieldPath("people", "admin"), "Not me"));
+  await assertFails(updateDoc(at("member"), { place: "Elsewhere" }));
+  await assertSucceeds(updateDoc(at("member"), new FieldPath("people", "member"), "Member"));
+  await assertFails(updateDoc(at("admin"), new FieldPath("people", "admin"), "One too many"));
+  await assertFails(updateDoc(at("admin"), new FieldPath("people", "member"), deleteField()));
+  await assertSucceeds(updateDoc(at("member"), new FieldPath("people", "member"), deleteField()));
+  await assertSucceeds(updateDoc(at("admin"), new FieldPath("people", "admin"), "Admin"));
+  await assertFails(deleteDoc(at("rejected")));
+  await assertSucceeds(deleteDoc(at("member")));
 });

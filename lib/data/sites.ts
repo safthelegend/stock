@@ -213,7 +213,7 @@ export const RECEIVING_SITES: ReceivingSite[] = [
     kind: "receiving",
     type: "fridge",
     group: "North Brooklyn Mutual Aid",
-    address: "1066 Manhattan Ave",
+    address: "1006 Manhattan Ave",
   },
   {
     name: "Greenpoint Library",
