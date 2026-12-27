@@ -578,6 +578,8 @@
 }
 .gs-check-card .doc-text {
   padding: 22px 22px 24px;
+  max-height: none;
+  margin: 0 0 14px;
   overflow: visible;
   white-space: pre-wrap;
   font: 500 15px/1.55 var(--cb-display);
