@@ -46,6 +46,19 @@ const TIERS = [
   { label: "Planned", sites: SITES.filter((s) => s.status === "target") },
 ];
 
+/** The checklist is a text file with fixed line lengths. On the page its lines
+    run on, so they wrap to fit the card. */
+function unwrap(text: string): string {
+  return text
+    .split("\n\n")
+    .map((para, i) => {
+      const lines = para.split("\n").map((l) => l.trim());
+      if (i === 0) return lines.join("\n");
+      return /^\d\./.test(lines[0]) ? lines[0] + "\n" + lines.slice(1).join(" ") : lines.join(" ");
+    })
+    .join("\n\n");
+}
+
 export default function GettingStartedPage() {
   return (
     <>
@@ -186,7 +199,7 @@ export default function GettingStartedPage() {
             >
               <div className="doc-inner">
                 <pre className="doc-text mono" id="docIntake">
-                  {INTAKE_CHECKLIST}
+                  {unwrap(INTAKE_CHECKLIST)}
                 </pre>
                 <DocActions
                   text={INTAKE_CHECKLIST}

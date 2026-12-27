@@ -391,12 +391,6 @@
   border-top: 0;
 }
 @media (max-width: 860px) {
-  .gs-sec .docs-grid .card {
-    display: block;
-  }
-  .gs-sec .docs-grid .card > .doc-name {
-    margin-bottom: 10px;
-  }
   .gs-sites .sites {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -580,5 +574,16 @@
   }
   .gs-check-card > ul li {
     font-size: 19px;
+  }
+}
+.gs-check-card .doc-text {
+  padding: 22px 22px 24px;
+  overflow: visible;
+  white-space: pre-wrap;
+  font: 500 15px/1.55 var(--cb-display);
+}
+@media (max-width: 860px) {
+  .gs-check-card .doc-text {
+    padding: 16px;
   }
 }
