@@ -97,7 +97,7 @@ export default function GettingStartedPage() {
                       } as React.CSSProperties
                     }
                   >
-                    <KitArt name={k.key} patternId="gsAwn" /> <b className="gs-tag">{k.name}</b>
+                    <KitArt name={k.key} /> <b className="gs-tag">{k.name}</b>
                   </span>
                 ))}
               </div>
@@ -147,7 +147,7 @@ export default function GettingStartedPage() {
             {GS_KIT.map((k) => (
               <li key={k.key}>
                 <span className="gs-need-art" aria-hidden="true">
-                  <KitArt name={k.key} patternId="gsAwn2" />
+                  <KitArt name={k.key} />
                 </span>
                 <span>
                   <b className="gs-need-name">{k.name}</b>

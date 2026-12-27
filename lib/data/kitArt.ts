@@ -1,7 +1,6 @@
 /* The four drawings on the Getting Started page (people, a route, a community
    fridge, the sensor): they pop out of the cover box, and sit again beside
-   "What you'll need". Decorative SVG, verbatim from the old page; "__PAT__"
-   is the awning pattern's id, unique per copy. */
+   "What you'll need". Decorative SVG. */
 export type KitArtKey = "people" | "route" | "fridge" | "sensor";
 
 export const KIT_ART: Record<KitArtKey, { viewBox: string; inner: string }> = {
