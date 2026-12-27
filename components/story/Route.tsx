@@ -41,6 +41,8 @@ export default function Route() {
       gap: [number, number] = [0, 0];
 
     function build() {
+      // Leaving the page: its size changes once more before this is cleaned up.
+      if (!svg.current || !host!.isConnected) return;
       host!.classList.toggle("has-route", mq.matches);
       if (!mq.matches) return;
       const ticketEl = document.querySelector(".track-card") || host!;
@@ -80,7 +82,7 @@ export default function Route() {
           turn(L, end, 1, false) +
           ` H${L + 90}`,
       );
-      svg.current!.setAttribute("viewBox", `0 0 ${h.width} ${h.height}`);
+      svg.current.setAttribute("viewBox", `0 0 ${h.width} ${h.height}`);
       pts = [];
       tops = [];
       gap = [y("#how") - 40, y("#how", "bottom") - 60];
