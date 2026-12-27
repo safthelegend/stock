@@ -1,5 +1,71 @@
 import { initializeTestEnvironment } from "@firebase/rules-unit-testing";
+import { DROPOFFS } from "@/lib/data/dropoffs";
+import { SITES } from "@/lib/data/sites";
 import { doc, setDoc, Timestamp } from "firebase/firestore";
+import { readFileSync } from "node:fs";
+
+/* A busy week for the Review tab: every status, two boxes that ran warm,
+   photos, long names and notes, and accounts at each stage of approval. */
+const DAY = 86_400_000;
+const FOODS = ["Milk cartons", "Apples", "Yogurt cups", "Turkey sandwiches", "Baby carrots"];
+const CREW = [
+  { uid: "member", email: "member@example.test" },
+  { uid: "priya", email: "priya.k@example.test" },
+  { uid: "marcus", email: "marcus.lee@example.test" },
+];
+const STATUSES = ["pending", "pending", "accepted", "accepted", "rejected", "pending", "accepted"];
+
+function queue() {
+  const schools = SITES.filter((site) => site.status === "active");
+  return Array.from({ length: 24 }, (_, i) => {
+    const held = i === 1 || i === 9; // logged by accounts nobody has verified
+    const gone = i === 13;
+    const who = held
+      ? { uid: "waiting", email: "waiting@example.test" }
+      : gone
+        ? { uid: "stranger", email: "stranger@example.test" }
+        : CREW[i % CREW.length];
+    const status = held ? "pending" : gone ? "rejected" : STATUSES[i % STATUSES.length];
+    const logged = Date.now() - i * 0.6 * DAY - 3_600_000;
+    const photos = i % 3 === 0 ? 1 + (i % 4) : 0;
+    const warm = i === 2 || i === 5;
+    return {
+      id: "seed" + String(i).padStart(2, "0"),
+      photos,
+      data: {
+        memberUid: who.uid,
+        memberEmail: who.email,
+        date: new Date(logged).toISOString().slice(0, 10),
+        boxId: "STB-SEED" + String(i).padStart(2, "0"),
+        fromSchool: schools[i % schools.length].name,
+        toSite: DROPOFFS[(i * 5) % DROPOFFS.length].name,
+        weightLbs: Math.round((6 + ((i * 7.3) % 31)) * 10) / 10,
+        items: FOODS.slice(0, 1 + (i % 5)).map((name, n) => ({ name, qty: n % 2 ? "" : "24" })),
+        notes: i % 4 === 0 ? "The fridge was nearly full, so we left the fruit on the shelf." : "",
+        crew: i % 2 ? "Sonam, Priya, Marcus" : "",
+        temps:
+          i % 3 === 2
+            ? Array.from({ length: 40 }, (_, m) => ({
+                t: logged - (100 - m) * 60_000,
+                c: Math.round((2.5 + Math.sin(m / 6) + (warm && m > 24 ? 4.5 : 0)) * 100) / 100,
+              }))
+            : [],
+        hasPhoto: photos > 0,
+        photoCount: photos,
+        status,
+        reviewNote: status === "rejected" ? "The weight doesn't match the photo." : "",
+        ...(status === "pending"
+          ? {}
+          : {
+              reviewedBy: "admin@example.test",
+              reviewedAt: Timestamp.fromMillis(logged + 5 * 3_600_000),
+            }),
+        createdAt: Timestamp.fromMillis(logged),
+        updatedAt: Timestamp.fromMillis(logged),
+      },
+    };
+  });
+}
 
 async function main() {
   const projectId = "demo-stock-the-block";
@@ -7,6 +73,20 @@ async function main() {
     { localId: "member", email: "member@example.test", displayName: "Test Member", role: "member" },
     { localId: "admin", email: "admin@example.test", displayName: "Test Admin", role: "admin" },
     { localId: "waiting", email: "waiting@example.test", displayName: "Test Waiting", role: null },
+    { localId: "priya", email: "priya.k@example.test", displayName: "Priya K", role: "member" },
+    {
+      localId: "marcus",
+      email: "marcus.lee@example.test",
+      displayName: "Marcus Lee",
+      role: "member",
+    },
+    { localId: "newbie", email: "new.member@example.test", displayName: "Ada Novak", role: null },
+    {
+      localId: "stranger",
+      email: "stranger@example.test",
+      displayName: "Sam Stranger",
+      role: "rejected",
+    },
   ];
   const response = await fetch(
     `http://127.0.0.1:9189/identitytoolkit.googleapis.com/v1/projects/${projectId}/accounts:batchCreate`,
@@ -82,6 +162,18 @@ async function main() {
       region: "Manhattan",
       site: delivery.toSite,
     });
+    const files = ["fridgeday1.jpeg", "stbfridgeimage.jpg"];
+    const pictures = files.map(
+      (file) => "data:image/jpeg;base64," + readFileSync("public/assets/gallery/" + file, "base64"),
+    );
+    for (const { id, photos, data } of queue()) {
+      await setDoc(doc(store, "deliveries", id), data);
+      for (let n = 0; n < photos; n++)
+        await setDoc(doc(store, "deliveryPhotos", n ? id + "_" + (n + 1) : id), {
+          memberUid: data.memberUid,
+          dataUrl: pictures[n % pictures.length],
+        });
+    }
   });
   await environment.cleanup();
   console.log(

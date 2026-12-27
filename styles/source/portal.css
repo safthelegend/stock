@@ -5,6 +5,17 @@
    effects, no mascot, dense but readable.
    ============================================================================ */
 
+/* Checkboxes, date pickers and scrollbars follow the theme picked on the site,
+   not the computer's, or a light page gets a dark checkbox and an invisible
+   calendar button. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"],
+:root[data-theme="stock"] {
+  color-scheme: dark;
+}
+
 .portal-main {
   padding-top: 88px;
   padding-bottom: 96px;
@@ -205,6 +216,9 @@
   cursor: pointer;
   justify-self: start;
 }
+.p-empty .p-link {
+  min-height: 36px;
+}
 .p-link:hover {
   color: var(--accent-text);
   text-decoration: underline;
@@ -330,67 +344,10 @@
   font-size: 17px;
   letter-spacing: -0.01em;
   color: var(--text);
-  margin: 0 0 10px;
 }
 .d-arrow {
   font-weight: 500;
   color: var(--text-secondary);
-}
-.d-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 28px;
-  margin: 0 0 12px;
-}
-.d-facts dt {
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-.d-facts dd {
-  margin: 2px 0 0;
-  font-size: 15px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.d-items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line-soft);
-}
-.d-items li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: 14px;
-}
-.d-qty {
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-.d-crew {
-  margin: 12px 0 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--text);
-}
-.d-notes {
-  margin: 12px 0 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--text);
-  white-space: pre-wrap;
-}
-.d-review {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--tint);
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-wrap;
 }
 
 /* Status: orange asks for attention, green is done, rejected steps back. */
@@ -427,45 +384,13 @@
   border-color: var(--brand);
 }
 .d-status.s-rejected {
-  color: var(--text-secondary);
-  border-color: var(--line);
-  border-style: dashed;
+  color: #b42318;
+  color: light-dark(#b42318, #ffa198);
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
-/* Admin: details and photo side by side. */
-.d-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 20px;
-  align-items: start;
-}
-@media (max-width: 640px) {
-  .d-split {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.d-photo {
-  display: grid;
-  gap: 8px;
-}
-.d-photo img {
-  width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  display: block;
-}
 /* A saved delivery's temperature log (portal.js, tempBlock). */
-.d-temps {
-  display: grid;
-  gap: 8px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line-soft);
-  font-size: 13px;
-}
-.d-temps p {
-  margin: 0;
-}
 .d-temps-head {
   display: flex;
   flex-wrap: wrap;
@@ -476,10 +401,6 @@
 .d-temps-warm {
   color: var(--accent-text);
   font-weight: 600;
-}
-.d-notemps {
-  margin: 0;
-  font-size: 13px;
 }
 .d-admin textarea {
   font-size: 14px;
@@ -607,10 +528,6 @@
   max-width: 760px;
   margin-bottom: 0;
 }
-.p-tabintro {
-  margin: 0 0 16px;
-  max-width: 62ch;
-}
 .p-card .p-muted + .p-muted {
   margin-top: 10px;
 }
@@ -735,7 +652,7 @@
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr);
   gap: 14px;
-  align-items: start;
+  align-items: center;
 }
 .auth-ico {
   width: 38px;
@@ -757,11 +674,6 @@
   font-size: 15px;
   color: var(--text);
   margin: 1px 0 2px;
-}
-.auth-points span {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-secondary);
 }
 
 .auth-main {
@@ -1150,24 +1062,12 @@
 .dash-name {
   min-width: 0;
 }
-.dash-kicker {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: 13.5px;
-  letter-spacing: -0.005em;
-  color: var(--brand);
-  margin: 0;
-}
 .dash-head h1 {
   font-size: clamp(28px, 3.8vw, 38px);
   line-height: 1.1;
   letter-spacing: -0.035em;
   color: var(--text);
-  margin: 2px 0 4px;
+  margin: 0 0 4px;
 }
 .dash-who {
   display: flex;
@@ -1338,7 +1238,6 @@
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
-  max-width: 62ch;
 }
 .f-body {
   display: grid;
@@ -1417,17 +1316,6 @@
   gap: 2px;
   min-width: 0;
   flex: 1;
-}
-.boxid-l {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: 13px;
-  letter-spacing: -0.005em;
-  color: var(--text-secondary);
 }
 .boxid-v {
   font-family:
@@ -1589,6 +1477,7 @@
   padding: 14px 16px 14px;
 }
 .p-add {
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1672,13 +1561,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px 20px;
   padding-top: 22px;
   border-top: 1px solid var(--line-soft);
-}
-.f-submit .p-muted {
-  max-width: 44ch;
 }
 .btn-lg {
   font-size: 15.5px;
@@ -1880,60 +1766,10 @@
 .d-card {
   border-radius: 14px;
 }
-.d-boxid {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 8px;
-  padding: 3px 10px 3px 4px;
-  border-radius: 8px;
-  background: var(--tint);
-  border: 1px solid var(--brand-line-soft);
-}
-.d-boxid-l {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-size: 12px;
-  letter-spacing: -0.005em;
-  color: var(--text-secondary);
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: var(--surface);
-}
-.d-boxid code {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0;
-  color: var(--brand);
-}
 .d-route {
   line-height: 1.35;
 }
-.d-route:has(+ .d-addr) {
-  margin-bottom: 4px;
-}
 .d-arrow {
-  color: var(--brand);
-}
-.d-addr {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 12px;
-  font-size: 13.5px;
-  color: var(--text-secondary);
-}
-.d-addr .ico {
   color: var(--brand);
 }
 
@@ -2248,7 +2084,6 @@
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
-  max-width: 72ch;
 }
 .role-badge.is-unverified {
   color: var(--accent-text);
@@ -2261,56 +2096,91 @@
   border-style: dashed;
   background: none;
 }
-.d-held-note {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--accent-text);
-}
 
 .newm {
+  --lift: light-dark(rgba(34, 48, 24, 0.09), rgba(0, 0, 0, 0.3));
+  margin: 0 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   background: var(--surface);
-  border: 1px solid var(--accent);
-  border-radius: 12px;
-  padding: 18px 20px;
-  margin: 0 0 20px;
+  box-shadow:
+    0 1px 2px var(--lift),
+    0 6px 14px -8px var(--lift);
 }
-.newm[hidden] {
-  display: none;
-}
-.newm-head h2 {
-  font-size: 17px;
+.newm h2 {
   margin: 0;
-  color: var(--text);
+  font-size: 16px;
 }
-.newm-head .p-muted {
-  margin: 4px 0 0;
-  font-size: 14px;
-  max-width: 70ch;
+.newm h2 button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 13px;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.newm h2 button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -3px;
+}
+/* Who's inside, while it's folded up. */
+.newm-names {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 160ms ease;
+}
+.newm.is-open .newm-names {
+  opacity: 0;
+}
+.newm .d-sum-chev {
+  flex: none;
+}
+.d-list ~ .newm {
+  margin: 28px 0 0;
 }
 .newm-list {
   list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
+  margin: 0;
+  padding: 0 12px 12px;
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   gap: 10px;
 }
 .newm-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--line-soft);
+  gap: 10px 12px;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--bg);
 }
 .newm-row .avatar {
-  width: 36px;
-  height: 36px;
-  font-size: 13px;
+  border: 1px solid var(--brand-line-soft);
+  background: var(--tint);
+  color: var(--brand);
+  font-size: 14px;
 }
 .newm-who {
+  flex: 1 1 130px;
   display: grid;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
 }
 .newm-who b {
@@ -2323,53 +2193,25 @@
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
+.newm-who .newm-n {
+  color: var(--accent-text);
+  font-weight: 600;
+}
 .newm-acts {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px;
 }
-.newm-row .p-msg {
-  grid-column: 2 / -1;
-  margin: 0;
-}
-.newm-row .p-msg:empty {
-  display: none;
-}
-@media (max-width: 560px) {
-  .newm-row {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
+@media (max-width: 440px) {
   .newm-acts {
-    grid-column: 2;
-    justify-self: start;
+    flex: 1 0 100%;
+  }
+  .newm-acts .btn-sm {
+    flex: 1;
+    justify-content: center;
   }
 }
-
-/* Review: whether a delivery's photo goes on the public log (admin.js). */
-.d-pubphoto {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--tint);
-  border: 1px solid var(--brand-line-soft);
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-.d-pubphoto input {
-  margin: 2px 0 0;
-  width: 16px;
-  height: 16px;
-  accent-color: var(--brand);
-  flex: none;
-}
-.d-pubphoto b {
-  color: var(--text);
-  font-weight: 600;
+.newm-no:hover:not(:disabled) {
+  color: var(--accent-text);
 }
 
 /* --- directions ----------------------------------------------------------- */
@@ -2617,5 +2459,825 @@
   .dx-actions .btn-sm {
     flex: 1 1 auto;
     justify-content: center;
+  }
+}
+
+/* --- a delivery in a list: a ticket that opens ---------------------------- */
+.d-card,
+.d-list,
+.saved {
+  scroll-margin-top: 64px;
+}
+.d-list:focus,
+.d-card:focus,
+.saved:focus {
+  outline: none;
+}
+/* The status colours the weight tile and an open card's header. */
+.d-card {
+  --st: var(--accent);
+  --st-bg: light-dark(
+    color-mix(in srgb, var(--st) 13%, var(--surface)),
+    color-mix(in srgb, var(--st) 18%, var(--bg))
+  );
+  --st-ink: var(--accent-text);
+  --lift: light-dark(rgba(34, 48, 24, 0.09), rgba(0, 0, 0, 0.3));
+  box-shadow:
+    0 1px 2px var(--lift),
+    0 6px 14px -8px var(--lift);
+}
+.d-card.is-accepted {
+  --st: var(--brand);
+  --st-bg: var(--tint);
+  --st-ink: var(--brand);
+}
+.d-card.is-rejected {
+  --st: light-dark(#b42318, #ffa198);
+  --st-ink: var(--st);
+}
+.d-card:not(.is-editing) {
+  gap: 0;
+  padding: 0;
+  transition:
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+.d-card.is-open {
+  border-color: color-mix(in srgb, var(--st) 45%, var(--line));
+  box-shadow:
+    0 2px 4px var(--lift),
+    0 18px 36px -16px color-mix(in srgb, var(--lift), black 25%);
+}
+@media (hover: hover) {
+  .d-card:not(.is-editing, .is-open):has(.d-sum button:hover) {
+    border-color: var(--brand-line-mid);
+    box-shadow:
+      0 2px 4px var(--lift),
+      0 14px 26px -12px color-mix(in srgb, var(--lift), black 20%);
+  }
+}
+.d-sum {
+  margin: 0;
+  font: inherit;
+}
+.d-sum button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+  padding: 14px 16px 14px 14px;
+  border: none;
+  border-radius: 13px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.d-sum [aria-expanded="true"] {
+  border-bottom: 1px dashed color-mix(in srgb, var(--st) 45%, transparent);
+  border-radius: 13px 13px 0 0;
+  background: color-mix(in srgb, var(--st) 8%, var(--surface));
+}
+.d-sum button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -3px;
+}
+.d-tile {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: var(--st-bg);
+  color: var(--st-ink);
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.d-tile-n {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.d-tile-u {
+  font-size: 12px;
+  font-weight: 600;
+}
+.d-sum-main {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.d-sum-main .d-route {
+  font-size: 16px;
+}
+/* Facts wrap whole, never in the middle of one. */
+.d-sum-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+.d-sum-facts > span {
+  white-space: nowrap;
+}
+.d-sum-facts > .d-sum-by {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.d-sum-facts > :first-child {
+  font-weight: 600;
+  color: var(--text);
+}
+.d-tag {
+  padding: 1px 8px;
+  border: 1px solid var(--brand-line-soft);
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--brand);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.d-sum-side {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 12px;
+  max-width: 330px;
+}
+.d-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.d-flag svg {
+  width: 16px;
+  height: 16px;
+}
+.d-flag.is-warm {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.d-sum-chev {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-secondary);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.d-sum-chev .ico {
+  display: grid;
+}
+[aria-expanded="true"] > .d-sum-chev {
+  transform: rotate(180deg);
+  color: var(--text);
+}
+/* Opens and shuts by growing its one row; ui.tsx (FOLD_MS) keeps what's inside
+   until it's shut. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  grid-template-columns: minmax(0, 1fr);
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+.fold.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* The list under a search box drops in. */
+.cb-list {
+  transition:
+    opacity 140ms ease,
+    translate 140ms ease;
+  @starting-style {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  .cb-list,
+  .newm-names,
+  .d-card:not(.is-editing),
+  .d-sum-chev {
+    transition: none;
+  }
+}
+
+/* Open: what was logged, in panels sunk into the card. */
+.d-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+}
+/* Trip and food side by side, a single photo as a third column, several
+   photos or a temperature log on rows of their own. */
+.d-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.d-split.has-photo {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 230px;
+}
+.d-body {
+  display: contents;
+}
+.d-panel {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: inset 0 1px 3px var(--lift);
+  min-width: 0;
+}
+.d-panel h4 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.d-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.d-stops li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 30px;
+  padding-left: 42px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.d-stops li > span:last-child:not(.d-stop-dot) {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.d-stop-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--brand);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--brand);
+}
+.d-stop-dot.is-end {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.d-stop-dot .ico {
+  display: grid;
+}
+/* The leg between the two stops, as on the log form. */
+.d-stops li:first-child::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 33px;
+  bottom: -25px;
+  border-left: 2px dashed var(--brand-line-mid);
+}
+.d-extra {
+  display: grid;
+  gap: 1px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.d-extra b {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.d-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.d-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 9px;
+  background: var(--surface);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.d-qty {
+  flex: none;
+  max-width: 50%;
+  min-width: 30px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.d-temps {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.d-temps p,
+.d-temps h4 {
+  margin: 0;
+}
+.d-by {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.d-review {
+  margin: 0 16px 16px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--st) 25%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--st) 6%, var(--surface));
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.is-open > .d-review {
+  margin: 16px 16px 0;
+}
+.d-card:not(.is-editing) > .p-actions {
+  margin: 0;
+  padding: 0 16px 16px;
+}
+.d-more {
+  justify-self: center;
+}
+@media (max-width: 860px) {
+  .d-split.has-photo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .d-sum button {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding: 14px;
+  }
+  .d-tile {
+    align-self: start;
+    width: 54px;
+    height: 54px;
+  }
+  .d-tile-n {
+    font-size: 18px;
+  }
+  .d-sum-side {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    max-width: none;
+  }
+  .d-open {
+    padding: 12px;
+  }
+  .d-split,
+  .d-split.has-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .d-review,
+  .is-open > .d-review {
+    margin-inline: 12px;
+  }
+}
+
+/* Photos: small ones that open full size, and are never cropped, because the
+   scale's reading is often at an edge. */
+.d-photo {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.d-thumb {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 6px 14px -8px var(--lift);
+}
+.d-thumb.is-loading {
+  width: 150px;
+}
+.d-photo .d-thumb,
+.d-photo .d-thumb img {
+  height: 170px;
+}
+.d-thumb img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 200ms ease;
+}
+.d-photo:not(.is-many) .d-thumb,
+.d-photo:not(.is-many) .d-thumb img {
+  width: 100%;
+  height: auto;
+}
+.d-photo:not(.is-many) .d-thumb.is-loading {
+  height: 170px;
+}
+.d-photo:not(.is-many) .d-thumb img {
+  max-height: 320px;
+}
+button.d-thumb {
+  cursor: zoom-in;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button.d-thumb:hover img {
+    transform: scale(1.03);
+  }
+}
+.d-thumb:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+@media (min-width: 861px) {
+  .has-photo .d-photo {
+    grid-column: 3;
+    grid-row: 1;
+    align-content: start;
+  }
+}
+@media (max-width: 640px) {
+  .d-photo.is-many {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .d-photo.is-many .d-thumb,
+  .d-photo.is-many .d-thumb img {
+    width: 100%;
+  }
+}
+
+/* The full-size photo. Dark in every theme, so only the photo stands out. */
+.d-zoom {
+  color-scheme: dark;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgba(13, 17, 9, 0.93);
+  color: #f4f7ec;
+}
+.d-zoom[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+.d-zoom::backdrop {
+  background: none;
+  backdrop-filter: blur(10px);
+}
+.d-zoom-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 20px;
+  font-size: 14px;
+}
+.d-zoom-bar p {
+  display: grid;
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  line-height: 1.4;
+}
+.d-zoom-bar b {
+  font-size: 15px;
+}
+.d-zoom-bar p span,
+.d-zoom-n {
+  color: #c4c9bc;
+}
+.d-zoom-n {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.d-zoom-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(244, 247, 236, 0.22);
+  border-radius: 50%;
+  background: rgba(38, 46, 29, 0.86);
+  color: #f4f7ec;
+  cursor: pointer;
+}
+.d-zoom-btn:hover {
+  background: #45533a;
+}
+.d-zoom-btn .ico {
+  display: grid;
+}
+.d-zoom-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.d-zoom button:focus-visible {
+  outline: 2px solid #f0a040;
+  outline-offset: 2px;
+}
+.d-zoom-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 4px 76px 20px;
+}
+.d-zoom-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.d-zoom-stage .d-zoom-btn {
+  position: absolute;
+  top: calc(50% - 30px);
+}
+.d-zoom-btn.is-prev {
+  left: 16px;
+}
+.d-zoom-btn.is-next {
+  right: 16px;
+}
+.is-prev svg {
+  transform: rotate(90deg);
+}
+.is-next svg {
+  transform: rotate(-90deg);
+}
+.d-zoom-strip {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px calc(18px + env(safe-area-inset-bottom));
+}
+.d-zoom-strip button {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: none;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.d-zoom-strip button:hover {
+  opacity: 0.85;
+}
+.d-zoom-strip [aria-current="true"] {
+  border-color: #f4f7ec;
+  opacity: 1;
+}
+.d-zoom-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .d-zoom-stage {
+    padding: 4px 12px 16px;
+  }
+}
+
+/* What the public sees of a delivery, and the switches for it. */
+.d-public {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--tint);
+  border: 1px solid var(--brand-line-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.d-public p {
+  margin: 0;
+}
+.d-public .d-public-now {
+  font-weight: 600;
+  color: var(--text);
+}
+.d-public a {
+  color: var(--brand);
+}
+.d-public label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.d-public input {
+  margin: 2px 0 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+  flex: none;
+}
+.d-public b {
+  color: var(--text);
+  font-weight: 600;
+}
+.d-public .p-msg:empty {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .redo .saved-text {
+    flex-basis: 100%;
+  }
+  .redo .btn-sm {
+    margin-left: 0;
+  }
+}
+
+/* What the last decision did, over the bottom of the page. */
+.p-notice-wrap {
+  position: fixed;
+  z-index: 80;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: end; /* clear of a card's buttons, which are on the left */
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .p-notice-wrap {
+    justify-items: center;
+  }
+}
+.p-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 560px;
+  padding: 10px 10px 10px 18px;
+  border: 1px solid var(--brand-line-mid);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  box-shadow: 0 12px 32px -8px var(--paper-shadow);
+  pointer-events: auto;
+}
+.p-notice > span {
+  overflow-wrap: anywhere;
+}
+.p-notice.is-bad {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.p-notice-x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.p-notice-x:hover {
+  background: var(--line-soft);
+}
+.p-notice-x:focus-visible {
+  outline: 2px solid var(--brand);
+}
+
+/* An empty list's message and its way out. */
+div.p-empty {
+  display: grid;
+  gap: 8px;
+}
+/* A message right at the form field it's about. */
+.f-err {
+  min-height: 0;
+  font-size: 13.5px;
+}
+
+/* Tabs: shorter names on phones, so all four fit. */
+.p-tabbar [role="tab"]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+.tab-short {
+  display: none;
+}
+@media (max-width: 640px) {
+  .tab-long {
+    display: none;
+  }
+  .tab-short {
+    display: inline;
+  }
+  .p-tabbar {
+    gap: 0;
+  }
+  .p-tabbar [role="tab"] {
+    flex: 1 0 auto;
+    justify-content: center;
+    gap: 5px;
+    padding: 12px 6px;
+    font-size: 14px;
+  }
+  .p-badge {
+    padding: 1px 6px;
+  }
+  .p-reviewbar .p-tabs {
+    gap: 5px;
+  }
+  .p-reviewbar .p-tab {
+    padding: 9px 8px;
+  }
+}
+@media (max-width: 640px) {
+  .dash-head h1 {
+    margin-bottom: 10px; /* the email line clears the Sign out button */
+  }
+}
+@media (max-width: 350px) {
+  .p-tabbar [role="tab"] {
+    padding: 12px 3px;
+    font-size: 13px;
   }
 }

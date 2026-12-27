@@ -3,23 +3,30 @@
 import Mascot from "@/components/site/Mascot";
 import {
   errCode,
-  fmtTime,
   initials,
   roleLabel,
   toMillis,
   type Delivery,
   type PortalContext,
   type Role,
+  photoCount,
 } from "@/lib/portal/deliveries";
 import { collection, doc, onSnapshot, query, where, type QuerySnapshot } from "firebase/firestore";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import DeliveryDetails from "./DeliveryDetails";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import DeliveryDetails, { DeliverySummary, detailsId } from "./DeliveryDetails";
+import DeliveryPhotos, { usePhotoLoader } from "./DeliveryPhotos";
 import DirectionsTab, { type Trip } from "./DirectionsTab";
-import LogTab from "./LogTab";
+import LogTab, { type LogHandle } from "./LogTab";
 import ReviewTab from "./ReviewTab";
-import { PortalIcon, StatusPill } from "./ui";
+import { Fold, PortalIcon, StatusPill } from "./ui";
 
 type Tab = "log" | "directions" | "mine" | "review";
+const TABS: { id: Tab; label: string; short: string }[] = [
+  { id: "log", label: "Log a delivery", short: "Log" },
+  { id: "directions", label: "Directions", short: "Directions" },
+  { id: "mine", label: "My deliveries", short: "Deliveries" },
+  { id: "review", label: "Review", short: "Review" },
+];
 
 /* ---------- the signed-in portal ---------- */
 export default function PortalDashboard({
@@ -43,6 +50,9 @@ export default function PortalDashboard({
      last trip, since most people make the same one again. */
   const [asked, setAsked] = useState<Trip | null>(null);
   const [pending, setPending] = useState(0);
+  const [openMine, setOpenMine] = useState<string | null>(null);
+  const logTab = useRef<LogHandle>(null);
+  const loadPhotos = usePhotoLoader(context.db);
   const live = useMemo(() => ({ ...context, role, verified }), [context, role, verified]);
   const { db, user } = context;
 
@@ -113,6 +123,30 @@ export default function PortalDashboard({
     return () => removeEventListener("hashchange", onHash);
   }, [showTab]);
 
+  // On a narrow phone the tabs can scroll sideways, so keep the current one in view.
+  useEffect(() => {
+    document.getElementById("t-" + tab)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [tab]);
+
+  // Only admins see Review (the rules are what really stop anyone else).
+  const tabs = TABS.filter((t) => t.id !== "review" || isAdmin);
+  /* The arrow keys move between tabs, as screen readers announce for a tab
+     list; Tab goes on into the page. */
+  function onTabKey(e: React.KeyboardEvent) {
+    const at = tabs.findIndex((t) => t.id === tab),
+      last = tabs.length - 1;
+    const to = {
+      ArrowRight: at === last ? 0 : at + 1,
+      ArrowLeft: at ? at - 1 : last,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    showTab(tabs[to].id);
+    document.getElementById("t-" + tabs[to].id)?.focus({ preventScroll: true });
+  }
+
   const first = (user.displayName || "").split(" ")[0];
   const rows = mine || [];
   const trip = asked || { from: rows[0]?.fromSchool || "", to: rows[0]?.toSite || "" };
@@ -129,7 +163,6 @@ export default function PortalDashboard({
             {initials(user)}
           </span>
           <div className="dash-name">
-            <p className="dash-kicker">Member portal</p>
             <h1 id="hello">{first ? "Hi, " + first : "Hi"}</h1>
             <p className="dash-who">
               <span>{user.email}</span>{" "}
@@ -157,95 +190,46 @@ export default function PortalDashboard({
               <b>{note === "done" ? "You're verified" : "Your account isn't verified yet"}</b>
               <span>
                 {note === "done"
-                  ? "An admin verified your account. Your deliveries have moved into review and will show on the public delivery log."
-                  : "You can log deliveries now. They're on hold until an admin verifies your account, and they won't show on the public delivery log until then. Once you're verified, they're reviewed and confirmed like everyone else's."}
+                  ? "Your deliveries have moved into review and show on the public delivery log."
+                  : "You can log deliveries now. They're on hold, and off the public delivery log, until an admin verifies you."}
               </span>
             </div>
           </>
         ) : null}
       </div>
 
-      <section className="dash-stats" aria-label="Your deliveries so far">
-        <div className="stat">
-          <p className="stat-n" id="stDeliveries">
-            {n(rows.length)}
-          </p>
-          <p className="stat-l">Deliveries logged</p>
-        </div>
-        <div className="stat">
-          <p className="stat-n" id="stLbs">
-            {n(Math.round(lbs * 10) / 10)}
-          </p>
-          <p className="stat-l">Pounds of food moved</p>
-        </div>
-        <div className="stat">
-          <p className="stat-n" id="stAccepted">
-            {n(rows.filter((d) => d.status === "accepted").length)}
-          </p>
-          <p className="stat-l">Accepted</p>
-        </div>
-        <div className="stat">
-          <p className="stat-n" id="stPending">
-            {n(rows.filter((d) => d.status === "pending").length)}
-          </p>
-          <p className="stat-l">Waiting for review</p>
-        </div>
-      </section>
-
-      <div className="p-tabbar" role="tablist" aria-label="Member portal">
-        <button
-          type="button"
-          role="tab"
-          id="t-log"
-          aria-controls="tab-log"
-          aria-selected={tab === "log" ? "true" : "false"}
-          onClick={() => showTab("log")}
-        >
-          Log a delivery
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="t-directions"
-          aria-controls="tab-directions"
-          aria-selected={tab === "directions" ? "true" : "false"}
-          onClick={() => showTab("directions")}
-        >
-          Directions
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="t-mine"
-          aria-controls="tab-mine"
-          aria-selected={tab === "mine" ? "true" : "false"}
-          onClick={() => showTab("mine")}
-        >
-          My deliveries{" "}
-          <span id="mineCount" className="p-badge">
-            {rows.length ? String(rows.length) : ""}
-          </span>
-        </button>
-        {/* Only admins see Review (the rules are what really stop anyone else). */}
-        <button
-          type="button"
-          role="tab"
-          id="t-review"
-          aria-controls="tab-review"
-          aria-selected={tab === "review" ? "true" : "false"}
-          hidden={!isAdmin}
-          onClick={() => showTab("review")}
-        >
-          Review{" "}
-          <span id="pendingCount" className="p-badge is-alert" title="Waiting for review">
-            {pending ? String(pending) : ""}
-          </span>
-        </button>
+      <div className="p-tabbar" role="tablist" aria-label="Member portal" onKeyDown={onTabKey}>
+        {tabs.map((t) => {
+          const count = t.id === "mine" ? rows.length : t.id === "review" ? pending : 0;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              id={"t-" + t.id}
+              aria-controls={"tab-" + t.id}
+              aria-selected={tab === t.id}
+              tabIndex={tab === t.id ? 0 : -1}
+              onClick={() => showTab(t.id)}
+            >
+              <span className="tab-long">{t.label}</span>
+              <span className="tab-short">{t.short}</span>
+              {count ? (
+                <span className={"p-badge" + (t.id === "review" ? " is-alert" : "")}>
+                  {count}
+                  {t.id === "review" ? <span className="vh"> waiting</span> : null}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
       </div>
 
       <LogTab
+        ref={logTab}
         context={live}
         hidden={tab !== "log"}
+        loadPhotos={loadPhotos}
         onSeeMine={() => showTab("mine")}
         onDirections={(t) => {
           setAsked(t);
@@ -262,37 +246,94 @@ export default function PortalDashboard({
       />
 
       <section id="tab-mine" role="tabpanel" aria-labelledby="t-mine" hidden={tab !== "mine"}>
+        {rows.length ? (
+          <section className="dash-stats" aria-label="Your deliveries so far">
+            <div className="stat">
+              <p className="stat-n" id="stDeliveries">
+                {n(rows.length)}
+              </p>
+              <p className="stat-l">Deliveries logged</p>
+            </div>
+            <div className="stat">
+              <p className="stat-n" id="stLbs">
+                {n(Math.round(lbs * 10) / 10)}
+              </p>
+              <p className="stat-l">Pounds of food moved</p>
+            </div>
+            <div className="stat">
+              <p className="stat-n" id="stAccepted">
+                {n(rows.filter((d) => d.status === "accepted").length)}
+              </p>
+              <p className="stat-l">Accepted</p>
+            </div>
+            <div className="stat">
+              <p className="stat-n" id="stPending">
+                {n(rows.filter((d) => d.status === "pending").length)}
+              </p>
+              <p className="stat-l">Waiting for review</p>
+            </div>
+          </section>
+        ) : null}
         <div id="mine" className="d-list">
           {mineErr ? (
             <p className="p-msg is-err">{mineErr}</p>
-          ) : !mine ? null : !rows.length ? (
+          ) : !mine ? (
+            <p className="p-muted p-empty">Loading your deliveries…</p>
+          ) : !rows.length ? (
             <div className="p-emptystate">
               <Mascot className="p-empty-mascot" state="idle" blink />
               <h3>No deliveries yet</h3>
-              <p className="p-muted">
-                Deliveries you log show up here with their box ID and review status.
-              </p>
+
               <button type="button" className="btn-sm solid" onClick={() => showTab("log")}>
                 Log a delivery
               </button>
             </div>
           ) : (
             rows.map((d) => (
-              <article key={d.id} className="d-card">
-                <header className="d-head">
-                  {!verified && d.status === "pending" ? (
-                    <span className="d-status s-held">On hold until you&apos;re verified</span>
-                  ) : (
-                    <StatusPill status={d.status} />
-                  )}
-                  <span className="p-muted">{"Logged " + fmtTime(d.createdAt)}</span>
-                </header>
-                <DeliveryDetails d={d} />
+              <article
+                key={d.id}
+                className={"d-card is-" + d.status + (openMine === d.id ? " is-open" : "")}
+              >
+                <DeliverySummary
+                  list="mine"
+                  d={d}
+                  open={openMine === d.id}
+                  onToggle={() => setOpenMine(openMine === d.id ? null : d.id)}
+                  pills={
+                    !verified && d.status === "pending" ? (
+                      <span className="d-status s-held">On hold until you&apos;re verified</span>
+                    ) : (
+                      <StatusPill status={d.status} />
+                    )
+                  }
+                />
                 {d.reviewNote ? (
                   <p className="d-review">
                     <b>Reviewer: </b>
                     {d.reviewNote}
                   </p>
+                ) : null}
+                <Fold open={openMine === d.id}>
+                  <div className="d-open" id={detailsId("mine", d.id)}>
+                    <div className={"d-split" + (photoCount(d) === 1 ? " has-photo" : "")}>
+                      <DeliveryDetails d={d} />
+                      <DeliveryPhotos d={d} load={loadPhotos} />
+                    </div>
+                  </div>
+                </Fold>
+                {d.status === "rejected" ? (
+                  <div className="p-actions">
+                    <button
+                      type="button"
+                      className="btn-sm"
+                      onClick={() => {
+                        showTab("log");
+                        logTab.current?.redo(d);
+                      }}
+                    >
+                      Fix and log again
+                    </button>
+                  </div>
                 ) : null}
               </article>
             ))

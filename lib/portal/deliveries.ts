@@ -97,7 +97,7 @@ export function schools(): ComboOption[] {
   return SITES.filter((s) => s.status === "active")
     .slice()
     .sort(byBorough)
-    .map((s) => ({ name: s.name, group: s.borough, meta: s.borough }));
+    .map((s) => ({ name: s.name, group: s.borough, search: s.borough }));
 }
 export function dropoffs(): ComboOption[] {
   return DROPOFFS.slice()
