@@ -252,6 +252,18 @@ export const DROPOFFS: Dropoff[] = [
     org: "MUNA Center of Jamaica",
   },
   {
+    name: "Ar Rahman Pantry",
+    title: "Ar Rahman Pantry",
+    slug: "ar-rahman",
+    kind: "pantry",
+    address: "98-10 211th St, Queens Village, NY 11429",
+    area: "Queens Village",
+    borough: "Queens",
+    lat: 40.71407,
+    lon: -73.7493,
+    org: "Masjid Ar-Rahman",
+  },
+  {
     name: "SPARŚA Greenpoint",
     title: "SPARŚA Greenpoint",
     slug: "sparsa",

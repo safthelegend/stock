@@ -2,7 +2,7 @@
    a photo while a delivery is being logged, so a late one goes here: the
    delivery's publicLog id, then the file in public/. Food only, no people. */
 const ADDED_PHOTOS: Record<string, string> = {
-  // Benjamin N. Cardozo to Essex Market, 23 lbs, December 23, 2026
+  // Benjamin N. Cardozo, 23 lbs, December 23, 2026
   "3gXghp7hfnAARnvt07EI": "/assets/deliveries/cardozo-2026-12-23.jpg",
 };
 

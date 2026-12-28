@@ -29,6 +29,7 @@
     { "name": "ICNA Relief Food Bank", "lat": 40.5814, "lon": -73.9638, "precision": "address" },
     { "name": "Rogers Avenue Community Fridge", "lat": 40.6503, "lon": -73.9526, "precision": "address" },
     { "name": "MUNA Center of Jamaica, Masjid Ar-Rayyan", "lat": 40.7188, "lon": -73.7667, "precision": "address" },
+    { "name": "Ar Rahman Pantry", "lat": 40.7141, "lon": -73.7493, "precision": "address" },
     { "name": "SPARŚA Greenpoint", "lat": 40.7334, "lon": -73.9547, "precision": "address" },
     { "name": "Greenpoint Library", "lat": 40.7261, "lon": -73.9507, "precision": "address" },
     { "name": "Cooper Park Community Center", "lat": 40.7184, "lon": -73.9402, "precision": "address" },

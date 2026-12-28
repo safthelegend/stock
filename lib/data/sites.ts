@@ -70,7 +70,7 @@ export const SITES: Site[] = [
     borough: "Queens",
     status: "active",
     joined: 5,
-    dropoffs: ["Woodside Ave Community Fridge"],
+    dropoffs: ["Woodside Ave Community Fridge", "Ar Rahman Pantry"],
   },
   {
     name: "Aviation High School",
@@ -199,6 +199,13 @@ export const RECEIVING_SITES: ReceivingSite[] = [
   },
   {
     name: "MUNA Center of Jamaica, Masjid Ar-Rayyan",
+    borough: "Queens",
+    status: "active",
+    kind: "receiving",
+    type: "pantry",
+  },
+  {
+    name: "Ar Rahman Pantry",
     borough: "Queens",
     status: "active",
     kind: "receiving",
