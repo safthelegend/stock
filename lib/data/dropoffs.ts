@@ -10,11 +10,13 @@ import type { Borough } from "./sites";
    public page by itself once a verified delivery to it is on the log. */
 export interface Dropoff {
   name: string;
+  /** shown instead of `name` when the saved one turned out wrong (siteLabel) */
+  label?: string;
   /** what the public pages call it; also its name on the home page map */
   title: string;
   /** its link: /fridges#slug. Keep it once it's public. */
   slug: string;
-  kind: "fridge" | "pantry";
+  kind: "fridge" | "pantry" | "food bank";
   address: string;
   area: string;
   borough: Borough;
@@ -212,9 +214,10 @@ export const DROPOFFS: Dropoff[] = [
   },
   {
     name: "Community Fridge – Brighton Beach (ICNA Relief)",
-    title: "ICNA Relief Community Fridge",
+    label: "Food Bank – Brighton Beach (ICNA Relief)",
+    title: "ICNA Relief Food Bank",
     slug: "icna-brighton-beach",
-    kind: "fridge",
+    kind: "food bank",
     address: "281 Neptune Ave, Brooklyn, NY 11235",
     area: "Brighton Beach",
     borough: "Brooklyn",
@@ -302,4 +305,8 @@ export const DROPOFFS: Dropoff[] = [
 /** The place a delivery's saved `site` name refers to. */
 export function findDropoff(name: string | undefined): Dropoff | null {
   return DROPOFFS.find((d) => d.name === name) || null;
+}
+/** How to show a delivery's saved `site` name. */
+export function siteLabel(name: string): string {
+  return findDropoff(name)?.label || name;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { siteLabel } from "@/lib/data/dropoffs";
 import { lbs, nextGoal } from "@/components/log/logData";
 import CardboardBox from "@/components/site/CardboardBox";
 import SiteLink from "@/components/site/SiteLink";
@@ -26,7 +27,7 @@ export default function LiveTracker() {
   const facts: [string, string | undefined][] = latest
     ? [
         ["From", latest.school],
-        ["To", latest.site],
+        ["To", latest.site && siteLabel(latest.site)],
         ["Weight", latest.weightLbs ? lbs(latest.weightLbs) : undefined],
       ]
     : [];

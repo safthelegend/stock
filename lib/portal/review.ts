@@ -1,3 +1,4 @@
+import { siteLabel } from "@/lib/data/dropoffs";
 import { fmtDate, type Delivery } from "./deliveries";
 
 export interface Person {
@@ -92,6 +93,7 @@ export function matchesSearch(delivery: Delivery, memberName: string, search: st
     delivery.boxId,
     delivery.fromSchool,
     delivery.toSite,
+    siteLabel(delivery.toSite),
     delivery.memberEmail,
     memberName,
     delivery.crew,

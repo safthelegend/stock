@@ -202,7 +202,7 @@ export default function FridgeFinder({ stations }: { stations: NearbyStations })
       <header className="fr-head">
         <div>
           <h2 className="sec-title" id="frHd">
-            {list.length} fridges we stock
+            {list.length} places we stock
           </h2>
           <p className="fr-sort" role="status">
             {note || "Most recently stocked first."}
@@ -214,8 +214,8 @@ export default function FridgeFinder({ stations }: { stations: NearbyStations })
       </header>
       {failed && (
         <p className="fr-fail">
-          The delivery log didn’t load, so we can’t show when each fridge was last stocked. The
-          fridges and directions below still work. Reload the page to try again.
+          The delivery log didn’t load, so we can’t show when each place was last stocked. The list
+          and directions below still work. Reload the page to try again.
         </p>
       )}
       <div className="fr-grid">
@@ -241,7 +241,7 @@ export default function FridgeFinder({ stations }: { stations: NearbyStations })
         </ul>
         <div className="fr-map" ref={mapBox}>
           <PlacesMap
-            label="Map of the fridges we stock. The same fridges are in the list."
+            label="Map of the places we stock. The same ones are in the list."
             view={view}
             selected={selected}
             onSelect={toCard}

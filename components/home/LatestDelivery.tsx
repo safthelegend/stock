@@ -1,5 +1,6 @@
 "use client";
 
+import { siteLabel } from "@/lib/data/dropoffs";
 import { monthDay } from "./LiveTracker";
 import { latestDelivery, lbs, wellFormed, type LogRow } from "@/components/log/logData";
 import SiteLink from "@/components/site/SiteLink";
@@ -57,7 +58,7 @@ export default function LatestDelivery() {
           <p>
             {row.weightLbs ? lbs(row.weightLbs) : "Food"}
             {row.school && " from " + row.school}
-            {row.site && " to " + row.site}, {monthDay(row.date)}.
+            {row.site && " to " + siteLabel(row.site)}, {monthDay(row.date)}.
           </p>
         )}
         <SiteLink className="text-link" href="/log">

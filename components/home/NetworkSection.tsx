@@ -17,8 +17,8 @@ export default function NetworkSection() {
             Where we deliver
           </h2>
           <p className="sec-lede">
-            Pins show our partner schools and the community fridges they fill. Darker areas have
-            more residents on SNAP. Press play to see how it grew.
+            Pins show our partner schools and the community fridges and food banks they bring food
+            to. Darker areas have more residents on SNAP. Press play to see how it grew.
           </p>
         </header>
         <NetworkMap

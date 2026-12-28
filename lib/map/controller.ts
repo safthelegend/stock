@@ -1,4 +1,4 @@
-import { RECEIVING_SITES, SITES, type Site } from "@/lib/data/sites";
+import { RECEIVING_SITES, SITES, type ReceivingSite, type Site } from "@/lib/data/sites";
 import { isReduced } from "@/lib/stb/motion";
 import { matchesSiteState, onSiteState } from "@/lib/stb/siteState";
 import type * as Leaflet from "leaflet";
@@ -44,6 +44,11 @@ interface MapOptions {
   setPlaying: Dispatch<SetStateAction<boolean>>;
 }
 
+const SITE_TYPE: Record<ReceivingSite["type"], string> = {
+  fridge: "Community fridge",
+  pantry: "Food pantry",
+  "food bank": "Food bank",
+};
 /** "Midwood High School" -> "Midwood": what fits on a map. */
 function shortName(name: string): string {
   return name
@@ -218,9 +223,7 @@ export function mountNetworkMap({
       const fridge = "kind" in place && place.kind === "receiving";
       const live = !fridge && place.status === "active";
       const label = fridge
-        ? "type" in place && place.type === "pantry"
-          ? "Food pantry"
-          : "Community fridge"
+        ? SITE_TYPE["type" in place ? place.type : "fridge"]
         : statusOf[place.status] || place.status;
       const icon = L.divIcon({
         className: "",
@@ -572,7 +575,7 @@ export function mountNetworkMap({
         say(
           "Today: " +
             part.length +
-            " partner schools delivering to community fridges in " +
+            " partner schools delivering to community fridges and food banks in " +
             joinNames(Object.keys(boros).map((b) => ({ name: b }))) +
             (talks.length
               ? ", and " +
@@ -609,8 +612,8 @@ export function mountNetworkMap({
         h.boroughsLbl.current.textContent = projecting
           ? "boroughs"
           : nB === 1
-            ? "fridge"
-            : "fridges";
+            ? "drop-off"
+            : "drop-offs";
       if (!projecting) {
         setCount(h.schools.current, nA);
         setCount(h.boroughs.current, nB);

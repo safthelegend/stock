@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { DROPOFFS } from "../lib/data/dropoffs";
+import { DROPOFFS, siteLabel } from "../lib/data/dropoffs";
 import { RECEIVING_SITES, SITES } from "../lib/data/sites";
 import { agoLabel, daysSince, freshness, milesBetween, stockedFridges } from "../lib/fridges";
 import { decodeLine, encodeLine, schoolSlug, type SchoolPlans } from "../lib/transit/plans";
@@ -78,6 +78,15 @@ test("drop-offs, the home map and its pins agree with each other", () => {
       ),
     );
   });
+});
+test("ICNA's saved name still finds it, but is shown as a food bank", () => {
+  const saved = "Community Fridge – Brighton Beach (ICNA Relief)";
+  assert.equal(
+    stockedFridges([row("2026-12-01", 10, saved)])[0].place.title,
+    "ICNA Relief Food Bank",
+  );
+  assert.equal(siteLabel(saved), "Food Bank – Brighton Beach (ICNA Relief)");
+  assert.equal(siteLabel(FLATBUSH), FLATBUSH);
 });
 
 test("map lines survive being stored", () => {

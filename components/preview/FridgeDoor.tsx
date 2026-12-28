@@ -1,5 +1,6 @@
 "use client";
 
+import { siteLabel } from "@/lib/data/dropoffs";
 import { lbs } from "@/components/log/logData";
 import { monthDay } from "@/components/home/LiveTracker";
 import SiteLink from "@/components/site/SiteLink";
@@ -46,7 +47,7 @@ export default function FridgeDoor() {
                 <b>Last delivery: {monthDay(latest.date)}</b>
               </p>
               {latest.school && <p>From {latest.school}</p>}
-              {latest.site && <p>To {latest.site}</p>}
+              {latest.site && <p>To {siteLabel(latest.site)}</p>}
               {latest.weightLbs > 0 && <p>{lbs(latest.weightLbs)}</p>}
               <span key={bumps} className={"track-stamp" + (bumps ? " is-new" : "")}>
                 Verified

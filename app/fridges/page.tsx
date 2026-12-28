@@ -53,7 +53,8 @@ export default function FridgesPage() {
             </h1>
             <p className="cover-line">
               Community fridges are free for anyone, and you don’t need ID. These are the ones our
-              students stock, with the last time we filled each one.
+              students stock, plus the food banks we bring food to, with the date of our last
+              delivery.
             </p>
             <div className="cover-actions">
               <a className="cover-btn" href="#fridges">

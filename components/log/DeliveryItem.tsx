@@ -2,7 +2,7 @@
 
 import SiteLink from "@/components/site/SiteLink";
 import TempChart from "@/components/site/TempChart";
-import { findDropoff } from "@/lib/data/dropoffs";
+import { findDropoff, siteLabel } from "@/lib/data/dropoffs";
 import { SAFE_MAX_F, describe, summary } from "@/lib/stb/tempchart";
 import { useEffect, useRef, useState } from "react";
 import { STATUS, lbs, shortDay, type LogRow } from "./logData";
@@ -178,7 +178,7 @@ export default function DeliveryItem({
   const fridge = r.status === "accepted" ? findDropoff(r.site) : null;
   const facts: [string, string | undefined][] = [
     ["From", r.school],
-    ["Delivered to", r.site],
+    ["Delivered to", r.site && siteLabel(r.site)],
     ["Weight", lbs(r.weightLbs)],
     ["Foods", r.foods + (r.foods === 1 ? " kind" : " kinds")],
   ];

@@ -87,6 +87,8 @@ const byBorough = (a: { borough: string; name: string }, b: { borough: string; n
 /** One option of a pick-from-list field. */
 export interface ComboOption {
   name: string;
+  /** shown instead of the name, which is what gets saved */
+  label?: string;
   group: string;
   meta?: string;
   search?: string;
@@ -104,6 +106,7 @@ export function dropoffs(): ComboOption[] {
     .sort(byBorough)
     .map((s) => ({
       name: s.name,
+      label: s.label,
       group: s.borough,
       meta: s.address,
       search: s.address + " " + s.org + " " + (s.host || ""),

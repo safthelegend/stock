@@ -1,5 +1,6 @@
 "use client";
 
+import { siteLabel } from "@/lib/data/dropoffs";
 import CardboardBox, { type CardboardBoxHandle } from "@/components/site/CardboardBox";
 import { SAFE_MAX_F, summary } from "@/lib/stb/tempchart";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -193,7 +194,9 @@ export default function LogCover({
               <dt>From</dt>
               <dd id="shipFrom">{latest ? latest.school || "Not recorded" : "Loading…"}</dd>
               <dt>To</dt>
-              <dd id="shipTo">{latest ? latest.site || "Not recorded" : "Loading…"}</dd>
+              <dd id="shipTo">
+                {latest ? (latest.site ? siteLabel(latest.site) : "Not recorded") : "Loading…"}
+              </dd>
             </dl>
             <div className="ship-row">
               <dl>

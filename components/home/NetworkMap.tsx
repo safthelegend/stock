@@ -78,7 +78,7 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
       ))}
       <span className="mk-item">
         <span className="pin-dot pin-fridge" />
-        Community fridge
+        Fridge or food bank
       </span>
       <span className="mk-ramp">
         Residents on SNAP: under {BREAKS[0]}%
@@ -101,7 +101,7 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
             ref={hostRef}
             className="map-canvas"
             role="region"
-            aria-label="Interactive map of New York City community districts, Stock The Block schools in NYC and Nassau County, and the community fridges they deliver to"
+            aria-label="Interactive map of New York City community districts, Stock The Block schools in NYC and Nassau County, and the community fridges and food banks they deliver to"
             tabIndex={0}
           ></div>
           <button
@@ -142,7 +142,7 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
                     0
                   </b>
                   <span id="hudBoroughsLbl" ref={boroughsLblRef}>
-                    fridges
+                    drop-offs
                   </span>
                 </span>
               </div>
@@ -207,7 +207,7 @@ export default function NetworkMap({ summary }: { summary?: ReactNode }) {
             : ""}
         </p>
         <p className="cite">
-          School and fridge pins are placed from public street addresses. New Hyde Park Memorial
+          School and drop-off pins are placed from public street addresses. New Hyde Park Memorial
           High School is in Nassau County, outside the city, so its pin sits east of the shaded
           districts. Street map © OpenStreetMap contributors.
         </p>

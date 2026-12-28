@@ -1,7 +1,7 @@
 "use client";
 
 import TempChart from "@/components/site/TempChart";
-import { findDropoff } from "@/lib/data/dropoffs";
+import { findDropoff, siteLabel } from "@/lib/data/dropoffs";
 import { fmtDate, photoCount, type Delivery } from "@/lib/portal/deliveries";
 import { describe, SAFE_MAX_F, summary } from "@/lib/stb/tempchart";
 import type { ReactNode } from "react";
@@ -15,7 +15,7 @@ export type ListName = "mine" | "review";
 export const summaryId = (list: ListName, id: string) => list + "-sum-" + id;
 export const detailsId = (list: ListName, id: string) => list + "-det-" + id;
 
-const shortSite = (site: string) => site.replace(/^Community Fridge – /, "");
+const shortSite = (site: string) => siteLabel(site).replace(/^Community Fridge – /, "");
 
 /** The row: route, box and numbers, plus anything worth opening it for. */
 export function DeliverySummary({

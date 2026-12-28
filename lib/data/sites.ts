@@ -27,8 +27,8 @@ export interface ReceivingSite {
   status: "active";
   kind: "receiving";
   /** what it is; the partners page shows it in parentheses after the name,
-      unless the name already says "fridge" */
-  type: "fridge" | "pantry";
+      unless the name already says it */
+  type: "fridge" | "pantry" | "food bank";
   /** a partner's own group of sites, listed under its own heading */
   group?: string;
   /** street address, shown for grouped sites */
@@ -91,7 +91,7 @@ export const SITES: Site[] = [
     borough: "Brooklyn",
     status: "active",
     joined: 8,
-    dropoffs: ["ICNA Relief Community Fridge"],
+    dropoffs: ["ICNA Relief Food Bank"],
   },
   /* Our first school outside the city. Add its dropoffs once settled. */
   {
@@ -122,8 +122,8 @@ export const SITE_STATUS: { key: SiteStatusKey; label: string; note: string }[] 
   },
 ];
 
-/** The delivery sites partner schools deliver to: community fridges and
-    food pantries (pinned on the map). Each name matches a `title` in
+/** The delivery sites partner schools deliver to: community fridges,
+    food banks and food pantries (pinned on the map). Each name matches a `title` in
     lib/data/dropoffs.ts, which holds their addresses. They are not schools, so they stay out
     of SITES. */
 export const RECEIVING_SITES: ReceivingSite[] = [
@@ -184,11 +184,11 @@ export const RECEIVING_SITES: ReceivingSite[] = [
     type: "fridge",
   },
   {
-    name: "ICNA Relief Community Fridge",
+    name: "ICNA Relief Food Bank",
     borough: "Brooklyn",
     status: "active",
     kind: "receiving",
-    type: "fridge",
+    type: "food bank",
   },
   {
     name: "Rogers Avenue Community Fridge",

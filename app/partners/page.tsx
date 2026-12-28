@@ -37,12 +37,12 @@ const SCHOOL_ROWS = SITES.filter((s) => s.status === "active")
     logo: schoolLogo(s.name),
   }));
 /* Every delivery site gets its type in parentheses, unless its name already
-   says "fridge" (no "Classon Community Fridge (fridge)"). Sites with a group,
+   says it (no "Classon Community Fridge (fridge)"). Sites with a group,
    like North Brooklyn Mutual Aid's fridges, go in that group's own list under
    the main one, with their street address. */
 const NBKMA = "North Brooklyn Mutual Aid";
 const siteRow = (s: ReceivingSite) => ({
-  name: s.type === "fridge" && /fridge/i.test(s.name) ? s.name : s.name + " (" + s.type + ")",
+  name: s.name.toLowerCase().includes(s.type) ? s.name : s.name + " (" + s.type + ")",
   meta: s.address ? s.address + " · " + s.borough : s.borough,
   logo: "",
 });
@@ -203,7 +203,7 @@ export default function PartnersPage() {
           <div className="wrap">
             <h2 id="fridgesHd">Where the food goes</h2>
             <p className="pt-lede">
-              The community fridges and food pantries our schools deliver to.
+              The community fridges, food banks and food pantries our schools deliver to.
             </p>
             <ul className="pt-list" id="ptFridges">
               {FRIDGE_ROWS.map((r) => (

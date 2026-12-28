@@ -24,6 +24,9 @@ const norm = (s: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
+/** What an option is called on screen. */
+const called = (x: ComboOption) => x.label || x.name;
+
 export default function Combo({
   id,
   options,
@@ -50,7 +53,7 @@ export default function Combo({
   const [picked, setPicked] = useState<ComboOption | null>(
     () => options.find((x) => x.name === value) || null,
   );
-  const [text, setText] = useState(() => picked?.name || "");
+  const [text, setText] = useState(() => (picked ? called(picked) : ""));
   // `value` can change from outside too (the Directions tab is prefilled).
   const [given, setGiven] = useState(value);
   if (value !== given) {
@@ -58,7 +61,7 @@ export default function Combo({
     if ((value || "") !== (picked?.name || "")) {
       const x = options.find((o) => o.name === value) || null;
       setPicked(x);
-      setText(x?.name || "");
+      setText(x ? called(x) : "");
     }
   }
   const [open, setOpen] = useState(false);
@@ -82,7 +85,7 @@ export default function Combo({
 
   const words = norm(query).split(" ").filter(Boolean);
   const shown = options.filter((x) => {
-    const hay = norm(x.name + " " + (x.search || x.meta || ""));
+    const hay = norm(called(x) + " " + (x.search || x.meta || ""));
     return words.every((w) => hay.includes(w));
   });
 
@@ -99,7 +102,7 @@ export default function Combo({
   function openList(q: string) {
     const w = norm(q).split(" ").filter(Boolean);
     const s = options.filter((x) => {
-      const hay = norm(x.name + " " + (x.search || x.meta || ""));
+      const hay = norm(called(x) + " " + (x.search || x.meta || ""));
       return w.every((ww) => hay.includes(ww));
     });
     setQuery(q);
@@ -112,7 +115,7 @@ export default function Combo({
   }
   function choose(x: ComboOption) {
     setPicked(x);
-    setText(x.name);
+    setText(called(x));
     setInvalid(false);
     close();
     if (x !== picked) onPick?.(x.name);
@@ -126,12 +129,12 @@ export default function Combo({
       setText("");
       return;
     }
-    const exact = options.find((x) => norm(x.name) === typed);
+    const exact = options.find((x) => norm(called(x)) === typed);
     if (exact) {
       choose(exact);
       return;
     }
-    setText(picked ? picked.name : "");
+    setText(picked ? called(picked) : "");
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -154,7 +157,7 @@ export default function Combo({
         e.preventDefault();
         e.stopPropagation();
         close();
-        setText(picked ? picked.name : "");
+        setText(picked ? called(picked) : "");
       }
     }
   }
@@ -241,7 +244,7 @@ export default function Combo({
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => choose(x)}
                       >
-                        <span className="cb-name">{x.name}</span>
+                        <span className="cb-name">{called(x)}</span>
                         {x.meta ? <span className="cb-meta">{x.meta}</span> : null}
                       </div>
                     </Fragment>
