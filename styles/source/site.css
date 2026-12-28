@@ -256,8 +256,9 @@
 }
 * {
   box-sizing: border-box;
-  /* The font's joined "fi" drops the dot on the i ("Verified"). */
-  font-variant-ligatures: no-common-ligatures;
+  /* The font's joined "fi" drops the dot on the i ("Verified"). !important
+     because every `font:` shorthand would turn it back on. */
+  font-variant-ligatures: no-common-ligatures !important;
 }
 body {
   margin: 0;
